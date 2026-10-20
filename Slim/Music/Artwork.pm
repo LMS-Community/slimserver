@@ -2,7 +2,7 @@ package Slim::Music::Artwork;
 
 
 # Logitech Media Server Copyright 2001-2024 Logitech.
-# Lyrion Music Server Copyright 2025 Lyrion Community.
+# Lyrion Music Server Copyright 2024-2026 Lyrion Community.
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License,
 # version 2.
@@ -19,7 +19,6 @@ L<Slim::Music::Artwork>
 
 use strict;
 
-use Digest::MD5 qw(md5_hex);
 use File::Basename qw(basename dirname);
 use File::Slurp;
 use File::Path qw(mkpath rmtree);
@@ -80,13 +79,16 @@ sub findStandaloneArtwork {
 			# If the user has specified a pattern to match the artwork on, we need
 			# to generate that pattern. This is nasty.
 			if ( $coverFormat =~ /^%(.*?)(\..*?){0,1}$/ ) {
+				my $formatStr = $1;
 				my $suffix = $2 ? $2 : '.jpg';
+
+				my $track = $trackAttributes && delete $trackAttributes->{_track};
 
 				# Merge attributes to use with TitleFormatter
 				# XXX This may break for some people as it's not using a Track object anymore
-				my $meta = { %{$trackAttributes}, %{$deferredAttributes} };
+				my $meta = { %{$trackAttributes}, %{$deferredAttributes} } unless $track;
 
-				if ( my $prefix = Slim::Music::TitleFormatter::infoFormat( undef, $1, undef, $meta ) ) {
+				if ( my $prefix = Slim::Music::TitleFormatter::infoFormat( $track, $formatStr, undef, $meta ) ) {
 					$coverFormat = $prefix . $suffix;
 
 					if ( main::ISWINDOWS ) {
@@ -284,11 +286,8 @@ sub updateStandaloneArtwork {
 				my $track = Slim::Schema->find('Track', $trackid);
 
 				if ($track) {
-					my %columnValueHash = map { $_ => $track->$_() } keys %{$track->attributes};
-					$columnValueHash{primary_artist} = $columnValueHash{primary_artist}->id if $columnValueHash{primary_artist};
-
 					my $newCover = Slim::Music::Artwork->findStandaloneArtwork(
-						\%columnValueHash,
+						{ _track => $track },	# pass track object to avoid deflation unless necessary
 						{},
 						Slim::Utils::Misc::fileURLFromPath(
 							dirname(Slim::Utils::Misc::pathFromFileURL($url))
@@ -325,7 +324,7 @@ sub updateStandaloneArtwork {
 
 				Slim::Utils::Scheduler::unpause() if !main::SCANNER;
 			}
-			elsif ( $cover =~ /^https?:/ && (!$album_artwork || $album_artwork ne $cover) ) {
+			elsif ( $cover =~ /^https?:/ && (!$album_artwork || $album_artwork ne $coverid) ) {
 				$sth_update_albums->execute( $newCoverId, $albumid );
 
 				if ( ++$i % 50 == 0 ) {
@@ -427,7 +426,7 @@ sub generateImageId {
 	}
 
 	if ( $mtime && $size ) {
-		$imageId = substr( md5_hex( $args->{url} . $mtime . $size ), 0, 8 );
+		$imageId = substr( safe_md5_hex( $args->{url} . $mtime . $size ), 0, 8 );
 	}
 
 	return $imageId;
@@ -666,7 +665,7 @@ sub precacheAllArtwork {
 	}
 	. ($force ? '' : ' AND    tracks.cover_cached IS NULL')
 	. qq{
-		GROUP BY tracks.cover
+		GROUP BY tracks.cover, tracks.album
  	};
 
 	my $sth_update_tracks = $dbh->prepare( qq{
@@ -816,7 +815,7 @@ sub precacheAllArtwork {
 			FROM   tracks
 			WHERE  tracks.album = ?
 			AND    tracks.coverid IS NOT NULL
-			ORDER BY tracks.disc, tracks.tracknum
+			ORDER BY CASE WHEN CAST(CAST(tracks.cover AS INTEGER) AS TEXT) = tracks.cover THEN '1' ELSE '0' END, tracks.disc, tracks.tracknum
 			LIMIT 1
 	 	});
 
@@ -890,7 +889,7 @@ sub getResizeSpecs {
 	@specs = sort {
 		my ($sizeA) = $a =~ /^(\d+)/;
 		my ($sizeB) = $b =~ /^(\d+)/;
-		$b <=> $a;
+		$sizeB <=> $sizeA;
 	# XXX - this is duplicated from Slim::Web::Graphics->parseSpec, which is not loaded in scanner mode
 	} grep {
 		/^(?:([0-9X]+)x([0-9X]+))?(?:_(\w))?(?:_([\da-fA-F]+))?(?:\.(\w+))?$/

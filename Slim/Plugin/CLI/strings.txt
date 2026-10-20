@@ -1,6 +1,7 @@
 # String file for CLI plugin
 
 PLUGIN_CLI
+	CA	Interfície de línia d'ordres (CLI)
 	CS	Příkazový řádek (CLI)
 	DA	Kommandolinjegrænseflade
 	DE	Befehlszeilenschnittstelle (CLI)
@@ -11,13 +12,15 @@ PLUGIN_CLI
 	HE	ממשק שורת פקודה (CLI)
 	HU	Parancssori interfész (CLI)
 	IT	Interfaccia della riga di comando
+	NB	Kommandolinjegrensesnitt
 	NL	Opdrachtregel Interface (CLI)
-	NO	Kommandolinjegrensesnitt
+	NN	Kommandolinjegrensesnitt
 	PL	Interfejs wiersza polecenia (CLI)
 	RU	Интерфейс командной строки (CLI)
 	SV	Kommandoradsgränssnitt
 
 PLUGIN_CLI_DESC
+	CA	El connector d'interfície de línia d'ordres permet controlar el programari Squeezebox i els reproductors de forma remota a través d'una connexió TCP/IP, per exemple, mitjançant un sistema d'automatització de tercers com AMX o Crestron.
 	CS	Zásuvný modul Příkazový řádek umožňuje dálkové ovládání softwaru Squeezebox a přehrávačů přes spojení TCP/IP, například automatickým systémem třetí strany jako AMX nebo Crestron.
 	DA	Udvidelsesmodulet Kommandolinjegrænseflade giver mulighed for at kontrollere Squeezebox-softwaren og -afspillerne eksternt over en TCP/IP-forbindelse, for eksempel med et automatiseringssystem fra tredjepart som AMX eller Creston.
 	DE	Mithilfe des Befehlszeilen-Plugin kann die Squeezebox-Software über eine TCP/IP-Verbindung ferngesteuert werden (z.B. über ein Automatisierungsystem eines anderen Herstellers wie AMX oder Creston).
@@ -28,13 +31,15 @@ PLUGIN_CLI_DESC
 	HE	יישום ה-Plugin‏ 'ממשק שורת פקודה' מאפשר שליטה מרחוק ב-Lyrion Music Server וב-Squeezebox באמצעות קישור TCP/IP, לדוגמה, על-ידי מערכת אוטומציה של צד שלישי כגון AMX או Crestron.
 	HU	A Command Line Interface bővítmény lehetővé teszi a Squeezebox szoftver és a lejátszók távoli vezérlését TCP/IP kapcsolaton keresztül, például egy harmadik féltől származó automatizálási rendszerrel, mint például az AMX vagy a Crestron.
 	IT	Il plugin dell'interfaccia della riga di comando consente di controllare Squeezebox e i lettori in remoto su una connessione TCP/IP mediante, ad esempio, un sistema di automatizzazione di terze parti, quale AMX o Crestron.
+	NB	Med kommandolinjegrensesnittet kan Squeezebox-programvaren og spillerne kontrolleres eksternt via en TCP/IP-tilkopling, for eksempel av et tredjeparts automatiseringssystem som AMX eller Crestron.
 	NL	Met de opdrachtregel interface plug-in is het mogelijk om de Squeezebox software en systemen op afstand te bedienen via een TCP/IP-verbinding, bijvoorbeeld door een automatiseringssysteem van een derde partij zoals AMX of Creston.
-	NO	Med kommandolinjegrensesnittet kan Squeezebox-programvaren og spillerne kontrolleres eksternt via en TCP/IP-tilkopling, for eksempel av et tredjeparts automatiseringssystem som AMX eller Crestron.
+	NN	Med kommandolinjegrensesnittet kan Squeezebox-programvara og spelarane styrast eksternt via ei TCP/IP-tilkopling, til dømes av eit automatiseringssystem frå ein tredjepart, som AMX eller Crestron.
 	PL	Dodatek interfejsu wiersza polecenia umożliwia obsługę oprogramowania Squeezebox i odtwarzaczy zdalnie przez połączenie TCP/IP, na przykład przez automatyczny system innej firmy, taki jak AMX lub Crestron.
 	RU	Плагин "Интерфейс командной строки" позволяет управлять Squeezebox и плеерами удаленно по подключению TCP/IP, например, с помощью сторонней автоматической системы, такой как AMX или Crestron.
 	SV	Med plugin-programmet för kommandoradsgränssnitt kan Squeezebox-spelarna fjärrstyras via en TCP/IP-anslutning, exempelvis av ett automatiseringssystem från tredje part såsom AMX eller Crestron.
 
 SETUP_CLIPORT
+	CA	Número de port de la interfície de línia d'ordres
 	CS	Číslo portu Příkazového řádku
 	DA	Portnummer til kommandolinjegrænsefladen
 	DE	Anschlussnummer der Befehlszeilenschnittstelle
@@ -46,8 +51,9 @@ SETUP_CLIPORT
 	HU	Parancssori interfész portszáma
 	IT	Numero della porta dell'interfaccia a riga di comando
 	JA	コマンドライン インターフェース ポートナンバー
+	NB	Portnummer for kommandolinjegrensesnitt
 	NL	Poortnummer van de opdrachtregel interface
-	NO	Portnummer for kommandolinjegrensesnitt
+	NN	Portnummer for kommandolinjegrensesnittet
 	PL	Numer portu interfejsu wiersza polecenia
 	PT	Porta TCP da Interface de Linha de Comando
 	RU	Номер порта интерфейса командной строки
@@ -55,6 +61,7 @@ SETUP_CLIPORT
 	ZH_CN	命令行界面端口号
 
 SETUP_CLIPORT_DESC
+	CA	Podeu canviar el número de port que utilitza una interfície de línia d'ordres per controlar el reproductor.
 	CS	Můžete změnit číslo portu používaného Příkazovým řádkem k ovládání přehrávače.
 	DA	Du kan ændre hvilket portnummer der bruges til at styre afspilleren via kommandolinjegrænsefladen.
 	DE	Sie können die Anschlussnummer ändern, die von der Befehlszeilenschnittstelle zum Steuern des Players verwendet werden soll.
@@ -66,8 +73,9 @@ SETUP_CLIPORT_DESC
 	HU	Módosíthatja a lejátszó vezérléséhez használt parancssori felület által használt portszámot.
 	IT	È possibile modificare il numero della porta usata dall'interfaccia a riga di comando per controllare il lettore.
 	JA	プレーヤーをコントロールする、コマンドライン インターフェースに使われるポートナンバーを変更することができます。
+	NB	Du kan endre portnummeret som brukes for å kontrollere spilleren via et kommandolinjegrensesnitt.
 	NL	Je kunt het poortnummer wijzigen dat door een opdrachtregel interface gebruikt wordt om de muziekspeler te bedienen.
-	NO	Du kan endre portnummeret som brukes for å kontrollere spilleren via et kommandolinjegrensesnitt.
+	NN	Du kan endre portnummeret som blir brukt for å styre spelaren via eit kommandolinjegrensesnitt.
 	PL	Możliwa jest zmiana numeru portu używanego przez interfejs wiersza polecenia w celu sterowania odtwarzaczem.
 	PT	Pode mudar o número da porta para ligação da interface de linha de comando do player.
 	RU	Номер порта, используемого интерфейсом командной строки для управления плеером, можно изменить.

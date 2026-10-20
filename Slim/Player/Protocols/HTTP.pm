@@ -341,7 +341,10 @@ sub parseMetadata {
 				}
 
 				main::DEBUGLOG && $directlog->debug("Updating stream artwork to $artworkUrl");
-			};
+			}
+			elsif (my $artHandler = Slim::Formats::RemoteMetadata::getArtworkHandler()) {
+				$artHandler->( $client, $url, $newTitle );
+			}
 		};
 
 		# Delay metadata according to buffer size if we already have metadata
@@ -947,7 +950,7 @@ sub requestString {
 		"$type $path HTTP/1.0",
 		"Accept: */*",
 		"Cache-Control: no-cache",
-		"User-Agent: " . Slim::Utils::Misc::userAgentString(),
+		"User-Agent: " . Slim::Utils::Misc::userAgentString('legacy'),
 		"Icy-MetaData: $want_icy",
 		"Connection: close",
 		"Host: $host",
@@ -1043,7 +1046,7 @@ sub getMetadataFor {
 
 	# Check for parsed WMA metadata, this is here because WMA may
 	# use HTTP protocol handler. Check for container and track
-	my $song = $client->playingSong();
+	my $song = $client->playingSong() if $client;
 	my $current = ($song->track->url eq $url || $song->currentTrack->url eq $url) if $song;
 
 	if ( $current ) {

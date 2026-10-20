@@ -5,7 +5,7 @@ use File::Slurp qw(write_file);
 use Time::HiRes;
 use Digest::MD5;
 use File::Spec::Functions qw(splitpath catdir);
-use JSON::XS::VersionOneAndTwo;
+use JSON::XS qw(decode_json);
 
 use Slim::Utils::Log;
 use Slim::Utils::OSDetect;
@@ -14,7 +14,7 @@ use Slim::Utils::Strings qw(string);
 use Slim::Utils::Timers;
 use Slim::Utils::Unicode;
 
-use constant REPOSITORY_URL => 'https://lms-community.github.io/lms-server-repository/servers.json';
+use constant REPOSITORY_URL => 'https://lyrion.org/lms-server-repository/servers.json';
 
 my $prefs = preferences('server');
 
@@ -99,7 +99,7 @@ sub checkVersionCB {
 
 		my $content = Slim::Utils::Unicode::utf8decode( $http->content() );
 
-		my $versions = from_json($content);
+		my $versions = decode_json($content);
 
 		my $osID = $os->installerOS() || 'default';
 		$versions = $versions->{$::VERSION} || $versions->{latest};

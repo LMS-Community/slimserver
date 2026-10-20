@@ -1,7 +1,7 @@
 package Slim::Menu::BrowseLibrary;
 
 # Logitech Media Server Copyright 2001-2024 Logitech.
-# Lyrion Music Server Copyright 2025 Lyrion Community.
+# Lyrion Music Server Copyright 2024-2026 Lyrion Community.
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License,
 # version 2.
@@ -151,7 +151,6 @@ should be passed a reference to a real sub (not an anonymous one).
 
 
 use strict;
-use JSON::XS::VersionOneAndTwo;
 
 use Slim::Menu::BrowseLibrary::Releases;
 use Slim::Menu::BrowseLibrary::Works;
@@ -735,7 +734,7 @@ sub setMode {
 	$client->modeParam( handledTransition => 1 );
 }
 
-our @topLevelArgs = qw(track_id artist_id genre_id album_id playlist_id year only_album_years folder_id role_id library_id remote_library release_type work_id composer_id from_search subtitle grouping performance);
+our @topLevelArgs = qw(track_id artist_id genre_id album_id playlist_id year only_album_years folder_id role_id library_id remote_library release_type work_id composer_id from_search subtitle grouping performance menu_mode menu_roles);
 
 sub _topLevel {
 	my ($client, $callback, $args, $pt) = @_;
@@ -1080,11 +1079,14 @@ sub _tagsToParams {
 sub _artists {
 	my ($client, $callback, $args, $pt) = @_;
 	my @searchTags = $pt->{'searchTags'} ? @{$pt->{'searchTags'}} : ();
+	my $sort       = $pt->{'sort'};
 	my $search     = $pt->{'search'};
 	my $library_id = $args->{'library_id'} || $pt->{'library_id'};
 	my $remote_library = $args->{'remote_library'} ||= $pt->{'remote_library'};
 	my $mode = $args->{'params'}->{'mode'};
 	my $roleIdParam = $args->{'params'}->{'role_id'};
+
+	$sort = 'sort:' . $sort if $sort && $sort !~ /^sort:/;
 
 	if (!$search && !scalar @searchTags && $args->{'search'}) {
 		push @searchTags, 'library_id:' . $library_id if $library_id;
@@ -1132,7 +1134,7 @@ sub _artists {
 	push @ptSearchTags, 'menu_roles:' . $roleIdParam if $roleIdParam;
 
 	_generic($client, $callback, $args, 'artists',
-		[@searchTags, ($search ? 'search:' . $search : undef)],
+		[@searchTags, ($sort ? $sort : ()), ($search ? 'search:' . $search : undef)],
 		sub {
 			my $results = shift;
 			my $items = $results->{'artists_loop'};
@@ -1466,7 +1468,7 @@ sub _albums {
 	my $library_id = $args->{'library_id'} || $pt->{'library_id'};
 	my $remote_library = $args->{'remote_library'} ||= $pt->{'remote_library'};
 
-	if (!$sort || $sort !~ /^sort:(?:random|new|changed)$/) {
+	if (!$sort || $sort !~ /^sort:(?:random|new|changed|popular)$/) {
 		$sort = $pt->{'orderBy'} || $args->{'orderBy'} || $sort;
 	}
 	$sort = 'sort:' . $sort if $sort && $sort !~ /^sort:/;
@@ -1501,7 +1503,7 @@ sub _albums {
 		if ($artistId && ($mapped = $mapArtistOrders{$1})) {
 			$sort = 'sort:' . $mapped;
 		}
-		$sort = undef unless grep {$_ eq $1} ('new', 'changed', 'random', values %orderByList);
+		$sort = undef unless grep {$_ eq $1} ('new', 'changed', 'random', 'popular', values %orderByList);
 	}
 
 	# Under certain circumstances (random albums in web UI or with remote streams) we are only

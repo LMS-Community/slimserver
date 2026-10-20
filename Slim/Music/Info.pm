@@ -452,7 +452,9 @@ sub setRemoteMetadata {
 
 	if ( $meta->{bitrate} ) {
 		$attr->{BITRATE}   = $meta->{bitrate} * 1000;
-		$attr->{VBR_SCALE} = ( exists $cbr{ $meta->{bitrate} } ) ? undef : 1;
+		$attr->{VBR_SCALE} = exists $meta->{vbr_scale}
+			? $meta->{vbr_scale}
+			: ( exists $cbr{ $meta->{bitrate} } ) ? undef : 1;
 	}
 
 	if ( $meta->{year} ) {
@@ -1040,7 +1042,7 @@ sub splitTag {
 
 				push @temp, $item if $item !~ /^\s*$/;
 
-				if (!scalar @temp <= 1) {
+				if (scalar @temp > 1) {
 
 					if ( main::INFOLOG && $log->is_info ) {
 						$log->info("Splitting $tag by $splitOn = @temp");
@@ -1333,6 +1335,14 @@ sub isContainer {
 	return 0;
 }
 
+sub isLossy {
+	my $type = shift;
+
+	if (defined $type && $type !~ /flc|ogf|wav|pcm|alcx?|aif|dff|dsf|wvpx?/) {
+		return 1;
+	}
+}
+
 # Return a list of valid extensions for a particular type as listed in types.conf
 sub validTypeExtensions {
 	my $findTypes  = shift || 'list|audio';
@@ -1430,7 +1440,7 @@ sub typeFromSuffix {
 	my $defaultType = shift || 'unk';
 
 	if (defined $path && $path =~ m%\.([^./]+)$%) {
-		return $suffixes{lc($1)} || $defaultType;		
+		return $suffixes{lc($1)} || $defaultType;
 	}
 
 	return $defaultType;

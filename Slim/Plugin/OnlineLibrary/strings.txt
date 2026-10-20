@@ -1,222 +1,295 @@
 PLUGIN_ONLINE_LIBRARY_MODULE_NAME
+	CA	Integració de la biblioteca musical en línia
 	CS	Integrace online hudební knihovny
 	DA	Integration af online musikbibliotek
 	DE	Online Musiksammlungsintegration
 	EN	Online Music Library Integration
 	FR	Intégration de bibliothèques en ligne
 	HU	Online zenei könyvtár integráció
+	NB	Integrering av nettbaserte musikkbiblioteker
 	NL	Online Muziek Integratie
+	NN	Integrering av nettbaserte musikkbibliotek
 	SV	Integration av online-musikbibliotek
 
 PLUGIN_ONLINE_LIBRARY_MODULE_NAME_DESC
+	CA	Obtingueu més control sobre com s'integren les vostres biblioteques musicals en línia amb la vostra música local.
 	CS	Získejte větší kontrolu nad tím, jak jsou vaše online hudební knihovny integrovány s místní hudbou.
 	DA	Få mere kontrol over hvordan dit online musikbibliotek er integreret med din lokale musik.
 	DE	Erweiterte Kontrolle über die Integration ihrer Online-Musiksammlungen.
 	EN	Get more control over how your online music libraries are integrated with your local music.
 	FR	Obtenez plus de contrôle sur la façon dont vos bibliothèques musicales en ligne sont intégrées à votre musique locale.
 	HU	Jobban irányíthatja online zenei könyvtárait a helyi zenével.
+	NB	Få mer kontroll over hvordan de nettbaserte musikkbibliotekene dine integreres med den lokale musikken.
 	NL	Krijg meer controle over hoe jouw online muziek wordt geïntegreerd met jouw lokale muziek.
+	NN	Få meir kontroll over korleis dei nettbaserte musikkbiblioteka dine blir integrerte med den lokale musikken.
 	SV	Få mer kontroll över hur ditt online-musikbibliotek är integrerat med din lokala musik
 
 PLUGIN_ONLINE_LIBRARY_INTEGRATE_NO_POLL
+	CA	Integra la biblioteca en línia però no comprova automàticament si hi ha canvis
 	CS	Integrovat online knihovnu, ale automaticky nekontrolovat změny
 	DA	Integrér online musikbibliotek, men undlad automatisk check for ændringer
 	DE	Online Sammlung integrieren aber nicht auf Änderungen überprüfen
 	EN	Integrate online library but do not automatically check for changes
 	FR	Intégrer la bibliothèque en ligne mais ne pas vérifier automatiquement les changements
 	HU	Integrálja az online könyvtárat, de ne ellenőrizze automatikusan a változásokat
+	NB	Integrer nettbiblioteket, men ikke se etter endringer automatisk
 	NL	Integreer online muziek, maar controleer niet automatisch op wijzigingen
+	NN	Integrer nettbiblioteket, men ikkje sjå etter endringar automatisk
 	SV	Integrera online-bibliotek men kolla inte automatiskt efter förändringar
 
 PLUGIN_ONLINE_LIBRARY_FULL_INTEGRATION
+	CA	Integra la biblioteca en línia i comprova automàticament si hi ha canvis
 	CS	Integrovat online knihovnu a automaticky kontrolovat změny
 	DA	Integrér online musikbibliotek, tillad automatisk check for ændringer
 	DE	Online Sammlung integrieren und automatisch auf Änderungen überprüfen
 	EN	Integrate online library and automatically check for changes
 	FR	Intégrer la bibliothèque en ligne et vérifier automatiquement les changements
 	HU	Integrálja az online könyvtárat, és automatikusan ellenőrizze a változásokat
+	NB	Integrer nettbiblioteket og se etter endringer automatisk
 	NL	Integreer online muziek en controleer automatisch op wijzigingen
+	NN	Integrer nettbiblioteket og sjå etter endringar automatisk
 	SV	Integrera online-bibliotek och kolla automatiskt efter förändringar
 
 PLUGIN_ONLINE_LIBRARY_NO_INTEGRATION
+	CA	No integreu la col·lecció de música en línia
 	CS	Neintegrovat online hudební sbírku
 	DA	Integrér ikke online musikbibliotek
 	DE	Online Sammlung nicht integrieren
 	EN	Do not integrate online music collection
 	FR	Ne pas intégrer la bibliothèque en ligne
 	HU	Ne integrálja az online zenei gyűjteményt
+	NB	Ikke integrer den nettbaserte musikksamlingen
 	NL	Geen integratie van online muziek
+	NN	Ikkje integrer den nettbaserte musikksamlinga
 	SV	Integrera inte online-bibliotek
 
 PLUGIN_ONLINE_LIBRARY_POLL_UPDATES_NOT_AVAILABLE
+	CA	No hi ha cap implementació de servei de streaming compatible disponible.
 	CS	Není k dispozici žádná podporovaná implementace streamovací služby.
 	DA	Ingen understøttet streaming tjeneste fundet.
 	DE	Es wurde kein unterstützter Streaming-Dienst gefunden.
 	EN	There's no supported streaming service implementation available.
 	FR	Aucun service de streaming pris en charge n'a été trouvé.
 	HU	Nem áll rendelkezésre támogatott streaming szolgáltatás
+	NB	Ingen strømmetjeneste med støtte for dette er tilgjengelig.
 	NL	Er is geen ondersteunde online muziek streaming dienst gevonden
+	NN	Inga straumeteneste med støtte for dette er tilgjengeleg.
 	SV	Ingen understödd strömningstjänst hittades
 
 PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL
+	CA	Música sense duplicats en línia
 	CS	Hudba bez online duplikátů
 	DA	Musikbibliotek uden online dubletter
 	DE	Musiksammlung ohne Online-Dubletten
 	EN	Music without online duplicates
 	FR	Bibliothèque sans doublons en ligne
 	HU	Zene online másolatok nélkül
+	NB	Musikk uten duplikater fra nett
 	NL	Mediabibliotheek zonder online duplicaten
+	NN	Musikk utan duplikat frå nettet
 	SV	Musikbibliotek utan online-dubbletter
 
 PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL_DESC
+	CA	Mostra només l'àlbum local si tens una altra còpia a la teva col·lecció de música en línia.
 	CS	Pokud máte v online hudební sbírce jinou kopii, zobrazit pouze místní album.
 	DA	Vis kun lokale albums, når en anden kopi er til rådighed i dit online musikbibliotek.
 	DE	Wenn ein Album lokal wie auch online vorhanden ist, zeige nur lokale Kopie.
 	EN	Show only local album if you have another copy in your online music collection.
 	FR	Afficher uniquement l'album local lorsqu'une copie existe dans la bibliothèque en ligne.
 	HU	Csak a helyi album megjelenítése, ha van egy másik példánya az online zenei gyűjteményében.
+	NB	Vis bare det lokale albumet hvis du har en kopi til i den nettbaserte musikksamlingen.
 	NL	Alleen lokaal album tonen als een album zowel lokaal als online beschikbaar is
+	NN	Vis berre det lokale albumet viss du har ein kopi til i den nettbaserte musikksamlinga.
 	SV	Visa bara det lokala albumet när en kopia finns i ditt online-bibliotek
 
 PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY
+	CA	Només pistes locals (sense servei de música)
 	CS	Pouze místní skladby (bez hudební služby)
 	DA	Kun lokale numre (ingen streaming tjeneste)
 	DE	Nur lokale Titel (keine Streaming Dienste)
 	EN	Local tracks only (no music service)
 	FR	Morceaux locaux uniquement (pas de service de streaming)
 	HU	Csak helyi számok (nincs zeneszolgáltatás)
+	NB	Bare lokale spor (ingen musikktjeneste)
 	NL	Alleen lokale nummers (geen online muziek streaming diensten)
+	NN	Berre lokale spor (inga musikkteneste)
 	SV	Bara lokala spår (ingen strömningstjänst)
 
 PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY_DESC
+	CA	Crea una vista de biblioteca només amb pistes locals (sense serveis de música)
 	CS	Pouze místní skladby (bez hudební služby)
 	DA	Opret musikbibliotek udelukkende med lokale numre (ingen streaming tjeneste)
 	DE	Erstelle Bibliotheksansicht ausschliesslich mit lokalen Titeln (keine Streaming Dienste)
 	EN	Create library view with local tracks only (no music services)
 	FR	Créer une vue bibliothèque avec des morceaux locaux uniquement (pas de service de streaming)
 	HU	Könyvtári nézet létrehozása csak helyi számokkal (zenei szolgáltatások nélkül)
+	NB	Lag en bibliotekvisning med bare lokale spor (ingen musikktjenester)
 	NL	Alleen lokale nummers (geen online muziek streaming diensten)
+	NN	Lag ei bibliotekvising med berre lokale spor (ingen musikktenester)
 	SV	Bara lokala spår (ingen strömningstjänst)
 
 PLUGIN_ONLINE_LIBRARY_NO_PLAYLIST_IMPORT
+	CA	No importis llistes de reproducció.
 	CS	Neimportovat seznamy skladeb.
 	DA	Ikke importér afspillelister.
 	DE	Wiedergabelisten nicht importieren.
 	EN	Don't import playlists.
 	FR	Ne pas importer les listes de lecture.
 	HU	Ne importáljon lejátszási listákat.
+	NB	Ikke importer spillelister.
+	NN	Ikkje importer spelelister.
+	SV	Importera inte spellistor
 
 PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO
+	CA	Logotip del servei musical
 	CS	Logo hudební služby
 	DA	Streamingtjeneste-logo
 	DE	Musikdienst-Logo
 	EN	Music Service Logo
 	FR	Logo du service de streaming
 	HU	Zenei szolgáltatás logója
+	NB	Logo for musikktjeneste
 	NL	Muziek streaming dienst logo
+	NN	Logo for musikkteneste
 	SV	Strömningstjänst-logo
 
 PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO_DESC
+	CA	Posa el logotip del servei de streaming a sobre de la portada de l'àlbum (si n'hi ha).
 	CS	Umístit logo streamovací služby na obal alba (pokud je k dispozici).
 	DA	Markér online albums med logo fra streamingtjenesten (hvis til rådighed)
 	DE	Markiere Online-Alben mit Musikdienst-Logo (falls verfügbar).
 	EN	Put streaming service logo on top of album artwork (if available).
 	FR	Superposer le logo du service de streaming à la pochette de l'album (si disponible).
 	HU	Helyezze a streaming szolgáltatás logóját az albumborító tetejére (ha van).
+	NB	Vis strømmetjenestens logo oppå albumomslaget (hvis tilgjengelig).
 	NL	Markeer online albums met een streaming dienst logo op de albumhoes (indien beschikbaar)
+	NN	Vis logoen til straumetenesta oppå albumomslaget (viss tilgjengeleg).
 	SV	Markera online-album med strömningstjänstens logo (om den är tillgänglig).
 
 PLUGIN_ONLINE_LIBRARY_SETUP_RESCAN
+	CA	Només torna a escanejar la biblioteca musical en línia
 	CS	Pouze znovu prohledat online hudební knihovny
 	DA	Kun genscanning af online musikbiblioteket
 	DE	Nur Online Musiksammlung neu einlesen
 	EN	Only rescan online music library
 	FR	Analyser uniquement la bibliothèque en ligne
 	HU	Csak az online zenei könyvtár újraolvasása
+	NB	Skann bare nettbiblioteket på nytt
 	NL	Alleen online muziek collectie opnieuw scannen
+	NN	Skann berre nettbiblioteket på nytt
 	SV	Skanna bara online-musikbiblioteket
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT
+	CA	Substitució de gènere
 	CS	Náhrada žánru
 	DA	Udskiftning af genrer
 	DE	Stilrichtungen ersetzen
 	EN	Genre Replacement
 	FR	Remplacement de genre
 	HU	Műfaj csere
+	NB	Sjangererstatning
 	NL	Genres vervangen
+	NN	Sjangererstatting
 	SV	Byt ut genrer
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_DESC
+	CA	Malauradament no tots els serveis de reproducció en temps real admeten gèneres. Aquesta configuració permet assignar pistes a gèneres segons el seu títol o nom d'artista. Òbviament, això no s'escala per a col·leccions reals. Però, per exemple, permet etiquetar certes pistes amb un gènere específic per aplicar-ho a la vista de la biblioteca.
 	CS	Bohužel ne všechny streamovací služby podporují žánry. Toto nastavení umožňuje přiřadit skladby k žánrům na základě jejich názvu nebo jména interpreta. To samozřejmě není vhodné pro skutečné sbírky. Ale např. umožňuje označit určité skladby konkrétním žánrem, který se použije v zobrazení knihovny.
 	DA	Desværre understøttes genre ikke af alle streaming tjenester. Denne indstilling tillader at definere genre baseret på nummerets titel eller kunstnerens navn. Dette vil givetvis fungere dårligt med store musiksamlinger, men det tillader f.eks. at mærke bestemte numre med en specifik genre for et givet delbibliotek.
 	DE	Nicht alle Musikdienste unterstützen Stilrichtungen. Diese Einstellung erlaubt es ihnen, Titel auf Grund ihres Namens oder des Interpreten einer Stilrichtung zuzuordnen. Das funktioniert offensichtlich nicht gut mit grossen Sammlungen. Aber die Funktion erlaubt es, gewisse Titel einer Stilrichtung zuzuordnen, um diese dann z.B. in einer Sammlungs-Ansicht zu berücksichtigen.
 	EN	Unfortunatelly not all streaming services support genres. This setting allows you to map tracks to genres based on their title or artist name. This obviously doesn't scale for real collections. But it eg. allows you to tag certain tracks with a specific genre to be applied in a library view.
 	FR	Tous les services de streaming ne prenant pas en charge les genres, ce paramètre permet de mapper des morceaux à des genres en fonction de leur titre ou du nom de l'artiste. Évidemment, cela ne fonctionne pas très bien avec les grosses bibliothèques. Mais cette association permet, par exemple, de regrouper certains morceaux dans des bibliothèques thématiques.
 	HU	Sajnos nem minden streaming szolgáltatás támogatja a műfajokat. Ez a beállítás lehetővé teszi a számok műfajokhoz rendelését a címük vagy az előadó neve alapján. Ez nyilvánvalóan nem igaz a valódi gyűjteményekhez. De ez pl. lehetővé teszi bizonyos műsorszámok megcímkézését egy adott műfajjal, amelyet a könyvtárnézetben alkalmazni kíván.
+	NB	Dessverre støtter ikke alle strømmetjenester sjangere. Med denne innstillingen kan du knytte spor til sjangere ut fra tittel eller artistnavn. Dette egner seg naturligvis ikke for store samlinger, men du kan for eksempel gi bestemte spor en sjanger som brukes i en bibliotekvisning.
 	NL	Niet alle online muziek streaming diensten ondersteunen genres. Met deze instelling kan je nummers toewijzen aan genres op basis van hun titel of artiesten. Dit werkt uiteraard niet voor erg grote collecties. Maar het stelt je in staat bepaalde nummers te taggen met een specifiek genre om toe te passen in een bibliotheekweergave.
-	SV	Inte alla strömningstjänster använder genrer. Den här inställningen gör det möjligt att sätta en genre på en låt baserat på namnet eller artistens namn. Det kommer givetvis inte att fungera speciellt bra för stora bibliotek men det gör det möjligt att ge vissa markera vissa låtar med en genre som kan användas i biblioteksvyer.
+	NN	Diverre støttar ikkje alle straumetenester sjangrar. Med denne innstillinga kan du knyte spor til sjangrar ut frå tittel eller artistnamn. Dette passar sjølvsagt ikkje for store samlingar, men du kan til dømes gje bestemte spor ein sjanger som blir brukt i ei bibliotekvising.
+	SV	Inte alla strömningstjänster använder genrer. Den här inställningen gör det möjligt att sätta en genre på en låt baserat på namnet eller artistens namn. Det kommer givetvis inte att fungera speciellt bra för stora bibliotek men det gör det möjligt att ge vissa låtar en genre som kan användas i biblioteksvyer.
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_ADVANCED
+	CA	Substitució avançada de gènere i tipus de llançament
 	CS	Pokročilá náhrada žánru a typu vydání
 	DA	Avancerede genre og udgivelsestype erstatninger
 	DE	Erweiterte Ersetzung
 	EN	Advanced genre and release type replacement
 	FR	Remplacement avancé de genre et de type de sortie
 	HU	Speciális műfaj és kiadás típus csere
+	NB	Avansert erstatning av sjanger og utgivelsestype
 	NL	Geavanceerde instellingen voor genre vervanging
+	NN	Avansert erstatting av sjanger og utgivingstype
+	SV	Avancerade genre- och utgåvetypersättningar
 
 PLUGIN_ONLINE_LIBRARY_RELEASE_TYPE
+	CA	Tipus de llançament
 	CS	Typ vydání
 	DA	Udgivelsestype
 	EN	Release Type
 	FR	Type de sortie
 	HU	Kiadás típusa
+	NB	Utgivelsestype
+	NN	Utgivingstype
+	SV	Utgåvetyp
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_BASIC
+	CA	Torna a la configuració bàsica
 	CS	Zpět na základní nastavení
 	DA	Tilbage til grundindstillinger
 	DE	Zurück zu den Grundeinstellungen
 	EN	Back to the basic settings
 	FR	Retour aux paramètres de base
 	HU	Vissza az alapbeállításokhoz
+	NB	Tilbake til de enkle innstillingene
 	NL	Terug naar standaard instellingen
+	NN	Tilbake til dei enkle innstillingane
+	SV	Tillbaka till standardinställningar
 
 PLUGIN_ONLINE_LIBRARY_TAG
+	CA	Etiqueta:
 	CS	Tag:
 	DA	Mærke:
 	DE	Feld:
 	EN	Tag:
 	FR	Tag :
 	HU	Tag:
+	NB	Tagg:
 	NL	Tag:
+	NN	Tagg:
 	SV	Tag:
 
 PLUGIN_ONLINE_LIBRARY_MATCHING
+	CA	Text coincident:
 	CS	Odpovídající text:
 	DA	Matchende tekst:
 	DE	Zutreffender Text:
 	EN	Matching Text:
 	FR	Texte correspondant :
 	HU	Egyező szöveg:
+	NB	Tekst som skal samsvare:
 	NL	Toepasselijke tekst:
+	NN	Tekst som skal samsvare:
 	SV	Matchande text:
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_PROGRESS
+	CA	Substitució de gènere i tipus de llançament en línia
 	CS	Nahrazení online žánru a typu vydání
 	DA	Online genre og udgivelsestype erstatninger
 	DE	Online Stilrichtungen ersetzen
 	EN	Online Genre and Release Type Replacement
 	FR	Remplacement des genres et des types de sorties en ligne
 	HU	Online műfaj és kiadás típusának cseréje
+	NB	Erstatning av sjanger og utgivelsestype på nett
 	NL	Online Genres Vervangen
-	SV	Ersätta Online genre
+	NN	Erstatting av sjanger og utgivingstype på nettet
+	SV	Ersätt online genre och utgåvetyp
 
 PLUGIN_ONLINE_LIBRARY_INFORMATION_PLAYLISTTRACKS
+	CA	Total de pistes a les llistes de reproducció
 	CS	Celkový počet skladeb v seznamech skladeb
 	DA	Antal numre i afspillelisten
 	DE	Anzahl Titel in Wiedergabelisten
 	EN	Total Tracks in Playlists
 	FR	Morceaux dans des listes de lecture
 	HU	Összes zeneszám a lejátszási listákban
+	NB	Totalt antall spor i spillelister
 	NL	Totaal aantal nummers in afspeellijsten
+	NN	Totalt tal på spor i spelelister
 	SV	Antal spår i spellistan

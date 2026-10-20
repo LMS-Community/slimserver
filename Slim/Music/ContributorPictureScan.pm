@@ -1,7 +1,7 @@
 package Slim::Music::ContributorPictureScan;
 
 # Logitech Media Server Copyright 2001-2024 Logitech.
-# Lyrion Music Server Copyright 2025 Lyrion Community.
+# Lyrion Music Server Copyright 2024-2026 Lyrion Community.
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License,
 # version 2.
@@ -21,16 +21,19 @@ use strict;
 use File::Basename qw(dirname basename);
 use File::Spec::Functions qw(catdir catfile);
 use Path::Class;
+use Scalar::Util qw(looks_like_number);
 
 use Slim::Music::Import;
 use Slim::Utils::Log;
+use Slim::Utils::Misc;
 use Slim::Utils::Prefs;
 use Slim::Utils::Scanner::Local;
 
 my $log = logger('scan.import');
 my $prefs = preferences('server');
 
-my ($dbh, $sth_album_folders, $sth_contributor_picture, $sth_update_contributor_picture, @artworkFolders, $specs, $i);
+my ($dbh, $sth_album_folders, $sth_contributor_picture, $sth_update_contributor_picture, @artworkFolders, $specs, @userDefinedRolesToInclude, $i);
+my ($ALBUMARTIST_ROLE, $ARTIST_ROLE, $BAND_ROLE);
 
 # when walking up the folder hierarchy, don't go above these folders
 my $audioDirs = { map { $_ => 1 } @{Slim::Utils::Misc::getAudioDirs()} };
@@ -56,6 +59,10 @@ sub startArtworkScan {
 
 	$dbh = Slim::Schema->dbh;
 
+	$ALBUMARTIST_ROLE = Slim::Schema::Contributor->typeToRole('ALBUMARTIST');
+	$ARTIST_ROLE = Slim::Schema::Contributor->typeToRole('ARTIST');
+	$BAND_ROLE = Slim::Schema::Contributor->typeToRole('BAND');
+
 	main::INFOLOG && $log->info("Starting contributor portrait scan");
 
 	my $imageFolder = $prefs->get('artfolder');
@@ -64,11 +71,11 @@ sub startArtworkScan {
 	}
 
 	$sth_album_folders = $dbh->prepare_cached(qq{
-		SELECT url
+		SELECT url, contributor_track.role
 		FROM tracks
 		JOIN contributor_track ON contributor_track.track = tracks.id
 		WHERE contributor_track.contributor = ? AND tracks.url LIKE 'file://%'
-		GROUP BY album
+		GROUP BY album, contributor_track.role
 	});
 
 	$sth_contributor_picture = $dbh->prepare_cached(qq{
@@ -83,7 +90,18 @@ sub startArtworkScan {
 		WHERE id = ?
 	});
 
-	my $roles = join( ',', map { Slim::Schema::Contributor->typeToRole($_) } Slim::Schema::Contributor->activeContributorRoles() );
+	my $roles = join( ',', Slim::Utils::Misc::uniq(
+		grep {
+			my $isNum = looks_like_number($_);
+			$isNum || $log->warn("Non-numeric role ID '$_' found when scanning for contributor pictures. Ignoring role.");
+			$isNum;
+		} map {
+			Slim::Schema::Contributor->typeToRole($_)
+		# split items, just in case - we've seen them concatenated with a ',' separator for whatever reason
+		} map {
+			(split ',')
+		} Slim::Schema::Contributor->activeContributorRoles(), @userDefinedRolesToInclude
+	) );
 
 	my $sql = qq{
 		SELECT id, name, portrait, portraitid
@@ -129,7 +147,8 @@ sub _getArtistPhotoURL {
 
 	# get next artist from db
 	if ( my $artist = ($params->{sth}->fetchrow_hashref) ) {
-		my ($img, $candidates);
+		my $img;
+		my $candidates = sanitizedNameVariants($artist->{name});
 
 		$artist->{name} = Slim::Utils::Unicode::utf8decode($artist->{name});
 		$progress->update( $artist->{name} ) if $progress;
@@ -152,9 +171,7 @@ sub _getArtistPhotoURL {
 		}
 
 		# check if we have a portrait in the artwork folder(s)
-		if (!$img) {
-			$candidates = sanitizedNameVariants($artist->{name});
-
+		if (!$img && scalar @artworkFolders) {
 			main::INFOLOG && $log->is_info && $log->info("Looking for pictures of  " . $artist->{name});
 
 			foreach my $folder (@artworkFolders) {
@@ -167,11 +184,38 @@ sub _getArtistPhotoURL {
 		if (!$img) {
 			$sth_album_folders->execute($artist->{id});
 
-			my %seen;
-			ALBUMFOLDER: while (my $track = $sth_album_folders->fetchrow_hashref) {
-				my $path = Slim::Utils::Misc::pathFromFileURL($track->{url});
-				$path = dirname($path) if !-d $path;
+			my $artistsMatcher = join('|', map { quotemeta } @$candidates);
+			my $pathMatchRE = qr/$artistsMatcher/i;
 
+			my @albumFolders = Slim::Utils::Misc::uniq( map {
+				$_->{path}
+			} sort {
+				my $aPathMatch = $a->{path} =~ $pathMatchRE;
+				my $bPathMatch = $b->{path} =~ $pathMatchRE;
+
+				# prefer those with a path matching the artist name, then by role, then by path
+				return -1 if $aPathMatch && !$bPathMatch;
+				return 1 if $bPathMatch && !$aPathMatch;
+
+				if ($a->{role} == $b->{role}) {
+					return lc($a->{path}) cmp lc($b->{path});
+				}
+
+				return -1 if $a->{role} == $ALBUMARTIST_ROLE;
+				return  1 if $b->{role} == $ALBUMARTIST_ROLE;
+				return -1 if $a->{role} == $ARTIST_ROLE;
+				return  1 if $b->{role} == $ARTIST_ROLE;
+				return -1 if $a->{role} == $BAND_ROLE;
+				return  1 if $b->{role} == $BAND_ROLE;
+				return  0;
+			} map {
+				{
+					path => dirname(Slim::Utils::Misc::pathFromFileURL($_->{url})),
+					role => $_->{role},
+				}
+			} @{$sth_album_folders->fetchall_arrayref({})} );
+
+			ALBUMFOLDER: while (my $path = shift @albumFolders) {
 				if (-d $path) {
 					my $dir = Path::Class::dir($path);
 
@@ -180,7 +224,7 @@ sub _getArtistPhotoURL {
 					my $grandparent = $dir->parent->parent->stringify if $parent && !$audioDirs->{$parent};
 
 					foreach ($parent, $path, $grandparent) {
-						next if !$_ || $seen{$_}++ || $audioDirs->{$_};
+						next if !$_ || $audioDirs->{$_};
 						$img = imageInFolder($_, @$candidates, 'artist', 'contributor');
 						last ALBUMFOLDER if $img;
 					}
@@ -275,6 +319,10 @@ sub imageInFolder {
 	return $file;
 }
 
+# Allow plugins etc. to register roles for which they want pictures to be read during the scan
+sub registerRolesToInclude {
+	@userDefinedRolesToInclude = Slim::Utils::Misc::uniq(@userDefinedRolesToInclude, @_);
+}
 
 
 =head1 SEE ALSO

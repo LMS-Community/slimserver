@@ -1,6 +1,7 @@
 # String file for Favorites plugin
 
 FAVORITES
+	CA	Preferits
 	CS	Oblíbené položky
 	DA	Favoritter
 	DE	Favoriten
@@ -12,13 +13,15 @@ FAVORITES
 	HE	מועדפים
 	HU	Kedvencek
 	IT	Preferiti
+	NB	Favoritter
 	NL	Favorieten
-	NO	Favoritter
+	NN	Favorittar
 	PL	Ulubione
 	RU	Выбранное
 	SV	Favoriter
 
 FAVORITES_RIGHT_TO_DELETE
+	CA	Eliminar preferit
 	CS	Odstranit oblíbenou položku
 	DA	Slet favorit
 	DE	Favorit entfernen
@@ -29,13 +32,15 @@ FAVORITES_RIGHT_TO_DELETE
 	FR	Supprimer le favori
 	HU	Kedvenc eltávolítása
 	IT	Rimuovi preferito
+	NB	Fjern favoritt
 	NL	Favoriet verwijderen
-	NO	Fjern favoritt
+	NN	Fjern favoritt
 	PL	Usuń ulubiony
 	RU	Удалить выбранное
 	SV	Ta bort favorit
 
 FAVORITES_ADDING
+	CA	Desant els preferits...
 	CS	Ukládání oblíbených položek...
 	DA	Gemmer favoritter...
 	DE	Favoriten werden gespeichert ...
@@ -47,14 +52,16 @@ FAVORITES_ADDING
 	HE	שומר פריטים מועדפים...
 	HU	Kedvencek mentése...
 	IT	Salvataggio preferiti in corso...
+	NB	Lagrer favoritter...
 	NL	Favorieten worden opgeslagen...
-	NO	Lagrer favoritter...
+	NN	Lagrar favorittar...
 	PL	Zapisywanie...
 	RU	Сохранение выбранного...
 	SV	Sparar favoriter...
 	ZH_CN	保存最喜爱的...
 
 FAVORITES_DELETING
+	CA	S'està eliminant el preferit...
 	CS	Odstraňování oblíbené položky...
 	DA	Sletter favorit...
 	DE	Favorit wird entfernt...
@@ -65,14 +72,16 @@ FAVORITES_DELETING
 	FR	Suppression du favori...
 	HU	Kedvenc eltávolítása...
 	IT	Rimozione preferito in corso...
+	NB	Fjerner favoritt ...
 	NL	Favoriet wordt verwijderd...
-	NO	Fjerner favoritt ...
+	NN	Fjernar favoritt ...
 	PL	Usuwanie ulubionego...
 	RU	Удаление выбранного...
 	SV	Tar bort favorit...
 
 PLUGIN_FAVORITES_DESC
-	CS	Uložit a editovat vaše oblíbené položky
+	CA	Desa i edita els teus preferits
+	CS	Uložení a editace vašich oblíbených položek
 	DA	Gem og rediger dine favoritter
 	DE	Favoriten speichern und bearbeiten
 	EN	Save and edit your favorites
@@ -82,34 +91,42 @@ PLUGIN_FAVORITES_DESC
 	FR	Enregistrer et modifier les favoris
 	HU	Kedvencek mentése és szerkesztése
 	IT	Salva e modifica i preferiti
+	NB	Lagre og rediger favoritter
 	NL	Favorieten opslaan en bewerken
-	NO	Lagre og rediger favoritter
+	NN	Lagre og rediger favorittar
 	PL	Zapisz i edytuj ulubione
 	RU	Сохраните и отредактируйте выбранное
 	SV	Spara och redigera favoriter
 
 PLUGIN_FAVORITES_USE_DSTM
+	CA	Que no s'aturi la música
 	CS	Nezastavuj přehrávání hudby
 	DA	Aldrig stop musikken
 	DE	Musikwiedergabe nie anhalten
 	EN	Don't Stop The Music
 	FR	N'arrêtez pas la musique
 	HU	Ne hagyd abba a zenét
-	NO	Ikke stopp musikken
+	NB	Ikke stopp musikken
 	NL	Don't Stop The Music
+	NN	Ikkje stopp musikken
+	SV	Stoppa inte musiken
 
 PLUGIN_FAVORITES_USE_DSTM_DESC
-	CS	Zaregistrujte si oblíbené položky jako možnosti pro "Nezastavuj přehrávání hudby".
+	CA	Registra els preferits com a opcions per a "Don't Stop The Music".
+	CS	Zaregistrujte si oblíbené položky jako možnosti pro „Nezastavuj přehrávání hudby“.
 	DA	Benyt favoritter som valg for "Don't Stop The Music".
 	DE	Favoriten als Option für "Musikwiedergabe nie anhalten" verwenden.
 	EN	Register favorites as options for "Don't Stop The Music".
 	EN_GB	Register favourites as options for "Don't Stop The Music".
 	FR	Utiliser les favoris en tant qu'option pour "N'arrêtez pas la musique".
 	HU	A kedvencek beállítása a „Ne hagyja abba a zenét” opcióként.
-	NO	Legg inn favoritter som valg for "Ikke stopp musikken".
+	NB	Legg inn favoritter som valg for "Ikke stopp musikken".
 	NL	Gebruik favorieten als opties voor Don't Stop The Music.
+	NN	Legg inn favorittar som val for "Ikkje stopp musikken".
+	SV	Använd favoriter som en option för Stoppa inte musiken
 
 PLUGIN_FAVORITES_PLAYLIST_EDITOR
+	CA	Navegador i editor de llistes de reproducció OPML
 	CS	Prohlížeč a editor seznamu skladeb OPML
 	DA	Se og rediger OPML-afspilningslister
 	DE	OPML Wiedergabelisten bearbeiten
@@ -119,14 +136,16 @@ PLUGIN_FAVORITES_PLAYLIST_EDITOR
 	FR	Navigateur et éditeur de listes de lecture OPML
 	HU	OPML lejátszási lista böngésző és szerkesztő
 	IT	Browser ed editor delle playlist OPML
+	NB	Redigerings- og leseprogram for opml-spillelister
 	NL	OPML Afspeellijst Editor
-	NO	Redigerings- og leseprogram for opml-spillelister
+	NN	Redigerings- og leseprogram for opml-spelelister
 	PL	Przeglądarka i edytor list odtwarzania OPML
 	RU	Браузер и редактор плей-листов OPML
 	SV	Bläddring och redigering för opml-spellistor
 
 PLUGIN_FAVORITES_PLAYLIST_EDITOR_DESC
-	CS	Zásuvný modul oblíbené položky vám také umožňuje procházet seznamy skladeb založené na opml, uložené na vašem serveru. K přidání tohoto režimu do složky "Doplňky" domovské stránky vašeho serveru zvolte níže uvedenou možnost.
+	CA	El connector de preferits també us permetrà navegar per les llistes de reproducció basades en opml i editar les llistes de reproducció opml emmagatzemades al vostre servidor. Seleccioneu l'opció següent per afegir aquest mode a "Extres" a la pàgina d'inici del servidor.
+	CS	Zásuvný modul Oblíbené položky vám také umožňuje procházet seznamy skladeb založené na OPML, které jsou uložené na vašem serveru. K přidání tohoto režimu do složky „Doplňky“ domovské stránky vašeho serveru zvolte níže uvedenou možnost.
 	DA	Med udvidelsesmodulet Favoritter kan du gennemse og redigere opml-baserede afspilningslister som er gemt på din server. Marker denne mulighed hvis du vil føje den til menuen Ekstra i den webbaserede brugerflade.
 	DE	Das Favoriten Plugin erlaubt es auch, OPML basierte Wiedergabelisten auf dem Server zu durchsuchen und bearbeiten. Aktiviere die folgende Option, um diesen Modus unter "Extras" auf dem Server Web-Interface anzuzeigen.
 	EN	The favorites plugin will also allow you to browse opml based playlists and edit opml playlists stored on your server. Select the option below to add this mode under 'Extras' on the server home page.
@@ -136,13 +155,15 @@ PLUGIN_FAVORITES_PLAYLIST_EDITOR_DESC
 	FR	Le plugin des favoris vous permet également de parcourir les listes de lecture OPML et de modifier les listes OPML stockées sur le serveur. Sélectionnez l'option ci-dessous pour ajouter ce mode sous "Extras" sur la page d'accueil du serveur.
 	HU	A kedvencek bővítmény lehetővé teszi az opml alapú lejátszási listák böngészését és a szerverén tárolt opml lejátszási listák szerkesztését is. Válassza az alábbi opciót, hogy hozzáadja ezt a módot a szerver kezdőlapjának „Extrák” részéhez.
 	IT	Il plugin dei preferiti consente anche di sfogliare le playlist in formato OPML e di modificare le playlist OPML memorizzate nel server. Selezionare l'opzione sottostante per aggiungere questa modalità negli Extra nella home page del server.
+	NB	Med plugin-modulen for favoritter kan du bla i opml-baserte spillelister, og redigere opml-baserte spillelister som er lagret på tjeneren din. Du kan legge til denne modusen under "Tillegg" i hovedmenyen til tjeneren ved å velge alternativet nedenfor.
 	NL	Met behulp van de plug-in Favorieten kun je opml afspeellijsten die op jouw server zijn opgeslagen, bekijken en bewerken. Selecteer de onderstaande optie om deze modus toe te voegen onder Extra's in het server hoofdmenu.
-	NO	Med plugin-modulen for favoritter kan du bla i opml-baserte spillelister, og redigere opml-baserte spillelister som er lagret på serveren din. Du kan legge til denne modusen under "Tillegg" i hovedmenyen til serveren ved å velge alternativet nedenfor.
+	NN	Med plugin-modulen for favorittar kan du bla i opml-baserte spelelister og redigere opml-baserte spelelister som er lagra på tenaren din. Du kan leggje til denne modusen under "Tillegg" i hovudmenyen til tenaren ved å velje alternativet nedanfor.
 	PL	Dodatek do ulubionych elementów umożliwia także przeglądanie i edytowanie list odtwarzania opartych na języku opml zapisanych na serwerze. Wybierz opcję poniżej, aby dodać ten tryb w obszarze „Dodatki” na stronie głównej serwera.
 	RU	Плагин "Выбранное" позволяет просматривать плей-листы OPML, а также редактировать те из них, что хранятся на сервере. Выберите вариант ниже, чтобы добавить этот режим в раздел "Дополнения" на домашней странице сервера.
 	SV	Plugin-programmet för favoriter ger dig också möjlighet att bläddra i opml-baserade spellistor och att redigera opml-spellistor som sparats på din server. Markera alternativet nedan om du vill lägga till det här läget under Extrafunktioner på det webbaserade användargränssnittet.
 
 PLUGIN_FAVORITES_LOAD
+	CA	Carrega
 	CS	Načíst
 	DA	Indlæs
 	DE	Laden
@@ -152,13 +173,15 @@ PLUGIN_FAVORITES_LOAD
 	FR	Charger
 	HU	Beolvasás
 	IT	Carica
+	NB	Last inn
 	NL	Laden
-	NO	Last inn
+	NN	Last inn
 	PL	Załaduj
 	RU	Загрузить
 	SV	Läs in
 
 PLUGIN_FAVORITES_ADD
+	CA	Desa
 	CS	Uložit
 	DA	Gem
 	DE	Speichern
@@ -168,13 +191,15 @@ PLUGIN_FAVORITES_ADD
 	FR	Enregistrer
 	HU	Mentés
 	IT	Salva
+	NB	Lagre
 	NL	Opslaan
-	NO	Lagre
+	NN	Lagre
 	PL	Zapisz
 	RU	Сохранить
 	SV	Spara
 
 PLUGIN_FAVORITES_IMPORT
+	CA	Importa
 	CS	Importovat
 	DA	Importér
 	DE	Importieren
@@ -184,13 +209,15 @@ PLUGIN_FAVORITES_IMPORT
 	FR	Importer
 	HU	Importálás
 	IT	Importa
+	NB	Importer
 	NL	Importeren
-	NO	Importer
+	NN	Importer
 	PL	Importuj
 	RU	Импорт
 	SV	Importera
 
 PLUGIN_FAVORITES_LOADFILE
+	CA	URL o nom de fitxer
 	CS	Adresa URL nebo název souboru
 	DA	URL adresse eller filnavn
 	DE	URL oder Dateiname
@@ -200,13 +227,15 @@ PLUGIN_FAVORITES_LOADFILE
 	FR	URL ou nom du fichier
 	HU	URL vagy fájlnév
 	IT	URL o nome file
+	NB	Url eller filnavn
 	NL	URL of bestandsnaam
-	NO	Url eller filnavn
+	NN	Url eller filnamn
 	PL	Adres URL lub nazwa pliku
 	RU	URL или имя файла
 	SV	Webbadress eller filnamn
 
 PLUGIN_FAVORITES_SAVEFILE
+	CA	Nom de fitxer
 	CS	Název souboru
 	DA	Filnavn
 	DE	Dateiname
@@ -216,13 +245,15 @@ PLUGIN_FAVORITES_SAVEFILE
 	FR	Nom du fichier
 	HU	Fájlnév
 	IT	Nome file
+	NB	Filnavn
 	NL	Bestandsnaam
-	NO	Filnavn
+	NN	Filnamn
 	PL	Nazwa pliku
 	RU	Имя файла
 	SV	Filnamn
 
 PLUGIN_FAVORITES_IMPORTFILE
+	CA	URL o nom de fitxer
 	CS	Adresa URL nebo název souboru
 	DA	URL adresse eller filnavn
 	DE	URL oder Dateiname
@@ -232,13 +263,15 @@ PLUGIN_FAVORITES_IMPORTFILE
 	FR	URL ou nom du fichier
 	HU	URL vagy fájlnév
 	IT	URL o nome file
+	NB	Url eller filnavn
 	NL	URL of bestandsnaam
-	NO	Url eller filnavn
+	NN	Url eller filnamn
 	PL	Adres URL lub nazwa pliku
 	RU	URL или имя файла
 	SV	Webbadress eller filnamn
 
 PLUGIN_FAVORITES_NOFILE
+	CA	Fitxer no trobat
 	CS	Soubor nenalezen
 	DA	Filen blev ikke fundet
 	DE	Datei nicht gefunden
@@ -248,13 +281,15 @@ PLUGIN_FAVORITES_NOFILE
 	FR	Fichier introuvable
 	HU	A fájl nem található
 	IT	File non trovato
+	NB	Finner ikke filen
 	NL	Bestand niet gevonden
-	NO	Finner ikke filen
+	NN	Finn ikkje fila
 	PL	Nie znaleziono pliku
 	RU	Файл не найден
 	SV	Det går inte att hitta filen
 
 PLUGIN_FAVORITES_CANCEL
+	CA	Cancel·la
 	CS	Storno
 	DA	Annullér
 	DE	Abbrechen
@@ -264,13 +299,15 @@ PLUGIN_FAVORITES_CANCEL
 	FR	Annuler
 	HU	Mégsem
 	IT	Annulla
+	NB	Avbryt
 	NL	Annuleren
-	NO	Avbryt
+	NN	Avbryt
 	PL	Anuluj
 	RU	Отмена
 	SV	Avbryt
 
 PLUGIN_FAVORITES_CANCELLING
+	CA	Cancel·lant...
 	CS	Přerušování...
 	DA	Annullerer...
 	DE	Wird abgebrochen...
@@ -280,13 +317,15 @@ PLUGIN_FAVORITES_CANCELLING
 	FR	Annulation...
 	HU	Megszakítás...
 	IT	Annullamento in corso...
+	NB	Avbryter ...
 	NL	Bezig met annuleren...
-	NO	Avbryter ...
+	NN	Avbryt ...
 	PL	Anulowanie...
 	RU	Отмена...
 	SV	Avbryter...
 
 PLUGIN_FAVORITES_CUT
+	CA	Talla
 	CS	Vyjmout
 	DA	Klip
 	DE	Ausschneiden
@@ -296,13 +335,15 @@ PLUGIN_FAVORITES_CUT
 	FR	Couper
 	HU	Kivágás
 	IT	Taglia
+	NB	Klipp ut
 	NL	Knippen
-	NO	Klipp ut
+	NN	Klipp ut
 	PL	Wytnij
 	RU	Вырезать
 	SV	Klipp ut
 
 PLUGIN_FAVORITES_PASTE
+	CA	Enganxa
 	CS	Vložit
 	DA	Sæt ind
 	DE	Einfügen
@@ -312,13 +353,15 @@ PLUGIN_FAVORITES_PASTE
 	FR	Coller
 	HU	Beillesztés
 	IT	Incolla
+	NB	Lim inn
 	NL	Plakken
-	NO	Lim inn
+	NN	Lim inn
 	PL	Wklej
 	RU	Вставить
 	SV	Klistra in
 
 PLUGIN_FAVORITES_LOADING
+	CA	S'estan carregant els preferits...
 	CS	Načítání oblíbených položek...
 	DA	Indlæser Favoritter...
 	DE	Lade Favoriten...
@@ -329,13 +372,15 @@ PLUGIN_FAVORITES_LOADING
 	FR	Chargement des favoris...
 	HU	Kedvencek betöltése...
 	IT	Caricamento dei preferiti in corso...
+	NB	Laster favoritter...
 	NL	Favorieten worden geladen...
-	NO	Laster favoritter...
+	NN	Lastar favorittar...
 	PL	Ładowanie ulubionych...
 	RU	Загрузка выбранного...
 	SV	Läser in favoriter...
 
 PLUGIN_FAVORITES_NEWFOLDER
+	CA	Nova carpeta
 	CS	Nová složka
 	DA	Ny mappe
 	DE	Neuer Ordner
@@ -345,13 +390,15 @@ PLUGIN_FAVORITES_NEWFOLDER
 	FR	Nouveau dossier
 	HU	Új mappa
 	IT	Nuova cartella
+	NB	Ny mappe
 	NL	Nieuwe map
-	NO	Ny mappe
+	NN	Ny mappe
 	PL	Nowy folder
 	RU	Новая папка
 	SV	Ny mapp
 
 PLUGIN_FAVORITES_NEWENTRY
+	CA	Nova entrada
 	CS	Nová položka
 	DA	Ny post
 	DE	Neuer Eintrag
@@ -361,13 +408,15 @@ PLUGIN_FAVORITES_NEWENTRY
 	FR	Nouvelle entrée
 	HU	Új elem
 	IT	Nuova voce
+	NB	Ny oppføring
 	NL	Nieuwe ingang
-	NO	Ny oppføring
+	NN	Ny oppføring
 	PL	Nowy wpis
 	RU	Новая запись
 	SV	Ny post
 
 PLUGIN_FAVORITES_NEWFAVORITE
+	CA	Nou preferit
 	CS	Nová oblíbená položka
 	DA	Ny favorit
 	DE	Neuer Favorit
@@ -378,13 +427,15 @@ PLUGIN_FAVORITES_NEWFAVORITE
 	FR	Nouveau favori
 	HU	Új kedvenc
 	IT	Nuovo preferito
+	NB	Ny favoritt
 	NL	Nieuwe favoriet
-	NO	Ny favoritt
+	NN	Ny favoritt
 	PL	Nowy ulubiony
 	RU	Новое выбранное
 	SV	Ny favorit
 
 PLUGIN_FAVORITES_LOADERROR
+	CA	S'ha produït un error en carregar el fitxer
 	CS	Chyba při načítání souboru
 	DA	Fejl ved indlæsning af fil
 	DE	Fehler beim Laden der Datei
@@ -394,13 +445,15 @@ PLUGIN_FAVORITES_LOADERROR
 	FR	Erreur de chargement du fichier
 	HU	Hiba a fájl betöltésekor
 	IT	Errore durante il caricamento del file
+	NB	Feil ved lasting av fil
 	NL	Fout tijdens laden bestand
-	NO	Feil ved lasting av fil
+	NN	Feil ved lasting av fil
 	PL	Błąd ładowania pliku
 	RU	Ошибка при загрузке файла
 	SV	Fel vid inläsning av filen
 
 PLUGIN_FAVORITES_REMOTELOADERROR
+	CA	S'ha produït un error en carregar l'URL
 	CS	Chyba při načítání URL
 	DA	Fejl ved indlæsning af URL adresse
 	DE	Fehler beim Lesen der URL
@@ -410,13 +463,15 @@ PLUGIN_FAVORITES_REMOTELOADERROR
 	FR	Erreur de chargement de l'URL
 	HU	Hiba az URL betöltésekor
 	IT	Errore durante il caricamento dell'URL
+	NB	Feil ved lasting av url
 	NL	Fout tijdens laden URL
-	NO	Feil ved lasting av url
+	NN	Feil ved lasting av url
 	PL	Błąd ładowania adresu URL
 	RU	Ошибка при загрузке URL
 	SV	Fel vid inläsning av webbadressen
 
 PLUGIN_FAVORITES_SAVEERROR
+	CA	S'ha produït un error en desar el fitxer
 	CS	Chyba při ukládání souboru
 	DA	Der opstod en fejl da filen skulle gemmes
 	DE	Fehler beim Speichern der Datei
@@ -426,13 +481,15 @@ PLUGIN_FAVORITES_SAVEERROR
 	FR	Erreur d'enregistrement du fichier
 	HU	Hiba a fájl mentése közben
 	IT	Errore durante il salvataggio del file
+	NB	Feil ved lagring av fil
 	NL	Fout tijdens opslaan bestand
-	NO	Feil ved lagring av fil
+	NN	Feil ved lagring av fil
 	PL	Błąd zapisywania pliku
 	RU	Ошибка при сохранении файла
 	SV	Fel vid sparande av filen
 
 PLUGIN_FAVORITES_IMPORTERROR
+	CA	Error en importar la llista de reproducció
 	CS	Chyba při importu seznamu skladeb
 	DA	Fejl ved import af afspilningsliste
 	DE	Fehler beim Import von Wiedergabelisten
@@ -442,13 +499,15 @@ PLUGIN_FAVORITES_IMPORTERROR
 	FR	Erreur au cours de l'importation de la liste de lecture
 	HU	Hiba a lejátszási lista importálása közben
 	IT	Errore durante l'importazione della playlist
+	NB	Feil ved importering av spilleliste
 	NL	Fout tijdens importeren van afspeellijst
-	NO	Feil ved importering av spilleliste
+	NN	Feil ved import av speleliste
 	PL	Błąd importowania listy odtwarzania
 	RU	Ошибка при импортировании плей-листа
 	SV	Fel vid import av spellista
 
 PLUGIN_FAVORITES_NOTITLE
+	CA	Sense títol
 	CS	Bez názvu
 	DA	Ingen titel
 	DE	Kein Titel
@@ -458,13 +517,15 @@ PLUGIN_FAVORITES_NOTITLE
 	FR	Pas de titre
 	HU	Nincs cím
 	IT	Nessun titolo
+	NB	Ingen tittel
 	NL	Geen titel
-	NO	Ingen tittel
+	NN	Utan tittel
 	PL	Bez tytułu
 	RU	Нет названия
 	SV	Ingen titel
 
 PLUGIN_FAVORITES_NAME
+	CA	Nom
 	CS	Název
 	DA	Navn
 	DE	Name
@@ -474,13 +535,15 @@ PLUGIN_FAVORITES_NAME
 	FR	Nom
 	HU	Név
 	IT	Nome
+	NB	Navn
 	NL	Naam
-	NO	Navn
+	NN	Namn
 	PL	Nazwa
 	RU	Имя
 	SV	Namn
 
 PLUGIN_FAVORITES_URL
+	CA	URL
 	CS	Adresa URL
 	DA	Internetadresse
 	DE	URL
@@ -490,13 +553,15 @@ PLUGIN_FAVORITES_URL
 	FR	URL
 	HU	URL
 	IT	URL
+	NB	Url
 	NL	URL
-	NO	Url
+	NN	Url
 	PL	Adres URL
 	RU	URL
 	SV	Webbadress
 
 PLUGIN_FAVORITES_SAVE
+	CA	Desa a Preferits
 	CS	Uložit do oblíbených položek
 	DA	Føj til favoritter
 	DE	In Favoriten speichern
@@ -507,13 +572,15 @@ PLUGIN_FAVORITES_SAVE
 	FR	Enregistrer dans les favoris
 	HU	Mentés a Kedvencek közé
 	IT	Salva nei preferiti
+	NB	Lagre i favoritter
 	NL	In favorieten opslaan
-	NO	Lagre i favoritter
+	NN	Lagre i favorittar
 	PL	Zapisz w ulubionych
 	RU	Сохранить в избранном
 	SV	Spara i Favoriter
 
 PLUGIN_FAVORITES_REMOVE
+	CA	Elimina dels preferits
 	CS	Odstranit z oblíbených položek
 	DA	Fjern fra Favoritter
 	DE	Aus Favoriten entfernen
@@ -524,13 +591,15 @@ PLUGIN_FAVORITES_REMOVE
 	FR	Supprimer des favoris
 	HU	Eltávolítás a Kedvencek közül
 	IT	Rimuovi dai preferiti
+	NB	Fjern fra favoritter
 	NL	Uit favorieten verwijderen
-	NO	Fjern fra favoritter
+	NN	Fjern frå favorittar
 	PL	Usuń z ulubionych
 	RU	Удалить из выбранного
 	SV	Ta bort från favoriter
 
 PLUGIN_FAVORITES_DONT_BROWSEDB
+	CA	Comportament dels elements musicals locals
 	CS	Chování místních hudebních položek
 	DA	Opførsel med lokal musikbibliotek
 	DE	Verhalten mit lokaler Musik
@@ -538,11 +607,14 @@ PLUGIN_FAVORITES_DONT_BROWSEDB
 	HU	Helyi zenei tételek viselkedése
 	EN_GB	Local music items behaviour
 	FR	Comportement pour la musique locale
+	NB	Oppførsel med lokal musikksamling
 	NL	Gedrag bij lokale muziek
-	NO	Oppførsel med lokal musikksamling
+	NN	Åtferd med lokal musikksamling
 	PL	Sposób przeglądania ulubionych
+	SV	Funktion med lokal musik
 
 PLUGIN_FAVORITES_DONT_BROWSEDB_ON
+	CA	No naveguis pels elements quan estiguin seleccionats, només reprodueix-los (comportament antic)
 	CS	Při výběru neprohlížet položky, ale pouze je přehrát (staré chování)
 	DA	Ikke bladre i numre når de er valgt, bare afspil dem (gammel adfærd)
 	DE	Beim Anwählen eines Eintrages Favoriten abspielen, nicht durchsuchen (altes Verhalten)
@@ -550,11 +622,14 @@ PLUGIN_FAVORITES_DONT_BROWSEDB_ON
 	EN_GB	Don't browse items when selected, just play them (old behaviour)
 	FR	Jouer le favori lors de sa sélection, ne pas le parcourir (ancien comportement)
 	HU	Ne böngésszen a kiválasztott elemek között, csak játssza le őket (régi viselkedés)
+	NB	Spill av valgt oppføring, ikke bla videre (gammel oppførsel)
 	NL	Niet door bladeren op een geselecteerd item, maar speel af (oude gedrag)
-	NO	Spill av valgt oppføring, ikke bla videre (gammel oppførsel)
+	NN	Spel av den valde oppføringa, ikkje bla vidare (gammal åtferd)
 	PL	Nie przeglądaj utworów, po prostu je odtwarzaj (klasyczne zachowanie)
+	SV	Bläddra inte i spåren när de har valts, bara spela dem (gamla funktionen) 
 
 PLUGIN_FAVORITES_DONT_BROWSEDB_OFF
+	CA	Quan seleccioneu un col·laborador, gènere o àlbum preferit, aprofundiu en el seu contingut.
 	CS	Když vyberete oblíbeného přispěvatele, žánr nebo album, přejít k jeho obsahu.
 	DA	Når du vælger en favoritkunstner, -genre eller -album, vis detaljeret indhold.
 	DE	Beim Anwählen eines favorisierten Künstlers, Genres oder Album, dessen Details anzeigen
@@ -562,6 +637,8 @@ PLUGIN_FAVORITES_DONT_BROWSEDB_OFF
 	EN_GB	When you select a favourite contributor, genre or album, drill down to its content
 	FR	Lors de la sélection d'un artiste, d'un genre ou d'un album favori, accéder à son contenu
 	HU	Ha kiválaszt egy kedvenc közreműködőt, műfajt vagy albumot, részletezze a tartalmát
+	NB	Når du velger en favorittutøver, -sjanger eller -album, bla videre til innholdet.
 	NL	Als je een favoriete uitvoerende, genre of album selecteert, blader door tot de inhoud ervan
-	NO	Når du velger en favorittutøver, -sjanger eller -album, bla videre til innholdet.
+	NN	Når du vel ein favorittutøvar, -sjanger eller -album, bla vidare til innhaldet.
 	PL	Gdy wybierzesz ulubionego wykonawcę, gatunek lub album, wyświetl utwory im odpowiadające
+	SV	När en favorit väljs, så visa detaljerat innehåll (nya funktionen)

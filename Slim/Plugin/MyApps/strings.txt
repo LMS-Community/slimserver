@@ -1,4 +1,5 @@
 PLUGIN_MY_APPS_MODULE_NAME
+	CA	Les meves aplicacions
 	CS	Moje aplikace
 	DA	Mine programmer
 	DE	Eigene Anwendungen
@@ -8,19 +9,23 @@ PLUGIN_MY_APPS_MODULE_NAME
 	FR	Mes applications
 	HU	Saját alkalmazások
 	IT	Applicazioni
+	NB	Mine tjenester
 	NL	Mijn Toepassingen
-	NO	Mine tjenester
+	NN	Mine tenester
 	PL	Moje aplikacje
 	RU	Мои приложения
 	SV	Mina program
 
 PLUGIN_MY_APPS_NO_APPS
+	CA	Cap aplicació instal·lada
 	CS	Žádná nainstalovaná aplikace
 	DA	Ingen programmer installeret
 	DE	Keine Anwendung installiert
 	EN	No App installed
 	FR	Aucune application n'est installée
 	HU	Nincs telepítve alkalmazás
+	NB	Ingen tjenester er installert
 	NL	Geen toepassing geïnstalleerd
-	NO	Ingen tjenester er installert
+	NN	Ingen tenester er installerte
 	PL	Brak zainstalowanych aplikacji
+	SV	Inga program är installerade

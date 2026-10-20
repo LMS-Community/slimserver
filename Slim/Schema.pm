@@ -2,7 +2,7 @@ package Slim::Schema;
 
 
 # Logitech Media Server Copyright 2001-2024 Logitech.
-# Lyrion Music Server Copyright 2025 Lyrion Community.
+# Lyrion Music Server Copyright 2024-2026 Lyrion Community.
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License,
 # version 2.
@@ -28,7 +28,6 @@ use strict;
 use base qw(DBIx::Class::Schema);
 
 use DBIx::Migration;
-use Digest::MD5 qw(md5_hex);
 use File::Basename qw(basename dirname);
 use File::Spec::Functions qw(:ALL);
 use List::Util qw(max);
@@ -59,7 +58,6 @@ use constant SCAN_WORKS_FOR_MY_CLASSICAL_GENRES => 2;
 my $log = logger('database.info');
 
 my $prefs = preferences('server');
-my $scanWorks = $prefs->get('worksScan') if main::SCANNER;
 
 # Singleton objects for Unknowns
 our ($_unknownArtist, $_unknownGenre, $_unknownAlbumId) = ('', '', undef);
@@ -167,22 +165,23 @@ sub init {
 
 	# Load the DBIx::Class::Schema classes we've defined.
 	# If you add a class to the schema, you must add it here as well.
+	# Order matters with newer DBIx versions
 	$class->load_classes(qw/
 		Album
-		Comment
 		Contributor
-		ContributorAlbum
-		ContributorTrack
+		Work
 		Genre
-		GenreTrack
-		LibraryTrack
 		MetaInformation
 		Playlist
 		PlaylistTrack
 		Track
+		Comment
+		ContributorAlbum
+		ContributorTrack
+		GenreTrack
+		LibraryTrack
 		Year
 		Progress
-		Work
 		Composer
 	/);
 	$class->load_classes('TrackPersistent') unless (!main::STATISTICS);
@@ -1318,6 +1317,7 @@ sub _createOrUpdateAlbum {
 		# Bug 8034, this used to not change gain/peak values if they were already set,
 		# bug we do want to update album gain tags if they are changed.
 		if ( $attributes->{$gainTag} ) {
+			$attributes->{$gainTag} = $attributes->{$gainTag}[0] if ref $attributes->{$gainTag} eq 'ARRAY';
 			$attributes->{$gainTag} =~ s/\s*dB//gi;
 			$attributes->{$gainTag} =~ s/\s//g;  # bug 15965
 			$attributes->{$gainTag} =~ s/,/\./g; # bug 6900, change comma to period
@@ -1767,7 +1767,7 @@ sub _newTrack {
 	# Tag and rename set URL to the Amazon image path. Smack that.
 	# We don't use it anyways.
 	$columnValueHash{'url'} = $url;
-	$columnValueHash{'urlmd5'} = md5_hex($url);
+	$columnValueHash{'urlmd5'} = safe_md5_hex($url);
 
 	# Use an explicit record id if it was passed as an argument.
 	if ($trackId) {
@@ -1956,7 +1956,7 @@ sub updateOrCreateBase {
 	}
 
 	# make sure we always have an up to date md5 hash value
-	$attributeHash->{urlmd5} = md5_hex($url);
+	$attributeHash->{urlmd5} = safe_md5_hex($url);
 
 	# Short-circuit for remote tracks
 	if (!$integrateRemote && Slim::Music::Info::isRemoteURL($url)) {
@@ -2018,12 +2018,23 @@ sub updateOrCreateBase {
 		# Update timestamp
 		$attributeHash->{updated_time} = time();
 
+		my $nullableColumns = {
+			performance => 1,
+			grouping => 1,
+			discsubtitle => 1,
+			musicbrainz_id => 1,
+		};
+		# Some taggers will not supply blank tags so create the attributes for columns which need to be nulled.
+		foreach my $col (keys %$nullableColumns) {
+			$attributeHash->{uc($col)} = undef if !exists $attributeHash->{uc($col)};
+		}
+
 		while (my ($key, $val) = each %$attributeHash) {
 
 			$key = lc($key);
 
-			## Need to set performance/grouping/discsubtitle to null if no value passed in (may have had a value before this scan)
-			if ( (defined $val && $val ne '' || $key eq "performance" || $key eq "grouping" || $key eq "discsubtitle") && exists $trackAttrs->{$key} ) {
+			# Some columns should be set to null if no value passed in (may have had a value before this scan)
+			if ( (defined $val && $val ne '' || $nullableColumns->{$key}) && exists $trackAttrs->{$key} ) {
 
 				# Bug 7731, filter out duplicate keys that end up as array refs
 				# https://github.com/LMS-Community/slimserver/issues/1378
@@ -2035,13 +2046,14 @@ sub updateOrCreateBase {
 			}
 
 			# Metadata is only included if it contains a non zero value
-			if ( main::STATISTICS && $val && blessed($trackPersistent) && exists $trackPersistentAttrs->{$key} ) {
+			if ( main::STATISTICS && ($val || $nullableColumns->{$key}) && blessed($trackPersistent) && exists $trackPersistentAttrs->{$key} ) {
 
 				main::INFOLOG && $log->is_info && $log->info("Updating persistent $url : $key to $val");
 
 				$trackPersistent->set_column( $key => $val );
 			}
 		}
+		$trackPersistent->update() if blessed($trackPersistent);
 
 		# _postCheckAttributes does an update
 		if (!$playlist) {
@@ -2802,6 +2814,7 @@ sub _preCheckAttributes {
 	# Bug: 2605 - Get URL out of the attributes - some programs, and
 	# services such as www.allofmp3.com add it.
 	if ($attributes->{'URL'}) {
+		$attributes->{'URL'} = $attributes->{'URL'}[0] if ref $attributes->{'URL'} eq 'ARRAY';
 
 		push @$rawcomments, delete $attributes->{'URL'};
 	}
@@ -2923,6 +2936,7 @@ sub processReplayGainTags {
 		   $shortTag =~ s/^REPLAYGAIN_TRACK_(\w+)$/REPLAY_$1/;
 
 		if (defined $attributes->{$gainTag}) {
+			$attributes->{$gainTag} = $attributes->{$gainTag}[0] if ref $attributes->{$gainTag} eq 'ARRAY';
 
 			$attributes->{$shortTag} = delete $attributes->{$gainTag};
 			$attributes->{$shortTag} =~ s/\s*dB//gi;
@@ -3077,6 +3091,9 @@ sub _postCheckAttributes {
 			$track->work(undef);
 		}
 	}
+	else {
+		$track->work(undef);
+	}
 
 	### Update Album row
 	my $albumId = $self->_createOrUpdateAlbum($attributes,
@@ -3123,6 +3140,7 @@ sub _mergeAndCreateContributors {
 			$attributes->{'TRACKARTIST'} = delete $attributes->{'ARTIST'};
 			# Bug: 6507 - use any ARTISTSORT tag for this contributor
 			$attributes->{'TRACKARTISTSORT'} = delete $attributes->{'ARTISTSORT'};
+			$attributes->{'MUSICBRAINZ_TRACKARTIST_ID'} = delete $attributes->{'MUSICBRAINZ_ARTIST_ID'} if $attributes->{'MUSICBRAINZ_ARTIST_ID'};
 
 			main::DEBUGLOG && $isDebug && $log->debug(sprintf("-- Contributor '%s' of role 'ARTIST' transformed to role 'TRACKARTIST'",
 				$attributes->{'TRACKARTIST'},
@@ -3369,11 +3387,10 @@ sub canFulltextSearch {
 
 sub _workRequired {
 	my $genres = shift;
-	my $wantWorks = defined $scanWorks ? $scanWorks : $prefs->get('worksScan');
 
-	return $wantWorks == SCAN_WORKS_FOR_MY_CLASSICAL_GENRES
+	return $prefs->get('worksScan') == SCAN_WORKS_FOR_MY_CLASSICAL_GENRES
 		? Slim::Schema::Genre->isMyClassicalGenre($genres)
-		: $scanWorks;
+		: $prefs->get('worksScan');
 }
 
 =head1 SEE ALSO

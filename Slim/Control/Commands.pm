@@ -1,7 +1,7 @@
 package Slim::Control::Commands;
 
 # Logitech Media Server Copyright 2001-2024 Logitech.
-# Lyrion Music Server Copyright 2024 Lyrion Community.
+# Lyrion Music Server Copyright 2024-2026 Lyrion Community.
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License,
 # version 2.
@@ -28,9 +28,8 @@ use strict;
 
 use Scalar::Util qw(blessed looks_like_number);
 use File::Spec::Functions qw(catfile);
-use File::Basename qw(basename);
-use Digest::MD5 qw(md5_hex);
-use JSON::XS::VersionOneAndTwo;
+use File::Basename qw(basename dirname);
+use JSON::XS qw(encode_json);
 
 use Slim::Utils::Alarm;
 use Slim::Utils::Log;
@@ -76,7 +75,7 @@ sub alarmCommand {
 	my $client      = $request->client();
 	my $cmd         = $request->getParam('_cmd');
 
-	my @tags = qw( id dow dowAdd dowDel enabled repeat time volume shufflemode playlisturl url cmd );
+	my @tags = qw( id dow dowAdd dowDel enabled repeat time volume usedefaultvolume shufflemode playlisturl url cmd );
 
 	# legacy support for "bare" alarm cli command (i.e., sending all tagged params)
 	my $params;
@@ -185,7 +184,14 @@ sub alarmCommand {
 			  }
 			}
 
-			$alarm->volume($params->{volume}) if defined $params->{volume};
+			# usedefaultvolume:1 makes the alarm follow the player's default alarm volume again (it wins over volume).
+			# volume(undef) rather than usesDefaultVolume(1): it also refreshes the player's RTC alarm.
+			if ($params->{usedefaultvolume}) {
+				$alarm->volume(undef);
+			}
+			elsif (defined $params->{volume}) {
+				$alarm->volume($params->{volume});
+			}
 			$alarm->shufflemode($params->{shufflemode}) if defined $params->{shufflemode};
 			$alarm->enabled($params->{enabled}) if defined $params->{enabled};
 			$alarm->repeat($params->{repeat}) if defined $params->{repeat};
@@ -428,7 +434,7 @@ sub disconnectCommand {
 		{ timeout => 10 }
 	);
 
-	my $postdata = to_json({
+	my $postdata = encode_json({
 		id     => 1,
 		method => 'slim.request',
 		params => [ $remoteClient, ['connect', Slim::Utils::Network::hostAddr()] ]
@@ -1401,7 +1407,11 @@ sub playlistXitemCommand {
 
 	# correct the path
 	# this only seems to be useful for playlists?
-	if (!Slim::Music::Info::isRemoteURL($path) && !-e $path && !(Slim::Music::Info::isPlaylistURL($path))) {
+	if ( !Slim::Music::Info::isRemoteURL($path)
+		&& !-e $path
+		&& !-e Slim::Utils::Misc::pathFromFileURL($path)
+		&& !(Slim::Music::Info::isPlaylistURL($path))
+	) {
 
 		my $easypath = catfile(Slim::Utils::Misc::getPlaylistDir(), basename($url) . ".m3u");
 
@@ -1416,6 +1426,20 @@ sub playlistXitemCommand {
 			if (-e $easypath) {
 				$path = $easypath;
 			}
+		}
+
+		# we must not try to play a playlist by path while the scanner is running - it could lock the database
+		if ($easypath && Slim::Music::Import->stillScanning()) {
+			my @tracks = _playlistXtracksCommand_parseDbItem($client, 'db:playlist.title=' . URI::Escape::uri_escape_utf8($item));
+			if (@tracks) {
+				$client->execute(['playlist', $cmd . 'tracks' , 'listRef', \@tracks, $fadeIn]);
+			}
+			else {
+				main::INFOLOG && $log->info("Cannot play playlist $easypath while scan is in progress");
+			}
+
+			$request->setStatusDone();
+			return;
 		}
 	}
 
@@ -2502,7 +2526,7 @@ sub playlistsRenameCommand {
 		Slim::Player::Playlist::removePlaylistFromDisk($playlistObj);
 
 		$playlistObj->set_column('url', $newUrl);
-		$playlistObj->set_column('urlmd5', md5_hex($newUrl));
+		$playlistObj->set_column('urlmd5', safe_md5_hex(Slim::Utils::Unicode::utf8off($newUrl)));
 		$playlistObj->set_column('title', $newName);
 		$playlistObj->set_column('titlesort', Slim::Utils::Text::ignoreCaseArticles($newName));
 		$playlistObj->set_column('titlesearch', Slim::Utils::Text::ignoreCase($newName, 1));
@@ -2670,10 +2694,18 @@ sub rescanCommand {
 	# get our parameters
 	my $originalMode;
 	my $mode = $originalMode = $request->getParam('_mode') || 'full';
-	my $singledir = $request->getParam('_singledir');
+	my $target = $request->getParam('_target');
+	my $singledir;
 
-	if ($singledir) {
-		$singledir = Slim::Utils::Misc::pathFromFileURL($singledir);
+	if ($mode =~ /album|track/) {
+		if (!$target) {
+			$log->error("Album or Tracks scan modes need an album or track ID.");
+			$request->setStatusBadDispatch();
+			return;
+		}
+	}
+	elsif ($target) {
+		$singledir = Slim::Utils::Misc::pathFromFileURL($target);
 
 		# don't run scan if newly added entry is disabled for all media types
 		if ( grep { /\Q$singledir\E/ } @{ Slim::Utils::Misc::getInactiveAudioDirs() }) {
@@ -2695,12 +2727,13 @@ sub rescanCommand {
 	}
 
 	# Bug 17358, if any plugin importers are enabled such as iTunes/MusicIP, run an old-style external rescan
-	# XXX Rewrite iTunes and MusicIP to support async rescan
-	my $importers = Slim::Music::Import->importers();
-	while ( my ($class, $config) = each %{$importers} ) {
-		if ( $class =~ /(?:Plugin|Slim::Music::VirtualLibraries)/ && $config->{use} ) {
-			$mode = 'external';
-			last;
+	if ($mode !~ /album|track/) {
+		my $importers = Slim::Music::Import->importers();
+		while ( my ($class, $config) = each %{$importers} ) {
+			if ( $class =~ /(?:Plugin|Slim::Music::VirtualLibraries)/ && $config->{use} ) {
+				$mode = 'external';
+				last;
+			}
 		}
 	}
 
@@ -2718,6 +2751,48 @@ sub rescanCommand {
 		$args{singledir} = $singledir if $singledir;
 
 		Slim::Music::Import->launchScan(\%args);
+	}
+	elsif ($mode =~ /album|track/) {
+		# quick in-process scan of an individual object's (album or track) folder
+		my @tracks;
+		if ($mode eq 'track') {
+			my $track = Slim::Schema->rs('Track')->single( { id => $target } );
+			push @tracks, $track if $track;
+		}
+		elsif ($mode eq 'album') {
+			my $album = Slim::Schema->rs('Album')->single( { id => $target } );
+			push @tracks, $album->tracks if $album;
+		}
+
+		my $dbh = Slim::Schema->dbh;
+		my $sth = $dbh->prepare_cached('DELETE FROM scanned_files WHERE url = ?');
+		my @trackList;
+		my @paths = Slim::Utils::Misc::uniq(
+			map {
+				# build list of tracks to rescan
+				push @trackList, $_->id;
+
+				# delete entry in scanned_files - otherwise rescan doesn't handle deletions for non-recursive scans
+				$sth->execute($_->url);
+
+				dirname(Slim::Utils::Misc::pathFromFileURL($_->url));
+			} @tracks
+		);
+
+		# need to delete the entry for the folder, too
+		foreach (@paths) {
+			$sth->execute(Slim::Utils::Misc::fileURLFromPath($_));
+		}
+
+		if (scalar @paths) {
+			Slim::Utils::Scanner::Local->rescan(\@paths, {
+				no_async  => 1,
+				types     => 'audio',
+				recursive => 0,
+				trackList => \@trackList,
+			} );
+		}
+
 	}
 	else {
 		# In-process scan

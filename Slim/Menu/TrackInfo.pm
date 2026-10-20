@@ -2,7 +2,7 @@ package Slim::Menu::TrackInfo;
 
 
 # Logitech Media Server Copyright 2001-2024 Logitech.
-# Lyrion Music Server Copyright 2024 Lyrion Community.
+# Lyrion Music Server Copyright 2024-2026 Lyrion Community.
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License,
 # version 2.
@@ -57,7 +57,7 @@ my $emptyItemList = [{ignore => 1}];
 
 ##
 # Register all the information providers that we provide.
-# This order is defined at http://wiki.slimdevices.com/index.php/UserInterfaceHierarchy
+# This order is defined at https://wiki.lyrion.org/index.php/UserInterfaceHierarchy
 #
 sub registerDefaultInfoProviders {
 	my $class = shift;
@@ -356,13 +356,15 @@ sub infoContributors {
 		my ($items, $contributor, $role) = @_;
 
 		my $id = $contributor->id;
+		my $itemsFixedParams = { mode => 'albums', artist_id => $id, library_id => $library_id };
+		# If the role is ARTIST/ALBUMARTIST/TRACKARTIST, albumsQuery will sort it out, otherwise pass the role.
+		$itemsFixedParams->{role_id} = $role if !grep { $_ eq $role } ('ARTIST','ALBUMARTIST','TRACKARTIST');
 
 		my %actions = (
 			allAvailableActionsDefined => 1,
 			items => {
 				command     => ['browselibrary', 'items'],
-				# If the role is ARTIST/ALBUMARTIST/TRACKARTIST, albumsQuery will sort it out, otherwise pass the role.
-				fixedParams => { mode => 'albums', artist_id => $id, library_id => $library_id, role_id => ((grep /^$role$/, ('ARTIST','ALBUMARTIST','TRACKARTIST')) ? undef : $role) },
+				fixedParams => $itemsFixedParams,
 			},
 			play => {
 				command     => ['playlistcontrol'],
@@ -386,6 +388,7 @@ sub infoContributors {
 
 		my $item = {
 			type    => 'playlist',
+			url	  => 'not a valid URL, but needed to make the ip3k UI work...',
 			name    => $contributor->name,
 			itemActions => \%actions,
 			label   => uc($role),
@@ -627,14 +630,7 @@ sub infoAlbum {
 	my $item;
 	$filter ||= {};
 
-	if ( $remoteMeta->{album} ) {
-		$item = {
-			type =>  'text',
-			name =>  $remoteMeta->{album},
-			label => 'ALBUM',
-		};
-	}
-	elsif ( my $album = $track->album ) {
+	if ( my $album = $track->album ) {
 		my $id = $album->id;
 
 		my $library_id = $filter->{library_id} || Slim::Music::VirtualLibraries->getLibraryIdForClient($client);
@@ -671,6 +667,13 @@ sub infoAlbum {
 			name    => $album->name,
 			label   => 'ALBUM',
 			itemActions => \%actions,
+		};
+	}
+	elsif ( $remoteMeta->{album} ) {
+		$item = {
+			type =>  'text',
+			name =>  $remoteMeta->{album},
+			label => 'ALBUM',
 		};
 	}
 

@@ -1,14 +1,176 @@
-<h2><a name="v9.1.0" id="v9.1.0"></a>Version 9.1.0</h2>
+<h2><a name="v9.2.0" id="v9.2.0"></a>Version 9.2.0</h2>
 <ul>
-	<li><a href="#v9.0.3">Upstream fixes from Lyrion Music Server 9.0.x</a></li>
+	<li><a href="v9.1.2">Upstream fixes from Logitech Media Server 9.1.x</a></li>
 	<br />
 
 	<li>New Features:</li>
 	<ul>
+		<li>Add WebSocket plugin providing a /ws endpoint for clients to send commands and receive server notifications.</li>
+		<li>Implement a WebSocket client in the Default skin, allowing for real-time status change pushes from the server to the web browser.</li>
+		<li>Allow plugins to provide custom fonts to be used when rendering non-latin text on ip3k based players.</li>
+		<li>Added Catalan translation - thanks @rroset!</li>
+		<li>Improved Norwegian (Bokmål) translation, add support for Nynorsk - thanks @LarsSimonsen!</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1679">#1679</a> - CLI: the <code>alarms</code> query returns <code>usesdefaultvolume</code> (1 when an alarm follows the player's default alarm volume), and <code>alarm add|update</code> accept <code>usedefaultvolume:1</code> to return an alarm to it - so clients can show and reset an alarm's own volume (@michalstrelec)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1286">#1286</a> - Display album cover for AudioAddict stations (inspired by some work by @mcduman)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1541">#1541</a> - Add per-player timezone support: players can now display date and time, and fire alarms, in their own timezone rather than the server's. (@boudekerk)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1546">#1546</a> - Add "Default Adjustment for Local Tracks" player option. (@SamInPgh)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1564">#1564</a> - Add Dismiss option to Jive alarm popup (@boudekerk)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1605">#1605</a> - MusicIP: add configurable host for remote MusicIP instances (@jonstahl)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1612">#1612</a> - MusicIP: add configurable genre filter (@jonstahl)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1629">#1629</a> - MusicIP: add host setting and Dynamic Path Conversion (@jonstahl)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1635">#1635</a> - Return results technical data from transcoding in "status" query (@SamInPgh)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1660">#1660</a> - Expose the LMS host's current UTC offset through the "date" query (@mfs-adam)</li>
+	</ul>
+	<br />
+
+	<li>Server Changes:</li>
+	<ul>
+		<li>More aggressively cache DNS lookups, re-use cached data even if expired, but if lookup fails.</li>
+		<li>Removed CODE2000 font. Use the optional "Render non-latin text on the Squeezebox..." plugin instead.</li>
+		<li>Improve <a href="https://forums.lyrion.org/forum/developer-forums/developers/1823228-possible-issue-with-http-1-1-keep-alive-and-small-body">HTTP/1.1 compatibility using keep-alive and SSL/TLS.</a></li>
+		<li>Improve artwork matching based on track metadata.</li>
+		<li>Allow a plugin to provide custom bitrate/sample size handling by providing a Slim::Player::Song::handleSampleAndBitrate() method.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1548">#1548</a> - Updated Czech translation (@mipa87)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1549">#1549</a> - Update CODE2000 font to 1.176 (@mipa87)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1550">#1550</a> - Update wizard plugin JSON encoding to use UTF-8 for HTML templates (@mipa87)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1593">#1593</a> - Make external scanner startup failures visible (@maxxi-bit)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1615">#1615</a> - Improve UPnP/DLNA Media Renderer compatibility: use HTTP/1.1 (@stsichler)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1619">#1619</a> - Switch from JSON::XS::VersionOneAndTwo to JSON::XS (@mavit)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1620">#1620</a> - Add current track's technical information to status query (@SamInPgh)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1638">#1638</a> - MUSICBRAINZ_TRACKID is not unique, so use MUSICBRAINZ_RELEASETRACKID if present. (@darrel-k, @mikes)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1644">#1644</a> - Improve check for writable folder, use more robust File::Copy::move() rather than rename().</li>
+	</ul>
+	<br />
+
+	<li>Platform Support:</li>
+	<ul>
+		<li>Improve SSL support for Windows and macOS builds, updating Mozilla::CA to the latest version.</li>
+		<li>Update Audio::Scan module to version 1.13 (Windows, macOS, Linux Perl 5.32 x86_64, 5.36 x86_64/aarch64, 5.40 x86_64) (@ralphy, @arigit, @cheesestraws)</li>
+		<li>RPM packages cleanup to better integrate with system standards (@mavit)</li>
+		<li>Removed unused Mac/Windows code from the auto-rescan process (@mavit)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver-platforms/pull/106">#106</a> - Removal of SYSV Init support and better systemd support in the RPM package for Red Hat/SUSE (@JohanSaaw, @mavit)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver-platforms/pull/1606">#1606</a> - Improve compatibility with newer DBIx::Class::Schema versions (@paulgevers)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1640">#1640</a> - Don't include any file in CPAN or lib for the "noCPAN" tarball.</li>
+	</ul>
+	<br />
+
+	<li>Bug Fixes:</li>
+	<ul>
+		<li>Fix an issue with the image resizer where an explicitly requested format was not honored when padding was needed.</li>
+		<li>On Debian based systems avoid downloading packages for unsupported Perl versions.</li>
+		<li>Do not try to decode http responses if Content-Encoding is "identity" (@505)</li>
+		<li>Fix TitleFormatter UTF8 encoding (@darrel-k)</li>
+		<li>Make sure we utf8 encode/decode strings when storing them in our disk cache.</li>
+		<li><a href="https://github.com/LMS-Community/Audio-Scan/pull/10">#10</a> - id3: Never add undef to tag hash for empty or invalid TXXX key (@cheesestraws)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1121">#1121</a> - Try to catch "426 - Upgrade Required" HTTP responses in the remote scanner</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1140">#1140</a> - Fix stat returning an empty size for most files (@jecaro)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1517">#1517</a> - Fix work images and artwork precaching (@darrell-k)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1553">#1553</a> - Allow plugins to shut down before closing the database (@SamInPgh)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1555">#1555</a> - Scanner: stop-gap to prevent contributor row poisoning when the MusicBrainz ID count does not match the artist name count. (@Rouzax)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1558">#1558</a> - Add album link for imported remote tracks (@SamInPgh)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1563">#1563</a> - Fix restoration of pre-alarm volume when changing the alarm volume while playing (@boudekerk)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1571">#1571</a> - Guard ReplayGain and URL tag processing against arrayrefs (@Rouzax)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1587">#1587</a> - Fix RSS feed parsing when a podcast URL contains wide characters (@robho)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1611">#1611</a> - Include album-link roles in unified artist list roles (@darrell-k)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1651">#1651</a> - An artist could be shown with another artist's picture, if they shared the role on a common album.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1662">#1662</a> - Fix disappearing library_track rows on metadata updates (@darrell-k)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1669">#1669</a> - Fix library view artist lists (@darrell-k)</li>
+	</ul>
+	<br />
+
+	<li>Other:</li>
+	<ul>
+		<li></li>
+	</ul>
+	<br />
+</ul>
+
+
+<h2><a name="v9.1.2" id="v9.1.2"></a>Version 9.1.2</h2>
+<ul>
+	<li>New Features:</li>
+	<ul>
+		<li></li>
+	</ul>
+	<br />
+
+	<li>Server Changes:</li>
+	<ul>
+		<li></li>
+	</ul>
+	<br />
+
+	<li>Platform Support:</li>
+	<ul>
+		<li>Add ARM64 sox binary for macOS (@ralphy)</li>
+		<li></li>
+	</ul>
+	<br />
+
+	<li>Bug Fixes:</li>
+	<ul>
+		<li>Make sure we encode user input in search queries to prevent XSS attacks.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1357">#1357</a> - Random Mix: continuous mode could stop adding tracks right after the first batch, as the plugin didn't recognise its own <code>loadtracks</code> request (@michalstrelec).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1689">#1689</a> - Random Mix: continuous mode could still end right after the first batch while a web client (eg. Material) was connected, as Cometd overwrote the source of the notified request.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1641">#1641</a> - Trying to play a folder for which exists a playlist of the same name, the playlist would be played.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1676">#1676</a> - Cannot save Media Folders if invalid value is still in the list (eg. removed folder).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1680">#1680</a> - Don't crash the info menus on an id that doesn't exist (@jonstahl).</li>
+	</ul>
+	<br />
+
+	<li>Other:</li>
+	<ul>
+		<li></li>
+	</ul>
+	<br />
+</ul>
+
+
+<h2><a name="v9.1.1" id="v9.1.1"></a>Version 9.1.1 - 2026-06-17 (1ceeaf1d6)</h2>
+<ul>
+	<li>Server Changes:</li>
+	<ul>
+		<li>Enable caching for radio artwork lookups.</li>
+	</ul>
+	<br />
+
+	<li>Platform Support:</li>
+	<ul>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1562">#1562</a> - Improve compatibility with newer versions of DBIx::Class (@paulgevers)</li>
+		<li></li>
+	</ul>
+	<br />
+
+	<li>Bug Fixes:</li>
+	<ul>
+		<li>Some radio streams would redirect to web page when using a "Mozilla" user agent string.</li>
+		<li>Fix software update check for Debian on i686 and older systems.</li>
+		<li>Fix scheduling scans to run at midnight.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1567">#1567</a> - Fix addition/deletion of favorites when the "item_id" comes with a session ID.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1527">#1527</a> - YAML::XS would turn booleans into read-only values on Perl 5.42</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1528">#1528</a> - Fix FLAC to MP3 transcoding for mono tracks (@jbylsma)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1573">#1573</a> - Fix release types for Squeezeplay/Touch etc. (@darrell-k)</li>
+	</ul>
+	<br />
+</ul>
+
+
+<h2><a name="v9.1.0" id="v9.1.0"></a>Version 9.1.0 - 2026-02-19 (d19d25040)</h2>
+<ul>
+	<li>New Features:</li>
+	<ul>
 		<li>Optionally navigate playlists by folders, allowing you to organise your playlists hierarchically.</li>
 		<li>Implement an artist portrait picture handler. This will read images from folders where you've stored them under the artist's name, or from the artist folder in a typical artist/album/track hierarchy.</li>
+		<li>Add a plugin to try to fetch artwork for radio stations which don't provide track artwork.</li>
+		<li>Add new scan modes "album" and "track" to re-scan individual albums or tracks. Album scan is available from an album's Info menu.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1425">#1425</a> - Add playlist drag and drop support to the Classic skin (thanks @oreillymj)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1426">#1426</a> - add support for ListenBrainz to AudioScrobbler plugin (thanks @vysmaty & AI)</li>
 		<li>Allow GETting the JSONRPC.js handler with a "request" parameter to simplify access by limited clients.</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1294">#1294</a> - Bring back list view in the Manage Plugins section. The view can be toggled between grid an list view.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1422">#1422</a> - Add new sort orders "playcount", "popular", and "recentlyplayed" to "albums" and "artists" queries.</li>
+		<li>Provide a hook which would allow a plugin or other to register a method to display track artwork for radio stations which don't provide their own.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1468">#1468</a> - Add support for SUBTITLE to Advanced Search.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1510">#1510</a> - Give option to use ID3 tag TIT1 either as grouping or work.</li>
 	</ul>
 	<br />
 
@@ -16,9 +178,17 @@
 	<ul>
 		<li>Improve support for 3rd party player icons, add some for piCorePlayer, SqueezeAMP, WiiM players.</li>
 		<li>Update downloader now validates the installers checksum.</li>
+		<li>Updated Czech translation - thanks @mipa87!</li>
+		<li>Updated French translation - thanks @Franck-Berry!</li>
 		<li>Updated Chinese translation - thanks @xdsnet!</li>
+		<li>Updated Swedish translation - thanks @JohanSaaw!</li>
 		<li>Improve cache purging reliability to avoid unnecessary growth.</li>
 		<li>Update the custom user agent string: pretending to be iTunes probably caused more problems than it solved.</li>
+		<li>Enable log rotation on Docker based systeme.</li>
+		<li>Don't re-encode lossy streams when bitrate limiting if original stream is of lower or equal bitrate already (thanks @ralphy!)</li>
+		<li>Add prefs folder to search list for custom types/convert/strings files (macOS/Windows).</li>
+		<li>Use online service to convert WEBP images to JPEG if needed (only works with online images).</li>
+		<li>Change the minimum sync adjustment to 5ms (from 10ms)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1216">#1216</a> - Reset playing position to first track once a playlist or album has ended (@ml-1)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1245">#1245</a> - Added a Simple WebSocket client capability for 3rd Party Plugins to support this protocol (@expectingtofly)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1356">#1356</a> - Use ORIGINALDATE tag with Flac (@jbylsma)</li>
@@ -26,31 +196,45 @@
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1364">#1364</a> - store/return playqueue entry context flag ("addedFromWork")</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1377">#1377</a> - Provide new /time/tz endpoint for Squeezeplay to fetch the local timezone (@mw9)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1399">#1399</a> - Use artwork appropriate for a Work if multiple album covers</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1487">#1487</a> - Improve CJK search support (@xxbin)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1489">#1489</a> - Allow Replay Gain to be modified in a plugin's onStream() protocol handler routine (@SamInPgh)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1490">#1490</a> - Fix incorrect ICY stream title sent during track change (@maniac103)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1494">#1494</a> - Use metadata from the library for remote tracks when possible (@SamInPgh)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1500">#1500</a> - Fix FLAC transcoding to MP3 for embedded cuesheets and when seeking in a stream (@jbylsma)</li>
 	</ul>
 	<br />
 
 	<li>Platform Support:</li>
 	<ul>
-		<li>Make piCorePlayer a first class citizan: add Slim::Utils::OS::pCP to support it</li>
 		<li>Make Docker a first class citizan: add Slim::Utils::OS::Docker instead of a Custom.pm</li>
+		<li>Add support for Perl 5.42 on x86_64 Linux.</li>
 		<li>Remove Win32 legacy support files, code, control panels, build pipeline, etc.</li>
 		<li>Remove legacy Mac installer from build pipeline.</li>
-		<li>Add support for Perl 5.40 on aarch64 Linux.</li>
 		<li>Remove code dealing with Perl &lt; 5.10.</li>
+		<li>Remove support for older Perl versions from the RPM (thanks @mavit!) and DEB packages.</li>
+		<li>Stop building i386 DEB package.</li>
+		<li>Updated Audio::Scan to v1.11 on Linux Perl 5.36/5.40, and Windows - thanks @ralphy!</li>
 		<li>Upgrade DBD::SQLite to v1.75 for Perl 5.40 (Linux x86_64, aarch64), 5.38 (Linux x86_64), 5.36 (Linux x86_64, aarch64, armv7), 5.34 (Linux x86_64, aarch64; macOS), 5.32 (Linux x86_64, aarch64, armv7).</li>
 		<li><a href="https://github.com/LMS-Community/slimserver-platforms/pull/73">#73</a> - Add a note about setting the hostname in a Docker container (thanks @hartzell!)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver-platforms/pull/86">#86</a> - Add more tags to Docker images to better support automated updates (thanks @stavros-k!)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver-platforms/pull/101">#101</a> - Add package opus-tools to docker image (thanks @terual!)</li>
 	</ul>
 	<br />
 
 	<li>Bug Fixes:</li>
 	<ul>
 		<li>The AudioScrobbler failed to report tracks from online music services when they were integrated with the local library.</li>
+		<li>Let the image proxy tell the upstream server what image formats we support, because we don't support WEBP.</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1287">#1287</a> - fix method name for spdr protocol handler.</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1359">#1359</a> - Update UPnP ConnectionManager.pm to add checks for Wav and Opus (@BoringName15).</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1362">#1362</a> - Update UPnP AVTransport.pm to move LMS event registration (@BoringName15).</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1367">#1367</a> - Update UPnP support to fix gapless playback (setNextAVTransport) (@BoringName15).</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1414">#1414</a> - Make sure custom image proxy handlers are always called (fixes incompatibility with Radio Now Playing's SVG handler).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1442">#1442</a> - Avoid log flood when player discovery JSON is empty (@mikecappella).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1444">#1444</a> - Fix search using terms with quotes in the Default skin (@darrell-k).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1460">#1460</a> - Don't close HTTP when 1.1, unless explicit asked (@philippe44).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1471">#1471</a> - Consider all of a track's genres for scrobbling exclusion (@jbylsma).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1486">#1486</a> - Replay gain is sometimes not applied to remote tracks (@SamInPgh).</li>
 		<li></li>
 	</ul>
 	<br />
@@ -60,28 +244,50 @@
 		<li>Remove more left-overs from removed picture/video scanning.</li>
 		<li>Remove more left-overs from removed MySqueezebox integration.</li>
 		<li>Remove support for MySQL. Existing configurations using it will log an error.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1458">#1458</a> - Add devcontainer configuration with Dockerfile and docker-compose setup (@LMSSonos).</li>
 	</ul>
 	<br />
 </ul>
 
 
-<h2><a name="v9.0.3" id="v9.0.3"></a>Version 9.0.3</h2>
+<h2><a name="v9.0.4" id="v9.0.4"></a>Version 9.0.4</h2>
 <ul>
-	<li>New Features:</li>
-	<ul>
-		<li></li>
-	</ul>
-	<br />
-
 	<li>Server Changes:</li>
 	<ul>
-		<li><a href="https://github.com/LMS-Community/slimserver/pull/1386">#1386</a> - Store the calculated replay gain in the song object when beginning playback (@SamInPgh)</li>
+		<li>Updated Czech translation - thanks @mipa87!</li>
 		<li></li>
 	</ul>
 	<br />
 
 	<li>Platform Support:</li>
 	<ul>
+		<li>Add Homebrew's binary path to OSX search paths.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1441">#1441</a> - Install procps package Docker image in support of plugins which need the tools to manage their helper processes.</li>
+		<li>Make piCorePlayer a first class citizan: add Slim::Utils::OS::pCP to support it</li>
+	</ul>
+	<br />
+
+	<li>Bug Fixes:</li>
+	<ul>
+		<li>Classic/Transporter/Boom <a href="https://forums.lyrion.org/forum/user-forums/logitech-media-server/1794277">would not navigate down the artist</a> of the currently playing track.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1280">#1280</a> - persists current song on last track (thanks @MrC!).</li>
+		<li></li>
+	</ul>
+	<br />
+</ul>
+
+
+<h2><a name="v9.0.3" id="v9.0.3"></a>Version 9.0.3 - 2025-10-03 (9977737c1)</h2>
+<ul>
+	<li>Server Changes:</li>
+	<ul>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1386">#1386</a> - Store the calculated replay gain in the song object when beginning playback (@SamInPgh)</li>
+	</ul>
+	<br />
+
+	<li>Platform Support:</li>
+	<ul>
+		<li>Add support for Perl 5.40 on aarch64/armv7 Linux.</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1339">#1339</a> - Add ghcr.io as an alternative container registry in addition to Docker Hub.</li>
 		<li>Download Strawberry Perl for Windows from our own download site. strawberryperl.com has been unstable recently.</li>
 	</ul>
@@ -91,15 +297,10 @@
 	<ul>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1373">#1373</a> - Transcoding of some APE files does not work with LMS 9 - upgrade the mac binary to v10 (thanks @ralphy!).</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1378">#1378</a> - Rescanning a track with MusicBrainz ID can lead to corrupted ID value in database.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1423">#1423</a> - Fix compatibility with Squeezer app (thanks @darrell-k).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1429">#1429</a> - Make sure work is removed from track if removed in tags (thanks @darrell-k).</li>
 		<li></li>
 	</ul>
-	<br />
-
-	<li>Other:</li>
-	<ul>
-		<li></li>
-	</ul>
-	<br />
 </ul>
 
 

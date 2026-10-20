@@ -268,17 +268,18 @@ sub rescan {
 		# 3. Files that have changed mtime or size.
 		$log->error("Build temporary table for changed tracks") unless main::SCANNER && $main::progress;
 		$dbh->do('DROP TABLE IF EXISTS changed');
+
+		my $trackFilter = $args->{trackList}
+			? "tracks.id IN (" . join(',', @{$args->{trackList}}) . ")"
+			: "scanned_files.timestamp != tracks.timestamp OR scanned_files.filesize  != tracks.filesize";
+
 		$dbh->do( qq{
 			CREATE $createTemporary TABLE changed AS
 				SELECT DISTINCT(scanned_files.url) AS url
 				FROM   scanned_files
 				JOIN   tracks ON (
 					scanned_files.url = tracks.url
-					AND (
-						scanned_files.timestamp != tracks.timestamp
-						OR
-						scanned_files.filesize  != tracks.filesize
-					)
+					AND ( $trackFilter )
 					AND tracks.content_type $ctFilter
 				)
 				WHERE  scanned_files.url LIKE '$basedir%'
@@ -372,20 +373,6 @@ sub rescan {
 				# No more paths to scan, notify API handlers and send a rescan done event
 				else {
 					markDone( undef, undef, $changes, $args );
-
-					if (main::SCANNER) {
-						Slim::Music::Import->setIsScanning(0);
-
-						if ( my $handler = $pluginHandlers->{onFinishedHandler} ) {
-							$handler->(0);
-						}
-
-						Slim::Control::Request::notifyFromArray( undef, [ 'rescan', 'done' ] );
-
-						if ( $args->{onFinished} ) {
-							$args->{onFinished}->();
-						}
-					}
 				}
 			}
 		}
@@ -1081,15 +1068,11 @@ sub changed {
 
 			# Check for cover.jpg here
 			if ( !$track->cover ) {
-				# store track properties in a hash
-				my %columnValueHash = map { $_ => $track->$_() } keys %{$track->attributes};
-				$columnValueHash{primary_artist} = $columnValueHash{primary_artist}->id if $columnValueHash{primary_artist};
-
 				# Track does not have embedded artwork, look for standalone cover
 				# findStandaloneArtwork returns either a full path to cover art or 0
 				# to indicate no artwork was found.
 				my $cover = Slim::Music::Artwork->findStandaloneArtwork(
-					\%columnValueHash,
+					{ _track => $track },	# pass track object to avoid deflation unless necessary
 					{},
 					Slim::Utils::Misc::fileURLFromPath(
 						dirname(Slim::Utils::Misc::pathFromFileURL($url))

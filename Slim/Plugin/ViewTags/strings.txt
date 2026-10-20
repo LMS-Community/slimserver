@@ -1,149 +1,216 @@
 PLUGIN_VIEW_TAGS
+	CA	Visualització avançada d'etiquetes
 	CS	Pokročilé zobrazení tagů
 	DA	Avanceret filmærke visning
 	DE	Erweiterte Tag Ansicht
 	EN	Advanced Tag View
 	FR	Vue avancée des tags
 	HU	Speciális címkenézet
+	NB	Avansert taggvisning
 	NL	Geavanceerde Tag Weergave
+	NN	Avansert taggvising
+	SV	Avancerad tag-vy
 
 PLUGIN_VIEW_TAGS_WCOM
+	CA	Informació comercial (WCOM)
 	CS	Obchodní informace (WCOM)
 	DA	Kommerciel information (WCOM)
 	DE	Kommerzielle Informationen (WCOM)
 	EN	Commercial information (WCOM)
 	FR	Informations commerciales (WCOM)
 	HU	Kereskedelmi információ (WCOM)
+	NB	Kommersiell informasjon (WCOM)
 	NL	Commerciële Informatie (WCOM)
+	NN	Kommersiell informasjon (WCOM)
+	SV	Kommersiell information (WCOM)
 
 PLUGIN_VIEW_TAGS_WCOP
+	CA	Drets/informació legal (WCOP, LLICÈNCIA)
 	CS	Autorská práva/právní informace (WCOP, LICENSE)
 	DA	Ophavsret/Juridisk information (WCOP, LICENSE)
 	DE	Copyright/Rechtliche Informationen (WCOP, LICENSE)
 	EN	Copyright/Legal information (WCOP, LICENSE)
 	FR	Droits d'auteur / informations juridiques (WCOP, LICENSE)
 	HU	Szerzői jogi/jogi információk (WCOP, LICENC)
+	NB	Opphavsrett/juridisk informasjon (WCOP, LICENSE)
 	NL	Copyright/Wettelijke Informatie (WCOP, LICENTIE)
+	NN	Opphavsrett/juridisk informasjon (WCOP, LICENSE)
+	SV	Upphovsrätt/Jrididsk information (WCOP, LICENS)
 
 PLUGIN_VIEW_TAGS_WOAF
+	CA	Pàgina web oficial de fitxers d'àudio (WOAF)
 	CS	Oficiální webová stránka zvukového souboru (WOAF)
 	DA	Officiel download webside (WOAF)
 	DE	Offizielle Download Website (WOAF)
 	EN	Official audio file webpage (WOAF)
 	FR	Site Web de téléchargement officiel (WOAF)
 	HU	Hivatalos hangfájl weboldal (WOAF)
+	NB	Offisiell nettside for lydfilen (WOAF)
 	NL	Officiële Download Website (WOAF)
+	NN	Offisiell nettside for lydfilen (WOAF)
+	SV	Officiell download websida (WOAF)
 
 PLUGIN_VIEW_TAGS_WOAR
+	CA	Pàgina oficial de l'intèrpret (WOAR, LLOC WEB)
 	CS	Oficiální webové stránky interpreta (WOAR, WEBSITE)
 	DA	Officiel kunstner webside (WOAR, WEBSITE)
 	DE	Offizielle Interpreten Website (WOAR, WEBSITE)
 	EN	Official artist webpage (WOAR, WEBSITE)
 	FR	Site Web officiel de l'artiste (WOAR, WEBSITE)
 	HU	Az előadó hivatalos weboldala (WOAR, WEBSITE)
+	NB	Offisiell nettside for artisten (WOAR, WEBSITE)
 	NL	Officiële Artiest Website (WOAR, WEBSITE)
+	NN	Offisiell nettside for artisten (WOAR, WEBSITE)
+	SV	Officiell artistwebsida (WOAR, WEBSITE)
 
 PLUGIN_VIEW_TAGS_WOAS
+	CA	Pàgina web oficial de fonts d'àudio (WOAS)
 	CS	Oficiální webová stránka zdroje zvuku (WOAS)
 	DA	Officiel lydkilde webside (WOAS)
 	DE	Offizielle Quelle der Audiodaten (WOAS)
 	EN	Official audio source webpage (WOAS)
 	FR	Site Web officiel de la source audio (WOAS)
 	HU	Hivatalos hangforrás weboldal (WOAS)
+	NB	Offisiell nettside for lydkilden (WOAS)
 	NL	Officiële Audiobron Website (WOAS)
+	NN	Offisiell nettside for lydkjelda (WOAS)
+	SV	Officiell ursprungssida för ljudfilerna (WOAS)
 
 PLUGIN_VIEW_TAGS_WORS
+	CA	Pàgina d'inici de l'estació de ràdio (WORS)
 	CS	Domovská stránka rozhlasové stanice (WORS)
 	DA	Webside for radiostation (WORS)
 	DE	Website der Radiostation (WORS)
 	EN	Radio station homepage (WORS)
 	FR	Site Web de la station de radio (WORS)
 	HU	A rádióállomás kezdőlapja (WORS)
+	NB	Radiostasjonens hjemmeside (WORS)
 	NL	Radiostation Website (WORS)
+	NN	Heimesida til radiostasjonen (WORS)
+	SV	Websida för radiostation (WORS)
 
 PLUGIN_VIEW_TAGS_WPUB
+	CA	Lloc web de l'editorial (EPUB)
 	CS	Webové stránky vydavatele (WPUB)
 	DA	Udgiverens webside (WPUB)
 	DE	Website des Publishers (WPUB)
 	EN	Publishers webpage (WPUB)
 	FR	Site Web de l'éditeur (WPUB)
 	HU	Kiadói weboldal (WPUB)
+	NB	Utgiverens nettside (WPUB)
 	NL	Uitgevers Website (WPUB)
+	NN	Nettsida til utgivaren (WPUB)
+	SV	Utgivarens websida (WPUB)
 
 PLUGIN_VIEW_TAGS_STD_URL
+	CA	Etiquetes d'URL estàndard
 	CS	Standardní tagy adres URL
 	DA	Standard URL mærker
 	DE	Standardtags mit URLs
 	EN	Standard URL tags
 	FR	Tags d'URL standards
 	HU	Szabványos URL-címkék
+	NB	Vanlige URL-tagger
 	NL	Standaard URL tags
+	NN	Vanlege URL-taggar
+	SV	Standard URL-taggar
 
 PLUGIN_VIEW_TAGS_CUSTOM_TAGS
+	CA	Etiquetes addicionals per mostrar
 	CS	Další tagy pro zobrazení
 	DA	Supplerende mærker at vise
 	DE	Zusätzliche anzuzeigende Tags
 	EN	Additional tags to show
 	FR	Tags supplémentaires à afficher
 	HU	További megjelenítendő címkék
+	NB	Flere tagger som skal vises
 	NL	Toon additionele tags
+	NN	Fleire taggar som skal visast
+	SV	Visa även följande taggar
 
 PLUGIN_VIEW_TAGS_CUSTOM_TAGS_DESC
-	CS	"Název tagu" se vztahuje na skutečný tag, jak je uložen v souboru, např. "WEBSITE". Zobrazí se v nabídce "Zobrazit tagy". "Zobrazovaný název" je uživatelsky přívětivější název, který se použije v uživatelském rozhraní. "Adresa URL" určuje, zda pole obsahuje adresu URL. V tomto případě mohou uživatelská rozhraní, která jsou schopná odkazovat na adresy URL, zobrazit obsah s odkazem.
+	CA	"Nom de l'etiqueta" es refereix a l'etiqueta real, tal com s'emmagatzema al fitxer, p. "LLOC WEB". El menú "Mostra les etiquetes" les mostra. El "Nom que es mostrarà" és un nom més fàcil d'utilitzar a la interfície d'usuari. "URL" defineix si el camp conté un URL. En aquest cas, les interfícies d'usuari capaços d'enllaçar amb URL poden representar el contingut amb un enllaç.
+	CS	„Název tagu“ se vztahuje na skutečný tag, jak je uložen v souboru, např. „WEBSITE“. Zobrazí se v nabídce „Zobrazit tagy“. „Zobrazovaný název“ je uživatelsky přívětivější název, který se použije v uživatelském rozhraní. „Adresa URL“ určuje, zda pole obsahuje adresu URL. V tomto případě mohou uživatelská rozhraní, která jsou schopná odkazovat na adresy URL, zobrazit obsah s odkazem.
 	DA	"Mærkenavn" er det faktiske navn som er gemt i filen, f.eks. "WEBSITE". Dette vises også i "Vis mærker" menuen. "Mærkenavn at vise" er et mere brugervenligt navn, der vil blive vist i brugergrænsefladen. "URL" definerer, om den viste værdi skal vises som et link (hvis muligt).
 	DE	"Tag Name" ist der eigentliche Name, wie er in der Datei gespeichert ist, z.B. "WEBSITE". Dieser Name wird auch in "Tags anzeigen" eines Titels angezeigt. "Anzuzeigender Name" ist ein benutzerfreundlicherer Name, der in der Benutzeroberfläche angezeigt wird. "URL" definiert, ob der angezeigte Wert als Link dargestellt werden soll (wenn möglich).
 	EN	"Tag name" refers to the actual tag, as stored in the file, eg. "WEBSITE". The "View Tags" menu shows these. The "Name to be displayed" is a more user friendly name to be used in the UI. "URL" defines whether the field contains a URL. In this case UIs able to link to URLs can render the content with a link.
 	FR	Le "Nom du tag" fait référence à la balise réelle telle qu'elle est stockée dans le fichier (par exemple "WEBSITE"). Le menu "Afficher les tags" permet de consulter les tags. Le « Nom à afficher » est un nom plus parlant qui est utilisé dans l'interface utilisateur. "URL" précise si la balise contient un lien Web qu'il faut tenter de restituer sous cette forme.
 	HU	A "címke neve" a fájlban tárolt tényleges címkére utal, pl. "WEBOLDAL". A "Címkék megtekintése" menü ezeket mutatja. A „Megjelenítendő név” egy felhasználóbarátabb név, amelyet a felhasználói felületen kell használni. Az "URL" határozza meg, hogy a mező tartalmaz-e URL-t. Ebben az esetben az URL-ekre hivatkozni képes felhasználói felületek egy hivatkozással jeleníthetik meg a tartalmat.
+	NB	«Taggnavn» er selve taggen slik den er lagret i filen, f.eks. «WEBSITE». Menyen «Vis tagger» viser disse. «Navn som vises» er et mer brukervennlig navn som brukes i grensesnittet. «URL» angir om feltet inneholder en URL. I så fall kan grensesnitt som støtter lenker, vise innholdet som en lenke.
 	NL	"Tag naam" verwijst naar de daadwerkelijke tag, zoals opgeslagen in het bestand, bijv. "WEBSITE". Het menu "Tags tonen" toont deze. De "Tag naam die wordt weergegeven" is een gebruiksvriendelijkere naam die in de gebruikersinterface wordt gebruikt. "URL" definieert of het veld een URL bevat. In dit geval kunnen UI's die naar URL's kunnen linken de inhoud weergeven met een link.
+	NN	«Taggnamn» er sjølve taggen slik han er lagra i fila, t.d. «WEBSITE». Menyen «Vis taggar» viser desse. «Namn som blir vist» er eit meir brukarvenleg namn som blir brukt i grensesnittet. «URL» seier om feltet inneheld ein URL. I så fall kan grensesnitt som støttar lenkjer, vise innhaldet som ei lenkje.
+	SV	"Tag namn" är det namnet som används i filen, t.ex "WEBSITE". Det namnet visas också i "Visa Taggar" menyn. "Tagnamn som visas" är ett mer användarvänligt namn som visas in användargränssnittet. "URL" bestämmer om det visade värdet visas som en länk eller inte.
 
 PLUGIN_VIEW_TAGS_TAG_NAME
+	CA	Nom de l'etiqueta
 	CS	Název tagu
 	DA	Mærkenavn
 	DE	Tag Name
 	EN	Tag name
 	FR	Nom du tag
 	HU	Címke neve
+	NB	Taggnavn
 	NL	Tag naam
+	NN	Taggnamn
+	SV	Tagnamn
 
 PLUGIN_VIEW_TAGS_TAG_HUMAN_READABLE
+	CA	Nom de l'etiqueta que es mostra
 	CS	Zobrazovaný název tagu
 	DA	Mærkenavn at vise
 	DE	Anzuzeigender Name
 	EN	Tag name to be displayed
 	FR	Nom à afficher
 	HU	Megjelenítendő címkenév
+	NB	Navn som vises
 	NL	Tag naam die wordt weergegeven
+	NN	Namn som blir vist
+	SV	Tagnamn som visas
 
 PLUGIN_VIEW_TAGS_LEVEL
+	CA	Nivell al qual mostrar aquestes etiquetes
 	CS	Úroveň, na které se tyto tagy zobrazují
 	DA	Visningsniveaur for disse mærker
 	DE	Anzeigeebene für diese Tags
 	EN	Level at which to show these tags
 	FR	Niveau auquel afficher ces tags
 	HU	Szint, amelyen ezek a címkék megjelennek
+	NB	Nivå der taggene vises
 	NL	Niveau waarop deze tags worden getoond
+	NN	Nivå der taggane blir viste
+	SV	Nivå på vilken denna tag visas
 
 PLUGIN_VIEW_TAGS_TOPLEVEL
+	CA	Mostra les etiquetes al nivell superior
 	CS	Zobrazit tagy na nejvyšší úrovni
 	DA	Vis mærker på øverste niveau
 	DE	Tags auf oberster Ebene anzeigen
 	EN	Show tags at the top level
 	FR	Afficher les tags au niveau supérieur
 	HU	Címkék megjelenítése a legfelső szinten
+	NB	Vis taggene på øverste nivå
 	NL	Toon tags op het hoogste niveau
+	NN	Vis taggane på øvste nivå
+	SV	Visa taggen på översta nivån
 
 PLUGIN_VIEW_TAGS_MOREINFO
-	CS	Zobrazit tagy v "Další informace"
+	CA	Mostra les etiquetes a "Més informació"
+	CS	Zobrazit tagy v „Další informace“
 	DA	Vis mærker i "Mere info"
 	DE	Tags in "Weitere Infos" anzeigen
 	EN	Show tags in "More Info"
 	FR	Afficher les tags dans "Plus d'infos"
 	HU	Címkék megjelenítése a "További információ" részben
+	NB	Vis taggene i «Mer info»
 	NL	Toon tags in "Meer Info"
+	NN	Vis taggane i «Meir info»
+	SV	Visa taggen i "Mer information"
 
 PLUGIN_VIEW_TAGS_URL
+	CA	URL
 	CS	Adresa URL
 	DA	URL adresse
 	EN	URL
 	HU	URL
+	NB	URL
+	NN	URL

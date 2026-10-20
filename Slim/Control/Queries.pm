@@ -1,7 +1,7 @@
 package Slim::Control::Queries;
 
 # Logitech Media Server Copyright 2001-2024 Logitech.
-# Lyrion Music Server Copyright 2025 Lyrion Community.
+# Lyrion Music Server Copyright 2024-2026 Lyrion Community.
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License,
 # version 2.
@@ -33,16 +33,14 @@ use strict;
 use File::Basename qw(basename);
 use File::Spec::Functions qw(catdir);
 use Storable ();
-use JSON::XS::VersionOneAndTwo;
-use Digest::MD5 qw(md5_hex);
-use List::Util qw(first max);
+use List::Util qw(first max min);
 use MIME::Base64 ();
 use Scalar::Util qw(blessed);
 use URI::Escape ();
 use Tie::Cache::LRU::Expires;
 
 use Slim::Music::VirtualLibraries;
-use Slim::Utils::Misc qw( specified );
+use Slim::Utils::Misc qw( specified safe_md5_hex );
 use Slim::Utils::Alarm;
 use Slim::Utils::Log;
 use Slim::Utils::Unicode;
@@ -58,6 +56,7 @@ use Slim::Web::ImageProxy qw(proxiedImage);
 }
 
 my $log = logger('control.queries');
+my $sqllog = logger('database.sql');
 
 my $prefs = preferences('server');
 
@@ -240,6 +239,7 @@ sub alarmsQuery {
 			$request->addResultLoop($loopname, $cnt, 'shufflemode', $alarm->shufflemode());
 			$request->addResultLoop($loopname, $cnt, 'time', $alarm->time());
 			$request->addResultLoop($loopname, $cnt, 'volume', $alarm->volume());
+			$request->addResultLoop($loopname, $cnt, 'usesdefaultvolume', $alarm->usesDefaultVolume() ? 1 : 0);
 			$request->addResultLoop($loopname, $cnt, 'url', $alarm->playlist() || 'CURRENT_PLAYLIST');
 			$cnt++;
 		}
@@ -275,8 +275,6 @@ sub albumsQuery {
 		return;
 	}
 
-	my $sqllog = main::DEBUGLOG && logger('database.sql');
-
 	# get our parameters
 	my $client        = $request->client();
 	my $index         = $request->getParam('_index');
@@ -300,8 +298,7 @@ sub albumsQuery {
 
 	my $ignoreNewAlbumsCache = $search || $compilation || $contributorID || $genreID || $trackID || $albumID || $year || Slim::Music::Import->stillScanning();
 
-	# FIXME: missing genrealbum, genreartistalbum
-	if ($request->paramNotOneOfIfDefined($sort, ['new', 'changed', 'album', 'artflow', 'artistalbum', 'yearalbum', 'yearartistalbum', 'random' ])) {
+	if ($request->paramNotOneOfIfDefined($sort, ['new', 'playcount', 'popular', 'recentlyplayed', 'changed', 'album', 'artflow', 'artistalbum', 'yearalbum', 'yearartistalbum', 'random'])) {
 		$request->setStatusBadParams();
 		return;
 	}
@@ -381,7 +378,7 @@ sub albumsQuery {
 					push @roles, 'ARTIST' if $roleID eq 'ALBUMARTIST' && !$prefs->get('useUnifiedArtistsList');
 				}
 				elsif ($prefs->get('useUnifiedArtistsList')) {
-					@roles = Slim::Schema::Contributor->activeContributorRoles(1);
+					@roles = Slim::Utils::Misc::uniq(Slim::Schema::Contributor->activeContributorRoles(1), Slim::Schema::Contributor->allAlbumLinkRoles());
 				}
 				else {
 					@roles = Slim::Schema::Contributor->contributorRoles();
@@ -401,7 +398,7 @@ sub albumsQuery {
 		}
 
 		if ($tags ne 'CC') {
-			if ( $sort =~ /^(?:new|changed)$/ ) {
+			if ( $sort =~ /^(?:new|changed|playcount|popular|recentlyplayed)$/ ) {
 				$sql .= 'JOIN tracks ON tracks.album = albums.id ';
 				$limit = $prefs->get('browseagelimit') || 100;
 				$order_by = "MAX(tracks.timestamp) DESC";
@@ -411,9 +408,25 @@ sub albumsQuery {
 					$quantity = $limit;
 				}
 
-				if (main::STATISTICS && $sort eq 'new') {
+				my $useStats = main::STATISTICS && $sort =~ /^(?:new|playcount|popular|recentlyplayed)$/;
+				if (main::STATISTICS && $useStats) {
 					$sql .= 'LEFT JOIN tracks_persistent ON tracks_persistent.urlmd5 = tracks.urlmd5 ';
-					$order_by = 'MIN(tracks_persistent.added) DESC';
+
+					if ($sort eq 'new') {
+						$order_by = 'MIN(tracks_persistent.added) DESC';
+					}
+					elsif ($sort =~ /playcount|popular/) {
+						$ignoreNewAlbumsCache = 1;
+						$order_by = 'albums_playcount DESC';
+					}
+					elsif ($sort eq 'recentlyplayed') {
+						$ignoreNewAlbumsCache = 1;
+						$order_by = 'MAX(tracks_persistent.lastplayed) DESC';
+					}
+
+					if ($sort ne 'new') {
+						push @{$w}, 'tracks_persistent.lastplayed > 0';
+					}
 				}
 
 				# cache the most recent album IDs - need to query the tracks table, which is expensive
@@ -435,12 +448,14 @@ sub albumsQuery {
 						my $join = '';
 						$join .= "JOIN library_track ON library_track.library = '$libraryID' AND tracks.id = library_track.track " if $libraryID;
 
-						if (main::STATISTICS && $sort eq 'new') {
+						my $additionalCols = '';
+						if (main::STATISTICS && $useStats) {
 							$join .= 'LEFT JOIN tracks_persistent ON tracks_persistent.urlmd5 = tracks.urlmd5 ';
+							$additionalCols = ', AVG(tracks_persistent.playcount) AS albums_playcount' if $sort eq 'playcount';
 						}
 
 						my $countSQL = qq{
-							SELECT tracks.album
+							SELECT tracks.album $additionalCols
 							FROM tracks
 							$join
 							WHERE tracks.album > 0
@@ -650,6 +665,17 @@ sub albumsQuery {
 		$c->{'contributors.portraitid'} = 1;
 	}
 
+	if ( main::STATISTICS && $sort =~ /playcount|popular/ ) {
+		$c->{'AVG(tracks_persistent.playcount)'} = 1;
+		$as->{'AVG(tracks_persistent.playcount)'} = 'albums_playcount';
+
+		# only look back browsePopularityMaxDays days
+		if ($sort eq 'popular') {
+			push @{$w}, 'tracks_persistent.lastplayed > ?';
+			push @{$p}, time() - $prefs->get('browsePopularityMaxDays') * 86400;
+		}
+	}
+
 	if ( @{$w} ) {
 		$sql .= 'WHERE ';
 		my $s .= join( ' AND ', @{$w} );
@@ -677,9 +703,9 @@ sub albumsQuery {
 	my $stillScanning = Slim::Music::Import->stillScanning();
 
 	# Get count of all results, the count is cached until the next rescan done event
-	my $cacheKey = md5_hex($sql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client) . (Slim::Utils::Text::ignoreCase($search, 1) || ''));
+	my $cacheKey = _buildCacheKey($sql, $p, $search, $client);
 
-	if ( $sort =~ /^(?:new|changed)$/ && $cache->{$newAlbumsCacheKey} && !$ignoreNewAlbumsCache ) {
+	if ( !$ignoreNewAlbumsCache && $sort =~ /^(?:new|changed|playcount|popular|recentlyplayed)$/ && $cache->{$newAlbumsCacheKey} ) {
 		my $albumCount = scalar @{$cache->{$newAlbumsCacheKey}};
 		$albumCount    = $limit if ($limit && $limit < $albumCount);
 		$cache->{$cacheKey} ||= $albumCount;
@@ -995,6 +1021,7 @@ sub artistsQuery {
 	my $client   = $request->client();
 	my $index    = $request->getParam('_index');
 	my $quantity = $request->getParam('_quantity');
+	my $sort     = $request->getParam('sort') || 'artist';
 	my $search   = $request->getParam('search');
 	my $year     = $request->getParam('year');
 	my $genreID  = $request->getParam('genre_id');
@@ -1007,6 +1034,12 @@ sub artistsQuery {
 	my $includeOnlineOnlyArtists = $request->getParam('include_online_only_artists');
 	my $libraryID= Slim::Music::VirtualLibraries->getRealId($request->getParam('library_id'));
 	my $tags     = $request->getParam('tags') || '';
+
+	# "popular" is similar to "playcount", but only looks back browsePopularityMaxDays days
+	if ($request->paramNotOneOfIfDefined($sort, ['artist', 'new', 'playcount', 'popular', 'recentlyplayed'])) {
+		$request->setStatusBadParams();
+		return;
+	}
 
 	# treat contributors for albums with only one ARTIST but no ALBUMARTIST the same
 	my $aa_merge = $roleID && $roleID eq 'ALBUMARTIST' && !$prefs->get('useUnifiedArtistsList');
@@ -1032,7 +1065,30 @@ sub artistsQuery {
 	my $cacheKey;
 
 	my $collate = Slim::Utils::OSDetect->getOS()->sqlHelperClass()->collate();
-	my $sort    = "contributors.namesort $collate, contributors.musicbrainz_id";
+	my $order_by = "contributors.namesort $collate, contributors.musicbrainz_id";
+
+	my $useStats = $sort =~ /^(?:new|playcount|popular|recentlyplayed)$/;
+	if (main::STATISTICS && $useStats) {
+		if ($sort eq 'new') {
+			$order_by = "MIN(tracks_persistent.added) DESC, $order_by";
+		}
+		elsif ($sort =~ /playcount|popular/) {
+			$order_by = "SUM(tracks_persistent.playcount) DESC, MIN(tracks.timestamp), $order_by";
+		}
+		elsif ($sort eq 'recentlyplayed') {
+			$order_by = "MAX(tracks_persistent.lastplayed) DESC, $order_by";
+		}
+
+		my $limit = $prefs->get('browseagelimit') || 100;
+		$quantity = min($quantity || $limit, $limit);
+
+		$wantExternal = 0; # stats are not available for online-only artists
+	}
+	# stats are disabled
+	elsif ( $useStats ) {
+		$useStats = undef;
+		$sort = 'artist';
+	}
 
 	# Manage joins
 	if (defined $trackID) {
@@ -1056,7 +1112,7 @@ sub artistsQuery {
 			unshift @{$w}, "contributors.id = artistsSearch.id";
 
 			if ($tags ne 'CC') {
-				$sort = "artistsSearch.fulltextweight DESC, LENGTH(contributors.name), $sort";
+				$order_by = "artistsSearch.fulltextweight DESC, LENGTH(contributors.name), $order_by";
 			}
 		}
 
@@ -1078,11 +1134,23 @@ sub artistsQuery {
 			} Slim::Schema::Contributor->defaultContributorRoles(), Slim::Schema::Contributor->userDefinedRoles(1) ];
 		}
 
+		my $join_contributor_tracks = sub {
+			if ( $sql !~ /JOIN contributor_track/ ) {
+				$sql .= 'JOIN contributor_track ON contributor_track.contributor = contributors.id ';
+			}
+		};
+
+		my $join_tracks = sub {
+			$join_contributor_tracks->();
+			if ( $sql !~ /JOIN tracks / ) {
+				$sql .= 'JOIN tracks ON tracks.id = contributor_track.track ';
+			}
+		};
+
 		if ( defined $genreID ) {
 			my @genreIDs = split(/,/, $genreID);
 
-			$sql .= 'JOIN contributor_track ON contributor_track.contributor = contributors.id ';
-			$sql .= 'JOIN tracks ON tracks.id = contributor_track.track ';
+			$join_tracks->();
 			$sql .= 'JOIN genre_track ON genre_track.track = tracks.id ';
 			push @{$w}, 'genre_track.genre IN (' . join(', ', map {'?'} @genreIDs) . ')';
 			push @{$p}, @genreIDs;
@@ -1095,13 +1163,26 @@ sub artistsQuery {
 		}
 
 		if (defined $workID) {
-			$sql .= 'JOIN contributor_track ON contributor_track.contributor = contributors.id ' if $sql !~ /JOIN contributor_track/;
-			$sql .= 'JOIN tracks ON tracks.id = contributor_track.track ' if $sql !~ /JOIN tracks /;
+			$join_tracks->();
 			if ( $workID eq "-1" ) {
 				push @{$w}, 'tracks.work IS NOT NULL';
 			} else {
 				push @{$w}, 'tracks.work = ?';
 				push @{$p}, $workID;
+			}
+		}
+
+		if ( $useStats ) {
+			$join_tracks->();
+			$sql .= 'LEFT JOIN tracks_persistent ON tracks_persistent.urlmd5 = tracks.urlmd5 ';
+
+			# only look back browsePopularityMaxDays days
+			if ($sort eq 'popular') {
+				push @{$w}, 'tracks_persistent.lastplayed > ?';
+				push @{$p}, time() - $prefs->get('browsePopularityMaxDays') * 86400;
+			}
+			elsif ($sort ne 'new') {
+				push @{$w}, 'tracks_persistent.lastplayed > 0';
 			}
 		}
 
@@ -1181,6 +1262,15 @@ sub artistsQuery {
 			$sql .= ($wantExternal ? 'LEFT ' : '') . 'JOIN library_contributor ON library_contributor.contributor = contributors.id ';
 			push @{$w}, 'library_contributor.library = ?';
 			push @{$p}, $libraryID;
+			if ( $sql =~ /JOIN albums/ ) {
+				$sql .= ($wantExternal ? 'LEFT ' : '') . 'JOIN library_album ON library_album.album = albums.id ';
+				push @{$w}, 'library_album.library = ?';
+				push @{$p}, $libraryID;
+			}
+			# Adjust VA check to only check for VA artists in the library
+			$sql_va .= 'JOIN library_album ON library_album.album = albums.id ';
+			push @{$w_va}, 'library_album.library = ?';
+			push @{$p_va}, $libraryID;
 		}
 	}
 
@@ -1197,7 +1287,7 @@ sub artistsQuery {
 	# searching, or if we have a track
 	my $count_va = 0;
 
-	if ( $va_pref && !defined $search && !defined $trackID && !defined $artistID && !$roleID ) {
+	if ( $va_pref && !defined $search && !defined $trackID && !defined $artistID && !$roleID && !$useStats ) {
 		# Only show VA item if there are any
 		if ( @{$w_va} ) {
 			$sql_va .= 'WHERE ';
@@ -1217,7 +1307,7 @@ sub artistsQuery {
 	}
 
 	my $indexList;
-	if ($tags =~ /Z/) {
+	if ($tags =~ /Z/ && !$useStats) {
 		$indexList = _createIndexList(sprintf($sql, "SUBSTR(contributors.namesort,1,1)") . " GROUP BY contributors.id ORDER BY contributors.namesort $collate", $p);
 
 		unshift @$indexList, ['#' => 1] if $indexList && $count_va;
@@ -1234,12 +1324,12 @@ sub artistsQuery {
 		. ($tags =~ /4/ ? ', contributors.portraitid' : '')
 		) . 'GROUP BY contributors.id ';
 
-	$sql .= "ORDER BY $sort " unless $tags eq 'CC';
+	$sql .= "ORDER BY $order_by " unless $tags eq 'CC';
 
 	my $stillScanning = Slim::Music::Import->stillScanning();
 
 	# Get count of all results, the count is cached until the next rescan done event
-	$cacheKey = md5_hex($sql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client) . (Slim::Utils::Text::ignoreCase($search, 1) || ''));
+	$cacheKey = _buildCacheKey($sql, $p, $search, $client);
 
 	my $count = $cache->{$cacheKey};
 
@@ -1324,7 +1414,7 @@ sub artistsQuery {
 			$request->addResultLoop($loopname, $chunkCount, 'id', $id);
 			$request->addResultLoop($loopname, $chunkCount, 'artist', $name);
 
-			if ($tags =~ /s/) {
+			if (!$useStats && $tags =~ /s/) {
 				# Bug 11070: Don't display large V at beginning of browse Artists
 				my $textKey = ($count_va && $chunkCount == 0) ? ' ' : substr($namesort, 0, 1);
 				$request->addResultLoop($loopname, $chunkCount, 'textkey', $textKey);
@@ -1721,8 +1811,6 @@ sub genresQuery {
 		return;
 	}
 
-	my $sqllog = main::DEBUGLOG && logger('database.sql');
-
 	# get our parameters
 	my $client        = $request->client();
 	my $index         = $request->getParam('_index');
@@ -1844,7 +1932,7 @@ sub genresQuery {
 	my $stillScanning = Slim::Music::Import->stillScanning();
 
 	# Get count of all results, the count is cached until the next rescan done event
-	my $cacheKey = md5_hex($sql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
+	my $cacheKey = _buildCacheKey($sql, $p, $search, $client);
 
 	my $count = $cache->{$cacheKey};
 	if ( !$count ) {
@@ -2264,7 +2352,7 @@ sub mediafolderQuery {
 		}
 
 		# if this is a follow up query ($index > 0), try to read from the cache
-		my $cacheKey = md5_hex(($params->{url} || $params->{id} || '') . $type . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
+		my $cacheKey = safe_md5_hex(($params->{url} || $params->{id} || '') . $type . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
 		if (my $cachedItem = $bmfCache{$cacheKey}) {
 			$items       = $cachedItem->{items};
 			$topLevelObj = $cachedItem->{topLevelObj};
@@ -2493,7 +2581,7 @@ sub playerXQuery {
 			} elsif ($entity eq "ip") {
 				$request->addResult("_$entity", $client->ipport());
 			} elsif ($entity eq "model") {
-				$request->addResult("_$entity", $client->model());
+				$request->addResult("_$entity", $client->model(1));
 			} elsif ($entity eq "isplayer") {
 				$request->addResult("_$entity", $client->isPlayer());
 			} elsif ($entity eq "displaytype") {
@@ -2501,8 +2589,8 @@ sub playerXQuery {
 			} elsif ($entity eq "canpoweroff") {
 				$request->addResult("_$entity", $client->canPowerOff());
 			} elsif ($entity eq "uuid") {
-                                $request->addResult("_$entity", $client->uuid());
-                        }
+				$request->addResult("_$entity", $client->uuid());
+			}
 		}
 	}
 
@@ -2812,10 +2900,12 @@ sub playlistsQuery {
 		$search = { titlesearch => $search };
 	}
 	elsif ($folder) {
+		$folder = Slim::Utils::Misc::unescape($folder) if $folder !~ m{^file:/} && $folder =~ /%[0-9A-Fa-f]{2}/;
 		$folder = Slim::Utils::Misc::pathFromFileURL($folder) if $folder =~ m{^file:/};
 		$folder = Slim::Utils::Misc::getPlaylistDir() if !$folder || $folder eq '/' || $folder eq 'file:';
 		$folder .= '/' unless $folder =~ m{/$};
 		$folder = Slim::Utils::Misc::fileURLFromPath($folder);
+
 		$search = {
 			folder => $folder,
 		};
@@ -2865,7 +2955,7 @@ sub playlistsQuery {
 		my $chunkCount = 0;
 
 		if ($start < $folderCount) {
-			while ($chunkCount <= $end && $chunkCount < $folderCount) {
+			while ($chunkCount <= $end && $start + $chunkCount < $folderCount) {
 				my $item = $folders[$start + $chunkCount];
 
 				$request->addResultLoop($loopname, $chunkCount, "id", $item->{url});
@@ -3242,8 +3332,6 @@ sub rolesQuery {
 		return;
 	}
 
-	my $sqllog = main::DEBUGLOG && logger('database.sql');
-
 	# get our parameters
 	my $client        = $request->client();
 	my $index         = $request->getParam('_index');
@@ -3332,7 +3420,7 @@ sub rolesQuery {
 	my $stillScanning = Slim::Music::Import->stillScanning();
 
 	# Get count of all results, the count is cached until the next rescan done event
-	my $cacheKey = md5_hex($sql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
+	my $cacheKey = safe_md5_hex($sql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
 
 	my $count = $cache->{$cacheKey};
 	if ( !$count ) {
@@ -3602,7 +3690,6 @@ sub serverstatusQuery_filter {
 	}
 
 	# we want to know about rescan and all client notifs, as well as power on/off
-	# FIXME: wipecache and rescan are synonyms...
 	if ($request->isCommand([['wipecache', 'rescan', 'client', 'power']])) {
 		return 1.3;
 	}
@@ -3694,7 +3781,7 @@ sub serverstatusQuery {
 
 	$request->addResult('newversion', $::newVersion) if $::newVersion;
 	$request->addResult('needsrestart', 1) if Slim::Utils::PluginManager->needsRestart;
-	$request->addResult('pluginsdownloading', 1) if Slim::Utils::PluginDownloader->downloading;
+	$request->addResult('pluginsdownloading', 1) if main::WEBUI && Slim::Utils::PluginDownloader->downloading;
 	if (my $newPlugins = Slim::Utils::PluginManager->message) {
 		$request->addResult('newplugins', $newPlugins);
 	}
@@ -3941,6 +4028,7 @@ sub statusQuery {
 	# get the initial parameters
 	my $client = $request->client();
 	my $menu = $request->getParam('menu');
+	my $tags = $request->getParam('tags') || '';
 
 	# menu/jive mgmt
 	my $menuMode = defined $menu;
@@ -4040,6 +4128,43 @@ sub statusQuery {
 		my $trackGain = $song->replayGain();
 		if (defined $trackGain) {
 			$request->addResult('replay_gain', $trackGain);
+		}
+
+		my $transcoded = $song->transcoded();
+		if (defined $transcoded) {
+			$request->addResult('is_transcoded', $transcoded);
+		}
+
+		my $streamFormat;
+		if ($tags =~ /o/) {   # get the song's format (type)
+			$streamFormat ||= $song->streamformat();
+			if ($streamFormat) {
+				$request->addResult('type', $streamFormat);
+			}
+		}
+
+		if ($tags =~ /b/) {   # get the song's current bitrate
+			my $vbr = $transcoded ? 0 : $song->currentTrack()->vbr_scale;
+			my $bitrate = $song->streambitrate();
+			if ($bitrate) {
+				$streamFormat ||= $song->streamformat();
+				$bitrate = Slim::Schema::Track->buildPrettyBitRate($bitrate, $vbr, $streamFormat);
+				$request->addResult('bitrate', $bitrate);
+			}
+		}
+
+		if ($tags =~ /T/) {   # get the song's sample rate
+			my $samplerate = $song->samplerate();
+			if (defined $samplerate) {
+				$request->addResult('samplerate', $samplerate);
+			}
+		}
+
+		if ($tags =~ /I/) {   # get the song's sample size
+			my $samplesize = $song->samplesize();
+			if (defined $samplesize) {
+				$request->addResult('samplesize', $samplesize);
+			}
 		}
 	}
 
@@ -4244,7 +4369,6 @@ sub statusQuery {
 
 		main::DEBUGLOG && $isDebug && $log->debug("statusQuery(): setup non-zero player response");
 		# get the other parameters
-		my $tags     = $request->getParam('tags') || '';
 		my $index    = $request->getParam('_index');
 		my $quantity = $request->getParam('_quantity');
 
@@ -4390,9 +4514,9 @@ sub statusQuery {
 						if ( $tags =~ /2/ ) {
 							# build a hash containing an array of hash refs to the playlist_loop items for each identified album group in the play queue.
 							my $track = @{ $request->getResult('playlist_loop') }[$count];
-							my $albumTrack = $track->{'album_id'} * 10000 + $track->{'tracknum'}; # used to detect a new album or a repeat of tracks from the same album
+							my $albumTrack = $track->{'album_id'} * 10000 + ($track->{'tracknum'} || 0); # used to detect a new album or a repeat of tracks from the same album
 
-							my $group = "$track->{'work_id'}##$track->{'grouping'}##$track->{'performance'}";
+							my $group = sprintf("%s##%s##%s", $track->{'work_id'} // '', $track->{'grouping'} // '', $track->{'performance'} // '');
 
 							if ( $track->{'album_id'} != $lastAlbum || $albumTrack < $lastAlbumTrack ) {
 								++$albumNumber;
@@ -4795,7 +4919,7 @@ sub titlesQuery {
 		},
 	};
 	$tagDataParams->{performance} = $performance if $performance;
-	my ($items, $itemOrder, $totalCount) = _getTagDataForTracks( $tags, $tagDataParams );
+	my ($items, $itemOrder, $totalCount, $albumHeader) = _getTagDataForTracks( $tags, $tagDataParams );
 
 	if ($stillScanning) {
 		$request->addResult("rescan", 1);
@@ -4821,6 +4945,7 @@ sub titlesQuery {
 	}
 
 	$request->addResult('count', $totalCount);
+	$request->addResult('album_header', $albumHeader) if $albumHeader;
 
 	$request->setStatusDone();
 }
@@ -4856,8 +4981,6 @@ sub yearsQuery {
 		$request->setStatusNotDispatchable();
 		return;
 	}
-
-	my $sqllog = main::DEBUGLOG && logger('database.sql');
 
 	# get our parameters
 	my $client        = $request->client();
@@ -4897,7 +5020,7 @@ sub yearsQuery {
 	my $dbh = Slim::Schema->dbh;
 
 	# Get count of all results, the count is cached until the next rescan done event
-	my $cacheKey = md5_hex($sql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
+	my $cacheKey = safe_md5_hex($sql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
 
 	my $count = $cache->{$cacheKey};
 	if ( !$count ) {
@@ -4972,8 +5095,6 @@ sub worksQuery {
 		return;
 	}
 
-	my $sqllog = main::DEBUGLOG && logger('database.sql');
-
 	# get our parameters
 	my $client        = $request->client();
 	my $index         = $request->getParam('_index');
@@ -4987,6 +5108,8 @@ sub worksQuery {
 	my $year          = $request->getParam('year');
 	my $workID        = $request->getParam('work_id');
 	my $albumID       = $request->getParam('album_id');
+
+	my $collate = Slim::Utils::OSDetect->getOS()->sqlHelperClass()->collate();
 
 	# get them all by default
 	my $where = {};
@@ -5083,6 +5206,10 @@ sub worksQuery {
 
 	}
 
+	push @{$w}, "NOT EXISTS (SELECT 1 FROM tracks t2 WHERE tracks.album=t2.album AND tracks.work=t2.work
+			AND (tracks.performance IS NULL AND t2.performance IS NULL OR tracks.performance=t2.performance)
+			AND tracks.id > t2.id)";
+
 	if (defined $libraryID) {
 		push @{$w}, 'EXISTS (SELECT 1 FROM library_album WHERE library_album.album = albums.id AND library_album.library = ?)';
 		push @{$p}, $libraryID;
@@ -5100,7 +5227,7 @@ sub worksQuery {
 
 	# Get count of unique composers, the count is cached until the next rescan done event
 	my $ccSql = sprintf($sql . " GROUP BY composer.id", "'c'");
-	my $cacheKey = md5_hex($ccSql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
+	my $cacheKey = _buildCacheKey($ccSql, $p, $search, $client);
 
 	my $composerCount = $cache->{$cacheKey};
 	if ( !$composerCount ) {
@@ -5126,7 +5253,7 @@ sub worksQuery {
 
 	# Get count of all results, the count is cached until the next rescan done event
 	my $cSql = sprintf($sql, "'c'");
-	$cacheKey = md5_hex($cSql . join( '', @{$p} ) . Slim::Music::VirtualLibraries->getLibraryIdForClient($client));
+	$cacheKey = _buildCacheKey($cSql, $p, $search, $client);
 
 	my $count = $cache->{$cacheKey};
 	if ( !$count ) {
@@ -5147,7 +5274,7 @@ sub worksQuery {
 		}
 	}
 
-	my $order_by = "ORDER BY composer.namesort, works.titlesort";
+	my $order_by = "ORDER BY composer.namesort $collate , works.titlesort $collate";
 
 	my $page_key = $composerCount == 1 ? "SUBSTR(works.titlesort,1,1)" : "SUBSTR(composer.namesort,1,1)";
 
@@ -5663,7 +5790,7 @@ my %colMap = (
 	k => 'comment',
 	o => 'tracks.content_type',
 	v => 'tracks.tagversion',
-	r => sub { Slim::Schema::Track->buildPrettyBitRate( $_[0]->{'tracks.bitrate'}, $_[0]->{'tracks.vbr_scale'} ) },
+	r => sub { Slim::Schema::Track->buildPrettyBitRate( $_[0]->{'tracks.bitrate'}, $_[0]->{'tracks.vbr_scale'}, $_[0]->{'tracks.content_type'} ) },
 	f => 'tracks.filesize',
 	j => sub { $_[0]->{'tracks.cover'} ? 1 : 0 },
 	J => 'albums.artwork',
@@ -5814,10 +5941,8 @@ sub _songData {
 	my $isRemote = _notLocalTrackAndRemoteUrl($track);
 	my $url = $track->url;
 
-	my $song;
-	if ( my $client = $request->client ) {
-		$song = $client->currentSongForUrl($url);
-	}
+	my $client = $request->client;
+	my $song = $client->currentSongForUrl($url) if $client;
 
 	if ( $isRemote ) {
 		my $handler = Slim::Player::ProtocolHandlers->handlerForURL($url);
@@ -5825,7 +5950,7 @@ sub _songData {
 		if ( $handler && $handler->can('getMetadataFor') ) {
 			# Don't modify source data
 			$remoteMeta = Storable::dclone(
-				$handler->getMetadataFor( $request->client, $url )
+				$handler->getMetadataFor( $client, $url )
 			);
 
 			$remoteMeta->{a} = $remoteMeta->{artist};
@@ -6185,8 +6310,6 @@ Returns arrayref of hashes.
 sub _getTagDataForTracks {
 	my ( $tags, $args ) = @_;
 
-	my $sqllog = main::DEBUGLOG && logger('database.sql');
-
 	my $collate = Slim::Utils::OSDetect->getOS()->sqlHelperClass()->collate();
 
 	my $sql      = 'SELECT %s FROM tracks ';
@@ -6195,6 +6318,8 @@ sub _getTagDataForTracks {
 	my $w        = [];
 	my $p        = [];
 	my $total    = 0;
+	my $albumHeader;
+	my $oneAlbum;
 
 	if ( $args->{where} ) {
 		push @{$w}, $args->{where};
@@ -6257,6 +6382,7 @@ sub _getTagDataForTracks {
 
 	if ( my $albumId = $args->{albumId} ) {
 		my @albumIds = split(',', $albumId);
+		$oneAlbum = scalar @albumIds == 1;
 		push @{$w}, 'tracks.album IN (' . join(',', map {'?'} @albumIds) . ')';
 		push @{$p}, @albumIds;
 		delete $args->{releaseType};
@@ -6322,7 +6448,7 @@ sub _getTagDataForTracks {
 		$join_contributor_tracks->();
 
 		if ( $sql !~ /JOIN contributors/ ) {
-			$sql .= 'LEFT JOIN contributors ON contributors.id = contributor_track.contributor ';
+			$sql .= 'LEFT JOIN contributors ON contributors.id = tracks.primary_artist ';
 		}
 	};
 
@@ -6532,7 +6658,7 @@ sub _getTagDataForTracks {
 	if ( $count_only || (my $limit = $args->{limit}) ) {
 		# Let the caller worry about the limit values
 
-		my $cacheKey = md5_hex($sql . Slim::Utils::Unicode::utf8on(join( ':', @$p, @$w )) . (Slim::Utils::Text::ignoreCase($search, 1) || ''));
+		my $cacheKey = _buildCacheKey($sql, $p, $search, undef);
 
 		# use short lived cache, as we might be dealing with changing data (eg. playcount)
 		if ( my $cached = $bmfCache{$cacheKey} ) {
@@ -6558,7 +6684,7 @@ sub _getTagDataForTracks {
 		($valid, $start, $end) = $limit->($total) unless $count_only;
 
 		if ( $count_only || !$valid ) {
-			return wantarray ? ( {}, [], $total ) : {};
+			return wantarray ? ( {}, [], $total, undef) : {};
 		}
 
 		# Limit the real query
@@ -6638,16 +6764,21 @@ sub _getTagDataForTracks {
 		my $separator = $tags =~ /AA/ ? ',' : ', ';
 		while ( my ($id, $name, $track, $role) = $contrib_sth->fetchrow_array ) {
 			$values{$track} ||= {};
-			my $role_info = $values{$track}->{$role} ||= {};
+			my $role_info = $values{$track}->{$role} ||= {
+				'ids' => [],
+				'names' => []
+			};
 
-			# XXX: what if name has ", " in it?
 			utf8::decode($name);
-			$role_info->{ids}   .= $role_info->{ids} ? ',' . $id : $id;
-			$role_info->{names} .= $role_info->{names} ? $separator . $name : $name;
+			push @{$role_info->{'ids'}}, $id;
+			push @{$role_info->{names}}, $name;
 		}
 
 		my $want_names = $tags =~ /A/;
 		my $want_ids   = $tags =~ /S/;
+		my @albumTitleRoles = map { Slim::Schema::Contributor->typeToRole($_) } Slim::Schema::Contributor->allAlbumLinkRoles();
+		my @albumTitleNames;
+		my @albumTitleIds;
 
 		while ( my ($id, $role) = each %values ) {
 			my $track = $results{$id};
@@ -6655,8 +6786,35 @@ sub _getTagDataForTracks {
 			while ( my ($role_id, $role_info) = each %{$role} ) {
 				my $role = lc( Slim::Schema::Contributor->roleToType($role_id) );
 
-				$track->{"${role}_ids"} = $role_info->{ids}   if $want_ids;
-				$track->{$role}         = $role_info->{names} if $want_names;
+				$track->{"${role}_ids"} = join(',', @{$role_info->{ids}}) if $want_ids;
+				# XXX: what if name has ", " in it?
+				$track->{$role} = join($separator, @{$role_info->{names}}) if $want_names;
+			}
+
+			if ( $oneAlbum ) {
+				foreach (@albumTitleRoles) {
+					push @albumTitleNames, @{$role->{$_}->{names}} if $role->{$_}->{names};
+					push @albumTitleIds, @{$role->{$_}->{ids}} if $role->{$_}->{ids};
+				}
+			}
+		}
+		if ( scalar @albumTitleIds ) {
+			@{$albumHeader->{title_names}} = Slim::Utils::Misc::uniq(@albumTitleNames);
+			@{$albumHeader->{title_ids}} = Slim::Utils::Misc::uniq(@albumTitleIds);
+		}
+		elsif ( $oneAlbum ) {
+			# We've been asked for a specific album but for some reason we don't have any artists for the header: get from the album
+			$sql = "SELECT albums.contributor, contributors.name FROM albums JOIN contributors ON albums.contributor = contributors.id WHERE albums.id = ?";
+			my $album_contrib_sth = $dbh->prepare($sql);
+
+			if ( main::DEBUGLOG && $sqllog->is_debug ) {
+				$sqllog->debug( "Tag A/S (album contributor) query: $sql / $args->{albumId}" );
+			}
+
+			$album_contrib_sth->execute($args->{albumId});
+			if ( my ($id, $name) = $album_contrib_sth->fetchrow_array ) {
+				@{$albumHeader->{title_names}} = $name;
+				@{$albumHeader->{title_ids}} = $id;
 			}
 		}
 	}
@@ -6734,7 +6892,7 @@ sub _getTagDataForTracks {
 	# delete the temporary table, as it's stored in memory and can be rather large
 	Slim::Plugin::FullTextSearch::Plugin->dropHelperTable('tracksSearch') if $search && Slim::Schema->canFulltextSearch;
 
-	return wantarray ? ( \%results, \@resultOrder, $total ) : \%results;
+	return wantarray ? ( \%results, \@resultOrder, $total, $albumHeader ) : \%results;
 }
 
 # SQLite would not sort single characters the same way as the same characters at
@@ -6747,8 +6905,7 @@ sub _getTagDataForTracks {
 sub _createIndexList {
 	my ($pageSql, $p) = @_;
 
-	my $sqllog = main::DEBUGLOG && logger('database.sql');
-	if ( $sqllog && $sqllog->is_debug ) {
+	if ( main::DEBUGLOG && $sqllog->is_debug ) {
 		$sqllog->debug( "indexList query: $pageSql / " . Data::Dump::dump($p) );
 	}
 
@@ -6790,6 +6947,18 @@ sub _createIndexList {
 sub _notLocalTrackAndRemoteUrl {
 	my $track = shift;
 	return ref($track) && ref($track) ne 'Slim::Schema::Track' && $track->can('remote') && $track->remote;
+}
+
+sub _buildCacheKey {
+	my ($sql, $p, $search, $client) = @_;
+
+	# Slim::Utils::Text::ignoreCase (amongst other useful things) will remove the leading quote from a search phrase, so put it back.
+	return safe_md5_hex(
+		$sql
+		. join( ':', @$p )
+		. Slim::Music::VirtualLibraries->getLibraryIdForClient($client)
+		. ($search =~ /^"/ ? '"' : '') . Slim::Utils::Text::ignoreCase($search, 1)
+	);
 }
 
 =head1 SEE ALSO

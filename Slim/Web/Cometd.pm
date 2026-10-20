@@ -20,7 +20,7 @@ use strict;
 
 use bytes;
 use HTTP::Date;
-use JSON::XS::VersionOneAndTwo;
+use JSON::XS qw(decode_json encode_json);
 use Scalar::Util qw(blessed);
 use URI::Escape qw(uri_unescape);
 
@@ -126,7 +126,7 @@ sub handler {
 		return;
 	}
 
-	my $objs = eval { from_json( $message ) };
+	my $objs = eval { decode_json( $message ) };
 	if ( $@ ) {
 		sendResponse(
 			@{$conn},
@@ -434,7 +434,7 @@ sub handler {
 					push @errors, $error;
 
 					if ($result->{'errorNeedClient'}) {
-						$log->error('errorNeedsClient: ', join(', ', $conn->[HTTP_CLIENT]->peerhost, $request->[0], @{$request->[1]}));
+						$log->warn('errorNeedsClient: ', join(', ', $conn->[HTTP_CLIENT]->peerhost, $request->[0], @{$request->[1]}));
 						# Force reconnect because client not connected.
 						# We should not need to force a new handshake, just a reconnect.
 						# Any successful subscribes will have the acknowledgements in the $events queue
@@ -695,9 +695,9 @@ sub sendHTTPResponse {
 		);
 	}
 
-	$out = eval { to_json($out) };
+	$out = eval { encode_json($out) };
 	if ( $@ ) {
-		$out = to_json( [ { successful => JSON::XS::false, error => "$@" } ] );
+		$out = encode_json( [ { successful => JSON::XS::false, error => "$@" } ] );
 	}
 
 	my $sendheaders = 1; # should we send headers?
@@ -751,9 +751,9 @@ sub sendHTTPResponse {
 sub sendCLIResponse {
 	my ( $socket, $out ) = @_;
 
-	$out = eval { to_json($out) };
+	$out = eval { encode_json($out) };
 	if ( $@ ) {
-		$out = to_json( [ { successful => JSON::XS::false, error => "$@" } ] );
+		$out = encode_json( [ { successful => JSON::XS::false, error => "$@" } ] );
 	}
 
 	if ( main::DEBUGLOG && $log->is_debug ) {
@@ -802,9 +802,15 @@ sub handleRequest {
 					return unless $mac eq $request->client->id;
 				}
 
+				# The request object is shared with every other listener of this notification (e.g. RandomPlay's
+				# commandCallback checks its source to ignore its own requests): set ours only for requestCallback(),
+				# which reads it right away, then restore the original.
+				my $source = $request->source;
 				$request->source( "$response|$id|$priority|$clid|$ua" );
 
 				requestCallback( $request );
+
+				$request->source( $source );
 			};
 
 			# Need to store this callback for use later in unsubscribe

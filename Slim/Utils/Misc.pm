@@ -2,7 +2,7 @@ package Slim::Utils::Misc;
 
 
 # Logitech Media Server Copyright 2001-2024 Logitech.
-# Lyrion Music Server Copyright 2024 Lyrion Community.
+# Lyrion Music Server Copyright 2024-2026 Lyrion Community.
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License,
 # version 2.
@@ -31,12 +31,12 @@ L<Slim::Utils::Misc> serves as a collection of miscellaneous utility
 use strict;
 use Exporter::Lite;
 
-our @EXPORT = qw(assert msg msgf errorMsg specified dumpFiltered);
+our @EXPORT = qw(assert msg msgf errorMsg specified dumpFiltered safe_md5_hex);
 
 use File::Basename qw(basename);
 use File::Spec::Functions qw(:ALL);
 use File::Path qw(mkpath rmtree);
-use File::Temp qw(tempdir);
+use File::Temp qw(tempdir tempfile);
 use File::Slurp;
 use FindBin qw($Bin);
 use List::Util qw();
@@ -46,6 +46,7 @@ use Time::HiRes;
 use URI;
 use URI::Escape;
 use URI::file;
+use Digest::MD5 qw(md5_hex);
 use Digest::SHA1 qw(sha1_hex);
 
 # These must be 'required', as they use functions from the Misc module!
@@ -81,7 +82,7 @@ elsif ($^O =~/darwin/i) {
 }
 
 # Cache our user agent string.
-my ($userAgentString, $legacyUserAgentString);
+my ($userAgentString, $legacyUserAgentString, $apiHeaders);
 my $tempdir;
 
 my %pathToFileCache = ();
@@ -674,6 +675,27 @@ sub makeTempDir {
 	}
 }
 
+sub isDirWritable {
+	my ($dir) = @_;
+
+	my $filename;
+	eval {
+		(undef, $filename) = tempfile(
+			TEMPLATE => 'LMS_WRITABLE_XXXX',
+			DIR => $dir,
+			UNLINK => 1,
+		);
+	};
+
+	if ($filename && -f $filename) {
+		unlink $filename;
+		return 1;
+	}
+
+	$osfileslog->warn("Directory seems to be write protected: $dir ($@)");
+	return;
+}
+
 =head2 getAudioDir()
 
 	Get the byte-string (native) version of the audiodir
@@ -1229,6 +1251,38 @@ sub userAgentString {
 	return $ua;
 }
 
+sub apiHeaders {
+	my ($module) = @_;
+
+	# use the calling module as the plugin ID if none is specified, but only if it's a plugin
+	if (!$module) {
+		$module = caller(0);
+		$module = '' if $module !~ /\bPlugins?\b/
+	}
+
+	eval {
+		if (!$apiHeaders) {
+			$apiHeaders = {};
+			if (Slim::Utils::PluginManager->isConfiguredEnabled('Analytics')) {
+				$apiHeaders->{'X-LMS-ID'} = Slim::Plugin::Analytics::Plugin::getServerId();
+			}
+		}
+
+		$apiHeaders->{'X-LMS-Plugin-ID'} = $module if $module;
+	};
+
+	# we might be called before the analytics module was available - don't cache the header data to force re-initialization
+	if ($@) {
+		$apiHeaders = undef;
+		return () if !$module;
+		return (
+			'X-LMS-Plugin-ID' => $module,
+		);
+	}
+
+	return %$apiHeaders
+}
+
 =head2 assert ( $exp, $msg )
 
 	If $exp is not defined and a true value, then dump the string $msg to the log and call bt()
@@ -1367,10 +1421,11 @@ sub dumpFiltered {
 			return { object => _dumpClient($obj) } if $ctx->object_isa('Slim::Player::Client');
 			return { object => _dumpTrack($obj) } if $ctx->object_isa('Slim::Schema::Track') || $ctx->object_isa('Slim::Schema::RemoteTrack');
 
-			return { object => [
-				[ $obj->handler, _dumpTrack($obj->track) ],
-				$ctx->class,
-			] } if $ctx->object_isa('Slim::Player::Song');
+			return { object => {
+				handler => $obj->handler,
+				track => _dumpTrack($obj->track),
+				class => $ctx->class,
+			 } } if $ctx->object_isa('Slim::Player::Song');
 
 			# warn 'class: ' . $ctx->class;
 			# warn 'reftype: ' . $ctx->reftype;
@@ -1387,8 +1442,8 @@ sub dumpFiltered {
 	return $object;
 }
 
-sub _dumpClient { $_[0] && [ $_[0]->name, $_[0]->id, ref $_[0] ] }
-sub _dumpTrack { $_[0] && [ $_[0]->title, $_[0]->url, ref $_[0] ] }
+sub _dumpClient { $_[0] && { name => $_[0]->name,  id => $_[0]->id, class => ref $_[0] } }
+sub _dumpTrack { $_[0] && { tile => $_[0]->title, url => $_[0]->url, class => ref $_[0] } }
 
 
 =head2 delimitThousands( $len)
@@ -1509,6 +1564,10 @@ Generate a new UUID and return it.
 sub createUUID {
 	require Slim::Utils::Network;
 	return substr( sha1_hex( Time::HiRes::time() . $$ . Slim::Utils::Network::hostName() ), 0, 8 );
+}
+
+sub safe_md5_hex {
+	return md5_hex(Slim::Utils::Unicode::utf8off($_[0] || ''));
 }
 
 =head2 round ( )

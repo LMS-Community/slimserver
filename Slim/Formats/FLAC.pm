@@ -65,6 +65,7 @@ my %tagMapping = (
 	'PEAK LEVEL'                => 'REPLAYGAIN_TRACK_PEAK',
 	'DISC #'                    => 'DISC',
 	'ALBUM ARTIST'              => 'ALBUMARTIST',
+	'SETSUBTITLE'               => 'DISCSUBTITLE',
 
 	# for dBpoweramp CD Ripper
 	'TOTALDISCS'                => 'DISCC',
@@ -243,6 +244,9 @@ sub doTagMapping {
 			$tags->{$new} = delete $tags->{$old};
 		}
 	}
+
+	# Prefer MUSICBRAINZ_RELEASETRACKID to MUSICBRAINZ_TRACKID (MUSICBRAINZ_ID)
+	$tags->{MUSICBRAINZ_ID} = delete $tags->{MUSICBRAINZ_RELEASETRACKID} if $tags->{MUSICBRAINZ_RELEASETRACKID};
 
 	# Special handling for DATE tags
 	# Parse the date down to just the year, for compatibility with other formats

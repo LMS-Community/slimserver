@@ -50,7 +50,7 @@ sub name {
 
 ##
 # Register all the information providers that we provide.
-# This order is defined at http://wiki.slimdevices.com/index.php/UserInterfaceHierarchy
+# This order is defined at https://wiki.lyrion.org/index.php/UserInterfaceHierarchy
 #
 sub registerDefaultInfoProviders {
 	my $class = shift;
@@ -370,7 +370,11 @@ sub cliQuery {
 		} );
 	}
 	else {
-		my $playlist = Slim::Schema->find( Playlist => $playlistId );
+		my $playlist = Slim::Schema->find( Playlist => $playlistId ) or do {
+			# an id from before a rescan, or a typo: no such object
+			$request->setStatusBadParams();
+			return;
+		};
 		$feed = Slim::Menu::PlaylistInfo->menu( $client, $playlist->url, $playlist, $tags, {
 			library_id => $request->getParam('library_id')
 		}  );
