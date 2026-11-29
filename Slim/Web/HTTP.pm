@@ -53,6 +53,7 @@ use Slim::Web::Graphics;
 use Slim::Web::JSONRPC;
 use Slim::Web::Cometd;
 use Slim::Web::Time;
+use Slim::Web::Extensions;
 use Slim::Utils::Prefs;
 
 use constant HALFYEAR	 => 60 * 60 * 24 * 180;
@@ -137,6 +138,9 @@ sub init {
 
 	# Initialize '/time' endpoint - /time/tz serves SqueezeOS
 	Slim::Web::Time::init();
+
+	# Initialize '/extension/<sha>' endpoint - proxies applet downloads for SqueezeOS
+	Slim::Web::Extensions::init();
 }
 
 sub init2 {
