@@ -110,9 +110,7 @@ sub findbin {
 
 	main::DEBUGLOG && $ospathslog->is_debug && $ospathslog->debug("Looking for executable: [$executable]");
 
-	# dash-flac is a Perl script in Bin/, not a platform executable.
-	# Appending .exe would hide it. TranscodingHelper runs it with $^X.
-	if (main::ISWINDOWS && $executable !~ /\.\w{3}$/ && $executable ne 'dash-flac') {
+	if (main::ISWINDOWS && $executable !~ /\.\w{3}$/) {
 
 		$executable .= '.exe';
 	}

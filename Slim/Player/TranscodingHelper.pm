@@ -516,24 +516,6 @@ sub getConvertCommand2 {
 #	return $res;
 #}
 
-# dash-flac is the pure-Perl FLAC DASH reader (issue 1741). findbin locates
-# the script in the OS Bin directory, which on Debian and RPM is not next to
-# the server executable. Run it with this interpreter. On Windows, findbin
-# would otherwise look for dash-flac.exe. --insecure follows the server pref
-# that the other HTTP clients already honor.
-sub _quote_bin {
-	my $name = shift;
-	my $path = $binaries{$name};
-
-	if ($name eq 'dash-flac') {
-		my $command = '"' . $^X . '" "' . $path . '"';
-		$command .= ' --insecure' if $prefs->get('insecureHTTPS');
-		return $command;
-	}
-
-	return '"' . $path . '"';
-}
-
 sub tokenizeConvertCommand2 {
 	my ($transcoder, $filepath, $fullpath, $noPipe, $quality) = @_;
 
@@ -548,7 +530,7 @@ sub tokenizeConvertCommand2 {
 	while ( $command =~ /\[([^\]]+)\]/g ) {
 		$binaries{$1} = Slim::Utils::Misc::findbin($1) unless $binaries{$1};
 	}
-	$command =~ s/\[([^\]]+)\]/_quote_bin($1)/eg;
+	$command =~ s/\[([^\]]+)\]/'"' . $binaries{$1} . '"'/eg;
 
 	my ($start, $end);
 

@@ -113,13 +113,7 @@ Example: Slim::Formats->loadTagFormatForType('flc');
 sub loadTagFormatForType {
 	my ( $class, $type ) = @_;
 
-	$class->init;
-
 	return 1 if $loadedTagClasses{$type};
-
-	# Types such as mpd are playable without a tag reader. `use` of an
-	# undefined class is a syntax error and would be logged on every seek check.
-	return 0 unless $tagClasses{$type};
 
 	eval "use $tagClasses{$type}";
 
