@@ -189,6 +189,21 @@ is_deeply([ map { $_->{url} } @{ $p->{segments} } ], [ map { "https://h/a/$_" } 
 $p = parses(manifest(qq{<Representation id="a" codecs="flac"><SegmentTemplate timescale="10" presentationTimeOffset="100" initialization="i" media="\$Time\$"><SegmentTimeline><S t="100" d="50" r="1"/></SegmentTimeline></SegmentTemplate></Representation>}));
 is_deeply([ map { [ $_->{url}, $_->{start} ] } @{ $p->{segments} } ], [ [ 'https://h/a/100', 0 ], [ 'https://h/a/150', 5 ] ], 'presentationTimeOffset');
 
+# an explicit timescale of 0 is refused, not replaced by the default
+like(parses(manifest(qq{<Representation id="a" codecs="flac"><SegmentTemplate timescale="0" initialization="i" media="\$Number\$" duration="4"/></Representation>})),
+	qr/invalid/, 'timescale="0" is refused (SegmentTemplate)');
+like(parses(manifest(qq{<Representation id="a" codecs="flac"><SegmentList timescale="0" duration="5"><Initialization sourceURL="i.mp4"/><SegmentURL media="1.m4s"/></SegmentList></Representation>})),
+	qr/invalid/, 'timescale="0" is refused (SegmentList)');
+
+# a huge repeat count is refused before looping, without dying
+like(parses(manifest(qq{<Representation id="a" codecs="flac"><SegmentTemplate timescale="10" initialization="i" media="\$Time\$"><SegmentTimeline><S t="0" d="40" r="99999999999999999999"/></SegmentTimeline></SegmentTemplate></Representation>})),
+	qr/too many segments/, 'huge r is refused');
+like(parses(manifest(qq{<Representation id="a" codecs="flac"><SegmentTemplate timescale="10" initialization="i" media="\$Time\$"><SegmentTimeline><S t="0" d="40" r="19999"/><S d="40"/></SegmentTimeline></SegmentTemplate></Representation>})),
+	qr/too many segments/, 'repeats are counted across S elements');
+my $huge = '9' x 400;
+like(parses(manifest(qq{<Representation id="a" codecs="flac"><SegmentTemplate timescale="10" initialization="i" media="\$Time\$"><SegmentTimeline><S t="$huge" d="40" r="-1"/><S t="$huge" d="40"/></SegmentTimeline></SegmentTemplate></Representation>})),
+	qr/too many segments/, 'huge timeline times are refused without dying');
+
 # template on the AdaptationSet, BaseURL on several levels
 $p = parses(qq{<MPD type="static" mediaPresentationDuration="PT8S"><BaseURL>https://cdn.other/root/</BaseURL><Period><AdaptationSet><BaseURL>set/</BaseURL>}
 	. qq{<SegmentTemplate timescale="1" initialization="init" media="\$Number\$" duration="4"/><Representation id="a" codecs="flac"/></AdaptationSet></Period></MPD>});

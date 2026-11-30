@@ -298,9 +298,9 @@ sub _fromTemplate {
 	my %attr = map { %$_ } map { _attributes($_) } @$templates;
 	my ($timeline) = grep { $_ } map { _children($_, 'SegmentTimeline')->[0] } reverse @$templates;
 
-	my $timescale   = $attr{timescale} || 1;
-	my $startNumber = defined $attr{startNumber} ? $attr{startNumber} : 1;
-	my $pto         = $attr{presentationTimeOffset} || 0;
+	my $timescale   = $attr{timescale} // 1;
+	my $startNumber = $attr{startNumber} // 1;
+	my $pto         = $attr{presentationTimeOffset} // 0;
 
 	return (undef, 'DASH segment template is invalid')
 		unless _uint($timescale) && $timescale > 0 && _uint($startNumber) && _uint($pto);
@@ -356,8 +356,8 @@ sub _fromList {
 		push @urls, $node->{media};
 	}
 
-	my $timescale = $attr{timescale} || 1;
-	my $pto       = $attr{presentationTimeOffset} || 0;
+	my $timescale = $attr{timescale} // 1;
+	my $pto       = $attr{presentationTimeOffset} // 0;
 	return (undef, 'DASH segment list is invalid') unless _uint($timescale) && $timescale > 0 && _uint($pto);
 
 	my ($times, $error) = _segmentTimes($timeline, $attr{duration}, $timescale, $pto, $duration, scalar @urls);
@@ -406,10 +406,13 @@ sub _segmentTimes {
 				$repeat = ceil(($until - $t) / $s->{d}) - 1;
 			}
 
+			# check before looping: a huge repeat count must neither run long nor overflow the range
+			# (written so that a NaN from huge timeline times fails it, too)
+			return (undef, 'DASH manifest has too many segments') unless $repeat < MAX_SEGMENTS - @times;
+
 			for (0 .. $repeat) {
 				push @times, [ $t, $s->{d} ];
 				$t += $s->{d};
-				return (undef, 'DASH manifest has too many segments') if @times > MAX_SEGMENTS;
 			}
 		}
 	}
