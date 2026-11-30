@@ -86,6 +86,7 @@ BEGIN {
 	sub new { bless { seek => $_[1] }, $_[0] }
 	sub seekdata { $_[0]->{seek} }
 	sub startOffset { $_[0]->{startOffset} = $_[1] if @_ > 1; $_[0]->{startOffset} }
+	sub duration { $_[0]->{duration} = $_[1] if @_ > 1; $_[0]->{duration} }
 }
 
 use Slim::Utils::DASH;
@@ -238,6 +239,7 @@ sub play {
 
 my ($out, $song) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
 is($out, $header . join('', @frames), 'stream is the FLAC header and all frames');
+ok($song->duration > 0, 'song duration is taken from the manifest');
 is_deeply(\@requests, [ map { "$base$_" } qw(init.mp4 seg-1.m4s seg-2.m4s seg-3.m4s) ], 'segments are fetched in order, once');
 ok(!$song->startOffset, 'no start offset without seeking');
 

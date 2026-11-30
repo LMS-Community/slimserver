@@ -218,6 +218,11 @@ sub _setManifest {
 
 	$state->{plan} = $plan;
 
+	# the manifest knows the exact duration; without one the server can't seek
+	if ((my $song = $state->{song}) && $plan->{duration}) {
+		$song->duration($plan->{duration}) unless $song->duration;
+	}
+
 	my $first = Slim::Utils::DASH::segmentForTime($plan, $state->{timeOffset});
 	$state->{next} = -1;
 	$state->{first} = $first;
