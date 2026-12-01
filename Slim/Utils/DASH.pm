@@ -247,6 +247,9 @@ sub flacHeader {
 		total_samples => ($hi & 0xf) * 4294967296 + $lo,
 	};
 
+	# time unit of the sample durations in media segments; normally the sample rate
+	$info->{timescale} = _timescale(\$data) || $info->{samplerate};
+
 	if ($partial) {
 		# STREAMINFO payload starts at 4: total samples are the low 36 bits of
 		# bytes 13..17, the MD5 is bytes 18..33
@@ -287,6 +290,41 @@ sub flacFrames {
 		unless length $frames >= 2 && (unpack('n', $frames) & 0xfffe) == 0xfff8;
 
 	return $frames;
+}
+
+=head2 skipFrames( \$mediaSegment, $frames, $seconds, $timescale )
+
+Drops the FLAC frames (from C<flacFrames>) that end within the first C<$seconds>
+of the segment, for a seek into the segment. C<$timescale> is the unit of the
+segment's sample durations (C<timescale> from C<flacHeader>). Returns the
+remaining frames and the seconds dropped. If the segment's sample table
+doesn't match the frames, nothing is dropped.
+
+=cut
+
+sub skipFrames {
+	my ($ref, $frames, $seconds, $timescale) = @_;
+
+	return ($frames, 0) unless $seconds && $seconds > 0 && $timescale && $timescale > 0;
+
+	my $samples = _samples($ref) or return ($frames, 0);
+
+	my $bytes = 0;
+	$bytes += $_->[0] for @$samples;
+	return ($frames, 0) unless $bytes == length $frames;
+
+	my $time = 0;
+	$bytes = 0;
+	for (@$samples) {
+		last if $time + $_->[1] > $seconds * $timescale;
+		$bytes += $_->[0];
+		$time  += $_->[1];
+	}
+
+	# never drop everything, and only cut at a frame's sync code
+	return ($frames, 0) unless $bytes < length $frames && (unpack('n', substr($frames, $bytes, 2)) & 0xfffe) == 0xfff8;
+
+	return (substr($frames, $bytes), $time / $timescale);
 }
 
 # --- MPD helpers ---
@@ -546,6 +584,60 @@ sub _box {
 	return if $size < $header || $pos + $size > $limit;
 
 	return ($type, $pos + $header, $pos + $size);
+}
+
+# [ size, duration ] of each sample (FLAC frame) of a media segment's only
+# track run, or undef. Missing values come from the track fragment's defaults.
+sub _samples {
+	my $ref = shift;
+
+	my $tfhd = _findBox($ref, 0, length $$ref, [qw(moof traf tfhd)]) or return;
+	my $trun = _findBox($ref, 0, length $$ref, [qw(moof traf trun)]) or return;
+	return if $tfhd->[1] - $tfhd->[0] < 8 || $trun->[1] - $trun->[0] < 8;
+
+	# tfhd: base data offset, sample description index, default duration, default size
+	my $flags = unpack('N', substr($$ref, $tfhd->[0], 4)) & 0xffffff;
+	my $pos = $tfhd->[0] + 8 + ($flags & 0x1 ? 8 : 0) + ($flags & 0x2 ? 4 : 0);
+	my %default;
+	for ([ 0x8, 'duration' ], [ 0x10, 'size' ]) {
+		next unless $flags & $_->[0];
+		return if $pos + 4 > $tfhd->[1];
+		$default{$_->[1]} = unpack('N', substr($$ref, $pos, 4));
+		$pos += 4;
+	}
+
+	# trun: data offset, first sample flags, then per sample duration, size, flags, time offset
+	($flags, my $count) = unpack('NN', substr($$ref, $trun->[0], 8));
+	$flags &= 0xffffff;
+	$pos = $trun->[0] + 8 + ($flags & 0x1 ? 4 : 0) + ($flags & 0x4 ? 4 : 0);
+	my @fields = grep { $flags & $_ } 0x100, 0x200, 0x400, 0x800;
+	return if $count > 65536 || $pos + $count * 4 * @fields > $trun->[1];
+
+	my @samples;
+	for (1 .. $count) {
+		my %s;
+		@s{@fields} = unpack('N*', substr($$ref, $pos, 4 * @fields));
+		$pos += 4 * @fields;
+		my $size     = $s{0x200} // $default{size};
+		my $duration = $s{0x100} // $default{duration};
+		return unless defined $size && defined $duration;
+		push @samples, [ $size, $duration ];
+	}
+
+	return \@samples;
+}
+
+# The media timescale from the init segment's mdhd box, or undef.
+sub _timescale {
+	my $ref = shift;
+
+	my $mdhd = _findBox($ref, 0, length $$ref, [qw(moov trak mdia mdhd)]) or return;
+
+	# version 1 has 64 bit creation and modification times
+	my $pos = $mdhd->[0] + (ord(substr($$ref, $mdhd->[0], 1)) == 1 ? 20 : 12);
+	return if $pos + 4 > $mdhd->[1];
+
+	return unpack('N', substr($$ref, $pos, 4)) || undef;
 }
 
 # Bytes before child boxes in a few container boxes.

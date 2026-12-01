@@ -46,8 +46,10 @@ The plugin reports the format as C<flc> (C<formatOverride>) and keeps setting
 the duration and other track details as it does today.
 
 Seeking: C<getSeekData> keeps the requested time; C<new> starts at the
-segment that contains it and sets the song's start offset to that segment's
-start, so the displayed position matches the audio.
+segment that contains it, and the first FLAC frame played is the one holding
+that time. The song's start offset is set to where the audio really starts
+(the frame's start, or the segment's if the frames can't be matched), so the
+displayed position matches the audio.
 
 Errors: a manifest that can't be played makes C<new> return undef. A segment
 that fails to download or parse is retried; if it still fails, C<sysread>
@@ -227,7 +229,8 @@ sub _setManifest {
 	$state->{next} = -1;
 	$state->{first} = $first;
 
-	# start position is the start of the segment we really start with
+	# start position is the start of the segment we start with; moved to the
+	# first frame played once that segment is in (_gotSegment)
 	if ($state->{timeOffset} && (my $song = $state->{song})) {
 		my $segment = $plan->{segments}->[$first];
 		$song->startOffset($segment ? $segment->{start} : $plan->{duration});
@@ -357,13 +360,23 @@ sub _gotSegment {
 	my ($data, $error);
 
 	if ($state->{next} < 0) {
-		($data, $error) = Slim::Utils::DASH::flacHeader($dataRef ? $$dataRef : undef, $state->{first} > 0);
+		my $info;
+		($data, $info) = Slim::Utils::DASH::flacHeader($dataRef ? $$dataRef : undef, $state->{first} > 0 || $state->{timeOffset});
+		defined $data ? ($state->{timescale} = $info->{timescale}) : ($error = $info);
 
 		# continue with the segment we seeked to
 		$state->{next} = $state->{first} - 1 if defined $data;
 	}
 	else {
 		($data, $error) = Slim::Utils::DASH::flacFrames($dataRef ? $$dataRef : undef);
+
+		# the segment we seeked into: start with the frame at the seek position
+		my $segment = $state->{plan}->{segments}->[$state->{first}];
+		if (defined $data && $state->{timeOffset} && $state->{next} == $state->{first} && !$state->{trimmed}++ && $segment) {
+			my $skipped;
+			($data, $skipped) = Slim::Utils::DASH::skipFrames($dataRef, $data, $state->{timeOffset} - $segment->{start}, $state->{timescale});
+			$state->{song}->startOffset($segment->{start} + $skipped) if $skipped && $state->{song};
+		}
 	}
 
 	return $self->_failed($error) unless defined $data;

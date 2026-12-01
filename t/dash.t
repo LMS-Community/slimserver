@@ -108,7 +108,7 @@ my ($partialHeader) = Slim::Utils::DASH::flacHeader(slurp("$dir/init.mp4"), 1);
 # --- fMP4 ---
 
 like($header, qr/\AfLaC\x80\x00\x00\x22/s, 'header is fLaC and a last STREAMINFO block');
-is_deeply($info, { samplerate => 48000, channels => 1, samplesize => 16, total_samples => 0 }, 'STREAMINFO values');
+is_deeply($info, { samplerate => 48000, channels => 1, samplesize => 16, total_samples => 0, timescale => 48000 }, 'STREAMINFO values and timescale');
 is(length $partialHeader, length $header, 'a partial header has the same blocks');
 is(substr($partialHeader, 8 + 18, 16), "\0" x 16, 'a partial header has no MD5');
 is(substr($partialHeader, 0, 8 + 13), substr($header, 0, 8 + 13), '... and keeps rate, channels and sample size');
@@ -119,6 +119,44 @@ my ($none, $err) = Slim::Utils::DASH::flacFrames('garbage!');
 ok(!defined $none && $err, "garbage media segment is refused ($err)");
 ($none, $err) = Slim::Utils::DASH::flacHeader(slurp("$dir/seg-1.m4s"));
 ok(!defined $none && $err, "media segment is not an init segment ($err)");
+
+# --- seeking inside a segment ---
+
+my $seg2 = slurp("$dir/seg-2.m4s");
+my $samples = Slim::Utils::DASH::_samples(\$seg2);
+is(scalar @$samples, 11, 'the sample table has an entry per FLAC frame');
+sub firstBytes { my $n = shift; my $b = 0; $b += $samples->[$_]->[0] for 0 .. $n - 1; $b }
+
+my $ts = $info->{timescale};
+my ($kept, $skipped) = Slim::Utils::DASH::skipFrames(\$seg2, $frames[1], 0, $ts);
+ok($kept eq $frames[1] && !$skipped, 'nothing is dropped at the segment start');
+($kept, $skipped) = Slim::Utils::DASH::skipFrames(\$seg2, $frames[1], 0.528, $ts);
+is($kept, substr($frames[1], firstBytes(5)), 'frames that end before the position are dropped');
+is(sprintf('%.3f', $skipped), '0.480', '... and the dropped seconds are returned');
+($kept, $skipped) = Slim::Utils::DASH::skipFrames(\$seg2, $frames[1], 0.9601, $ts);
+is($kept, substr($frames[1], firstBytes(10)), 'frames ending just before the position are dropped');
+($kept, $skipped) = Slim::Utils::DASH::skipFrames(\$seg2, $frames[1], 1.05, $ts);
+is($kept, substr($frames[1], firstBytes(10)), 'the frame holding the position is kept');
+($kept, $skipped) = Slim::Utils::DASH::skipFrames(\$seg2, $frames[1], 2, $ts);
+ok($kept eq $frames[1] && !$skipped, 'a position past the audio keeps all frames rather than none');
+($kept, $skipped) = Slim::Utils::DASH::skipFrames(\$seg2, $frames[1], 0.5, 0);
+ok($kept eq $frames[1] && !$skipped, 'nothing is dropped without a timescale');
+($kept, $skipped) = Slim::Utils::DASH::skipFrames(\$seg2, $frames[1] . 'x', 0.5, $ts);
+ok($kept eq $frames[1] . 'x' && !$skipped, 'nothing is dropped if the sample table does not match the frames');
+sub box { pack('Na4', 8 + length $_[1], $_[0]) . $_[1] }
+sub moov { my $mdhd = shift; box('moov', box('trak', box('mdia', box('mdhd', $mdhd)))) }
+my $v0 = moov(pack('NNNNN', 0, 1, 2, 96000, 1000));
+my $v1 = moov(pack('N', 1 << 24) . pack('NNNN', 0, 1, 0, 2) . pack('NNN', 96000, 0, 1000));
+is(Slim::Utils::DASH::_timescale(\$v0), 96000, 'timescale from a version 0 mdhd');
+is(Slim::Utils::DASH::_timescale(\$v1), 96000, 'timescale from a version 1 mdhd');
+my $short = moov(pack('NN', 0, 1));
+ok(!defined Slim::Utils::DASH::_timescale(\$short), 'no timescale from a truncated mdhd');
+my $init = slurp("$dir/init.mp4");
+is(Slim::Utils::DASH::_timescale(\$init), 48000, 'timescale from the init segment');
+
+my $garbage = 'garbage!';
+($kept, $skipped) = Slim::Utils::DASH::skipFrames(\$garbage, $frames[1], 0.5, $ts);
+ok($kept eq $frames[1] && !$skipped, 'nothing is dropped without a sample table');
 
 # --- manifest ---
 
@@ -262,9 +300,15 @@ ok(!$song->startOffset, 'no start offset without seeking');
 is($out, $header . join('', @frames), 'the manifest can be loaded from its URL');
 
 ($out, $song) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd", seek => 1.2);
-is($out, $partialHeader . $frames[1] . $frames[2], 'seeking starts at the segment holding the time');
-is($song->startOffset, 1.056, 'start offset is the start of that segment');
+is($out, $partialHeader . substr($frames[1], firstBytes(1)) . $frames[2], 'seeking starts at the frame holding the time');
+is(sprintf('%.3f', $song->startOffset), '1.152', 'start offset is the start of that frame');
 is_deeply(\@requests, [ map { "$base$_" } qw(init.mp4 seg-2.m4s seg-3.m4s) ], 'skipped segments are not downloaded');
+
+my $seg1 = slurp("$dir/seg-1.m4s");
+my $bytes = 0; $bytes += $_->[0] for @{ Slim::Utils::DASH::_samples(\$seg1) }[0 .. 4];
+($out, $song) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd", seek => 0.5);
+is($out, $partialHeader . substr($frames[0], $bytes) . $frames[1] . $frames[2], 'seeking inside the first segment drops its first frames');
+is(sprintf('%.3f', $song->startOffset), '0.480', '... and sets the start offset');
 
 ($out, $song) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd", seek => 30);
 is($out, $partialHeader, 'seeking past the end gives only the header');
