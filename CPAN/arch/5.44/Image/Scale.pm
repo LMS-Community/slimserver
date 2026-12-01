@@ -1,14 +1,13 @@
 package Image::Scale;
 
 use strict;
-use warnings;
 
 use constant IMAGE_SCALE_TYPE_GD       => 0;
 use constant IMAGE_SCALE_TYPE_GD_FIXED => 1;
 use constant IMAGE_SCALE_TYPE_GM       => 2;
 use constant IMAGE_SCALE_TYPE_GM_FIXED => 3;
 
-our $VERSION = '0.15';
+our $VERSION = '0.14';
 
 require XSLoader;
 XSLoader::load('Image::Scale', $VERSION);
@@ -268,9 +267,7 @@ Returns the resized PNG image as scalar data.
 
 =head2 gif_version()
 
-=head2 zlib_version()
-
-Returns the version of the library used.  Returns undef if support for that image
+Returns the version of the image library used.  Returns undef if support for that image
 format was not built.
 
 =head1 PERFORMANCE
