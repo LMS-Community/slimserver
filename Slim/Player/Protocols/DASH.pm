@@ -52,9 +52,13 @@ that time. The song's start offset is set to where the audio really starts
 displayed position matches the audio.
 
 Errors: a manifest that can't be played makes C<new> return undef. A segment
-that fails to download or parse is retried; if it still fails, C<sysread>
-reports an error (EIO), so the server treats it as a failed stream rather
-than the end of the track.
+that fails to download or parse is retried; if it still fails, the stream
+ends after the audio already buffered (C<sysread> returns 0), like any other
+stream that breaks off. The FLAC header is only handed out together with the
+first frames, so if the stream fails before any audio (manifest, init or
+first media segment), nothing has been read and C<sysread> returns an error
+(C<$!> -1, as C<Slim::Player::Pipeline> does): the server then marks the song
+as failed, also when it is transcoded.
 
 =cut
 
@@ -63,7 +67,6 @@ use strict;
 use base qw(IO::Handle);
 
 use HTTP::Request;
-use POSIX qw(EIO);
 use Scalar::Util qw(weaken);
 use Time::HiRes;
 
@@ -77,8 +80,8 @@ use Slim::Utils::Timers;
 use constant SEGMENTS_AHEAD  => 2;                  # segments buffered ahead of the reader
 use constant RETRIES         => 2;                  # retries per segment before giving up
 use constant RETRY_DELAY     => 1;                  # seconds
-use constant TIMEOUT         => 30;                 # seconds per request
-use constant MAX_SEGMENT     => 64 * 1024 * 1024;   # refuse larger segments
+use constant TIMEOUT         => 10;                 # seconds without data before a request fails
+use constant MAX_SEGMENT     => 32 * 1024 * 1024;   # refuse larger segments (and init segments)
 
 my $log = logger('player.streaming.remote');
 
@@ -130,7 +133,6 @@ sub new {
 		fetching   => 0,
 		tries      => 0,
 		done       => 0,         # no more data will come
-		error      => 0,         # ... because the stream failed
 		timeOffset => ($song && $song->seekdata) ? ($song->seekdata->{timeOffset} || 0) : 0,
 	};
 
@@ -163,6 +165,7 @@ sub sysread {
 	if (@$queue) {
 		$_[1] = substr($queue->[0], 0, $chunkSize, '');
 		shift @$queue unless length $queue->[0];
+		$state->{delivered} = 1;
 
 		$self->_fill;
 		return length $_[1];
@@ -170,11 +173,13 @@ sub sysread {
 
 	$_[1] = '';
 
-	if ($state->{error}) {
-		$! = EIO;
+	# failed before any audio: an error, so the song is marked as failed
+	if ($state->{failed} && !$state->{delivered}) {
+		$! = -1;
 		return undef;
 	}
 
+	# the end, or the stream failed after some audio (logged where it happened)
 	return 0 if $state->{done};
 
 	# nothing buffered yet. EINTR makes the streaming code come back shortly.
@@ -192,6 +197,7 @@ sub close {
 	$state->{closed} = 1;
 	$state->{done}   = 1;
 	$state->{queue}  = [];
+	delete @$state{qw(header failed)};
 
 	Slim::Utils::Timers::killTimers($self, \&_fetch);
 
@@ -262,7 +268,7 @@ sub _loadManifest {
 			$state->{fetching} = 0;
 
 			if (!$self->_setManifest($http->content, $url)) {
-				$state->{error} = $state->{done} = 1;
+				$state->{failed} = $state->{done} = 1;
 				return;
 			}
 
@@ -276,7 +282,7 @@ sub _loadManifest {
 
 			$log->error("Can't load DASH manifest: $error");
 			$state->{fetching} = 0;
-			$state->{error} = $state->{done} = 1;
+			$state->{failed} = $state->{done} = 1;
 		},
 		{ timeout => TIMEOUT },
 	)->get($url);
@@ -304,11 +310,14 @@ sub _fetch {
 
 	if ($index >= @{ $plan->{segments} }) {
 		main::INFOLOG && $log->info('DASH stream complete');
+		# seeked to the very end: the header is all there is
+		push @{ $state->{queue} }, delete $state->{header} if defined $state->{header};
 		$state->{done} = 1;
 		return;
 	}
 
 	my $url = $index < 0 ? $plan->{init} : $plan->{segments}->[$index]->{url};
+	my $limit = $state->{limit} = _segmentLimit($plan, $index);
 
 	$state->{fetching} = 1;
 
@@ -321,7 +330,7 @@ sub _fetch {
 	$http->send_request({
 		request   => HTTP::Request->new(GET => $url),
 		Timeout   => TIMEOUT,
-		readLimit => MAX_SEGMENT + 1,
+		readLimit => $limit + 1,
 		onBody    => sub {
 			my $http = shift;
 			my $self = $weak || return;
@@ -347,8 +356,8 @@ sub _gotSegment {
 	my $dataRef  = $response->content_ref;
 	my $length   = $dataRef ? length $$dataRef : 0;
 
-	if ($length > MAX_SEGMENT) {
-		return $self->_failed('segment is too large', 1);
+	if ($length > $state->{limit}) {
+		return $self->_failed("segment is too large (over $state->{limit} bytes, manifest bandwidth $state->{plan}->{bandwidth})", 1);
 	}
 
 	# a stalled download is handed back with what was read so far
@@ -358,8 +367,9 @@ sub _gotSegment {
 	}
 
 	my ($data, $error);
+	my $isInit = $state->{next} < 0;
 
-	if ($state->{next} < 0) {
+	if ($isInit) {
 		my $info;
 		($data, $info) = Slim::Utils::DASH::flacHeader($dataRef ? $$dataRef : undef, $state->{first} > 0 || $state->{timeOffset});
 		defined $data ? ($state->{timescale} = $info->{timescale}) : ($error = $info);
@@ -381,13 +391,34 @@ sub _gotSegment {
 
 	return $self->_failed($error) unless defined $data;
 
-	push @{ $state->{queue} }, $data;
+	# the header goes out with the first frames
+	if ($isInit) {
+		$state->{header} = $data;
+	}
+	else {
+		$data = delete($state->{header}) . $data if defined $state->{header};
+		push @{ $state->{queue} }, $data;
+	}
 
 	$state->{next}++;
 	$state->{tries} = 0;
 	$state->{fetching} = 0;
 
 	$self->_fill;
+}
+
+# Largest size accepted for a segment: four times what the manifest's
+# bandwidth gives for its duration plus 1 MB, never more than MAX_SEGMENT.
+sub _segmentLimit {
+	my ($plan, $index) = @_;
+
+	my $segment = $index >= 0 ? $plan->{segments}->[$index] : undef;
+	my $bandwidth = $plan->{bandwidth};
+	return MAX_SEGMENT unless $segment && defined $bandwidth && $bandwidth =~ /^\d+$/ && $bandwidth > 0
+		&& $segment->{duration} && $segment->{duration} > 0;
+
+	my $limit = int(4 * $bandwidth / 8 * $segment->{duration}) + 1024 * 1024;
+	return $limit < MAX_SEGMENT ? $limit : MAX_SEGMENT;
 }
 
 sub _failed {
@@ -409,7 +440,7 @@ sub _failed {
 	$log->error("DASH stream failed at $what: $error");
 
 	$state->{fetching} = 0;
-	$state->{error} = $state->{done} = 1;
+	$state->{failed} = $state->{done} = 1;
 }
 
 1;

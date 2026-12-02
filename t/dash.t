@@ -71,6 +71,8 @@ BEGIN {
 		return $args->{onError}->($self, '404 Not Found') unless defined $data;
 		my $length = length $data;
 		$data = substr($data, 0, $length / 2) if $short{$url} && $short{$url}-- > 0;
+		# like Async::HTTP: stop reading once readLimit bytes are in
+		$data = substr($data, 0, $args->{readLimit}) if $args->{readLimit} && length $data > $args->{readLimit};
 		$self->{response} = bless { content => $data, length => $length }, 'StubResponse';
 		$args->{onBody}->($self);
 	}
@@ -271,23 +273,23 @@ sub play {
 	my $sock = Slim::Player::Protocols::DASH->new({ song => $song, %args });
 	return (undef, $song) unless $sock;
 
-	my ($out, $eintr, $error) = ('', 0, 0);
+	my ($out, $eintr, $ended, $failed) = ('', 0, 0, 0);
 	for (1 .. 1000) {
 		my $n = $sock->sysread(my $buf, 5000);
 		if (!defined $n) {
 			$eintr++;
-			if ($! == POSIX::EIO()) { $error = 1; last }
+			if ($! == -1) { $failed = 1; last }
 			die "unexpected error $!" unless $! == EINTR;
 			# let a retry timer fire
 			my $t = shift @timers;
 			$t->[1]->($t->[0]) if $t;
 			next;
 		}
-		last if $n == 0;
+		if ($n == 0) { $ended = 1; last }
 		$out .= $buf;
 	}
 
-	return ($out, $song, $sock, $error);
+	return ($out, $song, $sock, $ended, $failed);
 }
 
 my ($out, $song) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
@@ -318,19 +320,55 @@ is($out, $partialHeader, 'seeking past the end gives only the header');
 is($out, $header . join('', @frames), 'a failed segment download is retried');
 
 %fail = ("${base}seg-2.m4s" => 10);
-my ($error);
-($out, undef, undef, $error) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+my ($ended, $midFailed);
+($out, undef, undef, $ended, $midFailed) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
 is($out, $header . $frames[0], 'no audio after the retries are used up');
-ok($error, '... and the stream reports an error, not the end of the track');
+ok($ended && !$midFailed, '... and the stream ends after what was buffered, without an error');
 %fail = ();
 
 %Slim::Networking::Async::HTTP::short = ("${base}seg-2.m4s" => 1);
-($out, undef, undef, $error) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+($out, undef, undef, $ended) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
 is($out, $header . join('', @frames), 'a stalled (short) download is retried');
-ok(!$error, '... without an error');
+ok($ended, '... and the stream ends normally');
 
-($out, undef, undef, $error) = play(manifestUrl => "${base}missing.mpd");
-ok($error && $out eq '', 'a manifest URL that fails gives an error');
+my $failed;
+($out, undef, undef, $ended, $failed) = play(manifestUrl => "${base}missing.mpd");
+ok($failed && $out eq '', 'a manifest URL that fails gives an error, so the song is marked as failed');
+
+%fail = ("${base}seg-1.m4s" => 10);
+($out, undef, undef, $ended, $failed) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+ok($failed && $out eq '', 'if the first media segment fails, not even the header is read, and an error is returned');
+%fail = ("${base}init.mp4" => 10);
+($out, undef, undef, $ended, $failed) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+ok($failed && $out eq '', '... the same if the init segment fails');
+%fail = ();
+
+my $max = Slim::Player::Protocols::DASH::MAX_SEGMENT();
+my $limitPlan = { bandwidth => 8_000_000, segments => [ { duration => 4 }, { duration => 0 } ] };
+is(Slim::Player::Protocols::DASH::_segmentLimit($limitPlan, 0), 4 * 4_000_000 + 1024 * 1024, 'segment limit is four times the expected size plus 1 MB');
+is(Slim::Player::Protocols::DASH::_segmentLimit($limitPlan, -1), $max, 'the init segment gets the general limit');
+is(Slim::Player::Protocols::DASH::_segmentLimit($limitPlan, 1), $max, '... as does a segment without a duration');
+is(Slim::Player::Protocols::DASH::_segmentLimit({ bandwidth => 0, segments => [ { duration => 4 } ] }, 0), $max, '... or a manifest without a bandwidth');
+is(Slim::Player::Protocols::DASH::_segmentLimit({ bandwidth => 100_000_000, segments => [ { duration => 30 } ] }, 0), $max, 'the limit never exceeds the general limit');
+is(Slim::Player::Protocols::DASH::_segmentLimit({ bandwidth => $_, segments => [ { duration => 4 } ] }, 0), $max, "an invalid bandwidth ($_) gets the general limit") for '-2097154', '0.0', 'N/A';
+
+my $tooSmall = length(slurp("$dir/seg-2.m4s")) - 1;
+{
+	no warnings 'redefine';
+	my $orig = \&Slim::Player::Protocols::DASH::_segmentLimit;
+	local *Slim::Player::Protocols::DASH::_segmentLimit = sub { $_[1] == 1 ? $tooSmall : $orig->(@_) };
+	($out, undef, undef, $ended) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+	is($out, $header . $frames[0], 'a segment over its limit is refused without retries');
+	ok($ended, '... and the stream ends');
+	is(scalar(grep { $_ eq "${base}seg-2.m4s" } @requests), 1, '... after a single request');
+}
+{
+	no warnings 'redefine';
+	my $orig = \&Slim::Player::Protocols::DASH::_segmentLimit;
+	local *Slim::Player::Protocols::DASH::_segmentLimit = sub { $_[1] == 1 ? $tooSmall + 1 : $orig->(@_) };
+	($out) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+	is($out, $header . join('', @frames), 'a segment of exactly its limit is accepted');
+}
 
 is(Slim::Player::Protocols::DASH->getSeekDataByPosition, undef, 'no byte-position seek data, so reconnects seek by time');
 
