@@ -434,6 +434,7 @@ sub getAllPluginRepos {
 				version => $args->{version} || $::VERSION,
 				lang    => $args->{lang} || $Slim::Utils::Strings::currentLang,
 				details => $args->{details},
+				sha     => $args->{sha},
 				cb      => sub {
 					my ($res, $info) = @_;
 					$args->{stepCb}->($res, $info, $repos{$repo}) if $args->{stepCb};
@@ -466,6 +467,20 @@ sub getAllPluginRepos {
 			}
 		}
 	);
+}
+
+# find an extension of the given type by the sha1 digest of its download in any of the known repositories
+sub findExtensionBySha {
+	my ($class, $type, $sha, $cb) = @_;
+
+	getAllPluginRepos({
+		type => $type,
+		sha  => $sha,
+		cb   => sub {
+			my ($entry) = grep { $_->{url} } @{ shift || [] };
+			$cb->($entry);
+		},
+	});
 }
 
 sub getExtensions {
@@ -572,6 +587,7 @@ sub _extractExtensions {
 	my $version = $args->{'version'} || $::VERSION;
 	my $lang    = $args->{'lang'} || $Slim::Utils::Strings::currentLang;
 	my $details = $args->{'details'};
+	my $sha     = lc($args->{'sha'} || '');
 
 	my $targetRE = $target ? qr/$target/ : undef;
 
@@ -588,12 +604,16 @@ sub _extractExtensions {
 
 		for my $entry (@{ $xml->{ $type . 's' } }) {
 
-			if ($target && $entry->{'target'} && $entry->{'target'} !~ $targetRE) {
+			# a lookup by digest identifies a single file, regardless of target or version
+			if ($sha) {
+				next unless lc($entry->{'sha'} || '') eq $sha;
+			}
+			elsif ($target && $entry->{'target'} && $entry->{'target'} !~ $targetRE) {
 				$debug && $log->debug("entry $entry->{name} does not match, wrong target [$target != $entry->{'target'}]");
 				next;
 			}
 
-			if ($version && $entry->{'minTarget'} && $entry->{'maxTarget'}) {
+			if (!$sha && $version && $entry->{'minTarget'} && $entry->{'maxTarget'}) {
 				if (!Slim::Utils::Versions->checkVersion($version, $entry->{'minTarget'}, $entry->{'maxTarget'})) {
 					$debug && $log->debug("entry $entry->{name} does not match, bad target version [$version outside $entry->{minTarget}, $entry->{maxTarget}]");
 					next;

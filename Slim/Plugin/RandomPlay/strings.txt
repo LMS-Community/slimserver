@@ -772,7 +772,7 @@ PLUGIN_RANDOM_TITLEMIX_KEEP_GENRES
 	HU	Dalmix (a műfajválasztás megtartása)
 	NB	Sangmiks (behold valgte sjangere)
 	NN	Songmiks (behald dei valde sjangrane)
-	SV	Spårmix (begränsad till den nuvarande genren)
+	SV	Spårmix (behåll nuvarande genreurval)
 
 PLUGIN_RANDOM_ALBUM_MIX_KEEP_GENRES
 	CA	Àlbum aleatori (mantenir la selecció de gènere)
