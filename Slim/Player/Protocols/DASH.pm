@@ -326,9 +326,11 @@ sub _fetch {
 	# Async::HTTP rather than SimpleAsyncHTTP, so a download can be aborted
 	# on close, and an oversized one stops early (readLimit).
 	my $http = $state->{http} = Slim::Networking::Async::HTTP->new;
+	my $request = HTTP::Request->new(GET => $url);
+	$request->protocol('HTTP/1.1');
 
 	$http->send_request({
-		request   => HTTP::Request->new(GET => $url),
+		request   => $request,
 		Timeout   => TIMEOUT,
 		readLimit => $limit + 1,
 		onBody    => sub {
