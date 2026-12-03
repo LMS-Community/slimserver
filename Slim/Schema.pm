@@ -266,12 +266,17 @@ sub _connect {
 	# For custom exceptions
 	$class->storage_type('Slim::Schema::Storage');
 
+	# Don't use autocommit mode for the scanner.
+	# Needs to be set here as setting dbh->{'AutoCommit'} = 0 later
+	# confusing the transaction nesting logic.
+	my $AutoCommit = (main::SCANNER ? 0 : 1);
+
 	my $sqlHelperClass = Slim::Utils::OSDetect->getOS()->sqlHelperClass();
 	my $on_connect_do = $sqlHelperClass->on_connect_do();
 
 	$class->connection( $dsn || $source, $username, $password, {
 		RaiseError    => 1,
-		AutoCommit    => 1,
+		AutoCommit    => $AutoCommit,
 		PrintError    => 0,
 		Taint         => 1,
 		on_connect_do => [
@@ -3180,7 +3185,10 @@ sub _mergeAndCreateContributors {
 	main::DEBUGLOG && $isDebug && $log->debug("-- Track has ", scalar (keys %contributors), " contributor(s)");
 
 	# Create a singleton for "No Artist"
-	if ($create && !$foundContributor) {
+	# Don't do this on track creation only: an update of a track whose tags
+	# were removed must also get the fallback contributor, or the track
+	# would be left without any contributor_track row (see #1706)
+	if (!$foundContributor) {
 
 		if (!$_unknownArtist) {
 			my $name        = string('NO_ARTIST');

@@ -30,6 +30,10 @@
 		<li>Improve <a href="https://forums.lyrion.org/forum/developer-forums/developers/1823228-possible-issue-with-http-1-1-keep-alive-and-small-body">HTTP/1.1 compatibility using keep-alive and SSL/TLS.</a></li>
 		<li>Improve artwork matching based on track metadata.</li>
 		<li>Allow a plugin to provide custom bitrate/sample size handling by providing a Slim::Player::Song::handleSampleAndBitrate() method.</li>
+		<li>The plugin manager now shows a warning about the potential security implications of installing third-party plugins on first access.</li>
+		<li>Try to fix a few memory leaks in various places.</li>
+		<li>Updated French translation - thanks @Franck-Berry!</li>
+		<li>Updated Swedish translation - thanks @JohanSaaw!</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1548">#1548</a> - Updated Czech translation (@mipa87)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1549">#1549</a> - Update CODE2000 font to 1.176 (@mipa87)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1550">#1550</a> - Update wizard plugin JSON encoding to use UTF-8 for HTML templates (@mipa87)</li>
@@ -45,12 +49,14 @@
 	<li>Platform Support:</li>
 	<ul>
 		<li>Improve SSL support for Windows and macOS builds, updating Mozilla::CA to the latest version.</li>
-		<li>Update Audio::Scan module to version 1.13 (Windows, macOS, Linux Perl 5.32 x86_64, 5.36 x86_64/aarch64, 5.40 x86_64) (@ralphy, @arigit, @cheesestraws)</li>
+		<li>Update Audio::Scan module to version 1.13 (macOS, Linux Perl 5.32 x86_64) (@ralphy, @arigit, @cheesestraws)</li>
+		<li>Update Audio::Scan module to version 1.14 (Windows, Linux Perl 5.34/5.36/5.40, macOS arm64) (@ralphy)</li>
 		<li>RPM packages cleanup to better integrate with system standards (@mavit)</li>
 		<li>Removed unused Mac/Windows code from the auto-rescan process (@mavit)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver-platforms/pull/106">#106</a> - Removal of SYSV Init support and better systemd support in the RPM package for Red Hat/SUSE (@JohanSaaw, @mavit)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver-platforms/pull/1606">#1606</a> - Improve compatibility with newer DBIx::Class::Schema versions (@paulgevers)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1640">#1640</a> - Don't include any file in CPAN or lib for the "noCPAN" tarball.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver-platforms/pull/129">#129</a> - Upgrade Docker base image to Debian 13 (trixie) - (@osnieh)</li>
 	</ul>
 	<br />
 
@@ -73,14 +79,25 @@
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1587">#1587</a> - Fix RSS feed parsing when a podcast URL contains wide characters (@robho)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1611">#1611</a> - Include album-link roles in unified artist list roles (@darrell-k)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1651">#1651</a> - An artist could be shown with another artist's picture, if they shared the role on a common album.</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1656">#1656</a> - Resume transcode pipeline feed when stdin pipe drains - #1656. (@jbylsma) </li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1662">#1662</a> - Fix disappearing library_track rows on metadata updates (@darrell-k)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1669">#1669</a> - Fix library view artist lists (@darrell-k)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1696">#1696</a> - Fix slow start of remote playlists (eg. HLS) (@falkenhawk)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1700">#1700</a> - Fix memory leak on every proxied HTTPS stream (@benroeder)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issue/1710">#1710</a> - Fix play queue save and restore on server restart with synced group (@mavit)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1711">#1711</a> - keep the NO_ARTIST fallback contributor when updating a track (@jochen)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1722">#1722</a> - Fix for smart crossfade not working across albums (@oreillymj)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1735">#1735</a> - don't unescape a remote URL because of an escaped URL in its query</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1736">#1736</a> - Podcasts: don't split an episode title containing " - " into artist and title (@arakeis)</li>
+		<li><a href="https://forums.lyrion.org/forum/developer-forums/developers/1843047">Fix TLS 1.3 delays</a> (thanks for the investigation, @crystalgipsy)</li>
 	</ul>
 	<br />
 
 	<li>Other:</li>
 	<ul>
-		<li></li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1713">#1713</a> - Avoid a warning with recent versions of DBIx::Class (@mavit)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1714">#1714</a> - Improve scanner compatibility with current DBIx::Class (@mavit)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1719">#1719</a> - Scanner: log files and folders it cannot read as errors, with a total per scan (@Rouzax)</li>
 	</ul>
 	<br />
 </ul>
@@ -115,6 +132,8 @@
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1641">#1641</a> - Trying to play a folder for which exists a playlist of the same name, the playlist would be played.</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1676">#1676</a> - Cannot save Media Folders if invalid value is still in the list (eg. removed folder).</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1680">#1680</a> - Don't crash the info menus on an id that doesn't exist (@jonstahl).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1692">#1692</a> - Incorrect YEAR values for M4A files when DAY is an array reference.</li>
+		<li><a href="https://forums.lyrion.org/forum/user-forums/logitech-media-server/1839647-error-downloading-plugin-updates">Fix error downloading plugin updates from Github due to excessively long headers.</a></li>
 	</ul>
 	<br />
 
