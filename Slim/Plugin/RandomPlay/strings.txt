@@ -678,7 +678,7 @@ PLUGIN_RANDOM_TITLEMIX_KEEP_GENRES
 	EN	Song Mix (keep genre selection)
 	FR	Morceaux aléatoires (conserver la sélection du genre)
 	HU	Dalmix (a műfajválasztás megtartása)
-	SV	Spårmix (begränsad till den nuvarande genren)
+	SV	Spårmix (behåll nuvarande genreurval)
 
 PLUGIN_RANDOM_ALBUM_MIX_KEEP_GENRES
 	CS	Náhodné album (zachovat výběr žánrů)
