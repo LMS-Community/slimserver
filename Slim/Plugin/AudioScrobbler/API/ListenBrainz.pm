@@ -71,6 +71,7 @@ sub getMetadata {
 	$meta->{l} = $meta->{duration};
 	$meta->{n} = $meta->{tracknum};
 	$meta->{m} = $track->musicbrainz_id if $track->musicbrainz_id;
+	$meta->{m2} = $track->album->musicbrainz_id if $track->album && $track->album->musicbrainz_id;
 
 	return $meta;
 }
@@ -86,7 +87,8 @@ sub _getTrackMetadata {
 	);
 
 	$additional_info{tracknumber} = $meta->{n} if defined $meta->{n};
-	$additional_info{recording_mbid} = $meta->{m} if $meta->{m};
+	$additional_info{track_mbid} = $meta->{m} if $meta->{m};
+	$additional_info{release_mbid} = $meta->{m2} if $meta->{m2};
 	$additional_info{duration} = int($meta->{l}) if $meta->{l};
 
 	my $track_metadata = {
