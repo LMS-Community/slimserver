@@ -100,17 +100,17 @@ sub findTracksByIndex {
 
 	# Check the case where the track to compare against is
 	# at the other end of the playlist.
-	if ($compare_index < 0) {
-		# No repeat means we don't match around the edges
-		return 0 unless $repeat;
+	my $wrapped = 0;
 
-		return $class->trackAlbumMatch($client, $count - 1);
-	}
-	elsif ($compare_index >= $count) {
+	if ($compare_index < 0 || $compare_index >= $count) {
 		# No repeat means we don't match around the edges
-		return 0 unless $repeat;
+		return unless $repeat;
 
-		return $class->trackAlbumMatch($client, -$current_index);
+		# Wrap around to the other end of the playlist. (This used to return the
+		# result of a recursive trackAlbumMatch() call, but callers expect the two
+		# track objects, so wrapping always came out as "unknown".)
+		$compare_index %= $count;
+		$wrapped = 1;
 	}
 
 	# Get the track objects from the library or, if not available, from metadata
@@ -120,7 +120,7 @@ sub findTracksByIndex {
 	my $compare_url   = Slim::Player::Playlist::track($client, $compare_index);
 	my $compare_track = Slim::Schema->libraryObjectForUrl({ 'url' => $compare_url, 'create' => 1, 'readTags' => 1 });
 
-	return ($current_track, $compare_track);
+	return ($current_track, $compare_track, $wrapped);
 }
 
 # Based on code from James Sutula's Dynamic Transition Updater plugin,
@@ -131,7 +131,7 @@ sub trackAlbumMatch {
 	my $client = shift;
 	my $offset = shift;
 
-	my ($current_track, $compare_track) = $class->findTracksByIndex($client, $offset);
+	my ($current_track, $compare_track, $wrapped) = $class->findTracksByIndex($client, $offset);
 	return if (!$current_track || !$compare_track);  # Unknown
 
 	if (!blessed($current_track) || !blessed($compare_track)) {
@@ -180,11 +180,16 @@ sub trackAlbumMatch {
 		}
 	}
 
-	# Check for album and tracknum matches as expected
+	# Check for album and tracknum matches as expected. Across the end of a
+	# repeating playlist (last track -> first track) there is no track number
+	# relationship to check: the same album is enough.
 	if ( $compare_track->albumid && $current_track->albumid &&
 		($compare_track->albumid == $current_track->albumid) &&
-		defined $current_track->tracknum && defined $compare_track->tracknum &&
-		(($current_track->tracknum + $offset) == $compare_track->tracknum)
+		( $wrapped
+		  ||
+		  ( defined $current_track->tracknum && defined $compare_track->tracknum &&
+		    (($current_track->tracknum + $offset) == $compare_track->tracknum) )
+		)
 	) {
 		return 1;  # Metadata matches
 	}
