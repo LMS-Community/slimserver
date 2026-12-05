@@ -292,10 +292,12 @@ sub play {
 	return ($out, $song, $sock, $ended, $failed);
 }
 
+$Slim::Networking::Async::HTTP::disconnects = 0;
 my ($out, $song) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
 is($out, $header . join('', @frames), 'stream is the FLAC header and all frames');
 ok($song->duration > 0, 'song duration is taken from the manifest');
 is_deeply(\@requests, [ map { "$base$_" } qw(init.mp4 seg-1.m4s seg-2.m4s seg-3.m4s) ], 'segments are fetched in order, once');
+is($Slim::Networking::Async::HTTP::disconnects, 4, 'each segment connection is closed (HTTP/1.1 would keep it open)');
 ok(!$song->startOffset, 'no start offset without seeking');
 
 ($out, $song) = play(manifestUrl => "${base}stream.mpd");

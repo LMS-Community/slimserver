@@ -335,6 +335,9 @@ sub _fetch {
 		readLimit => $limit + 1,
 		onBody    => sub {
 			my $http = shift;
+			# With HTTP/1.1 Async::HTTP keeps the connection open, and the socket
+			# refers back to $http, so neither is ever freed: close it here.
+			$http->disconnect;
 			my $self = $weak || return;
 			$self->_gotSegment($http);
 		},
