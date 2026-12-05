@@ -53,31 +53,78 @@ BEGIN {
 	sub content { $_[0]->{content} }
 	sub contentRef { \$_[0]->{content} }
 
-	# segments use Async::HTTP. %short: hand back a truncated body once (a
+	# segments use Async::HTTP. Each connection is a real socketpair, so the
+	# handler can test it like a network socket; the request reuses an open
+	# one, like Async::HTTP does. %short: hand back a truncated body once (a
 	# stalled download). $hold: keep the next request pending, to test close.
+	# %drop: the server closes the idle connection after this URL. %stale:
+	# the next request on a reused connection fails before any response.
 	$INC{'Slim/Networking/Async/HTTP.pm'} = 1;
 	package Slim::Networking::Async::HTTP;
-	our (%short, $hold, @pending, $disconnects);
+	use IO::Socket;
+	our (%short, $hold, @pending, $disconnects, $connections, %drop, %stale);
 	sub new { bless {}, shift }
+	sub socket { $_[0]->{socket} }
+	sub request { $_[0]->{request} }
+	sub response { $_[0]->{response} }
+	sub disconnect {
+		my $self = shift;
+		return unless $self->{socket};
+		close $self->{socket};
+		close $self->{peer};
+		$self->{socket} = $self->{peer} = undef;
+		$disconnects++;
+	}
 	sub send_request {
 		my ($self, $args) = @_;
 		my $url = $args->{request}->uri->as_string;
 		push @requests, $url;
+		$self->{request} = $args->{request};
+		$self->{response} = undef;
+		if ($self->{socket}) {
+			if ($stale{$url} && $stale{$url}-- > 0) {
+				$self->disconnect;
+				return $args->{onError}->($self, 'Error reading headers: Server closed connection without sending any data back');
+			}
+		}
+		else {
+			@$self{qw(socket peer)} = IO::Socket->socketpair(AF_UNIX, SOCK_STREAM, PF_UNSPEC) or die "socketpair: $!";
+			bless $self->{socket}, 'StubSocket';
+			$connections++;
+		}
 		if ($hold) { $hold = 0; push @pending, [ $self, $args ]; return }
+		# a status error comes with its response, like in Async::HTTP
 		if ($fail{$url} && $fail{$url}-- > 0) {
+			$self->{response} = bless { code => 503 }, 'StubResponse';
+			$self->disconnect;
 			return $args->{onError}->($self, '503 Service Unavailable');
 		}
 		my $data = $files{$url};
-		return $args->{onError}->($self, '404 Not Found') unless defined $data;
+		if (!defined $data) {
+			$self->{response} = bless { code => 404 }, 'StubResponse';
+			$self->disconnect;
+			return $args->{onError}->($self, '404 Not Found');
+		}
 		my $length = length $data;
-		$data = substr($data, 0, $length / 2) if $short{$url} && $short{$url}-- > 0;
-		# like Async::HTTP: stop reading once readLimit bytes are in
-		$data = substr($data, 0, $args->{readLimit}) if $args->{readLimit} && length $data > $args->{readLimit};
+		# a stalled download times out, which closes the connection
+		if ($short{$url} && $short{$url}-- > 0) {
+			$data = substr($data, 0, $length / 2);
+			$self->disconnect;
+		}
+		# like Async::HTTP: stop reading once readLimit bytes are in, and close
+		if ($args->{readLimit} && length $data > $args->{readLimit}) {
+			$data = substr($data, 0, $args->{readLimit});
+			$self->disconnect;
+		}
+		close $self->{peer} if $self->{peer} && $drop{$url} && $drop{$url}-- > 0;
 		$self->{response} = bless { content => $data, length => $length }, 'StubResponse';
 		$args->{onBody}->($self);
 	}
-	sub response { $_[0]->{response} }
-	sub disconnect { $disconnects++ }
+
+	# Net::HTTP's read buffer is empty between responses
+	package StubSocket;
+	our @ISA = ('IO::Socket');
+	sub _rbuf_length { 0 }
 
 	package StubResponse;
 	sub content_ref { \$_[0]->{content} }
@@ -292,13 +339,66 @@ sub play {
 	return ($out, $song, $sock, $ended, $failed);
 }
 
-$Slim::Networking::Async::HTTP::disconnects = 0;
-my ($out, $song) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+sub connections { $Slim::Networking::Async::HTTP::connections = $Slim::Networking::Async::HTTP::disconnects = 0 }
+
+connections();
+my ($out, $song, $stream) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
 is($out, $header . join('', @frames), 'stream is the FLAC header and all frames');
 ok($song->duration > 0, 'song duration is taken from the manifest');
 is_deeply(\@requests, [ map { "$base$_" } qw(init.mp4 seg-1.m4s seg-2.m4s seg-3.m4s) ], 'segments are fetched in order, once');
-is($Slim::Networking::Async::HTTP::disconnects, 4, 'each segment connection is closed (HTTP/1.1 would keep it open)');
+is($Slim::Networking::Async::HTTP::connections, 1, 'all segments are fetched on one connection');
+is($Slim::Networking::Async::HTTP::disconnects, 0, '... which stays open while the stream is');
+undef $stream;
+is($Slim::Networking::Async::HTTP::disconnects, 1, '... and is closed with the stream');
 ok(!$song->startOffset, 'no start offset without seeking');
+
+{
+	connections();
+	local $Slim::Networking::Async::HTTP::drop{"${base}seg-1.m4s"} = 1;
+	($out) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+	is($out, $header . join('', @frames), 'a connection the server closed while idle is not reused');
+	is($Slim::Networking::Async::HTTP::connections, 2, '... the next segment opens a new one');
+	is(scalar @requests, 4, '... without a failed request');
+}
+{
+	connections();
+	my $sock = Slim::Player::Protocols::DASH->new({ song => Song->new, manifest => $mpd, manifestUrl => "${base}stream.mpd" });
+	# a long pause in playback: the connection was idle for too long
+	${*$sock}{dash}->{lastUse} -= Slim::Player::Protocols::DASH::MAX_IDLE() + 1;
+	my $data = '';
+	while (my $n = $sock->sysread(my $buf, 1 << 20)) { $data .= $buf }
+	is($data, $header . join('', @frames), 'a connection idle for too long is not reused');
+	is($Slim::Networking::Async::HTTP::connections, 2, '... the next segment opens a new one');
+	$sock->close;
+	is($Slim::Networking::Async::HTTP::connections - $Slim::Networking::Async::HTTP::disconnects, 0, '... and none is left open');
+}
+{
+	connections();
+	local $Slim::Networking::Async::HTTP::stale{"${base}seg-2.m4s"} = 1;
+	local $fail{"${base}seg-2.m4s"} = 2;
+	($out) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+	is($out, $header . join('', @frames), 'a reused connection that fails before any response is retried on a new one');
+	is(scalar(grep { $_ eq "${base}seg-2.m4s" } @requests), 4, '... at once, and it does not count as a retry');
+}
+{
+	connections();
+	local $fail{"${base}seg-1.m4s"} = 1;
+	($out) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
+	is($out, $header . join('', @frames), 'after a failed segment');
+	is($Slim::Networking::Async::HTTP::connections, 2, '... the retry uses a new connection');
+	is($Slim::Networking::Async::HTTP::connections - $Slim::Networking::Async::HTTP::disconnects, 0, '... and none is left open');
+}
+{
+	my $http = Slim::Networking::Async::HTTP->new;
+	$http->send_request({ request => HTTP::Request->new(GET => "${base}init.mp4"), onBody => sub {} });
+	ok(Slim::Player::Protocols::DASH::_canReuse($http, "${base}seg-1.m4s"), 'an idle connection to the same server can be reused');
+	ok(!Slim::Player::Protocols::DASH::_canReuse($http, 'https://other.example/x/seg-1.m4s'), '... not for another server');
+	ok(!Slim::Player::Protocols::DASH::_canReuse($http, 'http://cdn.example/x/seg-1.m4s'), '... nor another scheme');
+	close $http->{peer};
+	ok(!Slim::Player::Protocols::DASH::_canReuse($http, "${base}seg-1.m4s"), '... nor once the server closed it');
+	$http->disconnect;
+	ok(!Slim::Player::Protocols::DASH::_canReuse($http, "${base}seg-1.m4s"), '... nor once it is closed');
+}
 
 ($out, $song) = play(manifestUrl => "${base}stream.mpd");
 is($out, $header . join('', @frames), 'the manifest can be loaded from its URL');
@@ -320,11 +420,13 @@ is($out, $partialHeader, 'seeking past the end gives only the header');
 %fail = ("${base}seg-2.m4s" => 1);
 ($out) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
 is($out, $header . join('', @frames), 'a failed segment download is retried');
+is(scalar(grep { $_ eq "${base}seg-2.m4s" } @requests), 2, '... once');
 
 %fail = ("${base}seg-2.m4s" => 10);
 my ($ended, $midFailed);
 ($out, undef, undef, $ended, $midFailed) = play(manifest => $mpd, manifestUrl => "${base}stream.mpd");
 is($out, $header . $frames[0], 'no audio after the retries are used up');
+is(scalar(grep { $_ eq "${base}seg-2.m4s" } @requests), 1 + Slim::Player::Protocols::DASH::RETRIES(), '... after the first try and the retries');
 ok($ended && !$midFailed, '... and the stream ends after what was buffered, without an error');
 %fail = ();
 
