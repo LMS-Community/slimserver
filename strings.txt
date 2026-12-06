@@ -411,7 +411,7 @@ LIBRARY_CONTAINS
 	CS	Vaše knihovna médií obsahuje
 	DA	Dit mediebibliotek indeholder
 	DE	Die Medienbibliothek enthält
-	EN	Your media library contains
+	EN	Your music library contains
 	ES	La biblioteca multimedia contiene
 	FI	Mediakirjaston sisältö:
 	FR	Votre bibliothèque multimédia contient
@@ -4613,7 +4613,7 @@ SETUP_DISABLEDEXTENSIONSAUDIO_DESC
 	CS	Lyrion Music Server vyhledá ve složkách s médii všechny podporované typy souborů (zvukové soubory a seznamy cue). Chcete-li zakázat zpracování některých typů souborů při prohledávání složky s médii, zadejte níže seznam přípon souborů oddělený čárkami. Například: cue, mp4, aac
 	DA	Lyrion Music Server søger efter understøttede filtyper (lydfiler og cue-ark) i mapperne med mediefiler. Hvis du vil forhindre at der søges efter bestemte filtyper når mappen bliver gennemsøgt, skal du angive filtypenavnene i en kommaadskilt liste nedenfor. For eksempel: cue, mp4, aac
 	DE	Lyrion Music Server durchsucht die Medienordner nach allen unterstützten Dateitypen (Audiodateien und Cue Sheets). Zum Deaktivieren bestimmter Dateitypen geben Sie unten eine durch Kommas getrennte Liste ein. Beispiel: cue, mp4, aac
-	EN	Lyrion Music Server will look in the Media Folders for all supported file types (audio files and cue sheets). To disable specific file types from being processed when scanning the Music Folder, enter a comma separated list of file extensions below. E.g.: cue, mp4, aac
+	EN	Lyrion Music Server will look in the Music Folders for all supported file types (audio files and cue sheets). To disable specific file types from being processed when scanning the Music Folders, enter a comma separated list of file extensions below. E.g.: cue, mp4, aac
 	ES	Lyrion Music Server buscará en las carpetas de material multimedia todos los tipos de archivo compatibles (archivos de audio y archivos CUE). Para desactivar tipos de archivos específicos del proceso de examen de la carpeta de música, introduzca una lista separada por comas de extensiones de archivo a continuación. Por ejemplo: cue, mp4, aac
 	FI	Lyrion Music Server etsii mediakansiosta kaikkia tuettuja tiedostotyyppejä (äänitiedostoja ja päivän ohjelmia). Jos haluat poistaa tiettyjen tiedostotyyppien käsittelyn käytöstä kansiohaun aikana, kirjoita tiedostotunnisteet alle pilkuin erotettuina, esimerkiksi: cue, mp4, aac.
 	FR	Le Lyrion Music Server recherche tous les types de fichiers audio et de cue sheets pris en charge dans les dossiers multimédias. Pour exclure un type de fichier audio de l'analyse, spécifiez une liste d'extensions séparées par une virgule ci-dessous. Exemple : cue, mp4, aac
@@ -7332,7 +7332,7 @@ SETUP_LIBRARY_NAME
 	CS	Název knihovny médií
 	DA	Navn på mediebibliotek
 	DE	Name der Medienbibliothek
-	EN	Media Library Name
+	EN	Music Library Name
 	ES	Nombre de biblioteca multimedia
 	FI	Mediakirjaston nimi
 	FR	Nom de la bibliothèque multimédia
@@ -7352,7 +7352,7 @@ SETUP_LIBRARY_NAME_DESC
 	CS	Tak se bude jmenovat vaše knihovna médií v nabídce „Moje média“ vašeho Squeezeboxu.
 	DA	Dit mediebibliotek får dette navn i Squeezebox-menuen Mine multimedier.
 	DE	Das ist der Name der Medienbibliothek im Squeezebox-Menü 'Eigene Medien'.
-	EN	This is how your media library will be named in your Squeezebox's "My Media" menu.
+	EN	This is how your music library will be named in your Squeezebox's "My Music" menu.
 	ES	Así es como se llamará la biblioteca multimedia en el menú de \"Mi material multimedia\" de Squeezebox.
 	FI	Näin mediakirjastosi nimetään Squeezeboxisi Oma media -valikossa.
 	FR	Votre bibliothèque multimédia est nommée ainsi sous le menu "Mes médias" de la Squeezebox.
@@ -7392,7 +7392,7 @@ SETUP_MEDIADIRS
 	CS	Složky s médii
 	DA	Mediemapper
 	DE	Medienordner
-	EN	Media Folders
+	EN	Music Folders
 	ES	Carpetas de material multimedia
 	FI	Mediakansiot
 	FR	Dossiers multimédias
@@ -7412,7 +7412,7 @@ SETUP_MEDIADIRS_DESC
 	CS	Můžete určit jednu nebo více složek obsahujících mediální soubory, které Lyrion Music Server prohledá a přidá do vaší knihovny médií. Níže zadejte cesty k těmto složkám.
 	DA	Du kan angive én eller flere mapper med filer som Lyrion Music Server gennemsøger og føjer til dit mediebibliotek. Angiv stierne til mappen nedenfor.
 	DE	Sie können einen oder mehrere Ordner mit Mediendateien angeben, die Lyrion Music Server durchsuchen und Ihrer Medienbibliothek hinzufügen wird. Geben Sie unten die Ordnerpfade ein.
-	EN	You can specify one or more folders containing media files that Lyrion Music Server will scan and add to your media library.  Enter the paths to the folder below.
+	EN	You can specify one or more folders containing music files that Lyrion Music Server will scan and add to your music library.  Enter the paths to the folder below.
 	ES	Puede especificar una o más carpetas con archivos multimedia que Lyrion Music Server examinará y agregará a la biblioteca multimedia. Introduzca la ruta a la carpeta abajo.
 	FI	Voit määrittää yhden tai useamman mediatiedostoja sisältävän kansion, jonka tiedostot Lyrion Music Server tarkistaa ja lisää mediakirjastoon. Anna kansiopolut alla.
 	FR	Vous pouvez spécifier un ou plusieurs dossiers contenant des fichiers multimédias que le Lyrion Music Server analysera et ajoutera à votre bibliothèque multimédia. Saisissez les chemins d'accès à ces dossiers ci-dessous.
@@ -7446,7 +7446,7 @@ SETUP_SKIPSENTINEL_DESC
 	CS	(Pod)složky médií, které obsahují soubor s tímto názvem, jsou přeskočeny.
 	DA	Medie-foldere som indeholder en fil med dette navn springes over.
 	DE	Medienordner oder -unterordner, welche eine Datei dieses Namens enthalten, werden übersprungen.
-	EN	Media (sub)folders that contain a file with this name are skipped.
+	EN	Music (sub)folders that contain a file with this name are skipped.
 	FR	Les (sous-)dossiers multimédias contenant un fichier portant ce nom sont ignorés.
 	NL	Media-(sub)mappen waarin een bestand met deze naam voorkomt worden overgeslagen.
 	HU	Az ilyen nevű fájlt tartalmazó média (al)mappák kimaradnak.
@@ -7460,7 +7460,7 @@ SETUP_PLAYLISTDIR
 	CS	Složka seznamů skladeb
 	DA	Mappe med afspilningslister
 	DE	Wiedergabelisten-Ordner
-	EN	Playlists Folder
+	EN	Playlist Folder
 	ES	Carpeta de listas de reproducción
 	FI	Soittoluettelokansio
 	FR	Dossier des listes de lecture
@@ -7623,7 +7623,7 @@ SETUP_RESCAN
 	CS	Znovu prohledání knihovny médií
 	DA	Gennemsøg mediebibliotek igen
 	DE	Medienbibliothek erneut durchsuchen
-	EN	Rescan Media Library
+	EN	Rescan Music Library
 	ES	Volver a examinar la biblioteca multimedia
 	FI	Tarkista mediakirjasto uudelleen
 	FR	Analyser la bibliothèque multimédia
@@ -7666,7 +7666,7 @@ SETUP_RESCAN_DESC
 	CS	Po klepnutí na Nové prohledání Lyrion Music Server prohledá vaši knihovnu médií a přidá nová média nebo aktualizuje soubory, které byly změněny.
 	DA	Klik på Gennemsøg igen for at få Lyrion Music Server til at gennemsøge dit mediebibliotek og tilføje nye mediefiler og opdatere ændrede filer.
 	DE	Klicken Sie auf 'Durchsuchen starten', damit Lyrion Music Server die Medienbibliothek erneut nach neuen oder veränderten Musikstücken durchsucht.
-	EN	Click Rescan to have Lyrion Music Server scan through your media library and add new media or update files that have changed.
+	EN	Click Rescan to have Lyrion Music Server scan through your music library and add new music or update files that have changed.
 	ES	Haga clic en Volver a examinar para que Lyrion Music Server examine la biblioteca multimedia y agregue material multimedia nuevo o actualice archivos que hayan cambiado.
 	FI	Valitse Tarkista uudelleen, jos haluat, että Lyrion Music Server tarkistaa mediakirjastosi ja lisää uudet tiedostot tai päivittää tiedostot, jotka ovat muuttuneet.
 	FR	Cliquez sur Analyser et le Lyrion Music Server va à nouveau analyser son contenu.
@@ -7776,7 +7776,7 @@ SETUP_AUTO_RESCAN_DESC
 	CS	Lyrion Music Server může sledovat vaši složku s médii a automaticky detekovat změny. Nové a změněné soubory by se měly ve vaší knihovně objevit během několika minut.
 	DA	Lyrion Music Server kan holde øje med mediemapperne og automatisk registrere alle ændringer. Nye og ændrede filer bliver vist i biblioteket i løbet af et par minutter.
 	DE	Lyrion Music Server kann die Medienordner durchsuchen und Änderungen automatisch erkennen. Nach einigen Minuten sollten die neuen und geänderten Dateien in der Bibliothek angezeigt werden.
-	EN	Lyrion Music Server can watch your media folders and automatically detect changes.  New and changed files should appear in your library within several minutes.
+	EN	Lyrion Music Server can watch your music folders and automatically detect changes.  New and changed files should appear in your library within several minutes.
 	ES	Lyrion Music Server puede examinar las carpetas de material multimedia y detectar los cambios automáticamente. Los archivos nuevos y modificados aparecen en la biblioteca tras varios minutos.
 	FI	Lyrion Music Server valvoo mediakansioitasi ja havaitsee muutokset välittömästi. Uusien ja muuttuneiden tiedostojen pitäisi ilmestyä kirjastoosi muutaman minuutin sisällä.
 	FR	Le Lyrion Music Server peut surveiller vos dossiers multimédia et y détecter automatiquement toute modification. Tout fichier ajouté ou modifié s'affiche dans votre bibliothèque en l'espace de quelques minutes.
@@ -7871,7 +7871,7 @@ RESCANNING
 	CS	Nové prohledávání knihovny médií...
 	DA	Gennemsøger mediebibliotek igen...
 	DE	Medienbibliothek wird durchsucht...
-	EN	Rescanning Media Library...
+	EN	Rescanning Music Library...
 	ES	Volviendo a examinar la biblioteca multimedia...
 	FI	Mediakirjastoa tarkistetaan uudelleen...
 	FR	Nouvelle analyse de la bibliothèque multimédia en cours...
@@ -7910,7 +7910,7 @@ SCAN_ABORTED
 	CS	Prohledávání bylo přerušeno. Chcete-li mít plný přístup ke své knihovně médií, musíte spustit nové prohledávání.
 	DA	Gennemsøgningen er afbrudt. Du skal foretage gennemsøgningen en gang til for at få fuld adgang til biblioteket.
 	DE	Der Scan wurde abgebrochen. Beachten Sie, dass Sie die Suche wiederholen müssen, um vollständigen Zugriff auf Ihre Medienbibliothek zu erhalten.
-	EN	The scan has been aborted. Please note that you'll have to re-run a scan to get full access to your media library.
+	EN	The scan has been aborted. Please note that you'll have to re-run a scan to get full access to your music library.
 	ES	Se ha cancelado el examen. Tenga en cuenta que para tener acceso completo a la biblioteca multimedia deberá volver a ejecutar un examen.
 	FI	Tarkistus keskeytettiin. Huomaa, että tarkistus täytyy suorittaa uudelleen, jotta voit käyttää mediakirjaston kaikkia toimintoja.
 	FR	L'analyse a été interrompue. Notez que vous devrez lancer une nouvelle analyse pour obtenir l'accès complet à votre bibliothèque multimédia.
@@ -10321,7 +10321,7 @@ SETUP_SCAN_ON_PREF_CHANGE_DESC
 	CS	Aby se některé předvolby projevily, je třeba provést úplné vymazání a opětovné prohledávání knihovny médií. Pokud si to přejete, může být tato kontrola spuštěna automaticky. Pokud však změníte několik předvoleb najednou, může dojít k tomu, že se do fronty zařadí více prohledávání.
 	DA	Nogle indstillinger kræver sletning og ny scanning af mediebiblioteket for at kunne aktiveres. Denne scanning kan startes automatisk hvis du ønsker det, men det kan forårsage flere på hinanden efterfølgende scanninger, hvis du ændrer flere indstilinger samtidig.
 	DE	Einige Einstellungen erfordern ein erneutes Einlesen der Mediensammlung. Dieser Scan kann automatisch ausgelöst werden. Allerdings kann dies zur Folge haben, dass mehrere Durchsuchen-Läufe hintereinander gestartet werden, falls mehrere Einstellungen geändert werden.
-	EN	Some preferences need a full wipe & rescan of your media library to take effect. This scan can be triggered automatically if you wish. But it could cause multiple scans to be queued up if you change several preferences at once.
+	EN	Some preferences need a full wipe & rescan of your music library to take effect. This scan can be triggered automatically if you wish. But it could cause multiple scans to be queued up if you change several preferences at once.
 	FR	Certains changements ont besoin d'effacer la bibliothèque et de tout analyser pour prendre effet. Cette opération peut être déclenchée automatiquement si vous le souhaitez. Attention, si vous modifiez plusieurs préférences à la suite, autant d'analyses vont être enchainées.
 	HU	Egyes beállítások érvénybe léptetéséhez a médiakönyvtár teljes törlésére és újraolvasására van szükség. Ez a vizsgálat automatikusan elindítható, ha kívánja. De előfordulhat, hogy több vizsgálatot is sorba állítanak, ha egyszerre több beállítást módosít.
 	NB	Noen innstillinger krever en fullstendig gjennomsøking av musikksamlingen for å tre i kraft. Denne gjennomsøkingen kan om ønskelig startes automatisk, men det kan føre til at flere gjennomsøkinger havner i kø hvis du endrer flere innstillinger samtidig.
@@ -10492,7 +10492,7 @@ SETUP_DISABLESTATISTICS_DESC
 	CS	Když se objeví první stránka Lyrion Music Serveru, aplikace prohledá vaši knihovnu médií a zjišťuje statistiku vaší knihovny, kterou poté zobrazí na první stránce. Můžete tuto funkci zakázat, což zkrátí dobu, po kterou se poprvé otevírá webové rozhraní, zvláště u velké knihovny médií.
 	DA	Når Lyrion Music Servers hovedmenu vises, bliver dit mediebibliotek gennemsøgt, og der laves en statistik som vises på forsiden. Du kan deaktivere denne funktion, og det vil forkorte den tid det tager at åbne den webbaserede brugerflade, navnlig hvis biblioteket er stort.
 	DE	Beim Anzeigen der Lyrion Music Server-Startseite wird die Medienbibliothek durchsucht, um die Statistik anzeigen zu können. Sie können diese Funktion deaktivieren, wodurch die Zeit zum Öffnen der Web-Benutzeroberfläche verkürzt wird, besonders wenn die Bibliothek sehr groß ist.
-	EN	When the Lyrion Music Server front page comes up, it scans your media library to figure out your library statistics and displays them on the front page.  You can choose to disable this behavior, which will shorten the time it takes to initially open up the web interface, especially with a large library.
+	EN	When the Lyrion Music Server front page comes up, it scans your music library to figure out your library statistics and displays them on the front page.  You can choose to disable this behavior, which will shorten the time it takes to initially open up the web interface, especially with a large library.
 	ES	Cuando se muestra la pantalla inicial de Lyrion Music Server, éste examina la biblioteca multimedia para obtener estadísticas de la biblioteca y mostrarlas en la página inicial. Se puede optar por desactivar este comportamiento, lo que acortará el tiempo necesario para abrir la interfaz Web, especialmente con una biblioteca de gran tamaño.
 	FI	Kun Lyrion Music Serverin etusivu tulee näyttöön, Lyrion Music Server tarkistaa mediakirjaston ja selvittää kirjaston tilastot. Nämä tilastotiedot näytetään etusivulla. Halutessasi voit poistaa toiminnon käytöstä. Tämä lyhentää internet-liittymän avaamiseen kuluvaa aikaa erityisesti jos kirjasto on suuri.
 	FR	Lorsque la page d'accueil du Lyrion Music Server apparaît, celui-ci analyse votre bibliothèque multimédia afin d'afficher des statistiques. Vous pouvez désactiver ce comportement, ce qui réduira le temps nécessaire à l'affichage de la page d'accueil, surtout si la taille de la bibliothèque est importante.
@@ -16663,7 +16663,7 @@ SCAN_WARNING
 	CS	Lyrion Music Server stále prohledává vaši knihovnu médií, takže některé položky se v této oblasti ještě nemusí objevit.
 	DA	Lyrion Music Server gennemsøger stadig dit mediebibliotek. Det kan betyde at nogle elementer endnu ikke vises her.
 	DE	Lyrion Music Server durchsucht immer noch die Medienbibliothek. Deshalb werden evtl. einige Objekte noch nicht in diesem Bereich angezeigt.
-	EN	Lyrion Music Server is still scanning your media library, so some items may not appear in this area yet.
+	EN	Lyrion Music Server is still scanning your music library, so some items may not appear in this area yet.
 	ES	Lyrion Music Server todavía está examinado la biblioteca multimedia, por lo que algunos elementos quizás no aparezcan aún en esta sección.
 	FI	Lyrion Music Server tarkistaa yhä mediakirjastoasi. Jotkin kohteet eivät välttämättä vielä näy tässä kohdassa.
 	FR	Le Lyrion Music Server n'a pas terminé d'analyser votre bibliothèque multimédia. Certains éléments peuvent ne pas apparaître dans la liste pour l'instant.
@@ -16685,7 +16685,7 @@ HOME_SCAN_WARNING
 	CS	Lyrion Music Server stále prohledává vaši knihovnu médií. Prosím počkejte, může to chvíli trvat.
 	DA	Lyrion Music Server gennemsøger stadig dit mediebibliotek. Vent lidt. Det kan godt tage et stykke tid.
 	DE	Lyrion Music Server durchsucht immer noch die Medienbibliothek. Dieser Vorgang kann eine Weile dauern.
-	EN	Lyrion Music Server is still scanning your media library. Please be patient as this may take a while.
+	EN	Lyrion Music Server is still scanning your music library. Please be patient as this may take a while.
 	ES	Lyrion Music Server sigue examinado la biblioteca multimedia. Tenga paciencia ya que esto puede tardar.
 	FI	Lyrion Music Server tarkistaa yhä mediakirjastoasi. Odota rauhassa, sillä tähän saattaa kulua hetki.
 	FR	Le Lyrion Music Server analyse le contenu de votre bibliothèque multimédia. Veuillez patienter.
@@ -16705,7 +16705,7 @@ SCAN_CLICK
 	CS	Chcete-li procházet přímo svoji složku médií, klikněte
 	DA	Hvis du vil gennemse hele din mediesamling, skal du klikke på
 	DE	Klicken Sie zum direkten Durchsuchen des Medienordners auf
-	EN	To browse your media folder directly, click
+	EN	To browse your music folder directly, click
 	ES	Para examinar directamente la carpeta de material multimedia, haga clic en
 	FI	Selaa mediakansiota suoraan napsauttamalla
 	FR	Pour parcourir votre dossier multimédia directement, cliquez sur
@@ -24885,7 +24885,7 @@ PROGRESS_IMPORTER_COMPLETE_DESC
 	CS	Server ukončil prohledávání vaší knihovny médií.
 	DA	Serveren er færdig med at gennemsøge dit mediebibliotek.
 	DE	Der Server hat das Durchsuchen Ihrer Medienbibliothek abgeschlossen.
-	EN	The server has finished scanning your media library.
+	EN	The server has finished scanning your music library.
 	ES	El servidor ha finalizado el examen de su biblioteca multimedia.
 	FI	Palvelin on nyt lopettanut mediakirjastosi tarkistuksen.
 	FR	Le serveur a terminé d'analyser la bibliothèque multimédia.
@@ -26383,7 +26383,7 @@ CLEANUP_CACHE
 	CS	Vyčistit složku mezipaměti, včetně databáze knihovny médií, mezipaměti obalů alb atd.
 	DA	Ryd op i cachemappen, herunder mediedatabasen, cachelagrede coverbilleder osv.
 	DE	Zwischenspeicher-Ordner mit Mediendatenbank, Plattenhüllen usw. bereinigen
-	EN	Clean cache folder, including media library database, artwork cache etc.
+	EN	Clean cache folder, including music library database, artwork cache etc.
 	ES	Limpiar carpeta de caché, incluidas base de datos multimedia, caché de carátulas, etc.
 	FI	Tyhjennä välimuistikansio, mukaan luettuna mediatietokanta ja kansitaiteen välimuisti.
 	FR	Nettoyer le dossier cache, y compris la base de données de la bibliothèque multimédia, les pochettes, etc.
@@ -26469,7 +26469,7 @@ CONTINUE_TO_SQUEEZEBOX_SERVER
 	CS	Pokračujte na Lyrion Music Server a spravujte nastavení pro přístup k osobní knihovně médií.
 	DA	Fortsæt til Lyrion Music Server hvor du kan konfigurere indstillinger for dit personlige mediebibliotek.
 	DE	Weiter zu Lyrion Music Server zum Verwalten der Einstellungen zur Wiedergabe Ihrer persönlichen Medienbibliothek.
-	EN	Continue to Lyrion Music Server to manage settings for accessing your personal media library.
+	EN	Continue to Lyrion Music Server to manage settings for accessing your personal music library.
 	ES	Continuar a Lyrion Music Server para administrar la configuración de reproducción de su biblioteca multimedia personal.
 	FI	Jatka Lyrion Music Serveriin. Siellä voit määrittää henkilökohtaisen mediakirjastosi käyttöasetukset.
 	FR	Continuez vers le Lyrion Music Server pour gérer les réglages de lecture de votre bibliothèque multimédia.
@@ -26691,7 +26691,7 @@ NO_LIBRARY
 	CS	Není nakonfigurována žádná knihovna médií
 	DA	Der er ikke konfigureret et mediebibliotek
 	DE	Keine Medienbibliothek konfiguriert
-	EN	No media library configured
+	EN	No music library configured
 	ES	No hay ninguna biblioteca multimedia configurada
 	FI	Mediakirjastoa ei ole määritetty
 	FR	Aucune bibliothèque multimédia n'a été configurée

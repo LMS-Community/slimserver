@@ -66,7 +66,7 @@ PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_PLAYLIST_FOLDER
 	CS	Složka seznamů skladeb
 	DA	Mappe med afspilningslister
 	DE	Wiedergabelisten-Ordner
-	EN	Playlists Folder
+	EN	Playlist Folder
 	ES	Carpeta de listas de reproducción
 	FI	Soittoluettelokansio
 	FR	Dossier des listes de lecture
