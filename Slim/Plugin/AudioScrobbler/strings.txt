@@ -332,7 +332,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES_DESC
 	CS	Definujte seznam žánrů oddělený čárkou. Skladby, které odpovídají jednomu z těchto řetězců, nebudou scroblovány.
 	DA	Definér en kommasepareret liste af genrer der skal ignoreres. Numre som matcher en af disse strenge rapporteres (scrobbles) ikke til Last.fm.
 	DE	Geben Sie eine Komma-separierte Liste von Stilrichtungen ein. Abgespielte Lieder, die einen dieser Begriffe enthalten, werden nicht an Last.fm gemeldet (gescrobbelt).
-	EN	Define a comma separated list list of genres. Tracks which match one of these strings will not be scrobbled.
+	EN	Define a comma separated list of genres. Tracks which match one of these strings will not be scrobbled.
 	FR	Définissez une liste de genres séparés par des virgules. Les morceaux dont le genre correspond à l'un de ces genres ne seront pas envoyés (scrobblés).
 	HU	Adja meg a műfajok vesszővel elválasztott listáját. Azok a számok, amelyek megfelelnek ezen karakterláncok valamelyikének, nem lesznek elküldve.
 	NB	Angi en kommadelt liste over sjangere. Spor som samsvarer med en av disse, blir ikke scrobblet.

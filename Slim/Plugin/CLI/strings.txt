@@ -65,7 +65,7 @@ SETUP_CLIPORT_DESC
 	CS	Můžete změnit číslo portu používaného Příkazovým řádkem k ovládání přehrávače.
 	DA	Du kan ændre hvilket portnummer der bruges til at styre afspilleren via kommandolinjegrænsefladen.
 	DE	Sie können die Anschlussnummer ändern, die von der Befehlszeilenschnittstelle zum Steuern des Players verwendet werden soll.
-	EN	You can change the port number that is used to by a command line interface to control the player.
+	EN	You can change the port number that is used by a command line interface to control the player.
 	ES	Se puede cambiar el número de puerto que se usa para controlar el reproductor con la línea de comandos.
 	FI	Voit vaihtaa sen portin numeroa, jonka välityksellä komentorivikäyttöliittymä ohjaa soitinta.
 	FR	Vous pouvez changer le port utilisé par l'interface de ligne de commande pour contrôler la platine.
