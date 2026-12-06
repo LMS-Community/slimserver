@@ -275,7 +275,7 @@ PLUGIN_PODCAST_WHATSNEW_DESC
 	CS	Nastavte, kolik dní zpětně se mají hledat nové epizody, a maximální počet epizod na tok. Všimněte si, že ručně přidané kanály nemusí být poskytovatelem sledovány
 	DA	Definerer den maksimale alder for nye afsnit (i dage) og det maksimale antal pr. podcast. Bemærk, at manuelt tilføjede feeds muligvis ikke spores af udbyderen
 	DE	Definieren Sie, wieviele Tage und Anzahl Episoden pro Show zurück verfolgt werden soll. Beachten Sie, dass manuell erfasste Podcasts diese Einstellungen u.U. nicht berücksichtigen können.
-	EN	Set how many days to look back for new episodes and maximum number of episodes per flow. Note that manually added feeds might not be tracked by provider
+	EN	Set how many days to look back for new episodes and maximum number of episodes per feed. Note that manually added feeds might not be tracked by the provider
 	FR	Définit l'ancienneté maximale des nouveaux épisodes (en jours) et le nombre maximum par flux. Notez que les flux ajoutés manuellement peuvent ne pas être suivis par le fournisseur.
 	HU	Állítsa be, hogy hány napig nézzen vissza az új epizódok után, és adja meg az epizódok maximális számát folyamonként. Vegye figyelembe, hogy a manuálisan hozzáadott hírcsatornákat a szolgáltató nem követheti nyomon
 	NB	Angi hvor mange dager tilbake det skal letes etter nye episoder, og høyeste antall episoder per feed. Merk at leverandøren kanskje ikke følger med på feeder som er lagt til manuelt
