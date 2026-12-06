@@ -419,9 +419,9 @@ LIBRARY_CONTAINS
 	HU	A médiakönyvtár tartalma
 	IT	La libreria multimediale contiene
 	JA	ミュージック ライブラリ
-	NB	Mediebiblioteket ditt inneholder
+	NB	Musikkbiblioteket ditt inneholder
 	NL	Inhoud van de mediabibliotheek
-	NN	Mediebiblioteket ditt inneheld
+	NN	Musikkbiblioteket ditt inneheld
 	PL	Twoja biblioteka multimedialna zawiera
 	PT	O arquivo de música contêm
 	RU	Ваша библиотека мультимедиа содержит
@@ -4620,9 +4620,9 @@ SETUP_DISABLEDEXTENSIONSAUDIO_DESC
 	HE	Lyrion Music Server יבצע חיפוש בתיקיית המוסיקה אחר כל סוגי הקבצים הנתמכים (קבצים וגיליונות סימנים של שמע). כדי להשבית סוגי קבצים ספציפיים כך שלא יעובדו בעת סריקה של תיקיית המוסיקה, הזן בשדה שלהלן רשימה המופרדת באמצעות פסיקים של סיומות קבצים. לדוגמה: cue, mp4, aac
 	HU	A Lyrion Music Server az összes támogatott fájltípust (hangfájlok és jelzőlapok) keresi a Média mappákban. Ha le szeretné tiltani bizonyos fájltípusok feldolgozását a Zene mappa vizsgálatakor, írja be alább a fájlkiterjesztések vesszővel elválasztott listáját. Pl.: cue, mp4, aac
 	IT	Lyrion Music Server cerca nelle cartelle dei file multimediali tutti i tipi di file supportati (file audio e cue sheet). Per ignorare tipi di file specifici durante l'analisi della cartella della musica, inserire qui sotto l'elenco delle estensioni corrispondenti separate da una virgola. Ad esempio: cue, mp4, aac.
-	NB	Lyrion Music Server leter etter alle støttede filtyper i mediemappene (lydfiler og tidsskjema). Hvis du vil utelukke bestemte filtyper fra søket, kan du angi de relevante filendelsene nedenfor, atskilt med komma. Eksempel: cue, mp4, aac
+	NB	Lyrion Music Server leter etter alle støttede filtyper i musikkmappene (lydfiler og tidsskjema). Hvis du vil utelukke bestemte filtyper fra søket, kan du angi de relevante filendelsene nedenfor, atskilt med komma. Eksempel: cue, mp4, aac
 	NL	Lyrion Music Server zoekt in de mediamap naar alle ondersteunde audiobestandstypen (audio- en cue-bestanden). Je kunt hieronder een kommagescheiden lijst met bestandsextensies invoeren om ervoor te zorgen dat specifieke bestandstypen bij het scannen worden overgeslagen. Bijv.: cue, mp4, aac
-	NN	Lyrion Music Server leitar etter alle støtta filtypar i mediemappene (lydfiler og tidsskjema). Viss du vil halde bestemte filtypar utanfor søket, kan du skrive inn filendingane nedanfor, skilde med komma. Døme: cue, mp4, aac
+	NN	Lyrion Music Server leitar etter alle støtta filtypar i musikkmappene (lydfiler og tidsskjema). Viss du vil halde bestemte filtypar utanfor søket, kan du skrive inn filendingane nedanfor, skilde med komma. Døme: cue, mp4, aac
 	PL	Program Lyrion Music Server wyszuka w folderach multimediów wszystkie obsługiwane typy plików (pliki audio i informacyjne). Aby wyłączyć przetwarzanie określonych typów plików podczas przeszukiwania folderu muzyki, wprowadź listę rozszerzeń plików rozdzieloną przecinkami poniżej, np.: cue, mp4, aac
 	PT	O Lyrion Music Server procurará na Pasta de Musica por todo o tipo de ficheiros suportados (ficheiros audio ou cue). Para desactivar o processamento de ficheiros de audio específicos durante o scanning da Pasta de Musica introduza  uma lista dos tipos de ficheiros a não serem processados, separados por uma vírgula. Exemplo : cue, mp4, aac.
 	RU	Lyrion Music Server выполняет в папках мультимедиа поиск файлов всех поддерживаемых типов (аудиофайлов и плей-листов). Чтобы отключить обработку определенных типов файлов при сканировании папки с музыкальными файлами, введите список файловых расширений через запятую. Например: cue, mp4, aac.
@@ -7338,9 +7338,9 @@ SETUP_LIBRARY_NAME
 	FR	Nom de la bibliothèque multimédia
 	HU	Médiakönyvtár neve
 	IT	Nome libreria multimediale
-	NB	Navn på mediebibliotek
+	NB	Navn på musikkbibliotek
 	NL	Naam van mediabibliotheek
-	NN	Namn på mediebiblioteket
+	NN	Namn på musikkbiblioteket
 	PL	Nazwa biblioteki multimedialnej
 	PT	Nome da biblioteca multimédia
 	RU	Имя библиотеки мультимедиа
@@ -7358,9 +7358,9 @@ SETUP_LIBRARY_NAME_DESC
 	FR	Votre bibliothèque multimédia est nommée ainsi sous le menu "Mes médias" de la Squeezebox.
 	HU	A médiakönyvtár így lesz elnevezve a Squeezebox „Saját zenék” menüjében.
 	IT	La libreria multimediale viene denominata in questo modo nel menu dei file multimediali di Squeezebox.
-	NB	Slik vises navnet på mediebiblioteket i menyen Mine mediefiler på Squeezebox.
+	NB	Slik vises navnet på musikkbiblioteket i menyen Min musikk på Squeezebox.
 	NL	Dit is de naam van jouw mediabibliotheek die in het Squeezebox-menu 'Mijn media' verschijnt.
-	NN	Slik blir namnet på mediebiblioteket vist i menyen Mine mediefiler på Squeezebox.
+	NN	Slik blir namnet på musikkbiblioteket vist i menyen Min musikk på Squeezebox.
 	PL	Taką nazwę będzie miała biblioteka multimedialna w menu „Moje multimedia” urządzenia Squeezebox.
 	RU	Это имя библиотеки мультимедиа будет отображаться в меню Squeezebox "Мои файлы мультимедиа".
 	SV	Det här är namnet på ditt mediebibliotek som visas i Squeezebox-menyn My Media.
@@ -7398,9 +7398,9 @@ SETUP_MEDIADIRS
 	FR	Dossiers multimédias
 	HU	Média mappák
 	IT	Cartelle dei file multimediali
-	NB	Mediemapper
+	NB	Musikkmapper
 	NL	Mediamappen
-	NN	Mediemapper
+	NN	Musikkmapper
 	PL	Foldery multimedialne
 	PT	Directórios de material multimédia
 	RU	Папки мультимедиа
@@ -7418,9 +7418,9 @@ SETUP_MEDIADIRS_DESC
 	FR	Vous pouvez spécifier un ou plusieurs dossiers contenant des fichiers multimédias que le Lyrion Music Server analysera et ajoutera à votre bibliothèque multimédia. Saisissez les chemins d'accès à ces dossiers ci-dessous.
 	HU	Megadhat egy vagy több olyan médiafájlokat tartalmazó mappát, amelyeket a Lyrion Music Server megvizsgál, és hozzáad a médiakönyvtárhoz.  Adja meg az alábbi mappa elérési útját.
 	IT	È possibile specificare una o più cartelle contenenti file multimediali che Lyrion Music Server analizzerà e aggiungerà alla libreria multimediale. Immettere di seguito i percorsi della cartella.
-	NB	Du kan angi én eller flere mapper med mediefiler som Lyrion Music Server skal søke i og legge til i mediebiblioteket. Oppgi mappebanene nedenfor.
+	NB	Du kan angi én eller flere mapper med musikkfiler som Lyrion Music Server skal søke i og legge til i musikkbiblioteket. Oppgi mappebanene nedenfor.
 	NL	Je kan één of meer mappen met mediabestanden opgeven die Lyrion Music Server moet scannen en aan jouw mediabibliotheek moet toevoegen. Voer hieronder de paden van de mappen in.
-	NN	Du kan velje éi eller fleire mapper med mediefiler som Lyrion Music Server skal søkje i og leggje til i mediebiblioteket. Skriv inn mappebanane nedanfor.
+	NN	Du kan velje éi eller fleire mapper med musikkfiler som Lyrion Music Server skal søkje i og leggje til i musikkbiblioteket. Skriv inn mappebanane nedanfor.
 	PL	Można określić folder zawierający pliki multimedialne, który program Lyrion Music Server przeszuka w celu dodania ich do biblioteki multimedialnej. Wprowadź ścieżki do folderu poniżej.
 	RU	Можно указать одну или несколько папок, содержащую файлы мультимедиа, которые Lyrion Music Server будет сканировать и добавлять в библиотеку мультимедиа.  Введите пути к папкам ниже.
 	SV	Du kan ange en eller flera mappar som innehåller mediefiler som Lyrion Music Server ska söka igenom och lägga till i ditt mediebibliotek. Ange sökvägarna till mappen nedan.
@@ -7630,9 +7630,9 @@ SETUP_RESCAN
 	HE	סריקה חוזרת של ספריית המוסיקה
 	HU	Médiatár újraolvasása
 	IT	Ripeti analisi della libreria multimediale
-	NB	Søk gjennom mediebiblioteket på nytt
+	NB	Søk gjennom musikkbiblioteket på nytt
 	NL	Mediabibliotheek opnieuw scannen
-	NN	Søk gjennom mediebiblioteket på nytt
+	NN	Søk gjennom musikkbiblioteket på nytt
 	PL	Przeszukaj ponownie bibliotekę multimedialną
 	PT	Rescan da biblioteca multimédia
 	RU	Повторное сканирование библиотеки мультимедиа
@@ -7673,9 +7673,9 @@ SETUP_RESCAN_DESC
 	HE	לחץ על 'סריקה חוזרת' כדי להורות ל-Lyrion Music Server לסרוק את ספריית המוסיקה שלך ולהוסיף מוסיקה חדשה או לעדכן שירים שהשתנו.
 	HU	Kattintson az Újrakeresés gombra, hogy a Lyrion Music Server átvizsgálja a médiakönyvtárat, és új médiát adjon hozzá, vagy frissítse a megváltozott fájlokat.
 	IT	Fare clic su Ripeti analisi per consentire a Lyrion Music Server di analizzare la libreria multimediale e aggiungere nuovi file multimediali o aggiornare quelli che sono stati modificati.
-	NB	Klikk på Søk på nytt for å la Lyrion Music Server søke gjennom mediebiblioteket og legge til nye mediefiler eller oppdatere spor som endres.
+	NB	Klikk på Søk på nytt for å la Lyrion Music Server søke gjennom musikkbiblioteket og legge til ny musikk eller oppdatere spor som endres.
 	NL	Klik op 'Opnieuw scannen' om de mediabibliotheek door Lyrion Music Server te laten scannen en nieuwe media toe te voegen, of gewijzigde bestanden te updaten.
-	NN	Klikk på Søk på nytt for å la Lyrion Music Server søkje gjennom mediebiblioteket og leggje til nye mediefiler eller oppdatere spor som er endra.
+	NN	Klikk på Søk på nytt for å la Lyrion Music Server søkje gjennom musikkbiblioteket og leggje til ny musikk eller oppdatere spor som er endra.
 	PL	Kliknij przycisk Przeszukaj ponownie, aby program Lyrion Music Server przeszukał bibliotekę multimediów i dodał nowe multimedia lub zaktualizował utwory, które zostały zmienione.
 	RU	Выберите "Повторное сканирование", чтобы Lyrion Music Server выполнил сканирование библиотеки мультимедиа и добавил новые файлы мультимедиа или обновил изменившиеся файлы.
 	SV	Klicka på Sök igenom igen om du vill låta Lyrion Music Server söka igenom mediebiblioteket och lägga till nya mediefiler eller uppdatera filer som ändrats.
@@ -7782,9 +7782,9 @@ SETUP_AUTO_RESCAN_DESC
 	FR	Le Lyrion Music Server peut surveiller vos dossiers multimédia et y détecter automatiquement toute modification. Tout fichier ajouté ou modifié s'affiche dans votre bibliothèque en l'espace de quelques minutes.
 	HU	A Lyrion Music Server figyelheti a médiamappákat, és automatikusan észleli a változásokat.  Az új és módosított fájlok néhány percen belül megjelennek a könyvtárban.
 	IT	Lyrion Music Server è in grado di monitorare le cartelle di file multimediali e rilevare automaticamente le modifiche. I file nuovi o modificati verranno visualizzati nella libreria nel giro di pochi minuti.
-	NB	Lyrion Music Server kan holde et øye med mediemappen, og oppdage endringer automatisk. Nye og endrede filer skal da komme opp i biblioteket innen få minutter.
+	NB	Lyrion Music Server kan holde et øye med musikkmappene, og oppdage endringer automatisk. Nye og endrede filer skal da komme opp i biblioteket innen få minutter.
 	NL	Lyrion Music Server kan wijzigingen in jouw mediamappen automatisch detecteren. Nieuwe en gewijzigde bestanden verschijnen binnen een paar minuten in jouw mediabibliotheek.
-	NN	Lyrion Music Server kan halde auge med mediemappa og oppdage endringar automatisk. Nye og endra filer skal då kome opp i biblioteket innan få minutt.
+	NN	Lyrion Music Server kan halde auge med musikkmappene og oppdage endringar automatisk. Nye og endra filer skal då kome opp i biblioteket innan få minutt.
 	PL	Program Lyrion Music Server może monitorować foldery z multimediami i automatycznie wykrywać zmiany. Nowe i zmienione pliki powinny pojawiać się w bibliotece w ciągu kilku minut.
 	RU	Lyrion Music Server может автоматически обнаруживать изменения в ваших папках мультимедиа.  Новые и измененные файлы должны отобразиться в библиотеке через несколько минут.
 	SV	Lyrion Music Server kan bevaka dina mediemappar och automatiskt upptäcka ändringar. Nya och ändrade filer bör visas i ditt bibliotek inom några minuter.
@@ -7878,9 +7878,9 @@ RESCANNING
 	HE	סריקה חוזרת של ספריית המוסיקה...
 	HU	Médiatár újraolvasása...
 	IT	Nuova analisi della libreria multimediale in corso...
-	NB	Søker gjennom mediebiblioteket på nytt...
+	NB	Søker gjennom musikkbiblioteket på nytt...
 	NL	Mediabibliotheek wordt opnieuw gescand...
-	NN	Søkjer gjennom mediebiblioteket på nytt...
+	NN	Søkjer gjennom musikkbiblioteket på nytt...
 	PL	Ponowne przeszukiwanie biblioteki multimedialnej...
 	RU	Повторное сканирование библиотеки мультимедиа...
 	SV	Söker igenom mediebibliotek igen...
@@ -7916,9 +7916,9 @@ SCAN_ABORTED
 	FR	L'analyse a été interrompue. Notez que vous devrez lancer une nouvelle analyse pour obtenir l'accès complet à votre bibliothèque multimédia.
 	HU	A keresés megszakadt. Kérjük, vegye figyelembe, hogy újra kell futtatnia a keresést, hogy teljes hozzáférést kapjon médiakönyvtárához.
 	IT	L'analisi è stata annullata. È necessario eseguire di nuovo un'analisi per avere accesso completo alla libreria multimediale.
-	NB	Søket ble avbrutt. Du må kjøre søket på nytt for å få full tilgang til mediebiblioteket.
+	NB	Søket ble avbrutt. Du må kjøre søket på nytt for å få full tilgang til musikkbiblioteket.
 	NL	De scan is afgebroken. Voer de scan opnieuw uit om volledige toegang tot jouw mediabibliotheek te krijgen.
-	NN	Søket vart avbrote. Du må køyre søket på nytt for å få full tilgang til mediebiblioteket.
+	NN	Søket vart avbrote. Du må køyre søket på nytt for å få full tilgang til musikkbiblioteket.
 	PL	Przeszukiwanie zostało przerwane. Należy pamiętać, że w celu uzyskania pełnego dostępu do biblioteki multimediów trzeba będzie ponownie uruchomić przeszukiwanie.
 	RU	Сканирование было прервано. Для полного доступа к библиотеке мультимедиа следует повторить сканирование.
 	SV	Sökningen har avbrutits. Observera att du måste göra en ny sökning innan du får full tillgång till mediebiblioteket.
@@ -10499,9 +10499,9 @@ SETUP_DISABLESTATISTICS_DESC
 	HE	עם הופעת הדף הראשי של Lyrion Music Server, השרת סורק את ספריית המוסיקה שלך לחישוב הנתונים הסטטיסטיים אודות הספרייה ולהצגתם בדף הראשי. באפשרותך לבחור להשבית התנהגות זו כדי לקצר את משך הזמן הנחוץ לפתיחת ממשק האינטרנט, במיוחד אם ספריית המוסיקה גדולה.
 	HU	Amikor megjelenik a Lyrion Music Server címlapja, átvizsgálja a médiakönyvtárat, hogy kitalálja a könyvtári statisztikáit, és megjeleníti azokat a címlapon.  Dönthet úgy, hogy letiltja ezt a viselkedést, ami lerövidíti a webes felület kezdeti megnyitásához szükséges időt, különösen nagy könyvtárak esetén.
 	IT	All'apertura della pagina iniziale di Lyrion Music Server viene analizzata la libreria multimediale e ne vengono calcolate e visualizzate le statistiche. È possibile scegliere di disattivare questa funzionalità, in modo da velocizzare i tempi iniziali di apertura dell'interfaccia Web, in particolare se si dispone di una libreria multimediale estesa.
-	NB	Når forsiden til Lyrion Music Server kommer opp, søker Lyrion Music Server gjennom mediebiblioteket ditt, og viser så en del statistikk for det. Du kan velge å deaktivere dette. Det korter ned tiden det tar å åpne nettgrensesnittet, særlig hvis du har et stort mediebibliotek.
+	NB	Når forsiden til Lyrion Music Server kommer opp, søker Lyrion Music Server gjennom musikkbiblioteket ditt, og viser så en del statistikk for det. Du kan velge å deaktivere dette. Det korter ned tiden det tar å åpne nettgrensesnittet, særlig hvis du har et stort musikkbibliotek.
 	NL	Wanneer de webpagina van Lyrion Music Server verschijnt, wordt jouw mediabibiliotheek gescand om de statistieken op te halen. Deze worden vervolgens op de webpagina weergegeven. Als je dit uitschakelt, wordt de webinterface sneller geopend, vooral wanneer de mediabibliotheek erg groot is.
-	NN	Når framsida til Lyrion Music Server kjem opp, søkjer Lyrion Music Server gjennom mediebiblioteket ditt og viser ein del statistikk for det. Du kan velje å slå av dette. Det gjer at nettgrensesnittet opnar seg raskare, særleg viss du har eit stort mediebibliotek.
+	NN	Når framsida til Lyrion Music Server kjem opp, søkjer Lyrion Music Server gjennom musikkbiblioteket ditt og viser ein del statistikk for det. Du kan velje å slå av dette. Det gjer at nettgrensesnittet opnar seg raskare, særleg viss du har eit stort musikkbibliotek.
 	PL	Po wyświetleniu strony głównej programu Lyrion Music Server zostanie przeszukana biblioteka multimedialna w celu określenia statystyki biblioteki i wyświetlenia jej na stronie głównej. Funkcję tę można wyłączyć, co skraca czas początkowego otwarcia interfejsu internetowego, szczególnie w przypadku dużej biblioteki multimedialnej.
 	RU	При появлении первой страницы Lyrion Music Server производится сканирование библиотеки мультимедиа, в ходе которого выполняется сбор статистики для отображения на данной странице.  Отключив эту функцию, можно сократить время первого открытия веб-интерфейса (особенно это касается больших библиотек).
 	SV	När Lyrion Music Servers startsida visas söks mediebiblioteket igenom och statistiken visas på startsidan. Om du avaktiverar den här funktionen öppnas webbgränssnittet snabbare, särskilt om du har ett stort mediebibliotek.
@@ -16671,9 +16671,9 @@ SCAN_WARNING
 	HU	A Lyrion Music Server még mindig vizsgálja a médiakönyvtárat, ezért előfordulhat, hogy egyes elemek még nem jelennek meg ezen a területen.
 	IT	L'analisi della libreria multimediale da parte di Lyrion Music Server è ancora in corso. Alcune voci potrebbero non essere ancora visualizzate in questa area.
 	JA	Lyrion Music Serverは、現在音楽ライブラリをスキャンしています。よって、いくつかのアイテムはまだ表示されていないかもしれません。
-	NB	Lyrion Music Server søker fremdeles i mediebiblioteket, så noen elementer kan ennå mangle her.
+	NB	Lyrion Music Server søker fremdeles i musikkbiblioteket, så noen elementer kan ennå mangle her.
 	NL	Lyrion Music Server scant momenteel de mediabibliotheek en daarom worden mogelijk nog niet alle items hier getoond.
-	NN	Lyrion Music Server søkjer framleis i mediebiblioteket, så nokre element kan mangle her enno.
+	NN	Lyrion Music Server søkjer framleis i musikkbiblioteket, så nokre element kan mangle her enno.
 	PL	Program Lyrion Music Server nadal przeszukuje bibliotekę multimedialną, więc niektóre elementy mogą nie być jeszcze widoczne w tym obszarze.
 	PT	O Lyrion Music Server ainda está a analisar o arquivo musical, portanto é possível que não apareçam ainda alguns items nesta àrea.
 	RU	Lyrion Music Server продолжает сканирование библиотеки мультимедиа, поэтому в данной области некоторые элементы могут еще не отобразиться.
@@ -16692,9 +16692,9 @@ HOME_SCAN_WARNING
 	HE	Lyrion Music Server עדיין סורק את ספריית המוסיקה שלך. אנא המתן בסבלנות; הפעולה עשויה להימשך זמן מה.
 	HU	A Lyrion Music Server még mindig vizsgálja a médiakönyvtárat. Kérjük, legyen türelmes, mert ez eltarthat egy ideig.
 	IT	L'analisi della libreria multimediale da parte di Lyrion Music Server è ancora in corso. Attendere. L'operazione potrebbe richiedere alcuni minuti.
-	NB	Lyrion Music Server søker fremdeles i mediebiblioteket ditt. Vær tålmodig, da dette kan ta en stund.
+	NB	Lyrion Music Server søker fremdeles i musikkbiblioteket ditt. Vær tålmodig, da dette kan ta en stund.
 	NL	Lyrion Music Server scant momenteel de mediabibliotheek. Een ogenblik geduld.
-	NN	Lyrion Music Server søkjer framleis i mediebiblioteket ditt. Ver tolmodig, det kan ta ei stund.
+	NN	Lyrion Music Server søkjer framleis i musikkbiblioteket ditt. Ver tolmodig, det kan ta ei stund.
 	PL	Program Lyrion Music Server nadal przeszukuje bibliotekę multimedialną. Prosimy o cierpliwość - może to chwilę potrwać.
 	RU	Lyrion Music Server продолжает сканирование библиотеки мультимедиа. Пожалуйста, подождите.
 	SV	Sökningen av ditt mediebibliotek pågår fortfarande. Det kan ta en liten stund. Tack för ditt tålamod.
@@ -16713,9 +16713,9 @@ SCAN_CLICK
 	HU	A médiamappa közvetlen böngészéséhez kattintson a gombra
 	IT	Per sfogliare direttamente la cartella dei file multimediali, fare clic su
 	JA	音楽フォルダーをブラウズするには、ここをクリックして下さい。
-	NB	Hvis du vil bla direkte i mediemappen, klikker du
+	NB	Hvis du vil bla direkte i musikkmappen, klikker du
 	NL	Als je direct de mediamap wilt bekijken, klik je op
-	NN	Viss du vil bla direkte i mediemappa, klikkar du
+	NN	Viss du vil bla direkte i musikkmappa, klikkar du
 	PL	Aby bezpośrednio przejrzeć folder multimediów, kliknij
 	PT	Para escolher directamente por ficheiro ou directoria, clique
 	RU	Чтобы напрямую просмотреть папку мультимедиа, щелкните
@@ -24891,9 +24891,9 @@ PROGRESS_IMPORTER_COMPLETE_DESC
 	FR	Le serveur a terminé d'analyser la bibliothèque multimédia.
 	HU	A szerver befejezte a médiakönyvtár vizsgálatát.
 	IT	Il server ha completato l'analisi della libreria multimediale.
-	NB	Tjeneren har nå søkt gjennom mediebiblioteket.
+	NB	Tjeneren har nå søkt gjennom musikkbiblioteket.
 	NL	De server heeft jouw mediabibliotheek gescand.
-	NN	Tenaren har no søkt gjennom mediebiblioteket.
+	NN	Tenaren har no søkt gjennom musikkbiblioteket.
 	PL	Serwer zakończył przeszukiwanie biblioteki multimedialnej.
 	PT	O servidor finalizou o scan da sua biblioteca multimedia.
 	RU	Сервер завершил сканирование библиотеки мультимедиа.
@@ -26389,9 +26389,9 @@ CLEANUP_CACHE
 	FR	Nettoyer le dossier cache, y compris la base de données de la bibliothèque multimédia, les pochettes, etc.
 	HU	Tisztítsa meg a gyorsítótár mappáját, beleértve a médiakönyvtári adatbázist, a grafikai gyorsítótárat stb.
 	IT	Pulisci cartella della cache, inclusi il database della libreria multimediale, la cache delle copertine e così via.
-	NB	Tøm hurtigbuffermappen, inkludert mediedatabasen, hurtigbufrede omslag osv.
+	NB	Tøm hurtigbuffermappen, inkludert databasen for musikkbiblioteket, hurtigbufrede omslag osv.
 	NL	Cache-map opschonen, inclusief mediadatabase, albumhoezencache, enz.
-	NN	Tøm hurtigbuffermappa, inkludert mediedatabasen, hurtigbufra omslag osv.
+	NN	Tøm hurtigbuffermappa, inkludert databasen for musikkbiblioteket, hurtigbufra omslag osv.
 	PL	Czyści folder pamięci podręcznej, w tym bazę danych biblioteki multimedialnej, pamięć podręczną okładek itp.
 	RU	Очистить папку кэша, включая базу данных библиотеки мультимедиа, кэш обложек и др.
 	SV	Rensa cachemappen (innehåller bland annat mediedatabasen och cacheminnet med albumomslag)
@@ -26475,9 +26475,9 @@ CONTINUE_TO_SQUEEZEBOX_SERVER
 	FR	Continuez vers le Lyrion Music Server pour gérer les réglages de lecture de votre bibliothèque multimédia.
 	HU	Lépjen tovább a Lyrion Music Serverre a személyes médiakönyvtár eléréséhez szükséges beállítások kezeléséhez.
 	IT	Passare a Lyrion Music Server per gestire le impostazioni di accesso alla libreria multimediale personale.
-	NB	Gå til Lyrion Music Server for å angi tilgangsinnstillinger for mediebiblioteket.
+	NB	Gå til Lyrion Music Server for å angi tilgangsinnstillinger for musikkbiblioteket.
 	NL	Ga door naar Lyrion Music Server om instellingen te beheren voor het afspelen van jouw persoonlijke mediabibliotheek.
-	NN	Gå til Lyrion Music Server for å velje tilgangsinnstillingar for mediebiblioteket.
+	NN	Gå til Lyrion Music Server for å velje tilgangsinnstillingar for musikkbiblioteket.
 	PL	Przejdź do programu Lyrion Music Server, aby zarządzać ustawieniami odtwarzania osobistej biblioteki multimedialnej.
 	RU	Перейти в Lyrion Music Server для управления настройками доступа к личной библиотеке мультимедиа.
 	PT	Continuar prar o Lyrion Music Server para administrar a configuração de reprodução da sua biblioteca multimedia.
@@ -26697,9 +26697,9 @@ NO_LIBRARY
 	FR	Aucune bibliothèque multimédia n'a été configurée
 	HU	Nincs konfigurálva médiakönyvtár
 	IT	Nessuna libreria multimediale configurata
-	NB	Ingen mediebiblioteker er konfigurert
+	NB	Ingen musikkbiblioteker er konfigurert
 	NL	Geen mediabibliotheek geconfigureerd
-	NN	Ingen mediebibliotek er sette opp
+	NN	Ingen musikkbibliotek er sette opp
 	PL	Nie skonfigurowano biblioteki multimedialnej
 	PT	Não está configurada nenhuma biblioteca de musica
 	RU	Не настроено ни одной библиотеки мультимедиа
