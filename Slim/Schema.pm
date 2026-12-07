@@ -935,7 +935,7 @@ sub _objForDbUrl {
 }
 
 sub _createOrUpdateAlbum {
-	my ($self, $attributes, $trackColumns, $isCompilation, $contributorId, $hasAlbumArtist, $create, $track, $basename) = @_;
+	my ($self, $attributes, $trackColumns, $isCompilation, $contributorId, $hasAlbumArtist, $create, $track, $basename, $artistIds) = @_;
 
 	my $dbh = $self->dbh;
 
@@ -1031,7 +1031,7 @@ sub _createOrUpdateAlbum {
 			# Bug 17370, detect if No Album is a "compilation" (more than 1 artist with No Album)
 			# We have to check the other tracks already on this album, and if the artists differ
 			# from the current track's artists, we have a compilation
-			my $is_comp = $self->mergeSingleVAAlbum( $_unknownAlbumId, 1 );
+			my $is_comp = $self->mergeSingleVAAlbum( $_unknownAlbumId, 1, $track && $track->id, $artistIds );
 
 			if ( $is_comp ) {
 				$self->_updateHash( albums => {
@@ -1403,8 +1403,9 @@ sub _createOrUpdateAlbum {
 	# This takes the place of the old mergeVariousArtists method
 	if ( !defined $isCompilation && $albumHash->{id} ) {
 		# We have to check the other tracks already on this album, and if the artists differ
-		# from the current track's artists, we have a compilation
-		my $is_comp = $self->mergeSingleVAAlbum( $albumHash->{id}, 1 );
+		# from the current track's artists, we have a compilation. The current track's
+		# contributors are not stored yet, so pass them in.
+		my $is_comp = $self->mergeSingleVAAlbum( $albumHash->{id}, 1, $track && $track->id, $artistIds );
 
 		if ( $is_comp ) {
 			$albumHash->{compilation} = 1;
@@ -1839,6 +1840,7 @@ sub _newTrack {
 		1,																		# create
 		undef,																	# Track
 		$dirname,
+		$contributors->{'ARTIST'},												# current track's artists
 	);
 
 	### Create Track row
@@ -2203,14 +2205,20 @@ sub totalTime {
 	return $totalCache->{totalTime};
 }
 
-=head2 mergeSingleVAAlbum($albumid)
+=head2 mergeSingleVAAlbum($albumid, [ $returnIsComp, $trackId, $artistIds ])
 
-Merge a single VA album
+Merge a single VA album: if its tracks don't all have the same artists (ARTIST role),
+flag it as a compilation.
+
+With $returnIsComp, only return whether the album is a compilation. $artistIds are the
+ARTIST contributor ids of the track that is being added or updated, whose own
+contributor rows have not been stored yet. $trackId is the id of the track being
+updated, if any: its stored (old) contributors are ignored.
 
 =cut
 
 sub mergeSingleVAAlbum {
-	my ( $class, $albumid, $returnIsComp ) = @_;
+	my ( $class, $albumid, $returnIsComp, $trackId, $artistIds ) = @_;
 
 	my $importlog = main::INFOLOG ? logger('scan.import') : undef;
 	my $isInfo    = main::INFOLOG && $importlog->is_info;
@@ -2244,6 +2252,7 @@ sub mergeSingleVAAlbum {
 			WHERE album = ?
 		)
 		AND	  role = ?
+		AND   track != ?
 		ORDER BY contributor, track
 	} );
 
@@ -2251,11 +2260,19 @@ sub mergeSingleVAAlbum {
 	my ($contributor, $trackid);
 	my %track_contribs;
 
-	$track_contribs_sth->execute( $albumid, $role );
+	$track_contribs_sth->execute( $albumid, $role, $trackId || 0 );
 	$track_contribs_sth->bind_columns( \$contributor, \$trackid );
 
 	while ( $track_contribs_sth->fetch ) {
 		$track_contribs{ $contributor } .= $trackid . ':';
+	}
+
+	# Add the track being added or updated, whose contributor rows are written after the album
+	if ( $artistIds && @$artistIds ) {
+		my %seen;
+		for my $artistId ( grep { !$seen{$_}++ } @$artistIds ) {
+			$track_contribs{ $artistId } .= ($trackId || 'new') . ':';
+		}
 	}
 
 	my $track_list;
@@ -3095,6 +3112,8 @@ sub _postCheckAttributes {
 		defined $contributors->{'ALBUMARTIST'}->[0] ? 1 : 0,					# hasAlbumArtist
 		$create,																# create
 		$track,																	# Track
+		undef,																	# basename
+		$contributors->{'ARTIST'},												# current track's artists
 	);
 
 	# Don't add an album to container tracks - See bug 2337
