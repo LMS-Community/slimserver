@@ -82,6 +82,8 @@ sub close {
 	} elsif ($enhanced->{'status'} && $enhanced->{'status'} > IDLE) {
 		# disconnect persistent session (if any)
 		$enhanced->{'session'}->disconnect;
+		# a connect may still be in flight: let its callbacks know we're gone
+		$enhanced->{'status'} = DISCONNECTED;
 	}
 }
 
@@ -505,13 +507,20 @@ sub readPersistentChunk {
 		$enhanced->{'session'}->send_request( {
 			request   => $request,
 			onHeaders => sub {
-				my $headers = shift->response->headers;
+				my $http = shift;
+
+				# stream was closed while we were connecting - drop the socket to break the reference cycle
+				return $http->disconnect if $enhanced->{'status'} == DISCONNECTED;
+
+				my $headers = $http->response->headers;
 				$enhanced->{'length'} = $1 if $headers->header('Content-Range') =~ /^bytes\s+\d+-\d+\/(\d+)/i;
 				$enhanced->{'length'} ||= $headers->header('Content-Length') if $headers->header('Content-Length');
 				$enhanced->{'status'} = CONNECTED;
 				$enhanced->{'errors'} = 0;
 			},
 			onError  => sub {
+				return if $enhanced->{'status'} == DISCONNECTED;
+
 				$enhanced->{'session'}->disconnect;
 				$enhanced->{'status'} = READY;
 				$enhanced->{'errors'}++;
@@ -1028,6 +1037,20 @@ sub audioScrobblerSource {
 	return 'R';
 }
 
+# Radio stations usually send their stream title as "Artist - Title": return the
+# current title as (artist, title) when it contains a single " - ". Subclasses whose
+# titles aren't built like that can override this to return the title unchanged.
+sub splitTitleArtist {
+	my ( $class, $client, $url ) = @_;
+
+	my $title = Slim::Music::Info::getCurrentTitle( $client, $url ) || return;
+
+	my @dashes = $title =~ /( - )/g;
+	return split /\s+-\s+/, $title if scalar @dashes == 1;
+
+	return (undef, $title);
+}
+
 sub getMetadataFor {
 	my ( $class, $client, $url, $forceCurrent ) = @_;
 
@@ -1071,18 +1094,8 @@ sub getMetadataFor {
 		}
 	}
 
-	my ($artist, $title);
 	# Radio tracks, return artist and title if the metadata looks like Artist - Title
-	if ( my $currentTitle = Slim::Music::Info::getCurrentTitle( $client, $url ) ) {
-		my @dashes = $currentTitle =~ /( - )/g;
-		if ( scalar @dashes == 1 ) {
-			($artist, $title) = split /\s+-\s+/, $currentTitle;
-		}
-
-		else {
-			$title = $currentTitle;
-		}
-	}
+	my ($artist, $title) = $class->splitTitleArtist( $client, $url );
 
 	# Remember playlist URL
 	my $playlistURL = $url;
