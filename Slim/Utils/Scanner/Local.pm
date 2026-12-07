@@ -1089,18 +1089,14 @@ sub changed {
 			if ( my $coverid = $track->coverid ) {
 				if ( $album->artwork ne $coverid ) {
 					$album->artwork($coverid);
+					$album->update;
 				}
 			}
 
-			# Reset compilation status as it may have changed
-			if ( $album ) {
-				# XXX no longer works after album code ported to native DBI
-				$album->compilation(undef);
-				$album->update;
-
-				# Auto-rescan mode, immediately merge VA
-				Slim::Schema->mergeSingleVAAlbum( $album->id );
-			}
+			# The album's compilation flag and contributor have already been set by
+			# Slim::Schema->_createOrUpdateAlbum, which also takes the track's
+			# COMPILATION and ALBUMARTIST tags into account. Don't check again here:
+			# mergeSingleVAAlbum only compares artists and would override them (#1341).
 
 			# remove album if we've removed its last track
 			if ( !$album || $album->id != $orig->{album} ) {

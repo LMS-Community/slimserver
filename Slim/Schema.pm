@@ -2213,7 +2213,8 @@ flag it as a compilation.
 With $returnIsComp, only return whether the album is a compilation. $artistIds are the
 ARTIST contributor ids of the track that is being added or updated, whose own
 contributor rows have not been stored yet. $trackId is the id of the track being
-updated, if any: its stored (old) contributors are ignored.
+updated, if any: its stored (old) contributors are ignored, and the album's current
+compilation flag is not used as a shortcut, as the track's tags may have changed.
 
 =cut
 
@@ -2238,7 +2239,8 @@ sub mergeSingleVAAlbum {
 		($is_comp_db) = $iscomp_sth->fetchrow_array;
 		$iscomp_sth->finish;
 
-		return 1 if $is_comp_db;
+		# a track being updated may have changed the album's artists: check again
+		return 1 if $is_comp_db && !$trackId;
 	}
 
 	my $role = Slim::Schema::Contributor->typeToRole('ARTIST');
