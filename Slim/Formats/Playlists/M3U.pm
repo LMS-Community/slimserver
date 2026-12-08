@@ -25,7 +25,7 @@ my $log   = logger('formats.playlists');
 my $prefs = preferences('server');
 
 sub read {
-	my ($class, $file, $baseDir, $url) = @_;
+	my ($class, $file, $baseDir, $url, $maxItems) = @_;
 
 	my @items  = ();
 	my ($secs, $artist, $album, $title, $trackurl, $addedFromWork);
@@ -52,6 +52,8 @@ sub read {
 	main::INFOLOG && $log->info("Parsing M3U: $url");
 
 	while (my $entry = <$fh>) {
+
+		last if $maxItems && scalar @items >= $maxItems;
 
 		chomp($entry);
 
