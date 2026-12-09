@@ -3,11 +3,11 @@ package Slim::Plugin::AudioAddict::API;
 use strict;
 
 use JSON::XS qw(decode_json);
-use Tie::Cache::LRU::Expires;
 use URI::Escape qw(uri_escape_utf8);
 
 use Slim::Utils::Cache;
 use Slim::Utils::Log;
+use Slim::Utils::LRUCache;
 use Slim::Utils::Prefs;
 
 use constant API_URL   => 'https://api.audioaddict.com/v1/';
@@ -19,7 +19,7 @@ my $log = logger('plugin.audioaddict');
 my $prefs = preferences('plugin.audioaddict');
 
 # in-memory cache for now playing metadata, keyed by network_channelId_metadata
-tie our %metaDataCache, 'Tie::Cache::LRU::Expires', EXPIRES => NOW_PLAYING_CACHE_TTL, ENTRIES => 16;
+tie our %metaDataCache, 'Slim::Utils::LRUCache', 16, NOW_PLAYING_CACHE_TTL;
 
 # Auth a user/pass, returns basic member information and current subscription(s)
 sub authenticate {

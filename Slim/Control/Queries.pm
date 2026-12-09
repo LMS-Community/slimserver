@@ -37,12 +37,12 @@ use List::Util qw(first max min);
 use MIME::Base64 ();
 use Scalar::Util qw(blessed);
 use URI::Escape ();
-use Tie::Cache::LRU::Expires;
 
 use Slim::Music::VirtualLibraries;
 use Slim::Utils::Misc qw( specified safe_md5_hex );
 use Slim::Utils::Alarm;
 use Slim::Utils::Log;
+use Slim::Utils::LRUCache;
 use Slim::Utils::Unicode;
 use Slim::Utils::Prefs;
 use Slim::Utils::Text;
@@ -64,7 +64,7 @@ my $prefs = preferences('server');
 my $cache = {};
 
 # small, short lived cache of folder entries to prevent repeated disk reads on BMF
-tie my %bmfCache, 'Tie::Cache::LRU::Expires', EXPIRES => 60, ENTRIES => $prefs->get('dbhighmem') ? 1024 : 5;
+tie my %bmfCache, 'Slim::Utils::LRUCache', $prefs->get('dbhighmem') ? 1024 : 5, 60;
 
 sub init {
 	my $class = shift;
@@ -6149,7 +6149,7 @@ sub showArtwork {
 # Wipe cached data, called after a rescan
 sub wipeCaches {
 	my $bmfCacheObject = tied %bmfCache;
-	tie %bmfCache, 'Tie::Cache::LRU::Expires', EXPIRES => $bmfCacheObject->{EXPIRES}, ENTRIES => $bmfCacheObject->{ENTRIES};
+	tie %bmfCache, 'Slim::Utils::LRUCache', $bmfCacheObject->max_size, $bmfCacheObject->max_duration;
 
 	$cache = {};
 }
