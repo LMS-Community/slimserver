@@ -8,6 +8,7 @@ PLUGIN_ACL_FILETEST
 	NB	Aktiver ACL-filtest
 	NL	Schakel ACL-bestandtest in
 	NN	Slå på ACL-filtest
+	SK	Povoliť testy súborov ACL
 	SV	Aktivera ACL-filtester
 
 PLUGIN_ACL_FILETEST_DESC
@@ -20,4 +21,5 @@ PLUGIN_ACL_FILETEST_DESC
 	NB	Denne plugin-modulen lar deg kontrollere filtilganger basert på ACL-er på noen systemer. Ikke aktiver denne modulen med mindre du vet at systemet ditt støtter ACL-er og Perls 'use filetest'.
 	NL	Deze plug-in maakt het op sommige systemen mogelijk om bestandsrechten op basis van ACL's te controleren. Schakel deze plug-in alleen in als je zeker weet dat je systeem ACL's and Perl's 'use filetest' ondersteunt.
 	NN	Med denne plugin-modulen kan du kontrollere filtilgangar ut frå ACL-ar på nokre system. Ikkje slå på denne modulen med mindre du veit at systemet ditt støttar ACL-ar og 'use filetest' i Perl.
+	SK	Tento doplnok umožňuje v niektorých systémoch kontrolovať oprávnenia k súborom na základe ACL. Doplnok nezapínajte, pokiaľ si nie ste istí, že váš systém podporuje ACL a Perl 'use filetest'.
 	SV	Detta pluginprogram gör det möjligt att kontrollera filrättigheter baserade på ACL (Access Control List) på system som använder ACLs. Aktivera inte detta pluginprogram såvida du inte vet om ditt system stöder ACL och Perl-modulen 'use filetest"-

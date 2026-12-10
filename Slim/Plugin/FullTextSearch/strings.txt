@@ -10,6 +10,7 @@ PLUGIN_FULLTEXT
 	NL	Tekst zoekfunctie
 	NN	Fulltekstsøk
 	PL	Wyszukiwanie pełnotekstowe
+	SK	Fulltextové vyhľadávanie
 	SV	Fulltextssökning
 
 PLUGIN_FULLTEXT_DESC
@@ -24,6 +25,7 @@ PLUGIN_FULLTEXT_DESC
 	NL	Deze plug-in vervangt een vrij basale zoekfunctie door een volledige tekst zoekfunctie. Zo kun je een afspeellijst vinden als je zoekt op titel, of filter je lossy-bestanden uit, door het toevoegen van de zoekterm 'flac'. Uitschakelen van deze plug-in herstelt de oude, bestaande zoekfunctie. Let op: de tekstzoek functie kan niet gebruikt worden met MySQL.
 	NN	Denne utvidinga byter ut det enkle tittelsøket med eit fulltekstsøk. Det finn til dømes spelelister med sportitlar som passar til tekstsøket, eller filtrerer bort komprimerte filer når du legg til 'flac' i søkjefeltet. Viss du slår av denne utvidinga, kjem det gamle tittelsøket tilbake. Åtvaring til avanserte brukarar: Fulltekstsøk er ikkje tilgjengeleg når du brukar MySQL.
 	PL	Ten dodatek zastępuje proste wyszukiwanie tytułów utworów wyszukiwaniem pełnotekstowym. To pozwoli np. na znalezienie list odtwarzania, które zawierają szukaną nazwę utworu lub na filtrowanie stratnych plików przez dodanie "flac" do wyszukiwanej frazy. Wyłączenie dodatku przywraca starą, prostą wyszukiwarkę. Notka dla poweruserów: wyszukiwanie pełnotekstowe nie jest dostępne dla MySQL.
+	SK	Toto rozšírenie nahrádza pomerne jednoduché vyhľadávanie v názvoch fulltextovým vyhľadávaním. Nájde napríklad zoznamy skladieb, ktoré obsahujú skladbu s hľadaným názvom, alebo odfiltruje stratové súbory, ak k hľadanému výrazu pridáte „flac“. Vypnutím tohto doplnku sa obnoví pôvodné jednoduché vyhľadávanie v názvoch. Upozornenie pre pokročilých používateľov: fulltextové vyhľadávanie nie je k dispozícii pri použití MySQL.
 	SV	Detta pluginprogram ersätter den enkla titelsökningen med en fulltextsökning. Den hittar t.ex. spellistor med ett spår från den sökta titeln, eller filtrera ut förlustbehäftade genom att lägga till strängen "flac" sökkriteriet. Avaktivering av detta pluginprogram återställer gamla enkla sökfunktionen.
 
 PLUGIN_FULLTEXT_PROGRESS
@@ -38,4 +40,5 @@ PLUGIN_FULLTEXT_PROGRESS
 	NL	Tekstindex opbouwen
 	NN	Lagar fulltekstindeks
 	PL	Budowanie indeksu wyszukiwarki pełnotekstowej
+	SK	Vytvára sa fulltextový index
 	SV	Skapar fulltextindex

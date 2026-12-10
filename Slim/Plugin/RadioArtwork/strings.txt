@@ -7,6 +7,7 @@ PLUGIN_RADIO_ARTWORK
 	NB	Finn omslagsbilder for radiostasjoner
 	NL	Artwork zoeken voor radiostations
 	NN	Finn omslagsbilete for radiostasjonar
+	SK	Hľadať obrázky pre rozhlasové stanice
 	SV	Sök efter omslagsbilder för webradio
 
 PLUGIN_RADIO_ARTWORK_DESC
@@ -18,6 +19,7 @@ PLUGIN_RADIO_ARTWORK_DESC
 	NB	Prøv å finne omslagsbilder for spor som spilles fra radiostasjoner som ikke har egne bilder. Dette bygger på det vanlige tittelformatet «artist - tittel».
 	NL	Probeer artwork te vinden voor tracks die worden afgespeeld van radiostations die geen eigen artwork leveren. Het is gebaseerd op het veelgebruikte titelformaat dat wordt doorgegeven als "artiest - titel".
 	NN	Prøv å finne omslagsbilete for spor som blir spelte frå radiostasjonar som ikkje har eigne bilete. Dette byggjer på det vanlege tittelformatet «artist - tittel».
+	SK	Pokúsi sa nájsť obrázky pre skladby prehrávané z rozhlasových staníc, ktoré vlastné obrázky neposkytujú. Vychádza z bežne používaného formátu názvu „interpret - názov“.
 	SV	Försök att hitta omslagsbilder för spår som spelas av radiostationer som inte skickar med egna bilder. Sökningen baseras på den allmänt använda formatet "artist - titel".
 
 PLUGIN_ARTWORK_DONT_SEARCH_FOR_ARTWORK
@@ -29,6 +31,7 @@ PLUGIN_ARTWORK_DONT_SEARCH_FOR_ARTWORK
 	NB	Ikke søk etter omslagsbilder for titler på denne stasjonen
 	NL	Zoek niet naar titelafbeeldingen op dit station
 	NN	Ikkje søk etter omslagsbilete for titlar på denne stasjonen
+	SK	Na tejto stanici nehľadať obrázky skladieb
 	SV	Sök inte efter omslagsbilder för den här stationen
 
 PLUGIN_ARTWORK_SEARCH_FOR_ARTWORK
@@ -40,6 +43,7 @@ PLUGIN_ARTWORK_SEARCH_FOR_ARTWORK
 	NB	Søk etter omslagsbilder for titler når det er mulig
 	NL	Zoek indien mogelijk naar titelafbeeldingen
 	NN	Søk etter omslagsbilete for titlar når det er mogleg
+	SK	Ak je to možné, hľadať obrázky skladieb
 	SV	Sök efter omslagsbilder om det är möjligt
 
 PLUGIN_ARTWORK_ADDED_TO_IGNORELIST
@@ -51,6 +55,7 @@ PLUGIN_ARTWORK_ADDED_TO_IGNORELIST
 	NB	Søker ikke lenger etter omslagsbilder
 	NL	Zal niet langer zoeken naar artwork
 	NN	Søkjer ikkje lenger etter omslagsbilete
+	SK	Obrázky sa už nebudú hľadať
 	SV	Söker inte längre efter omslagsbilder
 
 PLUGIN_ARTWORK_REMOVED_FROM_IGNORELIST
@@ -62,6 +67,7 @@ PLUGIN_ARTWORK_REMOVED_FROM_IGNORELIST
 	NB	Søker etter omslagsbilder for spor
 	NL	Zal weer zoeken naar track artwork
 	NN	Søkjer etter omslagsbilete for spor
+	SK	Obrázky skladieb sa budú hľadať
 	SV	Söker efter omslagsbilder igen
 
 PLUGIN_ARTWORK_SETTINGS_IGNORELIST
@@ -73,4 +79,5 @@ PLUGIN_ARTWORK_SETTINGS_IGNORELIST
 	NB	Ikke slå opp omslagsbilder for disse radiostasjonene (én URL per linje):
 	NL	Zoek geen artwork voor de volgende radiostations (één URL per regel):
 	NN	Ikkje slå opp omslagsbilete for desse radiostasjonane (éin URL per linje):
+	SK	Nehľadať obrázky pre nasledujúce rozhlasové stanice (jedna URL na riadok):
 	SV	Sök inte efter omslagsbilder för dessa stationer (en URL på varje rad):

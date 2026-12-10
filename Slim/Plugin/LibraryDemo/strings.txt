@@ -8,6 +8,7 @@ PLUGIN_LIBRARY_DEMO
 	NB	Underbibliotek-demo
 	NL	Sub-collectie demo
 	NN	Delbibliotek-demo
+	SK	Ukážka podknižníc
 	SV	Delbiblioteksdemo
 
 PLUGIN_LIBRARY_DEMO_DESC
@@ -20,6 +21,7 @@ PLUGIN_LIBRARY_DEMO_DESC
 	NB	Plugin for å demonstrere støtte for multiple (eller virtuelle) samlinger. Denne modulen lager noen (delvis ubrukelige) virtuelle samlinger, og er mest tenkt som en inspirasjon for plugin-utviklere.
 	NL	Plug-in om de ondersteuning van meerdere (of virtuele) collecties te demonstreren. Deze plug-in maakt (deels nutteloze) virtuele collecties aan. Het is meer bedoelt als een inspiratiebron voor plug-inontwikkelaars.
 	NN	Plugin-modul som viser støtta for fleire (eller virtuelle) samlingar. Modulen lagar nokre (delvis ubrukelege) virtuelle samlingar og er mest meint som inspirasjon for plugin-utviklarar.
+	SK	Doplnok na ukážku podpory viacerých (alebo virtuálnych) knižníc. Tento doplnok vytvorí niekoľko (čiastočne nepoužiteľných) virtuálnych knižníc. Slúži najmä ako inšpirácia pre vývojárov doplnkov.
 	SV	Ett pluginprogram för att demonstrera hur delbibliotek kan implementeras. Programmet kommer att skapa flera, delvis oanvändbara delbibliotek. Programmet är mest tänkt som inspiration till pluginprogramsutvecklare.
 
 PLUGIN_LIBRARY_DEMO_ARTISTS
@@ -32,6 +34,7 @@ PLUGIN_LIBRARY_DEMO_ARTISTS
 	NB	Artister som er glad i lange spor
 	NL	Artiesten met lange nummers
 	NN	Artistar som er glade i lange spor
+	SK	Interpreti, ktorí milujú dlhé skladby
 	SV	Artister som gärna gör långa låtar
 
 PLUGIN_LIBRARY_DEMO_ALBUMS
@@ -44,4 +47,5 @@ PLUGIN_LIBRARY_DEMO_ALBUMS
 	NB	Albumer med outroer og andre lange spor
 	NL	Albums met outro's en andere lange nummers
 	NN	Album med outroar og andre lange spor
+	SK	Albumy s outrami a inými dlhšími skladbami
 	SV	Album med outros och andra långa låtar

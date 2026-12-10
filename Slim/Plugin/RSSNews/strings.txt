@@ -17,6 +17,7 @@ PLUGIN_RSSNEWS
 	NN	Rss-nyheitstelegraf
 	PL	Wiadomości RSS
 	RU	Новостной RSS-канал
+	SK	Novinky RSS
 	SV	RSS-nyhetsticker
 
 PLUGIN_RSSNEWS_DESC
@@ -35,6 +36,7 @@ PLUGIN_RSSNEWS_DESC
 	NN	Tilgang til nyheitsfeedar på rss
 	PL	Dostęp do nowych źródeł wiadomości RSS
 	RU	Доступ к новостным RSS-каналам
+	SK	Prístup k zdrojom správ RSS
 	SV	Tillgång till RSS-nyhetsflöden
 
 PLUGIN_RSSNEWS_ADD_NEW
@@ -54,6 +56,7 @@ PLUGIN_RSSNEWS_ADD_NEW
 	NN	Legg til ny feed –>
 	PL	Dodaj nowe źródło -->
 	RU	Добавить новый веб-канал -->
+	SK	Pridať nový zdroj -->
 	SV	Lägg till nytt flöde >
 
 PLUGIN_RSSNEWS_WAIT
@@ -73,6 +76,7 @@ PLUGIN_RSSNEWS_WAIT
 	NN	Vent litt, sender førespurnad om feed...
 	PL	Czekaj, trwa żądanie połączenia ze źródłem...
 	RU	Подождите, запрос на веб-канал выполняется...
+	SK	Čakajte, prosím, načítava sa zdroj...
 	SV	Begär flöde. Vänta...
 
 PLUGIN_RSSNEWS_ERROR
@@ -92,6 +96,7 @@ PLUGIN_RSSNEWS_ERROR
 	NN	Henting av rss-feed mislukkast
 	PL	Pobranie źródła RSS nie powiodło się
 	RU	Не удалось извлечь RSS-канал
+	SK	Nepodarilo sa načítať zdroj RSS
 	SV	Det gick inte att hämta RSS-flödet
 
 PLUGIN_RSSNEWS_NO_TITLE
@@ -111,6 +116,7 @@ PLUGIN_RSSNEWS_NO_TITLE
 	NN	Tittelen er ikkje tilgjengeleg
 	PL	Tytuł niedostępny
 	RU	Песня недоступна
+	SK	Názov nie je k dispozícii
 	SV	Titel ej tillgänglig
 
 PLUGIN_RSSNEWS_SCREENSAVER
@@ -130,6 +136,7 @@ PLUGIN_RSSNEWS_SCREENSAVER
 	NN	Rss-nyheitstelegraf
 	PL	Wiadomości RSS
 	RU	Новостной RSS-канал
+	SK	Novinky RSS
 	SV	RSS-nyhetsticker
 
 PLUGIN_RSSNEWS_NAME
@@ -149,6 +156,7 @@ PLUGIN_RSSNEWS_NAME
 	NN	Rss-nyheitstelegraf
 	PL	Wiadomości RSS
 	RU	Новостной RSS-канал
+	SK	Novinky RSS
 	SV	RSS-nyhetsticker
 
 PLUGIN_RSSNEWS_SCREENSAVER_SETTINGS
@@ -168,6 +176,7 @@ PLUGIN_RSSNEWS_SCREENSAVER_SETTINGS
 	NN	Innstilling for skjermspararen med rss-nyheiter
 	PL	Ustawienia wygaszacza ekranu wiadomości RSS
 	RU	Настройки экранной заставки "Новости RSS"
+	SK	Nastavenia šetriča obrazovky Novinky RSS
 	SV	Inställningar för RSS-nyhetsskärmsläckare
 
 PLUGIN_RSSNEWS_SCREENSAVER_ACTIVATE
@@ -187,6 +196,7 @@ PLUGIN_RSSNEWS_SCREENSAVER_ACTIVATE
 	NN	Vel gjeldande skjermsparar
 	PL	Wybierz aktualny wygaszacz ekranu
 	RU	Выбрать текущую экранную заставку
+	SK	Vybrať aktuálny šetrič obrazovky
 	SV	Välj aktuell skärmsläckare
 
 PLUGIN_RSSNEWS_SCREENSAVER_ACTIVATE_TITLE
@@ -206,6 +216,7 @@ PLUGIN_RSSNEWS_SCREENSAVER_ACTIVATE_TITLE
 	NN	Gjeldande skjermsparar
 	PL	Bieżący wygaszacz ekranu
 	RU	Текущая экранная заставка
+	SK	Aktuálny šetrič obrazovky
 	SV	Aktuell skärmsläckare
 
 PLUGIN_RSSNEWS_SCREENSAVER_ACTIVATED
@@ -225,6 +236,7 @@ PLUGIN_RSSNEWS_SCREENSAVER_ACTIVATED
 	NN	Bruk rss-nyheiter som standard skjermsparar
 	PL	Użyj źródła wiadomości RSS jako bieżącego wygaszacza ekranu
 	RU	Использовать "Новости RSS" в качестве экранной заставки
+	SK	Použiť Novinky RSS ako aktuálny šetrič obrazovky
 	SV	Använd RSS-nyheter som aktuell skärmsläckare
 
 PLUGIN_RSSNEWS_SCREENSAVER_DEFAULT
@@ -244,6 +256,7 @@ PLUGIN_RSSNEWS_SCREENSAVER_DEFAULT
 	NN	Bruk standard skjermsparar (ikkje rss-nyheiter)
 	PL	Użyj domyślnego wygaszacza ekranu (nie wiadomości RSS)
 	RU	Использовать экранную заставку по умолчанию (не "Новости RSS")
+	SK	Použiť predvolený šetrič obrazovky (nie Novinky RSS)
 	SV	Använd standardskärmsläckare (inte RSS-nyheter).
 
 PLUGIN_RSSNEWS_SCREENSAVER_ENABLE
@@ -263,6 +276,7 @@ PLUGIN_RSSNEWS_SCREENSAVER_ENABLE
 	NN	Slår på telegraftekst som skjermsparar
 	PL	Włączanie znacznika jako bieżącego wygaszacza ekranu
 	RU	Активация часов в качестве экранной заставки
+	SK	Aktivuje sa bežiaci text ako aktuálny šetrič obrazovky
 	SV	Aktiverar ticker som aktuell skärmsläckare
 
 PLUGIN_RSSNEWS_SCREENSAVER_DISABLE
@@ -282,6 +296,7 @@ PLUGIN_RSSNEWS_SCREENSAVER_DISABLE
 	NN	Går tilbake til standard skjermsparar
 	PL	Przywracanie domyślnego wygaszacza ekranu
 	RU	Возврат к экранной заставке по умолчанию
+	SK	Návrat k predvolenému šetriču obrazovky
 	SV	Återställ till standardskärmsläckare
 
 PLUGIN_RSSNEWS_ERROR_IN_FEED
@@ -301,6 +316,7 @@ PLUGIN_RSSNEWS_ERROR_IN_FEED
 	NN	Feil ved analyse av rss-feed
 	PL	Błąd analizy źródła RSS
 	RU	Ошибка при анализе RSS-канала
+	SK	Chyba pri spracovaní zdroja RSS
 	SV	Fel vid tolkning av RSS-flöde
 
 PLUGIN_RSSNEWS_LOADING_FEED
@@ -320,6 +336,7 @@ PLUGIN_RSSNEWS_LOADING_FEED
 	NN	Lastar inn rss-feed...
 	PL	Ładowanie źródła RSS...
 	RU	Загрузка RSS-канала...
+	SK	Načítava sa zdroj RSS...
 	SV	Läser in RSS-flöde...
 
 SETUP_GROUP_PLUGIN_RSSNEWS_DESC
@@ -339,6 +356,7 @@ SETUP_GROUP_PLUGIN_RSSNEWS_DESC
 	NN	Plugin-modulen rss-nyheitstelegraf kan brukast til å lese og vise element frå rss-feedar. Med innstillingane nedanfor kan du velje kva rss-feedar du vil bruke, og styre korleis dei blir viste. Klikk på Endre når du er ferdig.
 	PL	Dodatek Wiadomości RSS umożliwia przeglądanie i wyświetlanie elementów ze źródeł RSS. Poniższe preferencje pozwalają określić, które źródła RSS mają zostać użyte oraz dostosować sposób ich wyświetlania. Po zakończeniu kliknij przycisk Zmień.
 	RU	Плагин "Новостной RSS-канал" позволяет просматривать и отображать элементы RSS-каналов. С помощью следующих настроек можно определить перечень RSS-каналов и управлять их отображением. После завершения настройки нажмите кнопку "Изменить".
+	SK	Doplnok Novinky RSS slúži na prehliadanie a zobrazovanie položiek zo zdrojov RSS. Pomocou nastavení nižšie môžete určiť, ktoré zdroje RSS sa majú používať, a ovládať spôsob ich zobrazenia. Po dokončení kliknite na tlačidlo Zmeniť.
 	SV	Med plugin-programmet RSS-nyhetsticker kan du söka efter och visa innehåll från RSS-flöden. Nedan kan du ange vilka RSS-flöden som ska användas och hur de ska visas. Klicka på Ändra när du är klar.
 
 SETUP_PLUGIN_RSSNEWS_RESET
@@ -358,6 +376,7 @@ SETUP_PLUGIN_RSSNEWS_RESET
 	NN	Tilbakestill standard rss-feedar
 	PL	Zresetuj domyślne źródła RSS
 	RU	Восстановить RSS-каналы по умолчанию
+	SK	Obnoviť predvolené zdroje RSS
 	SV	Återställ till standard-RSS-flöden.
 
 PLUGIN_RSSNEWS_RESETTING
@@ -377,6 +396,7 @@ PLUGIN_RSSNEWS_RESETTING
 	NN	Tilbakestiller til standard rss-feedar.
 	PL	Resetowanie do domyślnych źródeł RSS.
 	RU	Восстановление RSS-каналов по умолчанию.
+	SK	Obnovujú sa predvolené zdroje RSS.
 	SV	Återställer till standard-RSS-flödena.
 
 SETUP_PLUGIN_RSSNEWS_ITEMS_PER_FEED
@@ -396,6 +416,7 @@ SETUP_PLUGIN_RSSNEWS_ITEMS_PER_FEED
 	NN	Element som blir viste per kanal
 	PL	Liczba elementów wyświetlanych na kanał
 	RU	Элементы, отображаемые для 1 канала
+	SK	Počet zobrazených položiek na kanál
 	SV	Visade objekt per kanal
 
 SETUP_PLUGIN_RSSNEWS_ITEMS_PER_FEED_DESC
@@ -415,6 +436,7 @@ SETUP_PLUGIN_RSSNEWS_ITEMS_PER_FEED_DESC
 	NN	Høgaste tal på element som blir viste for kvar feed medan skjermspararen er aktiv. Ein høgare verdi gjer at skjermspararen viser fleire element før han byter til neste feed.
 	PL	Maksymalna liczba elementów wyświetlanych dla każdego źródła, gdy aktywny jest wygaszacz ekranu. Większa wartość oznacza, że wygaszacz ekranu wyświetli więcej elementów przed przejściem do kolejnego źródła.
 	RU	Макс. количество элементов, которые отображаются для каждого канала, пока активна экранная заставка. Чем выше значение, тем больше элементов будет отображаться экранной заставкой перед переключением на следующий канал.
+	SK	Maximálny počet položiek zobrazených z každého zdroja, keď je aktívny šetrič obrazovky. Vyššia hodnota znamená, že šetrič obrazovky zobrazí viac položiek pred prepnutím na ďalší zdroj.
 	SV	Maximalt antal objekt ur varje flöde som visas medan skärmsläckaren är aktiv. Ett större antal innebär att skärmsläckaren visar fler objekt innan den växlar över till nästa flöde.
 
 SETUP_PLUGIN_RSSNEWS_EXISTING_FEEDS
@@ -433,6 +455,7 @@ SETUP_PLUGIN_RSSNEWS_EXISTING_FEEDS
 	NN	Eksisterande feedar:
 	PL	Istniejące źródła:
 	RU	Существующие веб-каналы:
+	SK	Existujúce zdroje:
 	SV	Befintliga flöden:
 
 SETUP_PLUGIN_RSSNEWS_INVALID_FEED
@@ -451,4 +474,5 @@ SETUP_PLUGIN_RSSNEWS_INVALID_FEED
 	NN	Ugyldig feed: %s
 	PL	Nieprawidłowe źródło — %s
 	RU	Недействительный веб-канал — %s
+	SK	Neplatný zdroj – %s
 	SV	Ogiltigt flöde – %s

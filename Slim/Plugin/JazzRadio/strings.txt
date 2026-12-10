@@ -12,6 +12,7 @@ PLUGIN_JAZZRADIO_DESC
 	HU	JAZZRADIO.com – Élvezze a nagyszerű jazz zenét
 	NB	JAZZRADIO.com - Nyt god jazzmusikk
 	NN	JAZZRADIO.com - Nyt god jazzmusikk
+	SK	JAZZRADIO.com – vychutnajte si skvelý jazz
 	SV	JAZZRADIO.com - Njut av fantastisk jazz
 
 PLUGIN_JAZZRADIO_MISSING_CREDS
@@ -25,6 +26,7 @@ PLUGIN_JAZZRADIO_MISSING_CREDS
 	HU	Kérjük, keresse fel a JAZZRADIO.com webhelyet a Lyrion Music Server beállításainál a hitelesítési adatok hozzáadásához.
 	NB	Gå til JAZZRADIO.com i innstillingene for Lyrion Music Server for å legge inn påloggingsopplysningene dine.
 	NN	Gå til JAZZRADIO.com i innstillingane for Lyrion Music Server for å leggje inn påloggingsopplysningane dine.
+	SK	Ak chcete pridať svoje prihlasovacie údaje, otvorte JAZZRADIO.com v nastaveniach Lyrion Music Server.
 	SV	Gå till JAZZRADIO.com i Lyrion Music Server-inställningarna och lägg till din inloggningsuppgifter.
 
 PLUGIN_JAZZRADIO_LINK
@@ -38,4 +40,5 @@ PLUGIN_JAZZRADIO_LINK
 	HU	Fiókja létrehozásához vagy kezeléséhez látogasson el a <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a> oldalra.
 	NB	Gå til <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a> for å opprette eller administrere kontoen din.
 	NN	Gå til <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a> for å opprette eller administrere kontoen din.
+	SK	Ak si chcete vytvoriť alebo spravovať účet, navštívte <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a>.
 	SV	Gå til <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a> för att skapa eller ändra ditt konto.

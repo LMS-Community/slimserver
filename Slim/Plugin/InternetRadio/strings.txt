@@ -14,6 +14,7 @@ PLUGIN_INTERNET_RADIO_MODULE_NAME_DESC
 	NN	Katalog med nettradiostasjonar
 	PL	Katalogi internetowych stacji radiowych
 	RU	Каталоги радиостанций Интернета
+	SK	Katalógy internetových rádií
 	SV	Kataloger för webbradio
 
 # String file for TuneIn Radio plugin
@@ -35,6 +36,7 @@ PLUGIN_RADIOTIME_MODULE_NAME
 	NN	TuneIn Radio
 	PL	TuneIn Radio
 	RU	TuneIn Radio
+	SK	TuneIn Radio
 	SV	TuneIn Radio
 
 PLUGIN_RADIOTIME_MODULE_TITLE
@@ -53,6 +55,7 @@ PLUGIN_RADIOTIME_MODULE_TITLE
 	NN	TuneIn Radio
 	PL	TuneIn Radio
 	RU	TuneIn Radio
+	SK	TuneIn Radio
 	SV	TuneIn Radio
 
 PLUGIN_RADIOTIME_LOADING
@@ -72,6 +75,7 @@ PLUGIN_RADIOTIME_LOADING
 	NN	Lastar TuneIn Radio ..
 	PL	Ładowanie usługi TuneIn Radio...
 	RU	Идет загрузка TuneIn Radio...
+	SK	Načítava sa TuneIn Radio...
 	SV	Läser in TuneIn Radio...
 
 PLUGIN_RADIOTIME_OPTIONS
@@ -90,6 +94,7 @@ PLUGIN_RADIOTIME_OPTIONS
 	NN	Alternativ for TuneIn Radio
 	PL	Opcje TuneIn Radio
 	RU	Параметры TuneIn Radio
+	SK	Možnosti TuneIn Radio
 	SV	Alternativ för TuneIn Radio
 
 RADIOTIME_LANGUAGE
@@ -108,6 +113,7 @@ RADIOTIME_LANGUAGE
 	NN	Etter språk
 	PL	Wg języka
 	RU	По языкам
+	SK	Podľa jazyka
 	SV	Efter språk
 
 RADIOTIME_LOCAL
@@ -126,6 +132,7 @@ RADIOTIME_LOCAL
 	NN	Lokalradio
 	PL	Lokalne radio
 	RU	Местное радио
+	SK	Miestne rádiá
 	SV	Lokalradio
 
 RADIOTIME_LOCATION
@@ -144,6 +151,7 @@ RADIOTIME_LOCATION
 	NN	Etter stad
 	PL	Wg lokalizacji
 	RU	По регионам
+	SK	Podľa miesta
 	SV	Efter land
 
 RADIOTIME_WORLD
@@ -162,6 +170,7 @@ RADIOTIME_WORLD
 	NN	Etter stad
 	PL	Wg lokalizacji
 	RU	По регионам
+	SK	Podľa miesta
 	SV	Efter land
 
 RADIOTIME_MUSIC
@@ -180,6 +189,7 @@ RADIOTIME_MUSIC
 	NN	Musikk
 	PL	Muzyka
 	RU	Музыка
+	SK	Hudba
 	SV	Musik
 
 RADIOTIME_NEWS
@@ -198,6 +208,7 @@ RADIOTIME_NEWS
 	NN	Nyheiter
 	PL	Aktualności
 	RU	Новости
+	SK	Správy
 	SV	Nyheter
 
 RADIOTIME_PODCAST
@@ -216,6 +227,7 @@ RADIOTIME_PODCAST
 	NN	Podkastar
 	PL	Podcasty
 	RU	Подкасты
+	SK	Podcasty
 	SV	Poddsändningar
 
 RADIOTIME_SEARCH
@@ -234,6 +246,7 @@ RADIOTIME_SEARCH
 	NN	Søk i TuneIn
 	PL	Szukaj w usłudze TuneIn
 	RU	Поиск на TuneIn
+	SK	Hľadať v TuneIn
 	SV	Sök på TuneIn
 
 RADIOTIME_SPORTS
@@ -252,6 +265,7 @@ RADIOTIME_SPORTS
 	NN	Sport
 	PL	Sport
 	RU	Спорт
+	SK	Šport
 	SV	Sport
 
 RADIOTIME_TALK
@@ -270,6 +284,7 @@ RADIOTIME_TALK
 	NN	Prat
 	PL	Rozmowa
 	RU	Разговорное
+	SK	Relácie
 	SV	Pratradio
 
 RADIOTIME_MY_PRESETS
@@ -289,6 +304,7 @@ RADIOTIME_MY_PRESETS
 	NN	Mine førehandsinnstilte frekvensar
 	PL	Moje wstępnie zdefiniowane stacje radiowe
 	RU	Мои предустановки
+	SK	Moje predvoľby
 	SV	Mina förinställningar
 
 PLUGIN_RADIOTIME_USERNAME
@@ -310,5 +326,6 @@ PLUGIN_RADIOTIME_USERNAME
 	PL	Nazwa użytkownika
 	PT	Utilizador
 	RU	Имя пользователя
+	SK	Používateľské meno TuneIn
 	SV	Användarnamn
 	ZH_CN	用户名

@@ -17,6 +17,7 @@ PLUGIN_CLI
 	NN	Kommandolinjegrensesnitt
 	PL	Interfejs wiersza polecenia (CLI)
 	RU	Интерфейс командной строки (CLI)
+	SK	Rozhranie príkazového riadka (CLI)
 	SV	Kommandoradsgränssnitt
 
 PLUGIN_CLI_DESC
@@ -36,6 +37,7 @@ PLUGIN_CLI_DESC
 	NN	Med kommandolinjegrensesnittet kan Squeezebox-programvara og spelarane styrast eksternt via ei TCP/IP-tilkopling, til dømes av eit automatiseringssystem frå ein tredjepart, som AMX eller Crestron.
 	PL	Dodatek interfejsu wiersza polecenia umożliwia obsługę oprogramowania Squeezebox i odtwarzaczy zdalnie przez połączenie TCP/IP, na przykład przez automatyczny system innej firmy, taki jak AMX lub Crestron.
 	RU	Плагин "Интерфейс командной строки" позволяет управлять Squeezebox и плеерами удаленно по подключению TCP/IP, например, с помощью сторонней автоматической системы, такой как AMX или Crestron.
+	SK	Doplnok Rozhranie príkazového riadka umožňuje vzdialene ovládať softvér Squeezebox a prehrávače cez pripojenie TCP/IP, napríklad pomocou automatizačného systému tretej strany, ako je AMX alebo Crestron.
 	SV	Med plugin-programmet för kommandoradsgränssnitt kan Squeezebox-spelarna fjärrstyras via en TCP/IP-anslutning, exempelvis av ett automatiseringssystem från tredje part såsom AMX eller Crestron.
 
 SETUP_CLIPORT
@@ -57,6 +59,7 @@ SETUP_CLIPORT
 	PL	Numer portu interfejsu wiersza polecenia
 	PT	Porta TCP da Interface de Linha de Comando
 	RU	Номер порта интерфейса командной строки
+	SK	Číslo portu rozhrania príkazového riadka
 	SV	Portnummer för kommandoradsgränssnitt
 	ZH_CN	命令行界面端口号
 
@@ -79,5 +82,6 @@ SETUP_CLIPORT_DESC
 	PL	Możliwa jest zmiana numeru portu używanego przez interfejs wiersza polecenia w celu sterowania odtwarzaczem.
 	PT	Pode mudar o número da porta para ligação da interface de linha de comando do player.
 	RU	Номер порта, используемого интерфейсом командной строки для управления плеером, можно изменить.
+	SK	Môžete zmeniť číslo portu, ktoré používa rozhranie príkazového riadka na ovládanie prehrávača.
 	SV	Du kan ändra portnumret som används för att kontrollera spelaren via kommadoradsgränssnittet.
 	ZH_CN	您可以改变控制播放机的命令行界面所使用的端口号。

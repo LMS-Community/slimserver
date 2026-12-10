@@ -9,6 +9,7 @@ PLUGIN_ONLINE_LIBRARY_MODULE_NAME
 	NB	Integrering av nettbaserte musikkbiblioteker
 	NL	Online Muziek Integratie
 	NN	Integrering av nettbaserte musikkbibliotek
+	SK	Integrácia online hudobnej knižnice
 	SV	Integration av online-musikbibliotek
 
 PLUGIN_ONLINE_LIBRARY_MODULE_NAME_DESC
@@ -22,6 +23,7 @@ PLUGIN_ONLINE_LIBRARY_MODULE_NAME_DESC
 	NB	Få mer kontroll over hvordan de nettbaserte musikkbibliotekene dine integreres med den lokale musikken.
 	NL	Krijg meer controle over hoe jouw online muziek wordt geïntegreerd met jouw lokale muziek.
 	NN	Få meir kontroll over korleis dei nettbaserte musikkbiblioteka dine blir integrerte med den lokale musikken.
+	SK	Získajte väčšiu kontrolu nad tým, ako sa vaše online hudobné knižnice integrujú s miestnou hudbou.
 	SV	Få mer kontroll över hur ditt online-musikbibliotek är integrerat med din lokala musik
 
 PLUGIN_ONLINE_LIBRARY_INTEGRATE_NO_POLL
@@ -35,6 +37,7 @@ PLUGIN_ONLINE_LIBRARY_INTEGRATE_NO_POLL
 	NB	Integrer nettbiblioteket, men ikke se etter endringer automatisk
 	NL	Integreer online muziek, maar controleer niet automatisch op wijzigingen
 	NN	Integrer nettbiblioteket, men ikkje sjå etter endringar automatisk
+	SK	Integrovať online knižnicu, ale automaticky nekontrolovať zmeny
 	SV	Integrera online-bibliotek men kolla inte automatiskt efter förändringar
 
 PLUGIN_ONLINE_LIBRARY_FULL_INTEGRATION
@@ -48,6 +51,7 @@ PLUGIN_ONLINE_LIBRARY_FULL_INTEGRATION
 	NB	Integrer nettbiblioteket og se etter endringer automatisk
 	NL	Integreer online muziek en controleer automatisch op wijzigingen
 	NN	Integrer nettbiblioteket og sjå etter endringar automatisk
+	SK	Integrovať online knižnicu a automaticky kontrolovať zmeny
 	SV	Integrera online-bibliotek och kolla automatiskt efter förändringar
 
 PLUGIN_ONLINE_LIBRARY_NO_INTEGRATION
@@ -61,6 +65,7 @@ PLUGIN_ONLINE_LIBRARY_NO_INTEGRATION
 	NB	Ikke integrer den nettbaserte musikksamlingen
 	NL	Geen integratie van online muziek
 	NN	Ikkje integrer den nettbaserte musikksamlinga
+	SK	Neintegrovať online hudobnú zbierku
 	SV	Integrera inte online-bibliotek
 
 PLUGIN_ONLINE_LIBRARY_POLL_UPDATES_NOT_AVAILABLE
@@ -74,6 +79,7 @@ PLUGIN_ONLINE_LIBRARY_POLL_UPDATES_NOT_AVAILABLE
 	NB	Ingen strømmetjeneste med støtte for dette er tilgjengelig.
 	NL	Er is geen ondersteunde online muziek streaming dienst gevonden
 	NN	Inga straumeteneste med støtte for dette er tilgjengeleg.
+	SK	Nie je k dispozícii žiadna podporovaná implementácia streamovacej služby.
 	SV	Ingen understödd strömningstjänst hittades
 
 PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL
@@ -87,6 +93,7 @@ PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL
 	NB	Musikk uten duplikater fra nett
 	NL	Mediabibliotheek zonder online duplicaten
 	NN	Musikk utan duplikat frå nettet
+	SK	Hudba bez online duplikátov
 	SV	Musikbibliotek utan online-dubbletter
 
 PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL_DESC
@@ -100,6 +107,7 @@ PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL_DESC
 	NB	Vis bare det lokale albumet hvis du har en kopi til i den nettbaserte musikksamlingen.
 	NL	Alleen lokaal album tonen als een album zowel lokaal als online beschikbaar is
 	NN	Vis berre det lokale albumet viss du har ein kopi til i den nettbaserte musikksamlinga.
+	SK	Zobraziť len miestny album, ak máte jeho ďalšiu kópiu v online hudobnej zbierke.
 	SV	Visa bara det lokala albumet när en kopia finns i ditt online-bibliotek
 
 PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY
@@ -113,6 +121,7 @@ PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY
 	NB	Bare lokale spor (ingen musikktjeneste)
 	NL	Alleen lokale nummers (geen online muziek streaming diensten)
 	NN	Berre lokale spor (inga musikkteneste)
+	SK	Iba miestne skladby (bez hudobnej služby)
 	SV	Bara lokala spår (ingen strömningstjänst)
 
 PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY_DESC
@@ -126,6 +135,7 @@ PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY_DESC
 	NB	Lag en bibliotekvisning med bare lokale spor (ingen musikktjenester)
 	NL	Alleen lokale nummers (geen online muziek streaming diensten)
 	NN	Lag ei bibliotekvising med berre lokale spor (ingen musikktenester)
+	SK	Vytvoriť zobrazenie knižnice len s miestnymi skladbami (bez hudobných služieb)
 	SV	Bara lokala spår (ingen strömningstjänst)
 
 PLUGIN_ONLINE_LIBRARY_NO_PLAYLIST_IMPORT
@@ -138,6 +148,7 @@ PLUGIN_ONLINE_LIBRARY_NO_PLAYLIST_IMPORT
 	HU	Ne importáljon lejátszási listákat.
 	NB	Ikke importer spillelister.
 	NN	Ikkje importer spelelister.
+	SK	Neimportovať zoznamy skladieb.
 	SV	Importera inte spellistor
 
 PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO
@@ -151,6 +162,7 @@ PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO
 	NB	Logo for musikktjeneste
 	NL	Muziek streaming dienst logo
 	NN	Logo for musikkteneste
+	SK	Logo hudobnej služby
 	SV	Strömningstjänst-logo
 
 PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO_DESC
@@ -164,6 +176,7 @@ PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO_DESC
 	NB	Vis strømmetjenestens logo oppå albumomslaget (hvis tilgjengelig).
 	NL	Markeer online albums met een streaming dienst logo op de albumhoes (indien beschikbaar)
 	NN	Vis logoen til straumetenesta oppå albumomslaget (viss tilgjengeleg).
+	SK	Zobraziť logo streamovacej služby na obale albumu (ak je k dispozícii).
 	SV	Markera online-album med strömningstjänstens logo (om den är tillgänglig).
 
 PLUGIN_ONLINE_LIBRARY_SETUP_RESCAN
@@ -177,6 +190,7 @@ PLUGIN_ONLINE_LIBRARY_SETUP_RESCAN
 	NB	Skann bare nettbiblioteket på nytt
 	NL	Alleen online muziek collectie opnieuw scannen
 	NN	Skann berre nettbiblioteket på nytt
+	SK	Znovu prehľadať iba online hudobnú knižnicu
 	SV	Skanna bara online-musikbiblioteket
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT
@@ -190,6 +204,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT
 	NB	Sjangererstatning
 	NL	Genres vervangen
 	NN	Sjangererstatting
+	SK	Nahradenie žánrov
 	SV	Byt ut genrer
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_DESC
@@ -203,6 +218,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_DESC
 	NB	Dessverre støtter ikke alle strømmetjenester sjangere. Med denne innstillingen kan du knytte spor til sjangere ut fra tittel eller artistnavn. Dette egner seg naturligvis ikke for store samlinger, men du kan for eksempel gi bestemte spor en sjanger som brukes i en bibliotekvisning.
 	NL	Niet alle online muziek streaming diensten ondersteunen genres. Met deze instelling kan je nummers toewijzen aan genres op basis van hun titel of artiesten. Dit werkt uiteraard niet voor erg grote collecties. Maar het stelt je in staat bepaalde nummers te taggen met een specifiek genre om toe te passen in een bibliotheekweergave.
 	NN	Diverre støttar ikkje alle straumetenester sjangrar. Med denne innstillinga kan du knyte spor til sjangrar ut frå tittel eller artistnamn. Dette passar sjølvsagt ikkje for store samlingar, men du kan til dømes gje bestemte spor ein sjanger som blir brukt i ei bibliotekvising.
+	SK	Bohužiaľ, nie všetky streamovacie služby podporujú žánre. Toto nastavenie vám umožňuje priradiť skladbám žánre podľa ich názvu alebo mena interpreta. Pre skutočné zbierky to samozrejme nie je praktické. Umožňuje však napr. označiť určité skladby konkrétnym žánrom, ktorý sa použije v zobrazení knižnice.
 	SV	Inte alla strömningstjänster använder genrer. Den här inställningen gör det möjligt att sätta en genre på en låt baserat på namnet eller artistens namn. Det kommer givetvis inte att fungera speciellt bra för stora bibliotek men det gör det möjligt att ge vissa låtar en genre som kan användas i biblioteksvyer.
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_ADVANCED
@@ -216,6 +232,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_ADVANCED
 	NB	Avansert erstatning av sjanger og utgivelsestype
 	NL	Geavanceerde instellingen voor genre vervanging
 	NN	Avansert erstatting av sjanger og utgivingstype
+	SK	Rozšírené nahradenie žánrov a typov vydania
 	SV	Avancerade genre- och utgåvetypersättningar
 
 PLUGIN_ONLINE_LIBRARY_RELEASE_TYPE
@@ -227,6 +244,7 @@ PLUGIN_ONLINE_LIBRARY_RELEASE_TYPE
 	HU	Kiadás típusa
 	NB	Utgivelsestype
 	NN	Utgivingstype
+	SK	Typ vydania
 	SV	Utgåvetyp
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_BASIC
@@ -240,6 +258,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_BASIC
 	NB	Tilbake til de enkle innstillingene
 	NL	Terug naar standaard instellingen
 	NN	Tilbake til dei enkle innstillingane
+	SK	Späť na základné nastavenia
 	SV	Tillbaka till standardinställningar
 
 PLUGIN_ONLINE_LIBRARY_TAG
@@ -253,6 +272,7 @@ PLUGIN_ONLINE_LIBRARY_TAG
 	NB	Tagg:
 	NL	Tag:
 	NN	Tagg:
+	SK	Značka:
 	SV	Tag:
 
 PLUGIN_ONLINE_LIBRARY_MATCHING
@@ -266,6 +286,7 @@ PLUGIN_ONLINE_LIBRARY_MATCHING
 	NB	Tekst som skal samsvare:
 	NL	Toepasselijke tekst:
 	NN	Tekst som skal samsvare:
+	SK	Zhodný text:
 	SV	Matchande text:
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_PROGRESS
@@ -279,6 +300,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_PROGRESS
 	NB	Erstatning av sjanger og utgivelsestype på nett
 	NL	Online Genres Vervangen
 	NN	Erstatting av sjanger og utgivingstype på nettet
+	SK	Nahradenie online žánrov a typov vydania
 	SV	Ersätt online genre och utgåvetyp
 
 PLUGIN_ONLINE_LIBRARY_INFORMATION_PLAYLISTTRACKS
@@ -292,4 +314,5 @@ PLUGIN_ONLINE_LIBRARY_INFORMATION_PLAYLISTTRACKS
 	NB	Totalt antall spor i spillelister
 	NL	Totaal aantal nummers in afspeellijsten
 	NN	Totalt tal på spor i spelelister
+	SK	Celkový počet skladieb v zoznamoch skladieb
 	SV	Antal spår i spellistan

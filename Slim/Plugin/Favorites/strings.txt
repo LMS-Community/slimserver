@@ -18,6 +18,7 @@ FAVORITES
 	NN	Favorittar
 	PL	Ulubione
 	RU	Выбранное
+	SK	Obľúbené
 	SV	Favoriter
 
 FAVORITES_RIGHT_TO_DELETE
@@ -37,6 +38,7 @@ FAVORITES_RIGHT_TO_DELETE
 	NN	Fjern favoritt
 	PL	Usuń ulubiony
 	RU	Удалить выбранное
+	SK	Odstrániť z obľúbených
 	SV	Ta bort favorit
 
 FAVORITES_ADDING
@@ -57,6 +59,7 @@ FAVORITES_ADDING
 	NN	Lagrar favorittar...
 	PL	Zapisywanie...
 	RU	Сохранение выбранного...
+	SK	Ukladajú sa obľúbené...
 	SV	Sparar favoriter...
 	ZH_CN	保存最喜爱的...
 
@@ -77,6 +80,7 @@ FAVORITES_DELETING
 	NN	Fjernar favoritt ...
 	PL	Usuwanie ulubionego...
 	RU	Удаление выбранного...
+	SK	Odstraňuje sa z obľúbených...
 	SV	Tar bort favorit...
 
 PLUGIN_FAVORITES_DESC
@@ -96,6 +100,7 @@ PLUGIN_FAVORITES_DESC
 	NN	Lagre og rediger favorittar
 	PL	Zapisz i edytuj ulubione
 	RU	Сохраните и отредактируйте выбранное
+	SK	Ukladanie a úprava obľúbených položiek
 	SV	Spara och redigera favoriter
 
 PLUGIN_FAVORITES_USE_DSTM
@@ -109,6 +114,7 @@ PLUGIN_FAVORITES_USE_DSTM
 	NB	Ikke stopp musikken
 	NL	Don't Stop The Music
 	NN	Ikkje stopp musikken
+	SK	Nezastavujte hudbu
 	SV	Stoppa inte musiken
 
 PLUGIN_FAVORITES_USE_DSTM_DESC
@@ -123,6 +129,7 @@ PLUGIN_FAVORITES_USE_DSTM_DESC
 	NB	Legg inn favoritter som valg for "Ikke stopp musikken".
 	NL	Gebruik favorieten als opties voor Don't Stop The Music.
 	NN	Legg inn favorittar som val for "Ikkje stopp musikken".
+	SK	Zaregistrovať obľúbené ako možnosti pre „Nezastavujte hudbu“.
 	SV	Använd favoriter som en option för Stoppa inte musiken
 
 PLUGIN_FAVORITES_PLAYLIST_EDITOR
@@ -141,6 +148,7 @@ PLUGIN_FAVORITES_PLAYLIST_EDITOR
 	NN	Redigerings- og leseprogram for opml-spelelister
 	PL	Przeglądarka i edytor list odtwarzania OPML
 	RU	Браузер и редактор плей-листов OPML
+	SK	Prehliadač a editor zoznamov skladieb OPML
 	SV	Bläddring och redigering för opml-spellistor
 
 PLUGIN_FAVORITES_PLAYLIST_EDITOR_DESC
@@ -160,6 +168,7 @@ PLUGIN_FAVORITES_PLAYLIST_EDITOR_DESC
 	NN	Med plugin-modulen for favorittar kan du bla i opml-baserte spelelister og redigere opml-baserte spelelister som er lagra på tenaren din. Du kan leggje til denne modusen under "Tillegg" i hovudmenyen til tenaren ved å velje alternativet nedanfor.
 	PL	Dodatek do ulubionych elementów umożliwia także przeglądanie i edytowanie list odtwarzania opartych na języku opml zapisanych na serwerze. Wybierz opcję poniżej, aby dodać ten tryb w obszarze „Dodatki” na stronie głównej serwera.
 	RU	Плагин "Выбранное" позволяет просматривать плей-листы OPML, а также редактировать те из них, что хранятся на сервере. Выберите вариант ниже, чтобы добавить этот режим в раздел "Дополнения" на домашней странице сервера.
+	SK	Doplnok Obľúbené vám umožňuje aj prehliadať zoznamy skladieb vo formáte OPML a upravovať zoznamy OPML uložené na vašom serveri. Ak chcete tento režim pridať do časti „Extra“ na domovskej stránke servera, vyberte možnosť nižšie.
 	SV	Plugin-programmet för favoriter ger dig också möjlighet att bläddra i opml-baserade spellistor och att redigera opml-spellistor som sparats på din server. Markera alternativet nedan om du vill lägga till det här läget under Extrafunktioner på det webbaserade användargränssnittet.
 
 PLUGIN_FAVORITES_LOAD
@@ -178,6 +187,7 @@ PLUGIN_FAVORITES_LOAD
 	NN	Last inn
 	PL	Załaduj
 	RU	Загрузить
+	SK	Načítať
 	SV	Läs in
 
 PLUGIN_FAVORITES_ADD
@@ -196,6 +206,7 @@ PLUGIN_FAVORITES_ADD
 	NN	Lagre
 	PL	Zapisz
 	RU	Сохранить
+	SK	Uložiť
 	SV	Spara
 
 PLUGIN_FAVORITES_IMPORT
@@ -214,6 +225,7 @@ PLUGIN_FAVORITES_IMPORT
 	NN	Importer
 	PL	Importuj
 	RU	Импорт
+	SK	Importovať
 	SV	Importera
 
 PLUGIN_FAVORITES_LOADFILE
@@ -232,6 +244,7 @@ PLUGIN_FAVORITES_LOADFILE
 	NN	Url eller filnamn
 	PL	Adres URL lub nazwa pliku
 	RU	URL или имя файла
+	SK	URL alebo názov súboru
 	SV	Webbadress eller filnamn
 
 PLUGIN_FAVORITES_SAVEFILE
@@ -250,6 +263,7 @@ PLUGIN_FAVORITES_SAVEFILE
 	NN	Filnamn
 	PL	Nazwa pliku
 	RU	Имя файла
+	SK	Názov súboru
 	SV	Filnamn
 
 PLUGIN_FAVORITES_IMPORTFILE
@@ -268,6 +282,7 @@ PLUGIN_FAVORITES_IMPORTFILE
 	NN	Url eller filnamn
 	PL	Adres URL lub nazwa pliku
 	RU	URL или имя файла
+	SK	URL alebo názov súboru
 	SV	Webbadress eller filnamn
 
 PLUGIN_FAVORITES_NOFILE
@@ -286,6 +301,7 @@ PLUGIN_FAVORITES_NOFILE
 	NN	Finn ikkje fila
 	PL	Nie znaleziono pliku
 	RU	Файл не найден
+	SK	Súbor sa nenašiel
 	SV	Det går inte att hitta filen
 
 PLUGIN_FAVORITES_CANCEL
@@ -304,6 +320,7 @@ PLUGIN_FAVORITES_CANCEL
 	NN	Avbryt
 	PL	Anuluj
 	RU	Отмена
+	SK	Zrušiť
 	SV	Avbryt
 
 PLUGIN_FAVORITES_CANCELLING
@@ -322,6 +339,7 @@ PLUGIN_FAVORITES_CANCELLING
 	NN	Avbryt ...
 	PL	Anulowanie...
 	RU	Отмена...
+	SK	Ruší sa...
 	SV	Avbryter...
 
 PLUGIN_FAVORITES_CUT
@@ -340,6 +358,7 @@ PLUGIN_FAVORITES_CUT
 	NN	Klipp ut
 	PL	Wytnij
 	RU	Вырезать
+	SK	Vystrihnúť
 	SV	Klipp ut
 
 PLUGIN_FAVORITES_PASTE
@@ -358,6 +377,7 @@ PLUGIN_FAVORITES_PASTE
 	NN	Lim inn
 	PL	Wklej
 	RU	Вставить
+	SK	Prilepiť
 	SV	Klistra in
 
 PLUGIN_FAVORITES_LOADING
@@ -377,6 +397,7 @@ PLUGIN_FAVORITES_LOADING
 	NN	Lastar favorittar...
 	PL	Ładowanie ulubionych...
 	RU	Загрузка выбранного...
+	SK	Načítavajú sa obľúbené...
 	SV	Läser in favoriter...
 
 PLUGIN_FAVORITES_NEWFOLDER
@@ -395,6 +416,7 @@ PLUGIN_FAVORITES_NEWFOLDER
 	NN	Ny mappe
 	PL	Nowy folder
 	RU	Новая папка
+	SK	Nový priečinok
 	SV	Ny mapp
 
 PLUGIN_FAVORITES_NEWENTRY
@@ -413,6 +435,7 @@ PLUGIN_FAVORITES_NEWENTRY
 	NN	Ny oppføring
 	PL	Nowy wpis
 	RU	Новая запись
+	SK	Nová položka
 	SV	Ny post
 
 PLUGIN_FAVORITES_NEWFAVORITE
@@ -432,6 +455,7 @@ PLUGIN_FAVORITES_NEWFAVORITE
 	NN	Ny favoritt
 	PL	Nowy ulubiony
 	RU	Новое выбранное
+	SK	Nová obľúbená položka
 	SV	Ny favorit
 
 PLUGIN_FAVORITES_LOADERROR
@@ -450,6 +474,7 @@ PLUGIN_FAVORITES_LOADERROR
 	NN	Feil ved lasting av fil
 	PL	Błąd ładowania pliku
 	RU	Ошибка при загрузке файла
+	SK	Chyba pri načítaní súboru
 	SV	Fel vid inläsning av filen
 
 PLUGIN_FAVORITES_REMOTELOADERROR
@@ -468,6 +493,7 @@ PLUGIN_FAVORITES_REMOTELOADERROR
 	NN	Feil ved lasting av url
 	PL	Błąd ładowania adresu URL
 	RU	Ошибка при загрузке URL
+	SK	Chyba pri načítaní URL
 	SV	Fel vid inläsning av webbadressen
 
 PLUGIN_FAVORITES_SAVEERROR
@@ -486,6 +512,7 @@ PLUGIN_FAVORITES_SAVEERROR
 	NN	Feil ved lagring av fil
 	PL	Błąd zapisywania pliku
 	RU	Ошибка при сохранении файла
+	SK	Chyba pri ukladaní súboru
 	SV	Fel vid sparande av filen
 
 PLUGIN_FAVORITES_IMPORTERROR
@@ -504,6 +531,7 @@ PLUGIN_FAVORITES_IMPORTERROR
 	NN	Feil ved import av speleliste
 	PL	Błąd importowania listy odtwarzania
 	RU	Ошибка при импортировании плей-листа
+	SK	Chyba pri importe zoznamu skladieb
 	SV	Fel vid import av spellista
 
 PLUGIN_FAVORITES_NOTITLE
@@ -522,6 +550,7 @@ PLUGIN_FAVORITES_NOTITLE
 	NN	Utan tittel
 	PL	Bez tytułu
 	RU	Нет названия
+	SK	Bez názvu
 	SV	Ingen titel
 
 PLUGIN_FAVORITES_NAME
@@ -540,6 +569,7 @@ PLUGIN_FAVORITES_NAME
 	NN	Namn
 	PL	Nazwa
 	RU	Имя
+	SK	Názov
 	SV	Namn
 
 PLUGIN_FAVORITES_URL
@@ -558,6 +588,7 @@ PLUGIN_FAVORITES_URL
 	NN	Url
 	PL	Adres URL
 	RU	URL
+	SK	URL
 	SV	Webbadress
 
 PLUGIN_FAVORITES_SAVE
@@ -577,6 +608,7 @@ PLUGIN_FAVORITES_SAVE
 	NN	Lagre i favorittar
 	PL	Zapisz w ulubionych
 	RU	Сохранить в избранном
+	SK	Uložiť do obľúbených
 	SV	Spara i Favoriter
 
 PLUGIN_FAVORITES_REMOVE
@@ -596,6 +628,7 @@ PLUGIN_FAVORITES_REMOVE
 	NN	Fjern frå favorittar
 	PL	Usuń z ulubionych
 	RU	Удалить из выбранного
+	SK	Odstrániť z obľúbených
 	SV	Ta bort från favoriter
 
 PLUGIN_FAVORITES_DONT_BROWSEDB
@@ -611,6 +644,7 @@ PLUGIN_FAVORITES_DONT_BROWSEDB
 	NL	Gedrag bij lokale muziek
 	NN	Åtferd med lokal musikksamling
 	PL	Sposób przeglądania ulubionych
+	SK	Správanie lokálnych hudobných položiek
 	SV	Funktion med lokal musik
 
 PLUGIN_FAVORITES_DONT_BROWSEDB_ON
@@ -626,6 +660,7 @@ PLUGIN_FAVORITES_DONT_BROWSEDB_ON
 	NL	Niet door bladeren op een geselecteerd item, maar speel af (oude gedrag)
 	NN	Spel av den valde oppføringa, ikkje bla vidare (gammal åtferd)
 	PL	Nie przeglądaj utworów, po prostu je odtwarzaj (klasyczne zachowanie)
+	SK	Pri výbere položky neprehliadať, iba ju prehrať (pôvodné správanie)
 	SV	Bläddra inte i spåren när de har valts, bara spela dem (gamla funktionen) 
 
 PLUGIN_FAVORITES_DONT_BROWSEDB_OFF
@@ -641,4 +676,5 @@ PLUGIN_FAVORITES_DONT_BROWSEDB_OFF
 	NL	Als je een favoriete uitvoerende, genre of album selecteert, blader door tot de inhoud ervan
 	NN	Når du vel ein favorittutøvar, -sjanger eller -album, bla vidare til innhaldet.
 	PL	Gdy wybierzesz ulubionego wykonawcę, gatunek lub album, wyświetl utwory im odpowiadające
+	SK	Po výbere obľúbeného interpreta, žánru alebo albumu zobraziť jeho obsah
 	SV	När en favorit väljs, så visa detaljerat innehåll (nya funktionen)

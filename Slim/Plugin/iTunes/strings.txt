@@ -16,6 +16,7 @@ ITUNES
 	NN	iTunes
 	PL	iTunes
 	RU	iTunes
+	SK	iTunes
 	SV	iTunes
 	ZH_CN	iTunes
 
@@ -35,6 +36,7 @@ ITUNES_DESC
 	NN	iTunes-integrering
 	PL	Integracja z programem iTunes
 	RU	Интеграция с iTunes
+	SK	Integrácia s iTunes
 	SV	iTunes-integration
 
 SETUP_ITUNESPLAYLISTFORMAT
@@ -55,6 +57,7 @@ SETUP_ITUNESPLAYLISTFORMAT
 	NN	Spelelisteformat for iTunes
 	PL	Format listy odtwarzania programu iTunes
 	RU	Формат плей-листа iTunes
+	SK	Formát zoznamov skladieb iTunes
 	SV	Format för iTunes-spellista
 	ZH_CN	iTunes播放表
 
@@ -76,6 +79,7 @@ SETUP_ITUNESPLAYLISTFORMAT_DESC
 	NN	Denne innstillinga avgjer kva format som blir brukt ved import av iTunes-spelelister.
 	PL	Ta opcja określa format używany podczas importowania list odtwarzania programu iTunes.
 	RU	Этот параметр определяет формат для импорта плей-листов iTunes.
+	SK	Táto možnosť určuje formát použitý pri importe zoznamov skladieb z iTunes.
 	SV	Här anger du vilket format som används vid import av iTunes-spellistor.
 	ZH_CN	这个选项决定了导入iTunes播放表所使用的格式。
 
@@ -96,6 +100,7 @@ ITUNES_PODCASTS
 	NN	iTunes-podkastar
 	PL	Podcasty w programie iTunes
 	RU	Подкасты iTunes
+	SK	Podcasty iTunes
 	SV	iTunes-poddsändningar
 	ZH_CN	iTunes Podcasts
 
@@ -118,6 +123,7 @@ USE_ITUNES
 	PL	Użyj programu iTunes
 	PT	Usar iTunes
 	RU	Использовать iTunes
+	SK	Použiť iTunes
 	SV	Använd iTunes
 	ZH_CN	使用iTunes
 
@@ -140,6 +146,7 @@ SETUP_ITUNES
 	PL	iTunes
 	PT	iTunes
 	RU	iTunes
+	SK	iTunes
 	SV	iTunes
 	ZH_CN	iTunes
 
@@ -161,6 +168,7 @@ SETUP_ITUNES_DESC
 	NN	Lyrion Music Server kan bruke musikkbiblioteket og spelelistene i iTunes. Viss du endrar noko i iTunes, blir endringane viste på spelaren. Merk av i boksen nedanfor viss du vil importere informasjonen om musikkbiblioteket frå iTunes.
 	PL	Program Lyrion Music Server może korzystać z biblioteki muzyki i list odtwarzania programu iTunes. Wszelki zmiany wprowadzone w programie iTunes zostaną uwzględnione w odtwarzaczu. Aby zaimportować informacje z biblioteki muzyki programu iTunes, zaznacz pole wyboru poniżej.
 	RU	Lyrion Music Server может использовать медиатеку и плей-листы iTunes. Все изменения, вносимые в iTunes, отражаются в плеере. Установите флажок (ниже), чтобы импортировать данные медиатеки iTunes.
+	SK	Lyrion Music Server môže používať vašu hudobnú knižnicu a zoznamy skladieb z iTunes. Všetky zmeny, ktoré urobíte v iTunes, sa prejavia aj vo vašom prehrávači. Ak chcete importovať údaje hudobnej knižnice iTunes, začiarknite políčko nižšie.
 	SV	Musikbiblioteket och spellistorna från iTunes kan användas i Lyrion Music Server. Ändringar du gör i iTunes återspeglas även på spelaren. Markera kryssrutan nedan om du vill att musikbiblioteksinformationen från iTunes ska importeras.
 	ZH_CN	Lyrion Music Server可以使用您的iTunes音乐库和播放表。您在iTunes所作的所有变动都会显示在您的播放机。如果要导入您的iTunes音乐库信息，请点击如下的复选框。
 
@@ -182,6 +190,7 @@ SETUP_ITUNESSCANINTERVAL
 	NN	Oppdateringsintervall for iTunes
 	PL	Interwał ponownego ładowania programu iTunes
 	RU	Интервал перезагрузки iTunes
+	SK	Interval opätovného načítania iTunes
 	SV	Uppdateringsintervall för iTunes
 	ZH_CN	iTunes刷新间隔时间
 
@@ -202,6 +211,7 @@ SETUP_ITUNESSCANINTERVAL_DESC
 	NN	Når musikkbiblioteket i iTunes blir endra, importerer Lyrion Music Server automatisk informasjonen om biblioteket. Du kan velje ei minstetid (i sekund) for kor lenge tenaren skal vente med å laste inn musikkbiblioteket frå iTunes igjen. Viss verdien er null, blir innlastinga slått av.
 	PL	Jeżeli biblioteka muzyki programu iTunes zmieni się, program Lyrion Music Server automatycznie zaimportuje informacje z biblioteki. Możliwe jest określenie minimalnego czasu (w sekundach) po jakim program Lyrion Music Server ponownie załaduje bibliotekę muzyki programu iTunes. Ustawienie wartości zero powoduje wyłączenie ponownego ładowania.
 	RU	При изменении медиатеки iTunes ее данные автоматически импортируются в Lyrion Music Server. Для сервера можно задать минимальный интервал времени (в секундах) перед повторной загрузкой медиатеки iTunes. Значение 0 означает отмену повторной загрузки данных.
+	SK	Keď sa hudobná knižnica iTunes zmení, Lyrion Music Server automaticky naimportuje údaje knižnice.  Môžete určiť minimálny čas (v sekundách), ktorý server počká pred opätovným načítaním hudobnej knižnice iTunes. Hodnota nula opätovné načítanie vypne.
 	SV	När ditt iTunes-musikbibliotek ändras importeras biblioteksinformationen automatiskt till Lyrion Music Server. Du kan ange en minimitid (i sekunder) som servern ska vänta mellan varje gång informationen från iTunes-biblioteket uppdateras. Om värdet 0 anges avaktiveras uppdateringsfunktionen.
 	ZH_CN	当您的iTunes音乐库改变时，Lyrion Music Server将自动地导入最新音乐库信息。您可以指定Lyrion Music Server再装您的iTunes数据库之前极小等候时间（以秒为单位）。以零为值意味着关闭再装功能。
 
@@ -223,6 +233,7 @@ SETUP_ITUNES_LIBRARY_XML_PATH
 	NN	Plassering av fila iTunes Music Library.xml
 	PL	Lokalizacja pliku Music Library.xml w programie iTunes
 	RU	Расположение файла XML медиатеки iTunes
+	SK	Umiestnenie súboru iTunes Music Library.xml
 	SV	Plats för filen iTunes Music Library.xml
 	ZH_CN	iTunes Music Library.xml地点
 
@@ -244,6 +255,7 @@ SETUP_ITUNES_LIBRARY_XML_PATH_DESC
 	NN	Viss du køyrer iTunes på ei anna datamaskin enn Lyrion Music Server, kan du skrive inn bana til fila iTunes Music Library.xml her. La feltet stå tomt viss du køyrer iTunes på same datamaskin som Lyrion Music Server.
 	PL	Jeżeli program iTunes jest uruchomiony na innym komputerze niż program Lyrion Music Server, w tym miejscu można określić ścieżkę do pliku Music Library.xml programu iTunes. Jeżeli program iTunes działa na tym samym komputerze co program Lyrion Music Server, pozostaw to pole puste.
 	RU	Если iTunes и Lyrion Music Server установлены на разных компьютерах, можно напрямую задать путь к файлу XML медиатеки iTunes. Если приложение iTunes установлено на том же компьютере, что и Lyrion Music Server, оставьте поле пустым.
+	SK	Ak iTunes beží na inom počítači ako Lyrion Music Server, môžete tu zadať presnú cestu k súboru iTunes Music Library.xml.  Ak iTunes beží na tom istom počítači ako Lyrion Music Server, nechajte pole prázdne.
 	SV	Om du kör iTunes på en annan dator än den där du kör Lyrion Music Server anger du sökvägen till xml-filen för iTunes-musikbiblioteket här. Lämna fältet tomt om iTunes körs på samma dator som Lyrion Music Server.
 	ZH_CN	如果您选择指定iTunes音乐库的地点，请在此输入iTunes Music Library.xml文件的路径及其文件名。
 
@@ -266,6 +278,7 @@ SETUP_ITUNES_LIBRARY_MUSIC_PATH
 	NN	iTunes Media-mappa
 	PL	Miejsce katalogu iTunes Media
 	RU	Папка iTunes Media
+	SK	Priečinok iTunes Media
 	SV	Mappen iTunes Media
 	ZH_CN	iTunes音乐文件夹
 
@@ -287,6 +300,7 @@ SETUP_ITUNES_LIBRARY_MUSIC_PATH_DESC
 	NN	Viss du køyrer iTunes på ei anna datamaskin enn Lyrion Music Server, kan du skrive inn bana til iTunes Media-mappa her. La feltet stå tomt viss du køyrer iTunes på same datamaskin som Lyrion Music Server.
 	PL	Jeżeli program iTunes jest uruchomiony na innym komputerze niż program Lyrion Music Server, w tym miejscu można określić katalog iTunes Media. Jeżeli program iTunes działa na tym samym komputerze co program Lyrion Music Server, pozostaw to pole puste.
 	RU	Если iTunes и Lyrion Music Server установлены на разных компьютерах, можно напрямую задать путь к папке "iTunes Media" в iTunes. Если приложение iTunes установлено на том же компьютере, что и Lyrion Music Server, оставьте поле пустым.
+	SK	Ak iTunes beží na inom počítači ako Lyrion Music Server, môžete tu zadať presnú cestu k priečinku iTunes Media.  Ak iTunes beží na tom istom počítači ako Lyrion Music Server, nechajte pole prázdne.
 	SV	Om du kör iTunes på en annan dator än den där du kör Lyrion Music Server så anger du sökvägen till iTunes-mediemappen här. Lämna fältet tomt om iTunes körs på samma dator som Lyrion Music Server.
 	ZH_CN	如果您选择指定iTunes音乐库的地点，请在此输入存有您iTunes音乐的文件夹名及其路径。
 
@@ -307,6 +321,7 @@ SETUP_IGNOREDISABLEDITUNESTRACKS
 	NN	Umerkte songar i iTunes
 	PL	Niezaznaczone utwory w programie iTunes
 	RU	Неотмеченные песни в iTunes
+	SK	Nezačiarknuté skladby v iTunes
 	SV	Omarkerade låtar i iTunes
 	ZH_CN	在iTunes中未经由复选框筛选的歌曲
 
@@ -328,6 +343,7 @@ SETUP_IGNOREDISABLEDITUNESTRACKS_DESC
 	NN	Viss du fjernar merket ved ein song i iTunes, blir han som standard ikkje vist når du blar i musikk med Lyrion Music Server. Du kan endre dette nedanfor.
 	PL	Domyślnie po usunięciu zaznaczenia pola wyboru obok utworu w programie iTunes utwór ten nie będzie wyświetlany podczas przeglądania muzyki w programie Lyrion Music Server. Działanie tej funkcji można zmienić poniżej.
 	RU	По умолчанию, если снять флажок песни в iTunes, она не будет отображаться при просмотре в Lyrion Music Server. Изменить эту настройку можно ниже.
+	SK	Ak v iTunes zrušíte začiarknutie pri skladbe, táto skladba sa predvolene nezobrazí pri prehliadaní hudby v Lyrion Music Server. Toto správanie môžete zmeniť nižšie.
 	SV	När du avmarkerar en låt i iTunes visas den som standard inte längre när du bläddrar bland dina låtar i Lyrion Music Server. Du kan ändra den här funktionen nedan.
 	ZH_CN	根据缺省规定，当您去除iTunes歌曲旁边复选框的标志，该首歌曲就不会在您浏览Lyrion Music Server的音乐时出现。您可以在如下选择是否要遵照此缺省规定。
 
@@ -348,6 +364,7 @@ SETUP_IGNOREDISABLEDITUNESTRACKS_1
 	NN	Ta med alle songar
 	PL	Dodaj wszystkie utwory
 	RU	Включать все песни
+	SK	Zahrnúť všetky skladby
 	SV	Ta med låtar
 	ZH_CN	包括所有歌曲在内
 
@@ -368,6 +385,7 @@ SETUP_IGNOREDISABLEDITUNESTRACKS_0
 	NN	Ikkje ta med songar som ikkje er merkte
 	PL	Nie dodawaj niezaznaczonych utworów
 	RU	Не включать неотмеченные песни
+	SK	Nezahrnúť nezačiarknuté skladby
 	SV	Ta inte med omarkerade låtar.
 	ZH_CN	不要包括未经由复选框筛选的歌曲
 
@@ -387,6 +405,7 @@ DEBUG_PLUGIN_ITUNES
 	NN	Synkroniseringsinformasjon for iTunes
 	PL	Informacje o synchronizacji z programem iTunes
 	RU	Сведения о синхронизации iTunes
+	SK	Informácie o synchronizácii iTunes
 	SV	Synkroniseringsinformation för iTunes
 
 ITUNES_PROGRESS
@@ -405,6 +424,7 @@ ITUNES_PROGRESS
 	NN	iTunes-import
 	PL	Importowanie z programu iTunes
 	RU	Импорт iTunes
+	SK	Import z iTunes
 	SV	iTunes-import
 
 ITUNES_PLAYLISTS_PROGRESS
@@ -423,6 +443,7 @@ ITUNES_PLAYLISTS_PROGRESS
 	NN	Importerer iTunes-spelelister
 	PL	Importowanie listy odtwarzania z programu iTunes
 	RU	Импорт плей-листа iTunes
+	SK	Import zoznamov skladieb z iTunes
 	SV	Import av iTunes-spellistor
 
 ITUNES_ARTWORK_PHASE_1_PROGRESS
@@ -441,6 +462,7 @@ ITUNES_ARTWORK_PHASE_1_PROGRESS
 	NN	Import av omslag lasta ned frå iTunes
 	PL	Importowanie okładek pobranych do programu iTunes
 	RU	Импорт обложек, загруженных в iTunes
+	SK	Import stiahnutých obalov z iTunes
 	SV	Import av albumomslag som laddats ner från iTunes
 
 ITUNES_ARTWORK_PHASE_2_PROGRESS
@@ -459,6 +481,7 @@ ITUNES_ARTWORK_PHASE_2_PROGRESS
 	NN	Import av omslag lagde til av brukaren i iTunes
 	PL	Użytkownik programu iTunes - importowanie dodanych okładek
 	RU	Импорт обложек, добавленных пользователем iTunes
+	SK	Import obalov pridaných používateľom v iTunes
 	SV	Import av omslag som lagts till av användaren från iTunes
 
 # The following string refers to some special playlist names.
@@ -489,6 +512,7 @@ ITUNES_IGNORED_PLAYLISTS_DEFAULTS
 	NN	Bibliotek, Videoer, Filmer, TV-programmer, Musikk, Kjøpt, Leide filmer, Lastet ned
 	PL	Biblioteka, Pliki wideo, Filmy, Programy telewizyjne, Muzyka, Zakupione, Wypożyczone filmy, Pobrane
 	RU	Медиатека, Видео, Фильмы, Телешоу, Музыка, Приобретено, Взятые напрокат фильмы, Загружено
+	SK	Knižnica, Videá, Filmy, TV seriály, Hudba, Zakúpené, Požičané filmy, Stiahnuté
 	SV	Bibliotek, Videor, Filmer, TV-program, Musik, Köpt, Hyrfilmer, Hämtat
 
 SETUP_ITUNES_IGNORED_PLAYLISTS
@@ -507,6 +531,7 @@ SETUP_ITUNES_IGNORED_PLAYLISTS
 	NN	Oversette spelelister
 	PL	Ignorowane listy odtwarzania
 	RU	Исключаемые плей-листы
+	SK	Ignorované zoznamy skladieb
 	SV	Ignorererade spellistor
 
 SETUP_ITUNES_IGNORED_PLAYLISTS_DESC
@@ -525,6 +550,7 @@ SETUP_ITUNES_IGNORED_PLAYLISTS_DESC
 	NN	Lag ei kommadelt liste over iTunes-spelelister du ikkje vil importere (t.d. "videoar, kjøp").
 	PL	Zdefiniuj listę zawierającą oddzielone przecinkami listy odtwarzania programu iTunes, których nie chcesz importować (np. „Filmy wideo, Zakupione”).
 	RU	Введите через запятую плей-листы iTunes, которые не нужно импортировать (например, "Видео, Покупки").
+	SK	Zadajte zoznam zoznamov skladieb iTunes oddelených čiarkami, ktoré nechcete importovať (napr. „Videá, Zakúpené“).
 	SV	Skapa en kommaavgränsad lista med iTunes-spellistor som du inte vill importera (t.ex. Videofilmer, köpta).
 
 SETUP_ITUNES_ARTWORK
@@ -543,6 +569,7 @@ SETUP_ITUNES_ARTWORK
 	NN	Albumomslag i iTunes
 	PL	Okładki programu iTunes
 	RU	Обложка iTunes
+	SK	Obaly z iTunes
 	SV	iTunes-bilder
 
 SETUP_ITUNES_ARTWORK_DESC
@@ -561,6 +588,7 @@ SETUP_ITUNES_ARTWORK_DESC
 	NN	Slå på dette alternativet viss du vil hente ut albumomslag som er lagra i iTunes. Merk: dette kan ta ei stund, sidan grensesnittet til iTunes er tregt.
 	PL	Włącz tę opcję, aby wyodrębnić okładki zapisane w programie iTunes. Operacja ta może wymagać długiego czasu, ponieważ interfejs programu iTunes jest powolny.
 	RU	Выберите этот параметр, чтобы извлечь обложку, сохраненную в iTunes. Помните, что эта операция может занять много времени, так как интерфейс с iTunes работает медленно.
+	SK	Zapnite túto možnosť, ak chcete extrahovať obaly uložené v iTunes. Táto operácia môže trvať dlho, pretože rozhranie iTunes je pomalé.
 	SV	Aktivera det här alternativet om du vill packa om bilder (exempelvis skivomslag) som är lagrade i iTunes. Tänk på att detta kan ta tid eftersom överföringen från iTunes går långsamt.
 
 SETUP_ITUNES_EXTRACT_ARTWORK
@@ -579,4 +607,5 @@ SETUP_ITUNES_EXTRACT_ARTWORK
 	NN	Hent albumomslag frå iTunes (eksperimentelt)
 	PL	Wyodrębnij okładki programu iTunes (eksperymentalne)
 	RU	Извлечь обложку iTunes (экспериментально)
+	SK	Extrahovať obaly z iTunes (experimentálne)
 	SV	Packa upp iTunes-bilder (betafunktion)

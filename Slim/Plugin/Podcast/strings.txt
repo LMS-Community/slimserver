@@ -17,6 +17,7 @@ PLUGIN_PODCAST
 	NN	Podkastar
 	PL	Podcasty
 	RU	Подкасты
+	SK	Podcasty
 	SV	Poddsändningar
 
 PLUGIN_PODCAST_DESC
@@ -35,6 +36,7 @@ PLUGIN_PODCAST_DESC
 	NN	Tilgang til podkastar
 	PL	Dostęp do podcastów
 	RU	Доступ к подкастам
+	SK	Prístup k podcastom
 	SV	Tillgång till poddsändningar
 
 PODCAST_GROUP_DESC
@@ -54,6 +56,7 @@ PODCAST_GROUP_DESC
 	NN	Med plugin-modulen for podkastar kan du sjå og høyre på podkastar.
 	PL	Dodatek Przeglądarka podcastów umożliwia wyświetlanie i słuchanie podcastów.
 	RU	Подключаемый модуль "Браузер подкастов" позволяет просматривать и прослушивать подкасты.
+	SK	Doplnok Prehliadač podcastov vám umožňuje prezerať a počúvať podcasty.
 	SV	Med plugin-programmet för poddsändningsläsaren kan du visa och lyssna på poddsändningar.
 
 SETUP_PLUGIN_PODCAST_ADD_FEED
@@ -72,6 +75,7 @@ SETUP_PLUGIN_PODCAST_ADD_FEED
 	NN	Legg til ein ny feed:
 	PL	Dodaj nowe źródło:
 	RU	Добавить новый веб-канал:
+	SK	Pridať nový zdroj:
 	SV	Lägg till nytt flöde:
 
 SETUP_PLUGIN_PODCAST_EXISTING_FEEDS
@@ -90,6 +94,7 @@ SETUP_PLUGIN_PODCAST_EXISTING_FEEDS
 	NN	Eksisterande feedar:
 	PL	Istniejące źródła:
 	RU	Существующие веб-каналы:
+	SK	Existujúce zdroje:
 	SV	Befintliga flöden:
 
 SETUP_PLUGIN_PODCAST_INVALID_FEED
@@ -108,6 +113,7 @@ SETUP_PLUGIN_PODCAST_INVALID_FEED
 	NN	Ugyldig feed: %s
 	PL	Nieprawidłowe źródło — %s
 	RU	Недействительный веб-канал — %s
+	SK	Neplatný zdroj – %s
 	SV	Ogiltigt flöde – %s
 
 PLUGIN_PODCAST_PLAY_FROM_BEGINNING
@@ -122,6 +128,7 @@ PLUGIN_PODCAST_PLAY_FROM_BEGINNING
 	NL	Speel af vanaf het begin
 	NN	Spel av frå byrjinga
 	PL	Odtwórz od początku
+	SK	Prehrať od začiatku
 	SV	Spela från början
 
 PLUGIN_PODCAST_PLAY_FROM_POSITION_X
@@ -136,6 +143,7 @@ PLUGIN_PODCAST_PLAY_FROM_POSITION_X
 	NL	Speel af vanaf laatste positie (%s)
 	NN	Spel vidare frå siste posisjon (%s)
 	PL	Wznów od ostatniej pozycji (%s)
+	SK	Prehrať od poslednej pozície (%s)
 	SV	Spela vidare från senaste positionen (%s)
 
 PLUGIN_PODCAST_SKIP_BACK_SECS
@@ -150,6 +158,7 @@ PLUGIN_PODCAST_SKIP_BACK_SECS
 	NL	Spring seconden terug
 	NN	Hopp sekund tilbake
 	PL	Przewijanie do tyłu
+	SK	Počet sekúnd skoku späť
 	SV	Hoppa tillbaka X sekunder
 
 PLUGIN_PODCAST_SKIP_BACK_DESC
@@ -164,6 +173,7 @@ PLUGIN_PODCAST_SKIP_BACK_DESC
 	NL	In het contextmenu van de podcast kun je snel terugspringen in de podcast. Standaard spring je 15 seconden terug.
 	NN	Kontekstmenyen for podkastar lèt deg raskt hoppe tilbake i podkasten. Standardhoppet er 15 sekund. Vel kor langt hoppet skal vere.
 	PL	Menu kontekstowe podcastu zawiera opcję do szybkiego przewinięcia do tyłu. Domyślnie ta opcja przewija o 15 sekund do tyłu.
+	SK	Kontextová ponuka podcastov ponúka možnosť rýchlo skočiť v podcaste späť. Predvolene sa skočí o 15 sekúnd späť.
 	SV	Det är möjligt att från podsändningens meny snabbt hoppa tillbaka. Standarden är att hoppa tillbak 15 sekunder. Ange här hur många sekunder du vill hoppa tillbaka.
 
 PLUGIN_PODCAST_SKIP_BACK
@@ -178,6 +188,7 @@ PLUGIN_PODCAST_SKIP_BACK
 	NL	Spring %s seconden terug
 	NN	Hopp %s sekund tilbake
 	PL	Przewiń do tyłu o %s sekund
+	SK	Skočiť o %s s späť
 	SV	Hoppa tillbaka %s sekunder 
 
 PLUGIN_PODCAST_RECENTLY_PLAYED
@@ -191,6 +202,7 @@ PLUGIN_PODCAST_RECENTLY_PLAYED
 	NB	Nylig spilt
 	NL	Recent afgespeeld
 	NN	Nyleg spelt
+	SK	Naposledy prehrávané
 	SV	Nyligen spelade
 
 PLUGIN_PODCAST_SEARCH
@@ -204,6 +216,7 @@ PLUGIN_PODCAST_SEARCH
 	NB	Søk i feeder
 	NL	Zoek feeds
 	NN	Søk i feedar
+	SK	Hľadať zdroje
 	SV	Sök efter podsändningar
 
 PLUGIN_PODCAST_PROVIDER
@@ -217,6 +230,7 @@ PLUGIN_PODCAST_PROVIDER
 	NB	Podkastleverandør
 	NL	Podcast aanbieder
 	NN	Podkastleverandør
+	SK	Poskytovateľ podcastov
 	SV	Podsändningsleverantör
 
 PLUGIN_PODCAST_PROVIDER_DESC
@@ -230,6 +244,7 @@ PLUGIN_PODCAST_PROVIDER_DESC
 	NB	Velg leverandør (aggregator) av podkastfeeder.
 	NL	Configureer de podcast feed aanbieder (aggregator)
 	NN	Vel leverandør (aggregator) av podkastfeedar.
+	SK	Nastavte poskytovateľa (agregátor) zdrojov podcastov.
 	SV	Välj podsändningsleverantör
 
 PLUGIN_PODCAST_SEARCH_FAILED
@@ -242,6 +257,7 @@ PLUGIN_PODCAST_SEARCH_FAILED
 	NB	Søket mislyktes
 	NL	Zoeken mislukt
 	NN	Søket mislukkast
+	SK	Hľadanie zlyhalo
 	SV	Sökningen misslyckades
 
 PLUGIN_PODCAST_WHATSNEW
@@ -255,6 +271,7 @@ PLUGIN_PODCAST_WHATSNEW
 	NB	Nye episoder de siste %s dagene
 	NL	Nieuwe afleveringen van de laatste %s dagen
 	NN	Nye episodar dei siste %s dagane
+	SK	Nové epizódy za posledné dni: %s
 	SV	Nya avsnitt från de senaste %s dagarna
 
 PLUGIN_PODCAST_AUTHOR
@@ -268,6 +285,7 @@ PLUGIN_PODCAST_AUTHOR
 	NB	Forfatter:
 	NL	Auteur:
 	NN	Forfattar:
+	SK	Autor:
 	SV	Upphovsman:
 
 PLUGIN_PODCAST_WHATSNEW_DESC
@@ -281,6 +299,7 @@ PLUGIN_PODCAST_WHATSNEW_DESC
 	NB	Angi hvor mange dager tilbake det skal letes etter nye episoder, og høyeste antall episoder per feed. Merk at leverandøren kanskje ikke følger med på feeder som er lagt til manuelt
 	NL	Stel het maximale aantal afleveringen en de hoeveelheid dagen die je wilt terugkijken voor het traceren van nieuwe afleveringen in. Houd er rekening mee dat handmatig toegevoegde feeds mogelijk niet worden bijgehouden door de aanbieder.
 	NN	Vel kor mange dagar tilbake det skal leitast etter nye episodar, og høgaste tal på episodar per feed. Merk at leverandøren kanskje ikkje følgjer med på feedar som er lagde til manuelt
+	SK	Nastavte, koľko dní dozadu sa majú hľadať nové epizódy, a maximálny počet epizód na zdroj. Upozorňujeme, že ručne pridané zdroje nemusí poskytovateľ sledovať
 	SV	Definiera det maximala antalet dagar för att söka efter nya avsnitt och det maximala antalet avsnitt per flöde. Observera att manuellt tillagda podsändningar kanske inte uppdateras av leverantören.
 
 PLUGIN_PODCAST_NEWSINCE
@@ -294,6 +313,7 @@ PLUGIN_PODCAST_NEWSINCE
 	NB	Antall dager tilbake
 	NL	Aantal dagen terug
 	NN	Tal på dagar tilbake
+	SK	Počet dní histórie
 	SV	Antal dagars historik
 
 PLUGIN_PODCAST_MAXNEW
@@ -307,6 +327,7 @@ PLUGIN_PODCAST_MAXNEW
 	NB	Antall nye episoder per feed
 	NL	Aantal nieuwe afleveringen per feed
 	NN	Tal på nye episodar per feed
+	SK	Počet nových epizód na zdroj
 	SV	Antal nya avsnitt per flöde
 
 PLUGIN_PODCAST_COUNTRY_DESC
@@ -320,6 +341,7 @@ PLUGIN_PODCAST_COUNTRY_DESC
 	NB	Begrens søket til ett land (valgfritt)
 	NL	Zoekopdracht beperken tot een land (optioneel)
 	NN	Avgrens søket til eitt land (valfritt)
+	SK	Obmedziť hľadanie na krajinu (voliteľné)
 	SV	Begränsa sökningen till et land (valfritt)
 
 PLUGIN_PODCAST_COUNTRY
@@ -333,6 +355,7 @@ PLUGIN_PODCAST_COUNTRY
 	NB	Land
 	NL	Land
 	NN	Land
+	SK	Krajina
 	SV	Land
 
 PLUGIN_PODCAST_SUBSCRIBE
@@ -346,6 +369,7 @@ PLUGIN_PODCAST_SUBSCRIBE
 	NB	Abonner på «%s»
 	NL	Abonneren op '%s'
 	NN	Abonner på «%s»
+	SK	Odoberať „%s“
 	SV	Prenumerera på '%s'
 
 PLUGIN_PODCAST_UNSUBSCRIBE
@@ -359,6 +383,7 @@ PLUGIN_PODCAST_UNSUBSCRIBE
 	NB	Avslutt abonnementet på «%s»
 	NL	Afmelden van '%s'
 	NN	Avslutt abonnementet på «%s»
+	SK	Zrušiť odber „%s“
 	SV	Avbeställ prenumerationen '%s'
 
 PLUGIN_PODCAST_DONE
@@ -372,4 +397,5 @@ PLUGIN_PODCAST_DONE
 	NB	Abonnementet på podkasten er endret...
 	NL	Abonneren/Afmelden...
 	NN	Abonnementet på podkasten er endra...
+	SK	Odber relácie bol prihlásený/zrušený...
 	SV	Prenumerationsstatus uppdaterad

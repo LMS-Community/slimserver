@@ -13,6 +13,7 @@ PLUGIN_UPNP_MODULE_NAME
 	NN	UPnP/DLNA-mediegrensesnitt
 	PL	Interfejs multimedialny UPnP/DLNA
 	RU	Интерфейс UPnP/DLNA Media
+	SK	Mediálne rozhranie UPnP/DLNA
 	SV	Mediagränssnittet UPnP/DLNA
 
 PLUGIN_UPNP_MODULE_NAME_DESC
@@ -30,4 +31,5 @@ PLUGIN_UPNP_MODULE_NAME_DESC
 	NN	Legg til ein UPnP/DLNA AV MediaServer og MediaRenderer, slik at andre einingar på det lokale nettverket får tilgang.
 	PL	Dodaje urządzenie MediaServer i MediaRenderer audio-wideo standardu UPnP/DLNA, umożliwiając dostęp innym urządzeniom w sieci lokalnej.
 	RU	Добавляет UPnP/DLNA AV MediaServer и MediaRenderer, предоставляя возможность доступа с других устройств в локальной сети.
+	SK	Pridá UPnP/DLNA AV MediaServer a MediaRenderer, čím umožní prístup ďalším zariadeniam v lokálnej sieti.
 	SV	Lägger till en UPnP/DLNA AV MediaServer och MediaRenderer som möjliggör åtkomst för andra enheter i det lokala nätverket.
