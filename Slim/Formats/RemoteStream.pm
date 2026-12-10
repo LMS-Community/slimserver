@@ -264,6 +264,16 @@ sub syswrite {
 		} elsif ($! == EWOULDBLOCK) {
 
 			return;
+
+		} elsif ($! == EINTR) {
+
+			next;
+
+		} else {
+
+			# Any other error (ECONNREFUSED, EPIPE, ENOTCONN, ...) will not go
+			# away by trying again: report it instead of looping forever.
+			return;
 		}
 	}
 
