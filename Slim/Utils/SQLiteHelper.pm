@@ -181,6 +181,9 @@ sub collate {
 		# our ICU data file has no nynorsk collation, but sorts the same as bokmål
 		$collation = 'nb_NO' if $collation && $collation eq 'nn_NO';
 
+		# ...and no Slovak collation, Czech is the closest match
+		$collation = 'cs_CZ' if $collation && $collation eq 'sk_SK';
+
 		if ( $collation && $currentICU ne $collation ) {
 			if ( !$loadedICU->{$collation} ) {
 				if ( !Slim::Schema->hasLibrary() ) {

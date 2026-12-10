@@ -17,6 +17,7 @@ PLUGIN_RESCAN_MUSIC_LIBRARY
 	NN	Søk gjennom musikkbiblioteket
 	PL	Przeszukaj ponownie bibliotekę muzyki
 	RU	Повторно проверить медиатеку
+	SK	Znovu prehľadať hudobnú knižnicu
 	SV	Sök igenom musikbiblioteket igen
 
 PLUGIN_RESCAN_MUSIC_LIBRARY_DESC
@@ -35,6 +36,7 @@ PLUGIN_RESCAN_MUSIC_LIBRARY_DESC
 	NN	Automatisk bibliotekssøk
 	PL	Automatyczne ponowne przeszukiwanie biblioteki
 	RU	Автоматическая проверка медиатеки
+	SK	Automatické prehľadávanie knižnice
 	SV	Automatisk bibliotekssökning
 
 PLUGIN_RESCAN_RESCANNING
@@ -54,6 +56,7 @@ PLUGIN_RESCAN_RESCANNING
 	NN	Tenaren søkjer på nytt...
 	PL	Serwer przeszukuje ponownie...
 	RU	Сервер производит повторное сканирование...
+	SK	Server práve prehľadáva...
 	SV	Servern genomför en ny sökning...
 
 PLUGIN_RESCAN_PRESS_PLAY
@@ -73,6 +76,7 @@ PLUGIN_RESCAN_PRESS_PLAY
 	NN	Trykk på PLAY for å søke på nytt nå.
 	PL	Naciśnij przycisk PLAY, aby przeszukać ponownie teraz.
 	RU	Нажмите PLAY, чтобы начать повторное сканирование.
+	SK	Stlačte PLAY pre okamžité prehľadanie.
 	SV	Tryck på Play om du vill genomföra en ny sökning nu.
 
 PLUGIN_RESCAN_TIMER_NAME
@@ -92,6 +96,7 @@ PLUGIN_RESCAN_TIMER_NAME
 	NN	Søkekontroll
 	PL	Timer ponownego przeszukiwania
 	RU	Таймер повторного сканирования
+	SK	Časovač prehľadávania
 	SV	Sökningstimer
 
 PLUGIN_RESCAN_TIMER_SET
@@ -111,6 +116,7 @@ PLUGIN_RESCAN_TIMER_SET
 	NN	Vel tidspunkt for søk
 	PL	Ustaw godzinę ponownego przeszukiwania
 	RU	Настроить время повторного сканирования
+	SK	Nastaviť čas prehľadávania
 	SV	Ange tid för ny sökning
 
 PLUGIN_RESCAN_TIMER_SAVED
@@ -129,6 +135,7 @@ PLUGIN_RESCAN_TIMER_SAVED
 	NN	Lagrar tidspunktet...
 	PL	Zapisywanie godziny...
 	RU	Сохранение времени...
+	SK	Ukladá sa čas...
 	SV	Sparar tid...
 
 PLUGIN_RESCAN_TIMER_TURNING_OFF
@@ -148,6 +155,7 @@ PLUGIN_RESCAN_TIMER_TURNING_OFF
 	NN	Slår av søkjekontrollen...
 	PL	Wyłączanie timera ponownego przeszukiwania...
 	RU	Выключение таймера повторного сканирования...
+	SK	Vypína sa časovač prehľadávania...
 	SV	Avaktiverar sökningstimern...
 
 PLUGIN_RESCAN_TIMER_TURNING_ON
@@ -167,6 +175,7 @@ PLUGIN_RESCAN_TIMER_TURNING_ON
 	NN	Slår på søkjekontrollen...
 	PL	Włączanie timera ponownego przeszukiwania...
 	RU	Включение таймера повторного сканирования...
+	SK	Zapína sa časovač prehľadávania...
 	SV	Aktiverar sökningstimern...
 
 PLUGIN_RESCAN_TIMER_ON
@@ -186,6 +195,7 @@ PLUGIN_RESCAN_TIMER_ON
 	NN	Søkjekontrollen er på
 	PL	Timer ponownego przeszukiwania WŁĄCZONY
 	RU	Таймер повторного сканирования включен
+	SK	Časovač prehľadávania ZAP
 	SV	Sökningstimern är aktiverad.
 
 PLUGIN_RESCAN_TIMER_DESC
@@ -205,6 +215,7 @@ PLUGIN_RESCAN_TIMER_DESC
 	NN	Du kan velje at musikkbiblioteket skal gjennomsøkjast éin gong i døgeret. Vel tidspunkt og slå på Søkjekontroll for å bruke funksjonen.
 	PL	Możliwe jest zezwolenie na zaplanowane ponowne przeszukiwanie biblioteki muzyki co 24 godziny. Aby korzystać z tej funkcji, ustaw godzinę i Timer ponownego przeszukiwania na WŁĄCZONY.
 	RU	Вы можете запланировать проверку своей медиатеки каждые 24 часа. Для этого укажите время и включите таймер повторного сканирования.
+	SK	Môžete povoliť plánované opätovné prehľadanie hudobnej knižnice každých 24 hodín.  Ak chcete túto funkciu použiť, nastavte čas a prepnite časovač prehľadávania na ZAP.
 	SV	Du kan välja att aktivera en schemalagd sökning av ditt musikbibliotek en gång per dygn. Ange ett klockslag och aktivera sökningstimern om du vill använda den här funktionen.
 
 PLUGIN_RESCAN_TIMER_OFF
@@ -224,6 +235,7 @@ PLUGIN_RESCAN_TIMER_OFF
 	NN	Søkjekontrollen er av
 	PL	Timer ponownego przeszukiwania WYŁĄCZONY
 	RU	Таймер повторного сканирования выключен
+	SK	Časovač prehľadávania VYP
 	SV	Sökningstimern är avaktiverad.
 
 PLUGIN_RESCAN_TIMER_TYPE
@@ -243,6 +255,7 @@ PLUGIN_RESCAN_TIMER_TYPE
 	NN	Søkjetype
 	PL	Typ ponownego przeszukiwania
 	RU	Тип повторного сканирования
+	SK	Typ prehľadávania
 	SV	Typ av ny sökning
 
 PLUGIN_RESCAN_PLEASE_WAIT
@@ -261,4 +274,5 @@ PLUGIN_RESCAN_PLEASE_WAIT
 	NN	Vent litt
 	PL	Czekaj
 	RU	Подождите
+	SK	Čakajte, prosím
 	SV	Ett ögonblick...

@@ -16,6 +16,7 @@ MUSICMAGIC
 	NN	MusicIP
 	PL	MusicIP
 	RU	MusicIP
+	SK	MusicIP
 	SV	MusicIP
 
 MUSICMAGIC_DESC
@@ -34,6 +35,7 @@ MUSICMAGIC_DESC
 	NN	MusicIP-integrering
 	PL	Integracja z usługą MusicIP
 	RU	Интеграция с MusicIP
+	SK	Integrácia MusicIP
 	SV	MusicIP-integration
 
 SETUP_MUSICMAGICPLAYLISTFORMAT
@@ -53,6 +55,7 @@ SETUP_MUSICMAGICPLAYLISTFORMAT
 	NN	Spelelisteformat for MusicIP
 	PL	Format listy odtwarzania w usłudze MusicIP
 	RU	Формат плей-листа MusicIP
+	SK	Formát zoznamov skladieb MusicIP
 	SV	Format för MusicIP-spellistor
 	ZH_CN	MusicIP播放表格式
 
@@ -73,6 +76,7 @@ SETUP_MUSICMAGICPLAYLISTFORMAT_DESC
 	NN	Denne innstillinga avgjer kva format som blir brukt ved import av MusicIP-spelelister.
 	PL	Ta opcja określa format używany podczas importowania list odtwarzania z usługi MusicIP.
 	RU	Этот параметр определяет формат для импорта плей-листов MusicIP.
+	SK	Táto možnosť určuje formát použitý pri importe zoznamov skladieb z MusicIP.
 	SV	Här anger du format vid import av MusicIP-spellistor.
 	ZH_CN	这个选项决定了导入MusicIP播放表所使用的格式。
 
@@ -93,6 +97,7 @@ SETUP_MIX_TYPE
 	NN	Mikstype
 	PL	Typ składanki
 	RU	Тип микса
+	SK	Typ mixu
 	SV	Mix: Typ
 	ZH_CN	混音类型
 
@@ -113,6 +118,7 @@ SETUP_MIX_SIZE
 	NN	Miksstorleik
 	PL	Rozmiar składanki
 	RU	Размер микса
+	SK	Veľkosť mixu
 	SV	Mix: Storlek
 	ZH_CN	混音量
 
@@ -133,6 +139,7 @@ SETUP_MIX_SIZE_DESC
 	NN	Vel storleiken på miksen
 	PL	Wybierz rozmiar składanki
 	RU	Выбрать размер микса
+	SK	Vyberte veľkosť mixu
 	SV	Välj mixstorlek
 	ZH_CN	请选择MusicIP混音量
 
@@ -153,6 +160,7 @@ SETUP_MIX_FILTER
 	NN	Miksefilter
 	PL	Filtr składanki
 	RU	Фильтр микса
+	SK	Filter mixu
 	SV	Mix: Filter
 	ZH_CN	混音过滤器
 
@@ -173,6 +181,7 @@ SETUP_MIX_FILTER_DESC
 	NN	Du kan lage og gje namn til dine eigne sett med filtervilkår i MusicIP, og velje frå denne lista for å bruke filtera på MusicIP-miksar i Lyrion Music Server.
 	PL	W usłudze MusicIP można utworzyć zestawy filtrów warunków oraz nadać im nazwy, a następnie wybrać je z listy w tym miejscu w celu zastosowania filtrów do składanek usługi MusicIP w programie Lyrion Music Server.
 	RU	В MusicIP можно создавать именованные наборы фильтров и, выбирая из списка, применять эти фильтры к миксам MusicIP в Lyrion Music Server.
+	SK	V MusicIP môžete vytvoriť pomenované sady podmienok filtra a tu si z nich vybrať, ktoré sa použijú na mixy MusicIP v Lyrion Music Server.
 	SV	Du kan skapa olika uppsättningar filtervilkor i MusicIP och sedan använda dem med MusicIP Mix i Lyrion Music Server. Välj filter i listan.
 	ZH_CN	您可以利用MusicIP设立过滤器，并且从这表中选择应用在Lyrion Music Server内MusicIP混音的那些过滤器。
 
@@ -193,6 +202,7 @@ SETUP_MIX_GENRE_FILTER
 	NN	Utelatne sjangrar
 	PL	Wykluczone gatunki
 	RU	Исключённые жанры
+	SK	Vylúčené žánre
 	SV	Exkluderade genrer
 	ZH_CN	排除的曲风
 
@@ -213,6 +223,7 @@ SETUP_MIX_GENRE_FILTER_DESC
 	NN	Vel éin eller fleire sjangrar frå musikkbiblioteket ditt som skal haldast utanfor MusicIP-miksar. La ingenting vere valt for å tillate alle sjangrar.
 	PL	Wybierz jeden lub kilka gatunków z biblioteki muzycznej, które mają być wykluczone ze składanek MusicIP. Jeśli nic nie zostanie wybrane, dozwolone będą wszystkie gatunki.
 	RU	Выберите один или несколько жанров из вашей музыкальной библиотеки, которые нужно исключить из миксов MusicIP. Если ничего не выбрано, разрешены все жанры.
+	SK	Vyberte jeden alebo viac žánrov z vašej hudobnej knižnice, ktoré sa majú vylúčiť z mixov MusicIP. Ak nevyberiete nič, povolia sa všetky žánre.
 	SV	Välj en eller flera genrer från ditt musikbibliotek som ska exkluderas från MusicIP-mix. Lämna inget markerat om du vill tillåta alla genrer.
 	ZH_CN	从您的音乐库中选择一个或多个要从MusicIP混音中排除的曲风。如果不选择任何曲风，则允许所有曲风。
 
@@ -233,6 +244,7 @@ SETUP_MIX_GENRE
 	NN	Sjangermiks
 	PL	Gatunek składanki
 	RU	Жанр микса
+	SK	Žáner mixu
 	SV	Mix: Genre
 	ZH_CN	混音曲风
 
@@ -253,6 +265,7 @@ SETUP_MIX_GENRE_DESC
 	NN	Avgrens miksen til sjangeren til elementet miksen starta med (standard: nei)
 	PL	Ogranicz składankę do gatunku źródła (domyślnie: nie)
 	RU	Использовать для микса только жанр первоисточника (по умолчанию: нет)
+	SK	Obmedziť mix na žáner východiskovej skladby (predvolené: nie)
 	SV	Begränsa mixen till startobjektets genre (Standard är Nej)
 	ZH_CN	将混音限制于种子的曲风（确省：不）
 
@@ -273,6 +286,7 @@ SETUP_REJECT_TYPE
 	NN	MusicIP-avvisningstype
 	PL	Typ odrzucania w usłudze MusicIP
 	RU	Тип отказа MusicIP
+	SK	Typ odmietnutia MusicIP
 	SV	Avvisningstyp för MusicIP
 	ZH_CN	MusicIP拒绝种类
 
@@ -293,6 +307,7 @@ SETUP_REJECT_SIZE
 	NN	Avvisingsstorleik
 	PL	Rozmiar odrzucenia
 	RU	Размер отказа
+	SK	Veľkosť odmietnutia
 	SV	Avvisningsstorlek
 	ZH_CN	拒绝量
 
@@ -312,6 +327,7 @@ SETUP_REJECT_SIZE_DESC
 	NN	Vel kor mange element som skal hoppast over før ein type blir gjenteken. (Standard: 12)
 	PL	Ustaw liczbę elementów do pominięcia przed powtórzeniem typu (domyślnie: 12).
 	RU	Укажите количество элементов, которые следует пропустить перед повторением типа. (По умолчанию: 12)
+	SK	Nastavte počet položiek, ktoré sa preskočia pred zopakovaním typu. (Predvolené: 12)
 	SV	Ange antalet objekt som ska hoppas över innan en typ upprepas. Standard är 12.
 	ZH_CN	配置重播一类别前跳过的数量（确省:12)
 
@@ -332,6 +348,7 @@ SETUP_MIX_STYLE
 	NN	Stilmiks
 	PL	Styl składanki
 	RU	Стиль микса
+	SK	Štýl mixu
 	SV	Mix: Stil
 	ZH_CN	混音风格
 
@@ -352,6 +369,7 @@ SETUP_MIX_STYLE_DESC
 	NN	Kor stor likskap med stilen til artisten (0 = oversjå (standard), 200 = streng)
 	PL	Ocena stylu wykonawcy (0 = ignorowanie (domyślna), 200 = dokładna)
 	RU	Стиль исполнителя: степень подобия (0 = игнорировать (по умолчанию), 200 = строго)
+	SK	Miera podobnosti so štýlom interpreta ( 0 = ignorovať (predvolené), 200 = prísne )
 	SV	Hur mycket jag tycker om artistens stil (0 = ignorera (standard), 200 = strängt)
 	ZH_CN	有多接近艺人的风格 （0=不理睬（缺省），200=严格）
 
@@ -372,6 +390,7 @@ SETUP_MIX_VARIETY
 	NN	Blandingsmiks
 	PL	Zróżnicowanie składanki
 	RU	Разнообразие микса
+	SK	Rozmanitosť mixu
 	SV	Mix: Urval
 	ZH_CN	混音品种变化
 
@@ -392,6 +411,7 @@ SETUP_MIX_VARIETY_DESC
 	NN	Kor stor variasjon i miksen (0 = mindre (standard), 9 = meir)
 	PL	Stopień zróżnicowania składanki (0 = mniej (domyślne), 9 = więcej)
 	RU	Степень разнообразия в миксе (0 = меньше (по умолчанию), 9 = больше)
+	SK	Miera rozmanitosti mixu ( 0 = menej (predvolené), 9 = viac )
 	SV	Hur stor variation i mixen (0 = mindre (standard), 9 = mer)
 	ZH_CN	混音的变化程度 （0=少（缺省），9=多）
 
@@ -412,6 +432,7 @@ MUSICMAGIC_MIXING
 	NN	MusicIP-miksing
 	PL	Tworzenie składanki w usłudze MusicIP
 	RU	Микширование MusicIP
+	SK	Mixovanie MusicIP
 	SV	MusicIP-mix
 	ZH_CN	MusicIP混音
 
@@ -432,6 +453,7 @@ SETUP_MMMPLAYERSETTINGS
 	NN	Spelarinnstillingar for kvar miks
 	PL	Ustawienia odtwarzacza dla każdej składanki
 	RU	Настройки плеера для каждого микса
+	SK	Nastavenia prehrávača pre každý mix
 	SV	Spelarinställningar för varje mix
 	ZH_CN	播放机上各个混音的设置
 
@@ -452,6 +474,7 @@ SETUP_MMMPLAYERSETTINGS_DESC
 	NN	Du kan velje å gje kvar spelar tilgang til mikseinnstillingane i MusicIP før du lagar ein miks. Innstillingar som brukaren vel, overstyrer tenarinnstillingane og held seg aktive til dei blir endra igjen frå spelaren. Viss du vil gå rett til å lage ein miks med berre dei eksisterande spelar- og tenarinnstillingane, vel du nei.
 	PL	Przed utworzeniem składanki każdemu odtwarzaczowi można umożliwić uzyskanie dostępu do ustawień składanki w usłudze MusicIP. Ustawienia wybrane w odtwarzaczu zastąpią ustawienia na serwerze i pozostaną stałe do momentu ponownej zmiany w odtwarzaczu. Jeżeli chcesz od razu przejść do tworzenia składanki z wykorzystaniem istniejących ustawień odtwarzacza/serwera, wybierz opcję Nie.
 	RU	Перед созданием микса можно предоставить каждому плееру доступ к настройкам микса MusicIP. Настройки, заданные через плеер, переопределяют настройки сервера и сохраняются, пока вы снова не измените их через плеер. Чтобы сразу перейти к созданию микса, используя настройки плеера/сервера, выберите "Нет".
+	SK	Môžete umožniť každému prehrávaču prístup k nastaveniam mixu MusicIP pred vytvorením mixu. Nastavenia zvolené na prehrávači majú prednosť pred nastaveniami servera a zostanú platné, kým ich na prehrávači znova nezmeníte. Ak chcete rovno vytvoriť mix len s existujúcimi nastaveniami prehrávača/servera, vyberte nie.
 	SV	Du kan välja att ge varje spelare tillgång till mixinställningarna för MusicIP innan du mixar. Spelarinställningar åsidosätter serverinställningar och gäller tills de ändras från spelaren. Välj Nej om du vill hoppa över det här steget och mixa direkt med endast befintliga spelar-/serverinställningar.
 	ZH_CN	您可以选择在生成混音之前让每一个播放机都拥有访问MusicIP混音设置的特权。任何播放机上的特定设置将藐视服务器上的设置，直到他们再由播放机上被修改。如果您希望跳过并单以现有的播放机/伺服器设置生成混音，请选择「不」。
 
@@ -472,6 +495,7 @@ SETUP_MMMSETTINGS
 	NN	Mikseinnstillingar for MusicIP
 	PL	Ustawienia składanki usługi MusicIP
 	RU	Параметры микса MusicIP
+	SK	Nastavenia mixu MusicIP
 	SV	MusicIP Mix: Inställningar
 	ZH_CN	MusicIP混音设置
 
@@ -492,6 +516,7 @@ MUSICMAGIC_MIXRIGHT
 	NN	(Gå til høgre for å mikse)
 	PL	(Przejdź bezpośrednio do składanki)
 	RU	(Перейти вправо к миксу)
+	SK	(Prejsť priamo na mix)
 	SV	(Gå till höger för att mixa)
 	ZH_CN	（按右方向键开始混音）
 
@@ -513,6 +538,7 @@ USE_MUSICMAGIC
 	PL	Użyj usługi MusicIP
 	PT	Usar MusicIP
 	RU	Использовать MusicIP
+	SK	Používať MusicIP
 	SV	Använd MusicIP
 	ZH_CN	使用MusicIP
 
@@ -534,6 +560,7 @@ DONT_USE_MUSICMAGIC
 	PL	Nie korzystaj z usługi MusicIP
 	PT	Não usar MusicIP
 	RU	Не использовать MusicIP
+	SK	Nepoužívať MusicIP
 	SV	Använd inte MusicIP
 	ZH_CN	不使用MusicIP
 
@@ -554,6 +581,7 @@ SETUP_MUSICMAGIC
 	NN	MusicIP
 	PL	MusicIP
 	RU	MusicIP
+	SK	MusicIP
 	SV	MusicIP
 	ZH_CN	MusicIP
 
@@ -573,6 +601,7 @@ SETUP_MUSICMAGIC_DESC
 	NN	Lyrion Music Server kan bruke MusicIP-programmet som kjelde for tittel- og sjangerinformasjon, eller du kan bruke det til å lage miksar på augneblinken ut frå sjanger, artist og song. Det går mykje saktare å lese tittel- og sjangerinformasjon enn miksstatusen, særleg når du berre søkjer etter nye og endra songar.
 	PL	Program Lyrion Music Server może użyć usługi MusicIP jako źródła informacji o tytułach i gatunkach. Można też użyć go tylko do szybkiego wygenerowania składanek na poziomie gatunku, wykonawcy i utworu. Odczytywanie informacji o tytule i gatunku trwa znacznie dłużej niż odczytywanie tylko stanu możliwości utworzenia składanki, szczególnie w przypadku wyszukiwania nowej i zmienionej muzyki.
 	RU	Lyrion Music Server может получать от программы MusicIP информацию о названии и жанре. Можно также создавать мгновенные миксы по жанрам, исполнителям и песням. Считывание информации о названии и жанре происходит намного дольше, чем просто считывание состояния микшируемости (особенно при поиске только новых и измененных песен).
+	SK	Lyrion Music Server môže používať program MusicIP ako zdroj informácií o názvoch a žánroch. Alebo ho môžete použiť len na vytváranie okamžitých mixov podľa žánru, interpreta a skladby. Načítanie informácií o názvoch a žánroch je oveľa pomalšie ako načítanie iba stavu vhodnosti na mixovanie, najmä pri prehľadávaní len nových a zmenených skladieb.
 	SV	Lyrion Music Server kan använda MusicIP som källa till titel- och genreinformation. Dessutom kan du snabbt skapa mixer på genre-, artist- eller låtnivå. Det tar mycket längre tid att läsa in titel- och genreinformation än mixstatus, i synnerhet när programmet endast söker efter nya och ändrade låtar.
 
 MMMMIXTYPE_TRACKS
@@ -592,6 +621,7 @@ MMMMIXTYPE_TRACKS
 	NN	Tal på spor
 	PL	Liczba utworów
 	RU	Количество дорожек
+	SK	Počet skladieb
 	SV	Antal spår
 	ZH_CN	音轨数量
 
@@ -612,6 +642,7 @@ MMMMIXTYPE_MIN
 	NN	Tal på minutt
 	PL	Liczba minut
 	RU	Количество минут
+	SK	Počet minút
 	SV	Antal minuter
 	ZH_CN	分钟总数
 
@@ -632,6 +663,7 @@ MMMMIXTYPE_MBYTES
 	NN	Tal på MB
 	PL	Liczba megabajtów
 	RU	Количество мегабайт
+	SK	Počet megabajtov
 	SV	Antal megabyte
 	ZH_CN	兆字节总数
 
@@ -652,6 +684,7 @@ SETUP_MUSICMAGICSCANINTERVAL
 	NN	Oppdateringsintervall for MusicIP
 	PL	Interwał ponownego ładowania usługi MusicIP
 	RU	Интервал перезагрузки MusicIP
+	SK	Interval opätovného načítania MusicIP
 	SV	Uppdateringsintervall för MusicIP
 	ZH_CN	MusicIP刷新间隔时间
 
@@ -672,6 +705,7 @@ SETUP_MUSICMAGICSCANINTERVAL_DESC
 	NN	Når databasen i MusicIP blir endra, importerer Lyrion Music Server automatisk informasjonen om biblioteket. Du kan velje ei minstetid (i sekund) for kor lenge Lyrion Music Server skal vente med å laste inn databasen frå MusicIP igjen. Viss verdien er null, blir innlastinga slått av.
 	PL	Po zmianie informacji w bazie danych usługi MusicIP program Lyrion Music Server automatycznie zaimportuje informacje o bibliotece. Możliwe jest określenie minimalnego czasu (w sekundach) po jakim program Lyrion Music Server ponownie załaduje bazę danych usługi MusicIP. Ustawienie wartości zero powoduje wyłączenie ponownego ładowania.
 	RU	При изменении базы данных MusicIP данные медиатеки автоматически импортируются в Lyrion Music Server. Для Lyrion Music Server можно задать минимальный интервал времени (в секундах) перед повторной загрузкой базы данных MusicIP. Значение 0 означает отмену повторной загрузки.
+	SK	Keď sa vaša databáza MusicIP zmení, Lyrion Music Server automaticky naimportuje informácie o knižnici. Môžete určiť minimálny čas (v sekundách), ktorý Lyrion Music Server počká pred ďalším opätovným načítaním databázy MusicIP. Hodnota nula opätovné načítanie vypne.
 	SV	När din MusicIP-databas ändras importeras biblioteksinformationen automatiskt till Lyrion Music Server. Du kan ange en minimitid (i sekunder) som Lyrion Music Server ska vänta mellan varje gång informationen från MusicIP-databasen uppdateras. Om värdet 0 anges avaktiveras uppdateringsfunktionen.
 	ZH_CN	当您的MusicIP数据库改变时，Lyrion Music Server将自动地导入最新音乐库信息。您可以指定Lyrion Music Server再装您的MusicIP数据库之前极小等候时间（以秒为单位）。以零为值意味着关闭再装功能。
 
@@ -693,6 +727,7 @@ SETUP_MMSHOST
 	PL	Host usługi MusicIP
 	PT	Host MusicIP
 	RU	Хост MusicIP
+	SK	Hostiteľ MusicIP
 	SV	MusicIP-värd
 	ZH_CN	MusicIP主机
 
@@ -714,6 +749,7 @@ SETUP_MMSHOST_DESC
 	PL	Nazwa hosta lub adres IP serwera MusicIP. Zmień to ustawienie, jeśli MusicIP działa na innym hoście niż Lyrion Music Server (np. w osobnym kontenerze Docker lub maszynie wirtualnej). Domyślna wartość to localhost. Uwaga: ścieżki do plików muzycznych muszą być identyczne na obu hostach. Użytkownicy Dockera powinni to zapewnić, używając identycznych ścieżek montowania woluminów w obu kontenerach.
 	PT	O nome do host ou o endereço IP do servidor MusicIP. Altere isto se o MusicIP estiver a ser executado num host diferente do Lyrion Music Server (por exemplo, num contentor Docker separado ou numa VM). A predefinição é localhost. Nota: os caminhos dos ficheiros de música têm de ser idênticos em ambos os hosts. Os utilizadores de Docker devem garantir isso utilizando caminhos de montagem de volume correspondentes em ambos os contentores.
 	RU	Имя хоста или IP-адрес сервера MusicIP. Измените это, если MusicIP работает на другом хосте, отличном от Lyrion Music Server (например, в отдельном контейнере Docker или виртуальной машине). По умолчанию используется localhost. Примечание: пути к музыкальным файлам должны быть одинаковыми на обоих хостах. Пользователям Docker необходимо обеспечить это с помощью совпадающих путей монтирования томов в обоих контейнерах.
+	SK	Názov hostiteľa alebo IP adresa servera MusicIP. Zmeňte ju, ak MusicIP beží na inom hostiteľovi ako Lyrion Music Server (napr. v samostatnom kontajneri Docker alebo VM). Predvolená hodnota je localhost. Poznámka: cesty k súborom s hudbou musia byť na oboch hostiteľoch rovnaké. Používatelia Dockeru by to mali zabezpečiť rovnakými cestami pripojenia zväzkov v oboch kontajneroch.
 	SV	Värdnamnet eller IP-adressen för MusicIP-servern. Ändra detta om MusicIP körs på en annan värd än Lyrion Music Server (t.ex. i en separat Docker-container eller VM). Standard är localhost. Obs: filsökvägarna till din musik måste vara identiska på båda värdarna. Docker-användare bör säkerställa detta genom att använda matchande volymmonterade sökvägar i båda containrarna.
 	ZH_CN	MusicIP服务器的主机名或IP地址。如果MusicIP运行在与Lyrion Music Server不同的主机上（例如在单独的Docker容器或虚拟机中），请更改此设置。默认为localhost。注意：音乐文件路径在两台主机上必须完全相同。Docker用户应通过在两个容器中使用相同的卷挂载路径来确保这一点。
 
@@ -725,6 +761,7 @@ MUSICIP_PATH_CONVERSION
 	NB	Baneomforming
 	NL	Padconversie
 	NN	Baneomforming
+	SK	Konverzia ciest
 
 MUSICIP_PATH_CONVERSION_DESC
 	CA	Si MusicIP informa de rutes de cançons que no coincideixen amb el que espera el Lyrion Music Server (per exemple, quan MusicIP s'executa amb Wine i informa de rutes amb estil Windows, o quan s'executa MusicIP en un host diferent amb una disposició de muntatge diferent), activeu-ho i configureu una ruta d'origen i una de destinació perquè es tradueixin automàticament.
@@ -734,6 +771,7 @@ MUSICIP_PATH_CONVERSION_DESC
 	NB	Hvis MusicIP oppgir sangbaner som ikke samsvarer med det Lyrion Music Server forventer (for eksempel når MusicIP kjører under Wine og oppgir baner i Windows-format, eller når MusicIP kjører på en annen maskin med andre monteringspunkter), kan du slå på dette og angi en kilde- og målbane, så omformes banene automatisk.
 	NL	Als MusicIP liedpaden meldt die niet overeenkomen met wat Lyrion Music Server verwacht (bijvoorbeeld wanneer MusicIP zelf onder Wine draait en Windows-stijl paden meldt, of wanneer MusicIP op een andere host met een andere mount-indeling draait), schakel dit in en configureer een bron- en doelpad om deze automatisch te laten omzetten.
 	NN	Viss MusicIP oppgir songbaner som ikkje samsvarer med det Lyrion Music Server ventar (til dømes når MusicIP køyrer under Wine og oppgir baner i Windows-format, eller når MusicIP køyrer på ei anna maskin med andre monteringspunkt), kan du slå på dette og velje ei kjelde- og målbane, så blir banene omforma automatisk.
+	SK	Ak MusicIP hlási cesty k skladbám, ktoré nezodpovedajú tomu, čo očakáva Lyrion Music Server (napríklad keď MusicIP beží pod Wine a hlási cesty vo formáte Windows, alebo keď MusicIP beží na inom počítači s inou štruktúrou pripojených zväzkov), zapnite túto možnosť a nastavte zdrojovú a cieľovú cestu, aby sa automaticky prekladali.
 
 MUSICIP_PATH_CONVERSION_ENABLE
 	CA	Habilita la conversió de rutes
@@ -743,6 +781,7 @@ MUSICIP_PATH_CONVERSION_ENABLE
 	NB	Slå på baneomforming
 	NL	Padconversie inschakelen
 	NN	Slå på baneomforming
+	SK	Zapnúť konverziu ciest
 
 MUSICIP_PATH_CONVERSION_SOURCE
 	CA	Ruta MusicIP (orígen)
@@ -752,6 +791,7 @@ MUSICIP_PATH_CONVERSION_SOURCE
 	NB	MusicIP-bane (kilde)
 	NL	MusicIP-pad (bron)
 	NN	MusicIP-bane (kjelde)
+	SK	Cesta MusicIP (zdroj)
 
 MUSICIP_PATH_CONVERSION_DEST
 	CA	Ruta MusicIP (destinació)
@@ -761,6 +801,7 @@ MUSICIP_PATH_CONVERSION_DEST
 	NB	Lyrion-bane (mål)
 	NL	Lyrion-pad (bestemming)
 	NN	Lyrion-bane (mål)
+	SK	Cesta Lyrion (cieľ)
 
 SETUP_MMSPORT
 	CA	Port HTTP de MusicIP
@@ -779,6 +820,7 @@ SETUP_MMSPORT
 	NN	Http-port for MusicIP
 	PL	Port HTTP usługi MusicIP
 	RU	HTTP-порт MusicIP
+	SK	HTTP port MusicIP
 	SV	HTTP-port för MusicIP
 	ZH_CN	MusicIP HTTP端口
 
@@ -799,6 +841,7 @@ SETUP_MMSPORT_DESC
 	NN	I teneste-API-et for MusicIP kan du velje ein http-port for førespurnader til MusicIP-API-et. Skriv inn det same portnummeret her som du har sett i innstillingane for MusicIP-miksaren.
 	PL	Interfejs API usługi MusicIP umożliwia wybranie portu http używanego w celu wysyłania zapytań do tego interfejsu. Wprowadź tutaj numer portu zgodny z wybranymi miksera w usłudze MusicIP.
 	RU	Интерфейс MusicIP Service API позволяет выбрать НТТР-порт для запросов к MusicIP API. Введите здесь номер порта, соответствующий вашим настройкам MusicIP Mixer.
+	SK	MusicIP Service API umožňuje vybrať http port na dopyty do MusicIP API. Zadajte tu číslo portu zhodné s nastavením, ktoré ste zvolili v nastaveniach MusicIP Mixer.
 	SV	I gränssnittet till MusicIP-tjänstens kan man ange en HTTP-port som ska användas vid förfrågningar till MusicIP. Ange ett portnummer här som motsvarar inställningen du gjort i Inställningar för MusicIP Mixer.
 	ZH_CN	您可以通过MusicIP的服务应用程序接口来选择用来询问MusicIP应用程序接口的http端口。请在此输入匹配您在MusicIP里已设置好的端口号。
 
@@ -819,6 +862,7 @@ MUSICMAGIC_MIX
 	NN	MusicIP-miks
 	PL	Składanka usługi MusicIP
 	RU	Микс MusicIP
+	SK	Mix MusicIP
 	SV	MusicIP Mix
 	ZH_CN	MusicIP混音
 
@@ -839,6 +883,7 @@ MUSICMAGIC_MOODS
 	NN	MusicIP Mood Mix
 	PL	Nastrojowa składania w usłudze MusicIP
 	RU	Тематический микс MusicIP
+	SK	Mix MusicIP podľa nálady
 	SV	MusicIP Mood Mix
 	ZH_CN	MusicIP气氛混音
 
@@ -858,6 +903,7 @@ DEBUG_PLUGIN_MUSICIP
 	NN	Loggføring av miksing og eksport for MusicIP
 	PL	Rejestrowane składanki w usłudze MusicIP Mix i eksportu
 	RU	Ведение журнала экспорта и микса MusicIP
+	SK	Zaznamenávanie mixov a exportu MusicIP
 	SV	MusicIP Mix och exportloggning
 
 MUSICIP_PROGRESS
@@ -876,6 +922,7 @@ MUSICIP_PROGRESS
 	NN	MusicIP-import
 	PL	Importowanie z usługi MusicIP
 	RU	Импорт MusicIP
+	SK	Import z MusicIP
 	SV	MusicIP-import
 
 MUSICIP_PLAYTHISMIX
@@ -894,6 +941,7 @@ MUSICIP_PLAYTHISMIX
 	NN	Spel av denne miksen
 	PL	Odtwórz tę składankę
 	RU	Воспроизвести этот микс
+	SK	Prehrať tento mix
 	SV	Spela upp den här mixen
 
 MUSICIP_CREATEMIX
@@ -912,6 +960,7 @@ MUSICIP_CREATEMIX
 	NN	Lag MusicIP-miks
 	PL	Utwórz składankę usługi MusicIP
 	RU	Создать микс MusicIP
+	SK	Vytvoriť mix MusicIP
 	SV	Skapa MusicIP Mix
 
 MUSICIP_READSONGDATA
@@ -930,6 +979,7 @@ MUSICIP_READSONGDATA
 	NN	Importer alle songdata frå MusicIP (saktare)
 	PL	Importuj dane wszystkich utworów z usługi MusicIP (mniejsza szybkość)
 	RU	Импортировать всю информацию о песнях из MusicIP (медленнее)
+	SK	Importovať všetky údaje o skladbách z MusicIP (pomalšie)
 	SV	Importera all låtinformation från MusicIP (långsammare)
 
 MUSICIP_MIXABLE_CHECK
@@ -948,6 +998,7 @@ MUSICIP_MIXABLE_CHECK
 	NN	Les berre miksstatus frå MusicIP (raskare)
 	PL	Odczytuj tylko stan możliwości utworzenia składanki z usługi MusicIP (większa szybkość)
 	RU	Считывать только состояние микшируемости из MusicIP (быстрее)
+	SK	Načítať z MusicIP iba stav vhodnosti na mixovanie (rýchlejšie)
 	SV	Läs endast in mixstatus från MusicIP (snabbare)
 
 MUSICIP_DUPLICATES
@@ -966,5 +1017,6 @@ MUSICIP_DUPLICATES
 	NN	Duplikat (MusicIP)
 	PL	Duplikaty (MusicIP)
 	RU	Дубликаты (MusicIP)
+	SK	Duplikáty (MusicIP)
 	SV	Dubletter (MusicIP)
 

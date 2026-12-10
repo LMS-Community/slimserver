@@ -17,6 +17,7 @@ PLUGIN_XPL
 	NN	xPL-grensesnitt
 	PL	Interfejs xPL
 	RU	Интерфейс xPL
+	SK	Rozhranie xPL
 	SV	xPL-gränssnitt
 
 SETUP_GROUP_XPL
@@ -37,6 +38,7 @@ SETUP_GROUP_XPL
 	NN	xPL-innstillingar
 	PL	Ustawienia protokołu xPL
 	RU	Параметры xPL
+	SK	Nastavenia xPL
 	SV	xPL-inställningar
 	ZH_CN	xPL设置
 
@@ -59,6 +61,7 @@ SETUP_GROUP_XPL_DESC
 	NN	Dette er innstillingar for xPL-protokollen
 	PL	Te ustawienia umożliwiają konfigurację działania protokołu xPL
 	RU	Эти настройки служат для управления протоколом xPL
+	SK	Tieto nastavenia určujú správanie protokolu xPL
 	SV	De här inställningarna styr hur xPL-protokollet fungerar
 	ZH_CN	控制xPL协议的设置
 
@@ -80,6 +83,7 @@ SETUP_XPLINTERVAL
 	NN	Intervall for hjerteslag
 	PL	Interwał pulsu
 	RU	Интервал подтверждения соединения
+	SK	Interval heartbeat
 	SV	Hjärtslagsintervall
 	ZH_CN	心跳间隔时间
 
@@ -101,6 +105,7 @@ SETUP_XPLIR
 	NN	Infraraud prosessering
 	PL	Przetwarzanie za pomocą podczerwieni
 	RU	Обработка инфракрасного сигнала
+	SK	Spracovanie infračerveného signálu
 	SV	IR-bearbetning
 	ZH_CN	红外线处理
 
@@ -122,6 +127,7 @@ SETUP_XPLIR_NONE
 	NN	Ingen
 	PL	Brak
 	RU	Нет
+	SK	Žiadne
 	SV	Inget
 	ZH_CN	无
 
@@ -143,6 +149,7 @@ SETUP_XPLIR_BUTTONS
 	NN	Knappar
 	PL	Przyciski
 	RU	Кнопки
+	SK	Tlačidlá
 	SV	Knappar
 	ZH_CN	按钮
 
@@ -164,6 +171,7 @@ SETUP_XPLIR_RAW
 	NN	Ubehandlet
 	PL	Nieprzetworzone
 	RU	Исходный
+	SK	Nespracované
 	SV	Rå
 	ZH_CN	生
 
@@ -185,5 +193,6 @@ SETUP_XPLIR_BOTH
 	NN	Begge
 	PL	Obie
 	RU	Оба
+	SK	Oboje
 	SV	Båda
 	ZH_CN	两者皆是

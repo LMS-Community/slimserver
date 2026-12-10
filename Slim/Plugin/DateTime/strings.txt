@@ -17,6 +17,7 @@ PLUGIN_SCREENSAVER_DATETIME
 	NN	Dato og klokkeslett
 	PL	Data i godzina
 	RU	Дата и время
+	SK	Dátum a čas
 	SV	Datum och tid
 
 PLUGIN_SCREENSAVER_DATETIME_DESC
@@ -36,6 +37,7 @@ PLUGIN_SCREENSAVER_DATETIME_DESC
 	NN	Skjermsparar som viser dato og klokkeslett
 	PL	Wygaszacz ekranu z datą i godziną
 	RU	Экранная заставка "Дата и время"
+	SK	Šetrič obrazovky s dátumom a časom
 	SV	Skärmsläckare med datum och tid
 
 SETUP_GROUP_DATETIME_DESC
@@ -56,6 +58,7 @@ SETUP_GROUP_DATETIME_DESC
 	NN	Desse innstillingane styrer korleis skjermspararen som viser dato og klokkeslett, verkar
 	PL	Te ustawienia umożliwiają dostosowanie sposobu działania wygaszacza z datą i godziną
 	RU	Эти настройки управляют экранной заставкой "Дата и время"
+	SK	Tieto nastavenia určujú správanie šetriča obrazovky s dátumom a časom
 	SV	De här inställningar styr hur skärmsläckaren med datum och tid fungerar
 
 SETUP_GROUP_DATETIME_DEFAULTTIME
@@ -75,6 +78,7 @@ SETUP_GROUP_DATETIME_DEFAULTTIME
 	NN	Tenarstandard
 	PL	Domyślne ustawienie serwera
 	RU	Серверное значение по умолчанию
+	SK	Predvolené serverom
 	SV	Server-standard
 
 SETUP_GROUP_DATETIME_DEFAULTDATE
@@ -94,4 +98,5 @@ SETUP_GROUP_DATETIME_DEFAULTDATE
 	NN	Tenarstandard
 	PL	Domyślne ustawienie serwera
 	RU	Серверное значение по умолчанию
+	SK	Predvolené serverom
 	SV	Server-standard

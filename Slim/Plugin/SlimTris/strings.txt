@@ -17,6 +17,7 @@ SLIMTRIS
 	NN	SlimTris
 	PL	SlimTris
 	RU	SlimTris
+	SK	SlimTris
 	SV	SlimTris
 
 SLIMTRIS_DESC
@@ -35,4 +36,5 @@ SLIMTRIS_DESC
 	NN	Tetris for Squeezebox eller Transporter.
 	PL	Tetris dla urządzenia Squeezebox lub Transporter!
 	RU	Тетрис для Squeezebox или Transporter!
+	SK	Tetris pre váš Squeezebox alebo Transporter!
 	SV	Tetris för Squeezebox eller Transporter!

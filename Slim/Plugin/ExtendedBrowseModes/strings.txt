@@ -10,6 +10,7 @@ PLUGIN_EXTENDED_BROWSEMODES
 	NL	Additionele Blader Modi
 	NN	Fleire blamodusar
 	PL	Dodatkowe tryby przeglądania
+	SK	Ďalšie režimy prehliadania
 	SV	Ytterligare blädder-menyer
 
 PLUGIN_EXTENDED_BROWSEMODES_DESC
@@ -24,6 +25,7 @@ PLUGIN_EXTENDED_BROWSEMODES_DESC
 	NL	Creëer additionele menu's om door jouw mediabibliotheek te bladeren, bijvoorbeeld via Albumartiest, Componisten, Genres, enz.
 	NN	Lag fleire menyar for å bla i musikksamlinga via albumartistar, komponistar, utvalde sjangrar osv.
 	PL	Tworzenie dodatkowych trybów przeglądania twojej biblioteki internetowej, np. przeglądanie wg wykonawców albumów, kompozytorów, wybranych gatunków itp.
+	SK	Vytvorte ďalšie režimy prehliadania hudobnej knižnice podľa interpretov albumov, skladateľov, vybraných žánrov a ďalších kritérií.
 	SV	Skapa ytterligare menyer för att bläddra is musiksamlingen via albumartister, kompositörer, valda genrer osv.
 
 PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_ALBUMARTIST
@@ -43,6 +45,7 @@ PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_ALBUMARTIST
 	NN	Albumartistar
 	PL	Wykonawcy albumów
 	RU	Исполнитель альбома
+	SK	Interpreti albumov
 	SV	Albumartist
 	ZH_CN	专辑艺人
 
@@ -59,6 +62,7 @@ PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_COMPOSERS
 	NL	Componisten
 	NN	Komponistar
 	PL	Kompozytorzy
+	SK	Skladatelia
 	SV	Kompositörer
 
 PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_PLAYLIST_FOLDER
@@ -80,6 +84,7 @@ PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_PLAYLIST_FOLDER
 	PL	Folder list odtwarzania
 	PT	Directoria com Playlists
 	RU	Папка "Плей-листы"
+	SK	Priečinok zoznamov skladieb
 	SV	Mapp för spellistor
 	ZH_CN	播放表文件夹
 
@@ -93,6 +98,7 @@ PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_CLASSICAL_MUSIC_BY_CONDUCTOR
 	NB	Klassisk musikk etter dirigent
 	NL	Klassieke muziek van Dirigent
 	NN	Klassisk musikk etter dirigent
+	SK	Klasická hudba podľa dirigenta
 	SV	Klassisk musik sorterad efter dirigent
 
 PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_JAZZ_COMPOSERS
@@ -105,6 +111,7 @@ PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY_JAZZ_COMPOSERS
 	NB	Jazzkomponister
 	NL	Jazz Componisten
 	NN	Jazzkomponistar
+	SK	Jazzoví skladatelia
 	SV	Jazz kompositörer
 
 PLUGIN_EXTENDED_BROWSEMODES_ROLES
@@ -119,6 +126,7 @@ PLUGIN_EXTENDED_BROWSEMODES_ROLES
 	NL	Rol van uitvoerende:
 	NN	Utøvarroller:
 	PL	Role kontrybutorów:
+	SK	Role účinkujúcich:
 	SV	Artistroll
 
 PLUGIN_EXTENDED_BROWSEMODES_RELEASE_TYPE
@@ -132,6 +140,7 @@ PLUGIN_EXTENDED_BROWSEMODES_RELEASE_TYPE
 	NB	Utgivelsestype:
 	NL	Release type:
 	NN	Utgivingstype:
+	SK	Typ vydania:
 	SV	Utgåvetyp
 
 PLUGIN_EXTENDED_BROWSEMODES_RELEASE_TYPE_HINT
@@ -145,6 +154,7 @@ PLUGIN_EXTENDED_BROWSEMODES_RELEASE_TYPE_HINT
 	NB	Utgivelsestyper:
 	NL	Release typen:
 	NN	Utgivingstypar:
+	SK	Typy vydaní:
 	SV	Utgåvetyper
 
 PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY
@@ -159,6 +169,7 @@ PLUGIN_EXTENDED_BROWSEMODES_BROWSE_BY
 	NL	Blader op:
 	NN	Bla etter:
 	PL	Przeglądaj wg:
+	SK	Prehliadať podľa:
 	SV	Bläddra efter:
 
 PLUGIN_EXTENDED_BROWSEMODES_APPLY_TO
@@ -173,6 +184,7 @@ PLUGIN_EXTENDED_BROWSEMODES_APPLY_TO
 	NL	Toepassen op:
 	NN	Gjeld for:
 	PL	Zastosuj do:
+	SK	Použiť na:
 	SV	Använd på:
 
 PLUGIN_EXTENDED_BROWSEMODES_COMPILATIONS
@@ -192,6 +204,7 @@ PLUGIN_EXTENDED_BROWSEMODES_COMPILATIONS
 	NN	Samlingar
 	PL	Kompilacje
 	RU	Сборки
+	SK	Kompilácie
 	SV	Samlingar
 	ZH_CN	合辑
 
@@ -207,6 +220,7 @@ PLUGIN_EXTENDED_BROWSEMODES_BROWSEFS
 	NL	Schijven en mappen
 	NN	Diskar og mapper
 	PL	Dyski i foldery
+	SK	Disky a priečinky
 	SV	Filer och mappar
 
 PLUGIN_EXTENDED_BROWSEMODES_CONTRIBUTOR_HINT
@@ -221,6 +235,7 @@ PLUGIN_EXTENDED_BROWSEMODES_CONTRIBUTOR_HINT
 	NL	Rollen van uitvoerende:
 	NN	Utøvarroller:
 	PL	Role kontrybutorów:
+	SK	Role účinkujúcich:
 	SV	Artistroll:
 
 PLUGIN_EXTENDED_BROWSEMODES_ALL_LIBRARY
@@ -235,6 +250,7 @@ PLUGIN_EXTENDED_BROWSEMODES_ALL_LIBRARY
 	NL	Hele mediabibliotheek (standaard)
 	NN	Heile musikksamlinga (standard)
 	PL	Cała biblioteka (domyślnie)
+	SK	Celá knižnica (predvolené)
 	SV	Hela musiksamlingen (standard)
 
 PLUGIN_EXTENDED_BROWSEMODES_LOSSLESS_PREFERRED
@@ -249,6 +265,7 @@ PLUGIN_EXTENDED_BROWSEMODES_LOSSLESS_PREFERRED
 	NL	Verberg lossy versie als een lossless versie beschikbaar is.
 	NN	Gøym lossy-duplikat viss det finst lossless-versjonar.
 	PL	Ukryj duplikaty zapisane ze stratną kompresją, jeśli te same utwory są dostęne w bezstratnej jakości
+	SK	Skryť stratové duplikáty, ak je k dispozícii bezstratová skladba
 	SV	Dölj förlustbehäftade dubbletter om det finns förlustfria versioner.
 
 PLUGIN_EXTENDED_BROWSEMODES_LOSSLESS_PREFERRED_DESC
@@ -263,6 +280,7 @@ PLUGIN_EXTENDED_BROWSEMODES_LOSSLESS_PREFERRED_DESC
 	NL	Maak een deelcollectie die probeert om lossy versies te verbergen als van dezelfde opname ook een lossless versie beschikbaar is. Dit is bijvoorbeeld handig wanneer je een collectie nummers hebt voor thuis (lossless) en voor onderweg (lossy).
 	NN	Lag ei bibliotekvising som prøver å gøyme duplikatspor ved å gøyme komprimerte versjonar viss tapsfrie versjonar av same innspeling finst. Dette er særleg nyttig viss du har éi samling filer til avspeling heime (tapsfri) og éi til å spele av på farten (komprimert).
 	PL	Utwórz bibliotekę tematyczną, która postara się ukryć duplikaty utworów w przypadku, gdy są dostępne zarówno w stratnej i bezstratnej jakości. Ta opcja może być przydatna w przypadku, gdy chcesz rozdzielić bibliotekę na utwory do użycia lokalnego (bezstratna kompresja) i zdalnego (stratna kompresja).
+	SK	Vytvorí zobrazenie knižnice, ktoré sa snaží potlačiť duplicitné skladby tak, že skryje stratové verzie, ak je k dispozícii bezstratová verzia tej istej nahrávky. Hodí sa to najmä vtedy, ak máte zbierku skladieb na počúvanie doma (bezstratovú) a na cestách (stratovú).
 	SV	Skapa ett delbibliotek som inte visar förlustbehäftade dubbletter när samma spår finns i en förlustfri version. Detta är speciellt användbart om du har skapat förlustbehäftade kopior av din musik för att använda i mobila apparater.
 
 PLUGIN_EXTENDED_BROWSEMODES_RANDOM_ALBUMS
@@ -282,6 +300,7 @@ PLUGIN_EXTENDED_BROWSEMODES_RANDOM_ALBUMS
 	NN	Tilfeldige album
 	PL	Losowe albumy
 	RU	Произвольные альбомы
+	SK	Náhodné albumy
 	SV	Slumpmässigt valda album
 
 PLUGIN_EXTENDED_BROWSEMODES_RECENTLY_CHANGED
@@ -295,6 +314,7 @@ PLUGIN_EXTENDED_BROWSEMODES_RECENTLY_CHANGED
 	NB	Nylig oppdaterte album
 	NL	Recent Gewijzigde Albums
 	NN	Nyleg oppdaterte album
+	SK	Nedávno aktualizované albumy
 	SV	Nyligen ändrade album
 
 PLUGIN_EXTENDED_BROWSEMODES_POPULAR_ALBUMS
@@ -306,6 +326,7 @@ PLUGIN_EXTENDED_BROWSEMODES_POPULAR_ALBUMS
 	NB	Populære album
 	NL	Recent meest afgespeelde albums
 	NN	Populære album
+	SK	Populárne albumy
 	SV	Populära album
 
 PLUGIN_EXTENDED_BROWSEMODES_TOP_ARTISTS
@@ -317,6 +338,7 @@ PLUGIN_EXTENDED_BROWSEMODES_TOP_ARTISTS
 	NB	Populære artister
 	NL	Populairste artiesten
 	NN	Populære artistar
+	SK	Populárni interpreti
 	SV	Populära artister
 
 PLUGIN_EXTENDED_BROWSEMODES_NEW_ARTISTS
@@ -328,6 +350,7 @@ PLUGIN_EXTENDED_BROWSEMODES_NEW_ARTISTS
 	NB	Nye artister
 	NL	Nieuwe artiesten
 	NN	Nye artistar
+	SK	Noví interpreti
 	SV	Nya artister
 
 PLUGIN_EXTENDED_BROWSEMODES_ARTISTS_RECENTLY_PLAYED
@@ -339,6 +362,7 @@ PLUGIN_EXTENDED_BROWSEMODES_ARTISTS_RECENTLY_PLAYED
 	NB	Nylig spilte artister
 	NL	Onlangs afgespeelde artiesten
 	NN	Nyleg spelte artistar
+	SK	Nedávno prehrávaní interpreti
 	SV	Nyligen spelade artister
 
 PLUGIN_EXTENDED_BROWSEMODES_TOP_TRACKS
@@ -357,6 +381,7 @@ PLUGIN_EXTENDED_BROWSEMODES_TOP_TRACKS
 	NN	Mest populære spor
 	PL	Najczęściej słuchane
 	RU	Лучшие дорожки
+	SK	Najlepšie skladby
 	SV	Toppspår
 
 PLUGIN_EXTENDED_BROWSEMODES_FLOP_TRACKS
@@ -371,6 +396,7 @@ PLUGIN_EXTENDED_BROWSEMODES_FLOP_TRACKS
 	NL	Flopnummers
 	NN	Minst spelte spor
 	PL	Najrzadziej słuchane
+	SK	Najhoršie skladby
 	SV	Floppspår
 
 PLUGIN_EXTENDED_BROWSEMODES_USE_X
@@ -385,6 +411,7 @@ PLUGIN_EXTENDED_BROWSEMODES_USE_X
 	NL	Gebruik '%s'
 	NN	Bruk '%s'
 	PL	Przełącz na '%s'
+	SK	Použiť „%s“
 	SV	Använd '%s'
 
 PLUGIN_EXTENDED_BROWSEMODES_USING_X
@@ -399,6 +426,7 @@ PLUGIN_EXTENDED_BROWSEMODES_USING_X
 	NL	Gebruikt nu '%s'
 	NN	Brukar no '%s'
 	PL	Przełączono na '%s'
+	SK	Teraz sa používa „%s“
 	SV	Används nu '%s'
 
 PLUGIN_EXTENDED_BROWSEMODES_DELETED
@@ -413,6 +441,7 @@ PLUGIN_EXTENDED_BROWSEMODES_DELETED
 	NL	Deelcollectie verwijderd
 	NN	Delbiblioteket er sletta
 	PL	Biblioteka tematyczna została usunięta
+	SK	Zobrazenie knižnice bolo odstránené
 	SV	Delbibliotek suddat
 
 PLUGIN_EXTENDED_BROWSEMODES_AUDIOBOOKS
@@ -426,6 +455,7 @@ PLUGIN_EXTENDED_BROWSEMODES_AUDIOBOOKS
 	NB	Lydbøker
 	NL	Luisterboeken
 	NN	Lydbøker
+	SK	Audioknihy
 	SV	Ljudböcker
 
 PLUGIN_EXTENDED_BROWSEMODES_NO_AUDIOBOOKS
@@ -439,6 +469,7 @@ PLUGIN_EXTENDED_BROWSEMODES_NO_AUDIOBOOKS
 	NB	All musikk uten lydbøker
 	NL	Alle muziek zonder luisterboeken
 	NN	All musikk uten lydbøker
+	SK	Všetka hudba okrem audiokníh
 	SV	All musik förutom ljudböcker
 
 PLUGIN_EXTENDED_BROWSEMODES_AUDIOBOOKS_DESC
@@ -452,6 +483,7 @@ PLUGIN_EXTENDED_BROWSEMODES_AUDIOBOOKS_DESC
 	NB	Lag en bibliotekvisning med lydbøker og en visning uten lydbøker basert på disse sjangerne:
 	NL	Maak een luisterboek weergave en een weergave zonder luisterboeken gebaseerd op de volgende genres:
 	NN	Lag ei bibliotekvising med lydbøker og ei vising utan lydbøker ut frå desse sjangrane:
+	SK	Vytvorí zobrazenie knižnice s audioknihami a zobrazenie bez audiokníh na základe týchto žánrov:
 	SV	Skapa ett "delbibliotek för ljudböcker" och ett "Allt utom ljudböcker delbibliotek" baserat på följande genrer:
 
 PLUGIN_EXTENDED_BROWSEMODES_AUDIOBOOK_GENRES
@@ -465,6 +497,7 @@ PLUGIN_EXTENDED_BROWSEMODES_AUDIOBOOK_GENRES
 	NB	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast, Lydbok, Lydbøker, Opplesning, Tale, Komedie, Kabaret, Humor, Podkast
 	NL	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast, Luisterboeken
 	NN	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast, Lydbok, Lydbøker, Opplesning, Tale, Komedie, Kabaret, Humor, Podkast
+	SK	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast, Audiokniha, Audioknihy, Hovorené slovo, Reč, Komédia, Kabaret, Humor
 	SV	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast, Talat, Tal, Ljudbok, Hörbok, Audiobok
 
 PLUGIN_EXTENDED_BROWSEMODES_AUTHORS
@@ -478,5 +511,6 @@ PLUGIN_EXTENDED_BROWSEMODES_AUTHORS
 	NB	Forfattere
 	NL	Schrijvers
 	NN	Forfattarar
+	SK	Autori
 	SV	Författare
 

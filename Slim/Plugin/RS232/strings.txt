@@ -16,6 +16,7 @@ PLUGIN_RS232_NAME
 	NN	RS232
 	PL	RS232
 	RU	RS232
+	SK	RS232
 	SV	RS232
 
 PLUGIN_RS232_NAME_DESC
@@ -34,6 +35,7 @@ PLUGIN_RS232_NAME_DESC
 	NN	RS232-tilgang for Transporter
 	PL	Dostęp do urządzenia Transporter przez port RS232
 	RU	Доступ RS232 для Transporter
+	SK	Prístup cez RS232 pre Transporter
 	SV	RS232-åtkomst för Transporter
 
 SETUP_CLI_OVER_RS232
@@ -52,6 +54,7 @@ SETUP_CLI_OVER_RS232
 	NN	Kommandolinjegrensesnitt over RS232
 	PL	Interfejs CLI przez port RS232
 	RU	Интерфейс CLI по RS232
+	SK	Rozhranie CLI cez RS232
 	SV	Kommandoradsgränssnitt över RS232
 
 SETUP_CLI_OVER_RS232_ENABLE
@@ -70,4 +73,5 @@ SETUP_CLI_OVER_RS232_ENABLE
 	NN	Aktiver
 	PL	Włącz
 	RU	Включить
+	SK	Zapnúť
 	SV	Aktivera

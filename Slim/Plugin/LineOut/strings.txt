@@ -16,6 +16,7 @@ PLUGIN_LINE_OUT
 	NN	Utgang
 	PL	Wyjście liniowe
 	RU	Линейный выход
+	SK	Linkový výstup
 	SV	Utgång
 
 PLUGIN_LINE_OUT_DESC
@@ -34,4 +35,5 @@ PLUGIN_LINE_OUT_DESC
 	NN	Byt mellom basshøgtalar, hovudtelefonar og utgangsmodus på Boom
 	PL	Przełączanie między trybem niskich tonów subwoofera, słuchawek i wyjścia liniowego
 	RU	Переключение между сабвуфером, наушниками и линейным выходом на Squeezebox Boom
+	SK	Prepínanie medzi režimom subwoofera, slúchadiel a linkového výstupu na zariadení Boom
 	SV	Växla mellan baselement, hörlurar och ljudutgång på Boom.

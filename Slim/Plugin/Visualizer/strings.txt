@@ -17,6 +17,7 @@ PLUGIN_SCREENSAVER_VISUALIZER
 	NN	Skjermsparar med effektvising
 	PL	Wygaszacz ekranu Wizualizacja
 	RU	Экранная заставка "Визуализатор"
+	SK	Šetrič obrazovky Vizualizér
 	SV	Skärmsläckare med mätare
 
 PLUGIN_SCREENSAVER_VISUALIZER_NEEDS_SQUEEZEBOX2
@@ -36,6 +37,7 @@ PLUGIN_SCREENSAVER_VISUALIZER_NEEDS_SQUEEZEBOX2
 	NN	Krev Squeezebox2
 	PL	Wymaga urządzenia Squeezebox2
 	RU	Требуется Squeezebox2
+	SK	Vyžaduje Squeezebox2
 	SV	Kräver Squeezebox 2
 
 PLUGIN_SCREENSAVER_VISUALIZER_DEFAULT
@@ -55,4 +57,5 @@ PLUGIN_SCREENSAVER_VISUALIZER_DEFAULT
 	NN	Standard skjermsparar
 	PL	Domyślny wygaszacz ekranu
 	RU	Экранная заставка по умолчанию
+	SK	Predvolený šetrič obrazovky
 	SV	Standardskärmsläckare

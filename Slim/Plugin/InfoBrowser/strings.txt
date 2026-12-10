@@ -16,6 +16,7 @@ PLUGIN_INFOBROWSER
 	NN	Informasjonslesar
 	PL	Przeglądarka informacji
 	RU	Информационный браузер
+	SK	Informačný prehliadač
 	SV	Infoläsaren
 
 PLUGIN_INFOBROWSER_DESC
@@ -34,6 +35,7 @@ PLUGIN_INFOBROWSER_DESC
 	NN	Hent informasjon frå Internett-kjelder og vis han på skjermane til tenaren, fjernkontrollen og spelaren. Du finn meir informasjon om å leggje til fleire informasjonskjelder under Innstillingar.
 	PL	Pobierz informacje ze źródeł internetowych i zobacz je na wyświetlaczu pilota, serwera lub odtwarzacza. Informacje na temat dodawania kolejnych źródeł informacji zawiera sekcja ustawień.
 	RU	Извлекайте информацию из Интернета и отображайте ее на экране плеера, сервера или пульта ДУ. Сведения о добавлении дополнительных источников информации см. в разделе "Настройки".
+	SK	Získava informácie z internetových zdrojov a zobrazuje ich na diaľkovom ovládači, na serveri alebo na displeji prehrávača.  Informácie o pridávaní ďalších zdrojov nájdete v časti nastavení.
 	SV	Hämta information från Internet och visa den på fjärrkontrollen, servern eller spelarnas skärmar. Se avsnittet om inställningar för mer information om att lägga till fler informationskällor.
 
 SETUP_PLUGIN_INFOBROWSER_DESC
@@ -52,6 +54,7 @@ SETUP_PLUGIN_INFOBROWSER_DESC
 	NN	Med informasjonslesaren kan du lese informasjon frå Internett-kjelder på Squeezebox-fjernkontrollen, tenaren eller spelarskjermen. Du kan leggje til fleire informasjonskjelder i nettgrensesnittet under Tillegg/Informasjonslesar.
 	PL	Przeglądarka informacji umożliwia odczytanie informacji ze źródeł internetowych na wyświetlaczu pilota urządzenia Squeezebox, serwera lub odtwarzacza. Kolejne źródła informacji można dodać za pomocą interfejsu internetowego w obszarze Dodatki/Przeglądarka informacji.
 	RU	Информационный браузер позволяет просматривать информацию из Интернета на экране плеера, сервера или пульта ДУ Squeezebox. Веб-интерфейс позволяет добавлять дополнительные источники ("Дополнения/Информационный браузер").
+	SK	Informačný prehliadač vám umožňuje čítať informácie z internetových zdrojov na displeji diaľkového ovládača Squeezebox, servera alebo prehrávača. Ďalšie informačné zdroje môžete pridať vo webovom rozhraní v časti Extra/Informačný prehliadač.
 	SV	Med infoläsaren kan du visa information från Internetkällor på Squeezebox-fjärrkontrollen, servern eller spelarens skärm. Du kan lägga till fler informationskällor via menyn Extrafunktioner/Infoläsare i webbgränssnittet.
 
 SETUP_PLUGIN_INFOBROWSER_RESET
@@ -70,6 +73,7 @@ SETUP_PLUGIN_INFOBROWSER_RESET
 	NN	Tilbakestill
 	PL	Resetuj
 	RU	Сброс
+	SK	Obnoviť
 	SV	Återställ
 
 SETUP_PLUGIN_INFOBROWSER_RESET_DESC
@@ -88,6 +92,7 @@ SETUP_PLUGIN_INFOBROWSER_RESET_DESC
 	NN	Tilbakestill det øvste menynivået i informasjonslesaren for alle standardfeedar og alle tilleggsfeedar du har installert.
 	PL	Przywróć ustawienia domyślne najwyższego poziomu menu Przeglądarka informacji i zainstalowanych kanałów dodatkowych.
 	RU	Восстановите в главном меню информационного браузера все веб-каналы по умолчанию, а также все установленные вами дополнительные веб-каналы.
+	SK	Obnoví hlavnú ponuku Informačného prehliadača so všetkými predvolenými zdrojmi a všetkými zdrojmi z nainštalovaných doplnkov.
 	SV	Återställ huvudmenyn för Infoläsaren till alla standardflöden samt alla tilläggsflöden du har lagt till.
 
 SETUP_PLUGIN_INFOBROWSER_ADDONS
@@ -106,4 +111,5 @@ SETUP_PLUGIN_INFOBROWSER_ADDONS
 	NN	Du kan vise andre informasjonskjelder med tilleggsmodular i informasjonslesaren. Du kan lære meir om informasjonslesaren her: <a href="https://wiki.lyrion.org/index.php/Information_Browser" target="wiki">https://wiki.lyrion.org/index.php/Information_Browser</a>.
 	PL	Inne źródła informacji można wyświetlić, instalując dodatki przeglądarki informacji. Szczegółowe informacje na temat dodatków przeglądarki informacji można znaleźć pod adresem <a href="https://wiki.lyrion.org/index.php/Information_Browser" target="wiki">https://wiki.lyrion.org/index.php/Information_Browser</a>.
 	RU	Для отображения других источников можно добавлять надстройки в информационный браузер. Дополнительную информацию о надстройках для информационного браузера см. по адресу: <a href="https://wiki.lyrion.org/index.php/Information_Browser" target="wiki">https://wiki.lyrion.org/index.php/Information_Browser</a>.
+	SK	Ďalšie informačné zdroje môžete zobraziť pridaním doplnkov Informačného prehliadača. Podrobnosti o doplnkoch Informačného prehliadača nájdete na: <a href="https://wiki.lyrion.org/index.php/Information_Browser" target="wiki">https://wiki.lyrion.org/index.php/Information_Browser</a>.
 	SV	Andra informationskällor kan visas om du installerar tillägg för Infoläsaren. Mer information om tillägg för Infoläsaren finns på <a href="https://wiki.lyrion.org/index.php/Information_Browser" target="wiki">https://wiki.lyrion.org/index.php/Information_Browser</a>.

@@ -16,6 +16,7 @@ PLUGIN_LINE_IN
 	NN	Lydinngang
 	PL	Wejście liniowe
 	RU	Линейный вход
+	SK	Linkový vstup
 	SV	Ljudingång
 
 PLUGIN_LINE_IN_DESC
@@ -34,6 +35,7 @@ PLUGIN_LINE_IN_DESC
 	NN	Lydinngang for Boom
 	PL	Wejście liniowe niskich tonów
 	RU	Линейный вход для Squeezebox Boom
+	SK	Linkový vstup pre Boom
 	SV	Ljudingång för Boom
 
 PLUGIN_LINE_IN_LINE_IN
@@ -52,6 +54,7 @@ PLUGIN_LINE_IN_LINE_IN
 	NN	Lydinngang
 	PL	Wejście liniowe
 	RU	Линейный вход
+	SK	Linkový vstup
 	SV	Ljudingång
 
 PLUGIN_LINE_IN_IN_USE
@@ -70,6 +73,7 @@ PLUGIN_LINE_IN_IN_USE
 	NN	Lydinngang aktiv
 	PL	Wejście liniowe jest aktywne
 	RU	Линейный вход активен
+	SK	Linkový vstup je aktívny
 	SV	Ljudingången är aktiv
 
 LINE_IN_LEVEL
@@ -88,6 +92,7 @@ LINE_IN_LEVEL
 	NN	Lydinngangsnivå
 	PL	Poziom sygnału wejścia liniowego
 	RU	Уровень линейного входа
+	SK	Úroveň linkového vstupu
 	SV	Nivå för linjeingång
 
 LINE_IN_LEVEL_DESC
@@ -106,6 +111,7 @@ LINE_IN_LEVEL_DESC
 	NN	Du kan bruke denne innstillinga til å justere gain for lydinngangen.
 	PL	To ustawienie umożliwia dostosowanie wzmocnienia wejścia liniowego.
 	RU	С помощью этой настройки можно задать коэффициент усиления для линейного входа.
+	SK	Týmto nastavením môžete upraviť zosilnenie linkového vstupu.
 	SV	Med det här alternativet kan du justera hur linjeingångens signal förstärks.
 
 LINE_IN_ALWAYS_ON
@@ -124,6 +130,7 @@ LINE_IN_ALWAYS_ON
 	NN	Lydinngang alltid på
 	PL	Wejście liniowe zawsze włączone
 	RU	Линейный вход всегда включен
+	SK	Linkový vstup vždy zapnutý
 	SV	Linjeingång alltid på
 
 LINE_IN_ALWAYS_ON_DESC
@@ -142,4 +149,5 @@ LINE_IN_ALWAYS_ON_DESC
 	NN	Viss du vel dette alternativet, er lydinngangen på heile tida, slik at brukarar kan mikse inn lydinngangen heile tida (til dømes for karaoke)
 	PL	Ta opcja powoduje, że wejście liniowe jest stale włączone, co umożliwia użytkownikom miksowanie dźwięków z linią (np. w przypadku Karaoke).
 	RU	Благодаря этому параметру линейный вход постоянно включен, позволяя пользователям непрерывно создавать миксы (например, для караоке)
+	SK	Táto možnosť ponechá linkový vstup stále zapnutý pre používateľov, ktorí chcú neustále primiešavať linkový vstup (napr. pri karaoke)
 	SV	Med det här alternativet är linjeingången aktiverad hela tiden, så att du kan mixa linjeingångens signal över ljudspåret när som helst (t.ex. för karaoke)

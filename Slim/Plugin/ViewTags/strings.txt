@@ -9,6 +9,7 @@ PLUGIN_VIEW_TAGS
 	NB	Avansert taggvisning
 	NL	Geavanceerde Tag Weergave
 	NN	Avansert taggvising
+	SK	Rozšírené zobrazenie značiek
 	SV	Avancerad tag-vy
 
 PLUGIN_VIEW_TAGS_WCOM
@@ -22,6 +23,7 @@ PLUGIN_VIEW_TAGS_WCOM
 	NB	Kommersiell informasjon (WCOM)
 	NL	Commerciële Informatie (WCOM)
 	NN	Kommersiell informasjon (WCOM)
+	SK	Obchodné informácie (WCOM)
 	SV	Kommersiell information (WCOM)
 
 PLUGIN_VIEW_TAGS_WCOP
@@ -35,6 +37,7 @@ PLUGIN_VIEW_TAGS_WCOP
 	NB	Opphavsrett/juridisk informasjon (WCOP, LICENSE)
 	NL	Copyright/Wettelijke Informatie (WCOP, LICENTIE)
 	NN	Opphavsrett/juridisk informasjon (WCOP, LICENSE)
+	SK	Autorské práva/právne informácie (WCOP, LICENSE)
 	SV	Upphovsrätt/Jrididsk information (WCOP, LICENS)
 
 PLUGIN_VIEW_TAGS_WOAF
@@ -48,6 +51,7 @@ PLUGIN_VIEW_TAGS_WOAF
 	NB	Offisiell nettside for lydfilen (WOAF)
 	NL	Officiële Download Website (WOAF)
 	NN	Offisiell nettside for lydfilen (WOAF)
+	SK	Oficiálna webová stránka zvukového súboru (WOAF)
 	SV	Officiell download websida (WOAF)
 
 PLUGIN_VIEW_TAGS_WOAR
@@ -61,6 +65,7 @@ PLUGIN_VIEW_TAGS_WOAR
 	NB	Offisiell nettside for artisten (WOAR, WEBSITE)
 	NL	Officiële Artiest Website (WOAR, WEBSITE)
 	NN	Offisiell nettside for artisten (WOAR, WEBSITE)
+	SK	Oficiálna webová stránka interpreta (WOAR, WEBSITE)
 	SV	Officiell artistwebsida (WOAR, WEBSITE)
 
 PLUGIN_VIEW_TAGS_WOAS
@@ -74,6 +79,7 @@ PLUGIN_VIEW_TAGS_WOAS
 	NB	Offisiell nettside for lydkilden (WOAS)
 	NL	Officiële Audiobron Website (WOAS)
 	NN	Offisiell nettside for lydkjelda (WOAS)
+	SK	Oficiálna webová stránka zdroja zvuku (WOAS)
 	SV	Officiell ursprungssida för ljudfilerna (WOAS)
 
 PLUGIN_VIEW_TAGS_WORS
@@ -87,6 +93,7 @@ PLUGIN_VIEW_TAGS_WORS
 	NB	Radiostasjonens hjemmeside (WORS)
 	NL	Radiostation Website (WORS)
 	NN	Heimesida til radiostasjonen (WORS)
+	SK	Domovská stránka rozhlasovej stanice (WORS)
 	SV	Websida för radiostation (WORS)
 
 PLUGIN_VIEW_TAGS_WPUB
@@ -100,6 +107,7 @@ PLUGIN_VIEW_TAGS_WPUB
 	NB	Utgiverens nettside (WPUB)
 	NL	Uitgevers Website (WPUB)
 	NN	Nettsida til utgivaren (WPUB)
+	SK	Webová stránka vydavateľa (WPUB)
 	SV	Utgivarens websida (WPUB)
 
 PLUGIN_VIEW_TAGS_STD_URL
@@ -113,6 +121,7 @@ PLUGIN_VIEW_TAGS_STD_URL
 	NB	Vanlige URL-tagger
 	NL	Standaard URL tags
 	NN	Vanlege URL-taggar
+	SK	Štandardné značky URL
 	SV	Standard URL-taggar
 
 PLUGIN_VIEW_TAGS_CUSTOM_TAGS
@@ -126,6 +135,7 @@ PLUGIN_VIEW_TAGS_CUSTOM_TAGS
 	NB	Flere tagger som skal vises
 	NL	Toon additionele tags
 	NN	Fleire taggar som skal visast
+	SK	Ďalšie zobrazované značky
 	SV	Visa även följande taggar
 
 PLUGIN_VIEW_TAGS_CUSTOM_TAGS_DESC
@@ -139,6 +149,7 @@ PLUGIN_VIEW_TAGS_CUSTOM_TAGS_DESC
 	NB	«Taggnavn» er selve taggen slik den er lagret i filen, f.eks. «WEBSITE». Menyen «Vis tagger» viser disse. «Navn som vises» er et mer brukervennlig navn som brukes i grensesnittet. «URL» angir om feltet inneholder en URL. I så fall kan grensesnitt som støtter lenker, vise innholdet som en lenke.
 	NL	"Tag naam" verwijst naar de daadwerkelijke tag, zoals opgeslagen in het bestand, bijv. "WEBSITE". Het menu "Tags tonen" toont deze. De "Tag naam die wordt weergegeven" is een gebruiksvriendelijkere naam die in de gebruikersinterface wordt gebruikt. "URL" definieert of het veld een URL bevat. In dit geval kunnen UI's die naar URL's kunnen linken de inhoud weergeven met een link.
 	NN	«Taggnamn» er sjølve taggen slik han er lagra i fila, t.d. «WEBSITE». Menyen «Vis taggar» viser desse. «Namn som blir vist» er eit meir brukarvenleg namn som blir brukt i grensesnittet. «URL» seier om feltet inneheld ein URL. I så fall kan grensesnitt som støttar lenkjer, vise innhaldet som ei lenkje.
+	SK	„Názov značky“ označuje skutočnú značku uloženú v súbore, napr. „WEBSITE“. Zobrazuje ich ponuka „Zobraziť značky“. „Zobrazovaný názov“ je zrozumiteľnejší názov, ktorý sa použije v rozhraní. „URL“ určuje, či pole obsahuje URL. V takom prípade ho rozhrania, ktoré podporujú odkazy, môžu zobraziť ako odkaz.
 	SV	"Tag namn" är det namnet som används i filen, t.ex "WEBSITE". Det namnet visas också i "Visa Taggar" menyn. "Tagnamn som visas" är ett mer användarvänligt namn som visas in användargränssnittet. "URL" bestämmer om det visade värdet visas som en länk eller inte.
 
 PLUGIN_VIEW_TAGS_TAG_NAME
@@ -152,6 +163,7 @@ PLUGIN_VIEW_TAGS_TAG_NAME
 	NB	Taggnavn
 	NL	Tag naam
 	NN	Taggnamn
+	SK	Názov značky
 	SV	Tagnamn
 
 PLUGIN_VIEW_TAGS_TAG_HUMAN_READABLE
@@ -165,6 +177,7 @@ PLUGIN_VIEW_TAGS_TAG_HUMAN_READABLE
 	NB	Navn som vises
 	NL	Tag naam die wordt weergegeven
 	NN	Namn som blir vist
+	SK	Zobrazovaný názov značky
 	SV	Tagnamn som visas
 
 PLUGIN_VIEW_TAGS_LEVEL
@@ -178,6 +191,7 @@ PLUGIN_VIEW_TAGS_LEVEL
 	NB	Nivå der taggene vises
 	NL	Niveau waarop deze tags worden getoond
 	NN	Nivå der taggane blir viste
+	SK	Úroveň, na ktorej sa majú značky zobraziť
 	SV	Nivå på vilken denna tag visas
 
 PLUGIN_VIEW_TAGS_TOPLEVEL
@@ -191,6 +205,7 @@ PLUGIN_VIEW_TAGS_TOPLEVEL
 	NB	Vis taggene på øverste nivå
 	NL	Toon tags op het hoogste niveau
 	NN	Vis taggane på øvste nivå
+	SK	Zobraziť značky na najvyššej úrovni
 	SV	Visa taggen på översta nivån
 
 PLUGIN_VIEW_TAGS_MOREINFO
@@ -204,6 +219,7 @@ PLUGIN_VIEW_TAGS_MOREINFO
 	NB	Vis taggene i «Mer info»
 	NL	Toon tags in "Meer Info"
 	NN	Vis taggane i «Meir info»
+	SK	Zobraziť značky v „Ďalšie informácie“
 	SV	Visa taggen i "Mer information"
 
 PLUGIN_VIEW_TAGS_URL
@@ -214,3 +230,4 @@ PLUGIN_VIEW_TAGS_URL
 	HU	URL
 	NB	URL
 	NN	URL
+	SK	URL

@@ -17,6 +17,7 @@ PLUGIN_SCREENSAVER_SNOW
 	NN	Skjermsparar med snø
 	PL	Wygaszacz ekranu Śnieg
 	RU	Экранная заставка "Снег"
+	SK	Šetrič obrazovky Sneh
 	SV	Snöskärmsläckare
 
 PLUGIN_SCREENSAVER_SNOW_SETTINGS
@@ -36,6 +37,7 @@ PLUGIN_SCREENSAVER_SNOW_SETTINGS
 	NN	Innstillingar for skjermsparar med snø
 	PL	Ustawienia wygaszacza ekranu Śnieg
 	RU	Настройки экранной заставки "Снег"
+	SK	Nastavenia šetriča obrazovky Sneh
 	SV	Inställningar för snöskärmsläckare
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY
@@ -55,6 +57,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY
 	NN	Snømengde
 	PL	Ilość śniegu
 	RU	Количество снега
+	SK	Množstvo snehu
 	SV	Snömängd
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_TITLE
@@ -74,6 +77,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_TITLE
 	NN	Skjermsparar med snø: Snømengd
 	PL	Wygaszacz ekranu Śnieg: ilość śniegu
 	RU	Экранная заставка "Снег": количество снега
+	SK	Šetrič obrazovky Sneh: množstvo snehu
 	SV	Snöskärmsläckare: snömängd
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_0
@@ -93,6 +97,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_0
 	NN	Lette fnugg
 	PL	Lekkie podmuchy
 	RU	Легкий порыв ветра
+	SK	Poletovanie vločiek
 	SV	Snöbyar
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_1
@@ -112,6 +117,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_1
 	NN	Julete
 	PL	Boże Narodzenie
 	RU	Рождественский
+	SK	Vianočné sneženie
 	SV	Julstämning
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_2
@@ -131,6 +137,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_2
 	NN	Snøstorm
 	PL	Zamieć
 	RU	Снежная буря
+	SK	Fujavica
 	SV	Snöstorm
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_3
@@ -150,6 +157,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_3
 	NN	Blank
 	PL	Olśnienie
 	RU	Снежная пелена
+	SK	Biela tma
 	SV	Igensnöat
 
 PLUGIN_SCREENSAVER_SNOW_STYLE
@@ -169,6 +177,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE
 	NN	Snøtype når påslått
 	PL	Rodzaj śniegu po włączeniu
 	RU	Стиль снега, когда включено
+	SK	Štýl snehu pri zapnutí
 	SV	Snötyp i påslaget läge
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_OFF
@@ -188,6 +197,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_OFF
 	NN	Snøtype når avslått
 	PL	Rodzaj śniegu po wyłączeniu
 	RU	Стиль снега, когда выключено
+	SK	Štýl snehu pri vypnutí
 	SV	Snötyp i avstängt läge
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_TITLE
@@ -207,6 +217,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_TITLE
 	NN	Skjermsparar med snø: Snøtype
 	PL	Wygaszacz ekranu Śnieg: rodzaj śniegu
 	RU	Экранная заставка "Снег": стиль снега
+	SK	Šetrič obrazovky Sneh: štýl snehu
 	SV	Snöskärmsläckare: Snötyp
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_1
@@ -226,6 +237,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_1
 	NN	Spelar no, med snø i bakgrunnen
 	PL	Teraz odtwarzane, śnieg w tle
 	RU	Воспроизводится, позади падает снег
+	SK	Práve hrá, sneh padá v pozadí
 	SV	Snö i bakgrunden när Nu spelas visas
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_2
@@ -245,6 +257,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_2
 	NN	Spelar no, med snø i forgrunnen
 	PL	Teraz odtwarzane, śnieg na pierwszym planie
 	RU	Воспроизводится, на переднем плане падает снег
+	SK	Práve hrá, sneh padá v popredí
 	SV	Snö i förgrunden när Nu spelas visas
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_3
@@ -264,6 +277,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_3
 	NN	Dato/tid
 	PL	Data/Godzina
 	RU	Дата/время
+	SK	Dátum/čas
 	SV	Datum/Tid
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_4
@@ -283,6 +297,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_4
 	NN	Berre snø
 	PL	Tylko śnieg
 	RU	Просто снег
+	SK	Len sneh
 	SV	Vanlig snö
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_5
@@ -302,6 +317,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_5
 	NN	Automatisk
 	PL	Automatycznie
 	RU	Автоматический
+	SK	Automaticky
 	SV	Automatiskt
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_6
@@ -321,6 +337,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_6
 	NN	God jul!
 	PL	Pozdrowienia
 	RU	Сезонные поздравления
+	SK	Sviatočné pozdravy
 	SV	Julhälsning
 
 PLUGIN_SCREENSAVER_SNOW_NUMBER_OF_WORDS
@@ -340,6 +357,7 @@ PLUGIN_SCREENSAVER_SNOW_NUMBER_OF_WORDS
 	NN	5
 	PL	5
 	RU	5
+	SK	5
 	SV	5
 
 PLUGIN_SCREENSAVER_SNOW_WORD_0
@@ -359,6 +377,7 @@ PLUGIN_SCREENSAVER_SNOW_WORD_0
 	NN	GOD
 	PL	WESOŁYCH
 	RU	ВЕСЕЛОГО
+	SK	VESELE
 	SV	GOD
 
 PLUGIN_SCREENSAVER_SNOW_WORD_1
@@ -378,6 +397,7 @@ PLUGIN_SCREENSAVER_SNOW_WORD_1
 	NN	JUL
 	PL	ŚWIĄT
 	RU	РОЖДЕСТВА
+	SK	VIANOCE
 	SV	JUL
 
 PLUGIN_SCREENSAVER_SNOW_WORD_2
@@ -397,6 +417,7 @@ PLUGIN_SCREENSAVER_SNOW_WORD_2
 	NN	OG EIT
 	PL	I BARDZO
 	RU	И ОЧЕНЬ
+	SK	A STASTNY
 	SV	OCH ETT
 
 PLUGIN_SCREENSAVER_SNOW_WORD_3
@@ -416,6 +437,7 @@ PLUGIN_SCREENSAVER_SNOW_WORD_3
 	NN	GODT
 	PL	SZCZĘŚLIWEGO
 	RU	СЧАСТЛИВОГО
+	SK	NOVY
 	SV	GOTT
 
 PLUGIN_SCREENSAVER_SNOW_WORD_4
@@ -434,4 +456,5 @@ PLUGIN_SCREENSAVER_SNOW_WORD_4
 	NN	NYTTÅR!
 	PL	NOWEGO ROKU!
 	RU	НОВОГО ГОДА!
+	SK	ROK !
 	SV	NYTT ÅR!

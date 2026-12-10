@@ -16,6 +16,7 @@ PLUGIN_PREVENTSTANDBY
 	NN	Hindre kvilemodus
 	PL	Zapobiegaj przejściu systemu do trybu wstrzymania
 	RU	не переходить в режим ожидания
+	SK	Zabrániť pohotovostnému režimu systému
 	SV	Förhindra viloläge
 
 PLUGIN_PREVENTSTANDBY_DESC
@@ -34,6 +35,7 @@ PLUGIN_PREVENTSTANDBY_DESC
 	NN	Denne plugin-modulen overvakar Squeezebox-spelarane og hindrar systemet i å gå i kvilemodus medan det blir spelt musikk, medan Lyrion Music Server søkjer, medan spelarar blir oppdaterte osv. Han hindrar òg at systemet går i kvilemodus for tidleg to minutt etter at det er starta via eit LAN.
 	PL	Ten dodatek monitoruje odtwarzacze SqueezeBox i zapobiega przejściu systemu do trybu wstrzymania w celu oszczędzania energii, kiedy odtwarzana jest muzyka, program Lyrion Music Server wykonuje przeszukiwanie, trwa aktualizacja odtwarzaczy itp. Dodatek uniemożliwi także przedwczesne przejście do trybu wstrzymania po upływie dwóch minut od zadziałania funkcji wake-on-lan.
 	RU	Этот подключаемый модуль выполняет мониторинг плееров SqueezeBox и предотвращает переход в энергосберегающий режим ожидания во время воспроизведения музыки, сканирования Lyrion Music Server, обновления плееров и др. Он также не позволяет преждевременно переходить в режим ожидания через две минуты после пробуждения по сети.
+	SK	Tento doplnok sleduje vaše prehrávače Squeezebox a bráni systému prejsť do úsporného pohotovostného režimu, kým hrá hudba, Lyrion Music Server prehľadáva knižnicu, prehrávače sa aktualizujú a pod. Zabráni tiež predčasnému prechodu systému do pohotovostného režimu dve minúty po prebudení cez wake-on-lan.
 	SV	Detta plugin-program övervakar SqueezeBox-spelarna och förhindrar att systemet försätts i viloläge när du spelar musik, när sökning sker, spelare uppdateras o.s.v. Det förhindrar även att systemet automatiskt försätts i viloläge två minuter efter wake-on-lan.
 
 PLUGIN_PREVENTSTANDBY_IDLETIME
@@ -52,6 +54,7 @@ PLUGIN_PREVENTSTANDBY_IDLETIME
 	NN	Kor mange inaktive minutt før kvilemodus?
 	PL	Zezwalaj na tryb wstrzymania po upływie ilu minut bezczynności?
 	RU	Через сколько минут неактивности переходить в режим ожидания?
+	SK	Povoliť pohotovostný režim po koľkých minútach nečinnosti?
 	SV	Efter hur många minuter ska viloläge tillåtas?
 
 PLUGIN_PREVENTSTANDBY_IDLETIME_DESC
@@ -70,6 +73,7 @@ PLUGIN_PREVENTSTANDBY_IDLETIME_DESC
 	NN	Vel kor mange minutt (etter at avspelinga stoppar eller systemet startar) det skal gå før plugin-modulen lèt systemet gå i kvilemodus. Viss du vel 0 (null), går systemet aldri automatisk i kvilemodus.
 	PL	Wprowadź liczbę minut (od zakończenia odtwarzania lub wznowienia pracy systemu), po upływie których dodatek umożliwi systemowi ponowne przejście do trybu wstrzymania. Wprowadź wartość 0 (zero), aby całkowicie wyłączyć automatyczne przechodzenie w tryb wstrzymania w tym systemie.
 	RU	Введите число минут (после остановки воспроизведения или после возобновления работы системы), по истечении которых подключаемый модуль вновь разрешит переход в режим ожидания. Чтобы полностью запретить автоматический переход в режим ожидания, введите 0 (ноль).
+	SK	Zadajte počet minút (po zastavení prehrávania alebo po prebudení systému), po uplynutí ktorých doplnok znova povolí systému prejsť do pohotovostného režimu. Zadaním 0 (nula) úplne zakážete automatický pohotovostný režim v tomto systéme.
 	SV	Ange antal minuter (efter att spelaren stoppas eller systemet återupptas) som ska förflyta innan systemet åter kan försättas i viloläge. Ange 0 (noll) om du inte vill att det ska försättas i viloläge.
 
 PLUGIN_PREVENTSTANDBY_PLAYERSON
@@ -88,6 +92,7 @@ PLUGIN_PREVENTSTANDBY_PLAYERSON
 	NN	Hindre kvilemodus viss spelarane er slått på?
 	PL	Uniemożliwić tryb wstrzymania, kiedy odtwarzacze są włączone?
 	RU	Запретить переход в режим ожидания во время работы плееров?
+	SK	Zakázať pohotovostný režim, ak sú prehrávače zapnuté?
 	SV	Ska viloläge förhindras när spelarna är påslagna?
 
 PLUGIN_PREVENTSTANDBY_PLAYERSON_DESC
@@ -106,4 +111,5 @@ PLUGIN_PREVENTSTANDBY_PLAYERSON_DESC
 	NN	Når denne innstillinga er slått på, hindrar ho systemet i å gå i kvilemodus medan spelarane er slått på (altså når dei ikkje viser klokka).
 	PL	Włącz to ustawienie, aby uniemożliwić tryb wstrzymania systemu, kiedy odtwarzacze są włączone (tzn. nie wyświetlają zegara).
 	RU	Включите этот параметр, чтобы запретить переход в режим ожидания во время работы плееров (не отображать часы).
+	SK	Zapnite toto nastavenie, ak chcete zakázať pohotovostný režim systému, kým sú prehrávače zapnuté, t. j. nezobrazujú hodiny.
 	SV	Aktivera den här inställningen för att förhindra viloläge när spelare är påslagna (klockan visas inte).

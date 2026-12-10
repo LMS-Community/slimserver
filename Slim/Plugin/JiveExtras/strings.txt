@@ -15,6 +15,7 @@ PLUGIN_JIVEEXTRAS
 	NN	Tilpass eininga
 	PL	Dostosuj urządzenie
 	RU	Настроить устройство
+	SK	Prispôsobiť zariadenie
 	SV	Anpassa enheten
 
 PLUGIN_JIVEEXTRAS_DESC
@@ -34,6 +35,7 @@ PLUGIN_JIVEEXTRAS_DESC
 	NN	Du kan tilpasse Squeezebox Controller ved å velje fleire bakgrunnsbilete og lydeffektar, som så blir tilgjengelege frå innstillingsmenyen på Squeezebox Controller, Radio eller Touch.
 	PL	Urządzenie Squeezebox Controller można dostosować, wybierając dodatkowe obrazy tapet i efekty dźwiękowe, które będą dostępne w menu ustawień urządzenia Squeezebox Controller, Radio lub Touch.
 	RU	Можно настроить Squeezebox Controller, выбрав дополнительные обои и звуковые эффекты, которые станут доступны в меню настроек устройств Squeezebox Controller, Radio или Touch.
+	SK	Squeezebox Controller si môžete prispôsobiť výberom ďalších tapiet a zvukových efektov, ktoré budú dostupné v ponukách nastavení zariadení Squeezebox Controller, Radio alebo Touch.
 	SV	Du kan anpassa Squeezebox Controller genom att välja mellan fler bakgrunder och ljudeffekter som är tillgängliga i inställningsmenyn för enheten (Squeezebox Controller, Squeezebox Radio eller Squeezebox Touch).
 
 PLUGIN_JIVEEXTRAS_WALLPAPERS
@@ -52,6 +54,7 @@ PLUGIN_JIVEEXTRAS_WALLPAPERS
 	NN	Bakgrunnar
 	PL	Tapety
 	RU	Обои
+	SK	Tapety
 	SV	Bakgrunder
 
 PLUGIN_JIVEEXTRAS_WALLPAPERS_DESC
@@ -70,6 +73,7 @@ PLUGIN_JIVEEXTRAS_WALLPAPERS_DESC
 	NN	Du kan velje lokale eller eksterne biletfiler som bakgrunn på kontrollen. Bileta kan hentast som bakgrunnar på kontrollen via menyvalet Innstillingar -> Skjerm -> Bakgrunn. Bakgrunnsbiletfilene bør vere på 240 x 320 (Controller), 320 x 240 (Squeezebox Radio) eller 480 x 272 (Squeezebox Touch) pikslar, og vere i eitt av formata .jpeg, .jpg, .png eller .bmp.
 	PL	Wybierz lokalne lub zdalne pliki obrazów do użycia jako tapety na kontrolerze. Te pliki obrazów będą dostępne jako tapety w menu Ustawienia->Ekran->Tapeta kontrolera. Pliki tapet powinny mieć rozdzielczość 240x320 (Controller), 320x240 (Squeezebox Radio) lub 480x272 (Squeezebox Touch) pikseli oraz format jpeg, jpg, png lub bmp.
 	RU	Выберите локальные или удаленные файлы изображений в качестве обоев для контроллера. Эти изображения можно задать как обои через меню "Настройки" -> "Экран" -> "Обои". Размер файлов изображений должен быть 240 x 320 пикселей (Controller), 320 x 240 пикселей (Squeezebox Radio) или 480 x 272 пикселей(Squeezebox Touch), а формат — JPEG, JPG, PNG или BMP.
+	SK	Vyberte miestne alebo vzdialené obrázky, ktoré sa použijú ako tapeta na ovládači. Tieto obrázky budú dostupné ako možnosti tapety v ponuke ovládača Nastavenia->Obrazovka->Tapeta. Súbory tapiet by mali byť vo formáte .jpeg, .jpg, .png alebo .bmp s rozlíšením 240x320 (Controller), 320x240 (Squeezebox Radio) alebo 480x272 (Squeezebox Touch) pixelov.
 	SV	Välj lokala bildfiler eller bildfiler från en annan dator som du vill använda som bakgrunder på fjärrkontrollen. Bilderna blir tillgängliga som bakgrundsalternativ under Inställningar > Avancerat > Bakgrund på fjärrkontrollen. Bakgrundsfiler ska vara i jpeg-, jpg-, png- eller bmp-format och ha upplösningen 240x320 (Controller), 320x240 (Squeezebox Radio) eller 480x272 (Squeezebox Touch).
 
 PLUGIN_JIVEEXTRAS_SOUNDS
@@ -88,6 +92,7 @@ PLUGIN_JIVEEXTRAS_SOUNDS
 	NN	Lydar
 	PL	Dźwięki
 	RU	Звуки
+	SK	Zvuky
 	SV	Ljud
 
 PLUGIN_JIVEEXTRAS_SOUNDS_DESC
@@ -106,6 +111,7 @@ PLUGIN_JIVEEXTRAS_SOUNDS_DESC
 	NN	Du kan velje lokale eller eksterne lydfiler som lydeffektar til handlingar, til dømes til menyval på Squeezebox-kontrollen. Desse valfrie lydane er tilgjengelege på kontrollen via menyvalet Innstillingar -> Avansert -> Lydeffektar. Lydeffektfiler bør vere .wav-filer med 1 kanal (mono), 16 bit og 44,1 kHz.
 	PL	Wybierz lokalne lub zdalne pliki dźwiękowe do użycia jako opcjonalne efekty dźwiękowe dla akcji takich jak wybór pozycji menu za pomocą kontrolera urządzenia Squeezebox. Dźwięki opcjonalne będą dostępne W MENU Ustawienia->Zaawansowane->Efekty dźwiękowe kontrolera. Pliki dźwiękowe powinny mieć format wav i zawierać dane 1-kanałowe (mono) 16-bitowe 44,1 KHz.
 	RU	Выберите локальные или удаленные звуковые файлы в качестве звуковых эффектов для таких действий, как выбор в меню контроллера. Эти звуки будут доступны через меню "Настройки"->"Дополнительно"->"Звуковые эффекты". Файлы звуковых эффектов должны иметь формат WAV и содержать 1 канал (моно) 16-разрядных данных частотой 44,1 кГц.
+	SK	Vyberte miestne alebo vzdialené zvukové súbory, ktoré sa použijú ako voliteľné zvukové efekty pri akciách, napríklad pri výbere položiek ponuky na ovládači Squeezebox. Tieto voliteľné zvuky budú dostupné v ponuke ovládača Nastavenia->Rozšírené->Zvukové efekty. Súbory zvukových efektov by mali byť vo formáte .wav s 1 kanálom (mono), 16 bitmi a 44,1 kHz.
 	SV	Välj lokala ljudfiler eller externa ljudfiler som du vill använda som ljudeffekter när olika åtgärder utförs på Squeezebox Controller vid t.ex. menyval. Ljudeffekterna placeras på Inställningar > Avancerat > Ljudeffekter på fjärrkontrollen. Ljudeffektfilerna måste vara wav-filer med enkanaligt (mono) 16-bitarsljud (44,1 KHz).
 
 PLUGIN_JIVEEXTRAS_CUSTOM
@@ -124,6 +130,7 @@ PLUGIN_JIVEEXTRAS_CUSTOM
 	NN	Eigendefinert nr.
 	PL	Niestandardowy nr
 	RU	Настраиваемый #
+	SK	Vlastné #
 	SV	Anpassat nr
 
 PLUGIN_JIVEEXTRAS_FILEORURL
@@ -142,6 +149,7 @@ PLUGIN_JIVEEXTRAS_FILEORURL
 	NN	Vel fil eller adresse
 	PL	Wprowadź nazwę pliku lub adres URL
 	RU	Введите файл или URL
+	SK	Zadajte súbor alebo URL
 	SV	Ange filnamn eller webbadress
 
 PLUGIN_JIVEEXTRAS_UNKNOWN_SIZE
@@ -160,4 +168,5 @@ PLUGIN_JIVEEXTRAS_UNKNOWN_SIZE
 	NN	Ukjend storleik
 	PL	Nieznany rozmiar
 	RU	Неизвестный размер
+	SK	Neznáma veľkosť
 	SV	Okänd storlek

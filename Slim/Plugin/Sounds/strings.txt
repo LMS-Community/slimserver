@@ -14,6 +14,7 @@ PLUGIN_SOUNDS_MODULE_NAME
 	NN	Lydar og effektar
 	PL	Dźwięki i efekty
 	RU	Звуки и эффекты
+	SK	Zvuky a efekty
 	SV	Ljud och effekter
 
 PLUGIN_SOUNDS_ERROR
@@ -32,6 +33,7 @@ PLUGIN_SOUNDS_ERROR
 	NN	Feil med lydar og effektar
 	PL	Błąd dźwięków i efektów
 	RU	Звуки и эффекты: ошибка
+	SK	Chyba doplnku Zvuky a efekty
 	SV	Ljud och effekter: fel
 
 PLUGIN_SOUNDS_ALARMS
@@ -43,6 +45,7 @@ PLUGIN_SOUNDS_ALARMS
 	NB	Alarmlyder
 	NL	Alarmgeluiden
 	NN	Alarmlydar
+	SK	Zvuky budíka
 	SV	Alarmljud
 
 PLUGIN_SOUNDS_EFFECTS
@@ -61,6 +64,7 @@ PLUGIN_SOUNDS_EFFECTS
 	NN	Lydeffektar
 	PL	Efekty dźwiękowe
 	RU	Звуковые эффекты
+	SK	Zvukové efekty
 	SV	Ljudeffekter
 
 PLUGIN_SOUNDS_NATURAL
@@ -79,6 +83,7 @@ PLUGIN_SOUNDS_NATURAL
 	NN	Naturlydar
 	PL	Dźwięki natury
 	RU	Звуки природы
+	SK	Zvuky prírody
 	SV	Naturljud
 
 PLUGIN_SOUNDS_MUSICAL
@@ -97,6 +102,7 @@ PLUGIN_SOUNDS_MUSICAL
 	NN	Musikksnutter
 	PL	Dźwięki muzyczne
 	RU	Музыкальные звукозаписи
+	SK	Hudobné zvuky
 	SV	Musikljud
 
 PLUGIN_SOUNDS_BARN_FIRE
@@ -115,6 +121,7 @@ PLUGIN_SOUNDS_BARN_FIRE
 	NN	Løebrann
 	PL	Barn Fire
 	RU	Сарай в огне
+	SK	Barn Fire
 	SV	Ladan brinner
 
 PLUGIN_SOUNDS_BLUE_HENRY
@@ -133,6 +140,7 @@ PLUGIN_SOUNDS_BLUE_HENRY
 	NN	Blue Henry
 	PL	Blue Henry
 	RU	Blue Henry
+	SK	Blue Henry
 	SV	Blue Henry
 
 PLUGIN_SOUNDS_BLUE_ORCHID
@@ -151,6 +159,7 @@ PLUGIN_SOUNDS_BLUE_ORCHID
 	NN	Blue Orchid
 	PL	Błękitna orchidea
 	RU	Синяя орхидея
+	SK	Blue Orchid
 	SV	Blå Orchidé
 
 PLUGIN_SOUNDS_BONGO_TECH
@@ -169,6 +178,7 @@ PLUGIN_SOUNDS_BONGO_TECH
 	NN	Bongo Tech
 	PL	Bongo Tech
 	RU	Bongo Tech
+	SK	Bongo Tech
 	SV	Bongo Tech
 
 PLUGIN_SOUNDS_BRAINFLUID
@@ -187,6 +197,7 @@ PLUGIN_SOUNDS_BRAINFLUID
 	NN	Hjernevæske
 	PL	Brainfluid
 	RU	Мозговая жидкость
+	SK	Brainfluid
 	SV	Hjärnvätska
 
 PLUGIN_SOUNDS_BUTTERY
@@ -205,6 +216,7 @@ PLUGIN_SOUNDS_BUTTERY
 	NN	Buttery
 	PL	Buttery
 	RU	Архив
+	SK	Buttery
 	SV	Buttery
 
 PLUGIN_SOUNDS_CAPPUCINO
@@ -223,6 +235,7 @@ PLUGIN_SOUNDS_CAPPUCINO
 	NN	Cappucino
 	PL	Cappucino
 	RU	Капучино
+	SK	Cappucino
 	SV	Cappuccino
 
 PLUGIN_SOUNDS_COOL_CATS
@@ -241,6 +254,7 @@ PLUGIN_SOUNDS_COOL_CATS
 	NN	Cool Cats
 	PL	Cool Cats
 	RU	Счастливые коты
+	SK	Cool Cats
 	SV	Cool Cats
 
 PLUGIN_SOUNDS_CORNFLOWER
@@ -259,6 +273,7 @@ PLUGIN_SOUNDS_CORNFLOWER
 	NN	Kornblomst
 	PL	Bławatek
 	RU	Василек
+	SK	Cornflower
 	SV	Cornflower
 
 PLUGIN_SOUNDS_CRYSTALIZE
@@ -277,6 +292,7 @@ PLUGIN_SOUNDS_CRYSTALIZE
 	NN	Crystalize
 	PL	Krystalizacja
 	RU	Кристаллизация
+	SK	Crystalize
 	SV	Crystalize
 
 PLUGIN_SOUNDS_EXPERIMENTAL
@@ -295,6 +311,7 @@ PLUGIN_SOUNDS_EXPERIMENTAL
 	NN	Eksperimentell
 	PL	Eksperymentalne
 	RU	Экспериментальный
+	SK	Experimental
 	SV	Experimental
 
 PLUGIN_SOUNDS_HIBISCUS
@@ -313,6 +330,7 @@ PLUGIN_SOUNDS_HIBISCUS
 	NN	Hibiscus
 	PL	Hibiskus
 	RU	Гибискус
+	SK	Hibiscus
 	SV	Hibiscus
 
 PLUGIN_SOUNDS_JUNK_ARMOR
@@ -331,6 +349,7 @@ PLUGIN_SOUNDS_JUNK_ARMOR
 	NN	Skraprustning
 	PL	Junk Armor
 	RU	Ржавые доспехи
+	SK	Junk Armor
 	SV	Skrotrustning
 
 PLUGIN_SOUNDS_MELANCHOLY_DAY
@@ -349,6 +368,7 @@ PLUGIN_SOUNDS_MELANCHOLY_DAY
 	NN	Melankolsk dag
 	PL	Melancholy Day
 	RU	Грустный день
+	SK	Melancholy Day
 	SV	Melankolisk dag
 
 PLUGIN_SOUNDS_SLICKBABY
@@ -367,6 +387,7 @@ PLUGIN_SOUNDS_SLICKBABY
 	NN	Slickbaby
 	PL	Slickbaby
 	RU	Ловкая малышка
+	SK	Slickbaby
 	SV	Slick baby
 
 PLUGIN_SOUNDS_SLOG_IT_OUT
@@ -385,6 +406,7 @@ PLUGIN_SOUNDS_SLOG_IT_OUT
 	NN	Slog It Out
 	PL	Slog It Out
 	RU	До победного конца
+	SK	Slog It Out
 	SV	Slog It Out
 
 PLUGIN_SOUNDS_SOFT_HORIZON
@@ -403,6 +425,7 @@ PLUGIN_SOUNDS_SOFT_HORIZON
 	NN	Soft Horizon
 	PL	Soft Horizon
 	RU	Горизонт
+	SK	Soft Horizon
 	SV	Soft Horizon
 
 PLUGIN_SOUNDS_SRI_LAMA
@@ -421,6 +444,7 @@ PLUGIN_SOUNDS_SRI_LAMA
 	NN	Sri Lama
 	PL	Sri Lama
 	RU	Шри Лама
+	SK	Sri Lama
 	SV	Sri Lama
 
 PLUGIN_SOUNDS_STARGAZER
@@ -439,6 +463,7 @@ PLUGIN_SOUNDS_STARGAZER
 	NN	Stargazer
 	PL	Astrolog
 	RU	Звездочет
+	SK	Stargazer
 	SV	Stargazer
 
 PLUGIN_SOUNDS_SUPER_CHEESE
@@ -457,6 +482,7 @@ PLUGIN_SOUNDS_SUPER_CHEESE
 	NN	Super Cheese
 	PL	Super Cheese
 	RU	Суперсыр
+	SK	Super Cheese
 	SV	Super Cheese
 
 PLUGIN_SOUNDS_TAIL_HONKER
@@ -475,6 +501,7 @@ PLUGIN_SOUNDS_TAIL_HONKER
 	NN	Tuting
 	PL	Tail Honker
 	RU	Клаксон
+	SK	Tail Honker
 	SV	Tail Honker
 
 PLUGIN_SOUNDS_TONGUE_CHEEK
@@ -493,6 +520,7 @@ PLUGIN_SOUNDS_TONGUE_CHEEK
 	NN	Tongue & Cheek
 	PL	Ironia
 	RU	Иронический
+	SK	Tongue & Cheek
 	SV	Tongue & Cheek
 
 PLUGIN_SOUNDS_TRANSLAB
@@ -511,6 +539,7 @@ PLUGIN_SOUNDS_TRANSLAB
 	NN	TransLab
 	PL	TransLab
 	RU	TransLab
+	SK	TransLab
 	SV	TransLab
 
 PLUGIN_SOUNDS_TWEEDLEDUM
@@ -529,6 +558,7 @@ PLUGIN_SOUNDS_TWEEDLEDUM
 	NN	Tweedledum
 	PL	Tweedledum
 	RU	Труляля
+	SK	Tweedledum
 	SV	Tweedledum
 
 PLUGIN_SOUNDS_TWENSA
@@ -547,6 +577,7 @@ PLUGIN_SOUNDS_TWENSA
 	NN	Twensa
 	PL	Twensa
 	RU	Twensa
+	SK	Twensa
 	SV	Twensa
 
 PLUGIN_SOUNDS_BABBLING_BROOK
@@ -565,6 +596,7 @@ PLUGIN_SOUNDS_BABBLING_BROOK
 	NN	Klukkande bekk
 	PL	Babbling Brook
 	RU	Журчащий ручей
+	SK	Bublajúci potok
 	SV	Porlande bäck
 
 PLUGIN_SOUNDS_BUBBLES
@@ -583,6 +615,7 @@ PLUGIN_SOUNDS_BUBBLES
 	NN	Bobler
 	PL	Bąbelki
 	RU	Пузырьки
+	SK	Bubliny
 	SV	Bubblor
 
 PLUGIN_SOUNDS_CRICKETS
@@ -601,6 +634,7 @@ PLUGIN_SOUNDS_CRICKETS
 	NN	Grashopper
 	PL	Świerszcze
 	RU	Сверчки
+	SK	Svrčky
 	SV	Syrsor
 
 PLUGIN_SOUNDS_FIRE
@@ -619,6 +653,7 @@ PLUGIN_SOUNDS_FIRE
 	NN	Brann
 	PL	Ogień
 	RU	Огонь
+	SK	Oheň
 	SV	Eld
 
 PLUGIN_SOUNDS_HARD_RAIN_THUNDER
@@ -637,6 +672,7 @@ PLUGIN_SOUNDS_HARD_RAIN_THUNDER
 	NN	Kraftig regn og torden
 	PL	Ulewa i burza
 	RU	Ливень и гром
+	SK	Silný dážď a hrom
 	SV	Ösregn och åska
 
 PLUGIN_SOUNDS_HEARTBEAT_FAST
@@ -655,6 +691,7 @@ PLUGIN_SOUNDS_HEARTBEAT_FAST
 	NN	Raske hjerteslag
 	PL	Szybki puls
 	RU	Биение сердца (быстрое)
+	SK	Rýchly tlkot srdca
 	SV	Snabba hjärtslag
 
 PLUGIN_SOUNDS_HEARTBEAT
@@ -673,6 +710,7 @@ PLUGIN_SOUNDS_HEARTBEAT
 	NN	Hjerteslag
 	PL	Puls
 	RU	Биение сердца
+	SK	Tlkot srdca
 	SV	Hjärtslag
 
 PLUGIN_SOUNDS_HORSE_WALKING
@@ -691,6 +729,7 @@ PLUGIN_SOUNDS_HORSE_WALKING
 	NN	Lyden av hestehovar
 	PL	Tętent konia
 	RU	Конная прогулка
+	SK	Kráčajúci kôň
 	SV	Häst i skritt
 
 PLUGIN_SOUNDS_HORSE_WHINNY
@@ -709,6 +748,7 @@ PLUGIN_SOUNDS_HORSE_WHINNY
 	NN	Hestekneggjing
 	PL	Horse Whinny
 	RU	Лошадка Винни
+	SK	Erdžanie koňa
 	SV	Hästgnägg
 
 PLUGIN_SOUNDS_LAPPING_WAVES
@@ -727,6 +767,7 @@ PLUGIN_SOUNDS_LAPPING_WAVES
 	NN	Skvalpande bølgjer
 	PL	Przychodzące fale
 	RU	Плеск волн
+	SK	Šplechot vĺn
 	SV	Skvalpande vågor
 
 PLUGIN_SOUNDS_MEADOWLARK
@@ -745,6 +786,7 @@ PLUGIN_SOUNDS_MEADOWLARK
 	NN	Lerke
 	PL	Meadowlark
 	RU	Жаворонок
+	SK	Lúčny škovránok
 	SV	Stare
 
 PLUGIN_SOUNDS_OCEAN_SURF
@@ -763,6 +805,7 @@ PLUGIN_SOUNDS_OCEAN_SURF
 	NN	Dønninger
 	PL	Surfowanie po oceanie
 	RU	Океанский прибой
+	SK	Morský príboj
 	SV	Surfning
 
 PLUGIN_SOUNDS_RAIN_THUNDER
@@ -781,6 +824,7 @@ PLUGIN_SOUNDS_RAIN_THUNDER
 	NN	Regn og torden
 	PL	Deszcz i burza
 	RU	Дождь и гром
+	SK	Dážď a hrom
 	SV	Regn och åska
 
 PLUGIN_SOUNDS_RAIN_OUTSIDE
@@ -799,6 +843,7 @@ PLUGIN_SOUNDS_RAIN_OUTSIDE
 	NN	Regn ute
 	PL	Padający deszcz
 	RU	Дождь за окном
+	SK	Dážď vonku
 	SV	Regn utanför
 
 PLUGIN_SOUNDS_RAIN_SPLASHING
@@ -817,6 +862,7 @@ PLUGIN_SOUNDS_RAIN_SPLASHING
 	NN	Regndropar
 	PL	Krople deszczu
 	RU	Шум дождя
+	SK	Čľapot dažďa
 	SV	Regn
 
 PLUGIN_SOUNDS_RIVER
@@ -835,6 +881,7 @@ PLUGIN_SOUNDS_RIVER
 	NN	Elv
 	PL	Rzeka
 	RU	Река
+	SK	Rieka
 	SV	Flod
 
 PLUGIN_SOUNDS_ROBINS
@@ -853,6 +900,7 @@ PLUGIN_SOUNDS_ROBINS
 	NN	Meiser
 	PL	Robins
 	RU	Малиновки
+	SK	Drozdy
 	SV	Rödhakar
 
 PLUGIN_SOUNDS_ROOSTER_CROW
@@ -871,6 +919,7 @@ PLUGIN_SOUNDS_ROOSTER_CROW
 	NN	Hanegal
 	PL	Pianie koguta
 	RU	Кукареканье петуха
+	SK	Kikiríkanie kohúta
 	SV	Tuppgalande
 
 PLUGIN_SOUNDS_RURAL
@@ -889,6 +938,7 @@ PLUGIN_SOUNDS_RURAL
 	NN	Landlig
 	PL	Wiejski
 	RU	Деревня
+	SK	Vidiek
 	SV	Landsbyggd
 
 PLUGIN_SOUNDS_SHORE_SEAGULLS
@@ -907,6 +957,7 @@ PLUGIN_SOUNDS_SHORE_SEAGULLS
 	NN	Kyst og måsar
 	PL	Brzeg morza i mewy
 	RU	Чайки на побережье
+	SK	Pobrežie a čajky
 	SV	Strand med måsar
 
 PLUGIN_SOUNDS_SPRING_PEEPERS
@@ -925,6 +976,7 @@ PLUGIN_SOUNDS_SPRING_PEEPERS
 	NN	Småfuglar
 	PL	Spring Peepers
 	RU	Прибрежная квакша
+	SK	Jarné žabky
 	SV	Grodor
 
 PLUGIN_SOUNDS_STREAM_BIRDS
@@ -943,6 +995,7 @@ PLUGIN_SOUNDS_STREAM_BIRDS
 	NN	Bekk og fuglar
 	PL	Strumień i ptaki
 	RU	Река и птицы
+	SK	Potok a vtáky
 	SV	Bäck och fågelkvitter
 
 PLUGIN_SOUNDS_STREAM
@@ -961,6 +1014,7 @@ PLUGIN_SOUNDS_STREAM
 	NN	Straum
 	PL	Strumień
 	RU	Поток
+	SK	Potok
 	SV	Ström
 
 PLUGIN_SOUNDS_TROPICAL_AMBIENCE
@@ -979,6 +1033,7 @@ PLUGIN_SOUNDS_TROPICAL_AMBIENCE
 	NN	Tropical Ambience
 	PL	Tropikalny ambient
 	RU	Тропики
+	SK	Tropická atmosféra
 	SV	Tropisk atmosfär
 
 PLUGIN_SOUNDS_WAVES
@@ -997,6 +1052,7 @@ PLUGIN_SOUNDS_WAVES
 	NN	Bølgjer
 	PL	Fale
 	RU	Волны
+	SK	Vlny
 	SV	Vågor
 
 PLUGIN_SOUNDS_WIND_WHISTLE
@@ -1015,6 +1071,7 @@ PLUGIN_SOUNDS_WIND_WHISTLE
 	NN	Vind
 	PL	Gwizdek
 	RU	Свист ветра
+	SK	Hvízdanie vetra
 	SV	Vindpipa
 
 PLUGIN_SOUNDS_WIND
@@ -1033,6 +1090,7 @@ PLUGIN_SOUNDS_WIND
 	NN	Wind
 	PL	Wiatr
 	RU	Ветер
+	SK	Vietor
 	SV	Vind
 
 PLUGIN_SOUNDS_AMBULANCE
@@ -1051,6 +1109,7 @@ PLUGIN_SOUNDS_AMBULANCE
 	NN	Ambulanse
 	PL	Karetka pogotowia
 	RU	Скорая помощь
+	SK	Sanitka
 	SV	Ambulans
 
 PLUGIN_SOUNDS_BLENDER
@@ -1069,6 +1128,7 @@ PLUGIN_SOUNDS_BLENDER
 	NN	Blender
 	PL	Blender
 	RU	Микшер
+	SK	Mixér
 	SV	Mixer
 
 PLUGIN_SOUNDS_CITY
@@ -1087,6 +1147,7 @@ PLUGIN_SOUNDS_CITY
 	NN	By
 	PL	Miasto
 	RU	Город
+	SK	Mesto
 	SV	Ort
 
 PLUGIN_SOUNDS_COINS
@@ -1105,6 +1166,7 @@ PLUGIN_SOUNDS_COINS
 	NN	Myntar
 	PL	Monety
 	RU	Монеты
+	SK	Mince
 	SV	Mynt
 
 PLUGIN_SOUNDS_CROSSING_BELLS
@@ -1123,6 +1185,7 @@ PLUGIN_SOUNDS_CROSSING_BELLS
 	NN	Planovergang
 	PL	Crossing Bells
 	RU	Cигнальный колокол на переезде
+	SK	Zvonce na priecestí
 	SV	Varningsklockor
 
 PLUGIN_SOUNDS_ELECTRO_FUZZ
@@ -1141,6 +1204,7 @@ PLUGIN_SOUNDS_ELECTRO_FUZZ
 	NN	Elektrofuzz
 	PL	Electro Fuzz
 	RU	Electro Fuzz
+	SK	Electro Fuzz
 	SV	Elektroniska ljud
 
 PLUGIN_SOUNDS_FOGHORN
@@ -1159,6 +1223,7 @@ PLUGIN_SOUNDS_FOGHORN
 	NN	Tåkelur
 	PL	Syrena ostrzegawcza
 	RU	Сирена
+	SK	Hmlová siréna
 	SV	Mistlur
 
 PLUGIN_SOUNDS_FREIGHT_TRAIN_PASSING
@@ -1177,6 +1242,7 @@ PLUGIN_SOUNDS_FREIGHT_TRAIN_PASSING
 	NN	Tog som passerer
 	PL	Przejeżdżający pociąg towarowy
 	RU	Товарный поезд прибывает
+	SK	Prechádzajúci nákladný vlak
 	SV	Godståg kör förbi
 
 PLUGIN_SOUNDS_FREIGHT_TRAIN
@@ -1195,6 +1261,7 @@ PLUGIN_SOUNDS_FREIGHT_TRAIN
 	NN	Godstog
 	PL	Pociąg towarowy
 	RU	Товарный поезд
+	SK	Nákladný vlak
 	SV	Godståg
 
 PLUGIN_SOUNDS_HAIR_DRYER
@@ -1213,6 +1280,7 @@ PLUGIN_SOUNDS_HAIR_DRYER
 	NN	Hårtørkar
 	PL	Suszarka do włosów
 	RU	Фен
+	SK	Sušič vlasov
 	SV	Hårtork
 
 PLUGIN_SOUNDS_MAGNETO_VAPOR
@@ -1231,6 +1299,7 @@ PLUGIN_SOUNDS_MAGNETO_VAPOR
 	NN	Magneto Vapor
 	PL	Magneto Vapor
 	RU	Magneto Vapor
+	SK	Magneto Vapor
 	SV	Magneto Vapor
 
 PLUGIN_SOUNDS_MOTORCYCLES
@@ -1249,6 +1318,7 @@ PLUGIN_SOUNDS_MOTORCYCLES
 	NN	Motorsyklar
 	PL	Motocykle
 	RU	Мотоциклы
+	SK	Motocykle
 	SV	Motorcyklar
 
 PLUGIN_SOUNDS_SCUBA_DIVER
@@ -1267,6 +1337,7 @@ PLUGIN_SOUNDS_SCUBA_DIVER
 	NN	Dykkar
 	PL	Nurek
 	RU	Аквалангист
+	SK	Potápač
 	SV	Dykare
 
 PLUGIN_SOUNDS_SPOOKY_FEEDBACK
@@ -1285,6 +1356,7 @@ PLUGIN_SOUNDS_SPOOKY_FEEDBACK
 	NN	Skummel feedback
 	PL	Spooky Feedback
 	RU	Шумовая обратная связь
+	SK	Strašidelná spätná väzba
 	SV	Spöklik rundgång
 
 PLUGIN_SOUNDS_STEAM_TRAIN_WHISTLE
@@ -1303,6 +1375,7 @@ PLUGIN_SOUNDS_STEAM_TRAIN_WHISTLE
 	NN	Damptog og fløyte
 	PL	Lokomotywa parowa i gwizd
 	RU	Свисток паровоза
+	SK	Parný vlak a píšťala
 	SV	Ånglok och vissla
 
 PLUGIN_SOUNDS_SUB_ALERT
@@ -1321,6 +1394,7 @@ PLUGIN_SOUNDS_SUB_ALERT
 	NN	Undervannsalarm
 	PL	Alert podrzędny
 	RU	Предупреждающий сигнал
+	SK	Poplach na ponorke
 	SV	Dyklarm
 
 PLUGIN_SOUNDS_TEA_KETTLE
@@ -1339,6 +1413,7 @@ PLUGIN_SOUNDS_TEA_KETTLE
 	NN	Tekjel
 	PL	Czajnik
 	RU	Чайник
+	SK	Čajník
 	SV	Tekanna
 
 PLUGIN_SOUNDS_TRAFFIC
@@ -1357,6 +1432,7 @@ PLUGIN_SOUNDS_TRAFFIC
 	NN	Trafikk
 	PL	Ruch
 	RU	Трафик
+	SK	Doprava
 	SV	Trafik
 
 PLUGIN_SOUNDS_WIND_CHIME_FLOURISH
@@ -1375,6 +1451,7 @@ PLUGIN_SOUNDS_WIND_CHIME_FLOURISH
 	NN	Lengre vindspel
 	PL	Wind Chime Flourish
 	RU	Музыка ветра
+	SK	Zvonkohra – záver
 	SV	Vindspelstoner
 
 PLUGIN_SOUNDS_WIND_CHIME
@@ -1393,6 +1470,7 @@ PLUGIN_SOUNDS_WIND_CHIME
 	NN	Vindspel
 	PL	Powiew wiatru
 	RU	Мелодия ветра
+	SK	Zvonkohra
 	SV	Vindspel
 
 PLUGIN_SOUNDS_ALARM_BUZZER
@@ -1405,6 +1483,7 @@ PLUGIN_SOUNDS_ALARM_BUZZER
 	HU	Riasztócsengő
 	NB	Alarmsummer
 	NN	Alarmsummer
+	SK	Bzučiak budíka
 	SV	Alarmsummer
 
 PLUGIN_SOUNDS_ALARM_ACCELERATING
@@ -1416,6 +1495,7 @@ PLUGIN_SOUNDS_ALARM_ACCELERATING
 	NB	Stadig raskere pip
 	NL	Versnellende piep
 	NN	Stadig raskare pip
+	SK	Zrýchľujúce sa pípanie
 	SV	Accelererande pip
 
 PLUGIN_SOUNDS_ALARM_HIGH_BEEP
@@ -1427,6 +1507,7 @@ PLUGIN_SOUNDS_ALARM_HIGH_BEEP
 	NB	Høyt pip
 	NL	Hoge piep
 	NN	Høgt pip
+	SK	Vysoké pípanie
 	SV	Högt pip
 
 PLUGIN_SOUNDS_ALARM_SIMPLE_CLOCK
@@ -1438,6 +1519,7 @@ PLUGIN_SOUNDS_ALARM_SIMPLE_CLOCK
 	NB	Enkelt pip
 	NL	Eenvoudige piep
 	NN	Enkelt pip
+	SK	Jednoduché pípanie
 	SV	Enkel signalton
 
 PLUGIN_SOUNDS_ALARM_BEDSIDE
@@ -1449,6 +1531,7 @@ PLUGIN_SOUNDS_ALARM_BEDSIDE
 	NB	Firedobbelt pip
 	NL	Viervoudige piep
 	NN	Firedobbelt pip
+	SK	Štvoré pípanie
 	SV	Fyrfaldigt pip
 
 PLUGIN_SOUNDS_ALARM_ELECTRONIC_BEEP
@@ -1460,6 +1543,7 @@ PLUGIN_SOUNDS_ALARM_ELECTRONIC_BEEP
 	NB	Elektronisk pip
 	NL	Elektronische piep
 	NN	Elektronisk pip
+	SK	Elektronické pípanie
 	SV	Elektroniskt pip
 
 PLUGIN_SOUNDS_ALARM_DIGITAL
@@ -1471,6 +1555,7 @@ PLUGIN_SOUNDS_ALARM_DIGITAL
 	NB	Lavt pip
 	NL	Lage piep
 	NN	Lågt pip
+	SK	Nízke pípanie
 	SV	Lågt pip
 
 PLUGIN_SOUNDS_ALARM_DISTORTED
@@ -1482,6 +1567,7 @@ PLUGIN_SOUNDS_ALARM_DISTORTED
 	NB	Forvrengt pip
 	NL	Vervormde piep
 	NN	Forvrengt pip
+	SK	Skreslené pípanie
 	SV	Förvrängt pip
 
 PLUGIN_SOUNDS_ALARM_DUAL_TONE
@@ -1493,6 +1579,7 @@ PLUGIN_SOUNDS_ALARM_DUAL_TONE
 	NB	Vekslende pip
 	NL	Afwisselende piep
 	NN	Vekslande pip
+	SK	Striedavé pípanie
 	SV	Växlande pip
 
 PLUGIN_SOUNDS_ALARM_ELECTRONICAL
@@ -1504,6 +1591,7 @@ PLUGIN_SOUNDS_ALARM_ELECTRONICAL
 	NB	Elektronisk pip 2
 	NL	Elektronische piep 2
 	NN	Elektronisk pip 2
+	SK	Elektronické pípanie 2
 	SV	Elektroniskt pip 2
 
 PLUGIN_SOUNDS_ALARM_FUTURISTIC
@@ -1515,6 +1603,7 @@ PLUGIN_SOUNDS_ALARM_FUTURISTIC
 	NB	Futuristisk alarm
 	NL	Futuristisch alarm
 	NN	Futuristisk alarm
+	SK	Futuristický budík
 	SV	Futuristiskt alarm
 
 PLUGIN_SOUNDS_ALARM_PHONE
@@ -1526,6 +1615,7 @@ PLUGIN_SOUNDS_ALARM_PHONE
 	NB	Telefon som ringer
 	NL	Rinkelende telefoon
 	NN	Telefon som ringjer
+	SK	Zvoniaci telefón
 	SV	Ringande telefon
 
 PLUGIN_SOUNDS_ALARM_RINGING
@@ -1537,6 +1627,7 @@ PLUGIN_SOUNDS_ALARM_RINGING
 	NB	Ringende alarm
 	NL	Rinkelend alarm
 	NN	Ringjande alarm
+	SK	Zvoniaci budík
 	SV	Ringande alarm
 
 PLUGIN_SOUNDS_ALARM_RINGTONE
@@ -1548,6 +1639,7 @@ PLUGIN_SOUNDS_ALARM_RINGTONE
 	NB	Ringetone
 	NL	Beltoon
 	NN	Ringjetone
+	SK	Zvonenie
 	SV	Rington
 
 PLUGIN_SOUNDS_ALARM_TIC_TAC
@@ -1559,6 +1651,7 @@ PLUGIN_SOUNDS_ALARM_TIC_TAC
 	NB	Tikk-takk
 	NL	Tik-Tak
 	NN	Tikk-takk
+	SK	Tik-tak
 	SV	Tick-tack
 
 PLUGIN_SOUNDS_ALARM_TICKING
@@ -1570,4 +1663,5 @@ PLUGIN_SOUNDS_ALARM_TICKING
 	NB	Tikkende klokke
 	NL	Tikkende klok
 	NN	Tikkande klokke
+	SK	Tikajúce hodiny
 	SV	Tickande klocka

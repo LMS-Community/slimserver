@@ -17,6 +17,7 @@ PLUGIN_AUDIOSCROBBLER_LISTENBRAINZ_LABEL
 	NB	ListenBrainz API (eksperimentell)
 	NL	ListenBrainz API (Experimenteel)
 	NN	ListenBrainz API (eksperimentell)
+	SK	ListenBrainz API (experimentálne)
 	SV	ListenBrainz API (experimentellt)
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS
@@ -35,6 +36,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS
 	NN	Last.fm / ListenBrainz-konto(ar)
 	PL	Konta w usłudze Last.fm / ListenBrainz
 	RU	Учетные записи Last.fm / ListenBrainz
+	SK	Účty Last.fm / ListenBrainz
 	SV	Last.fm / ListenBrainz-konto(n)
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_DESC
@@ -53,6 +55,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_DESC
 	NN	Skriv inn brukarnamn og passord for Last.fm eller API-nøkkel/token for ListenBrainz.</br>Du kan leggje inn fleire kontoar viss du vil sende spor frå ulike spelarar til ulike kontoar. Du kan òg skrive inn ein tilpassa API-URL for alternative oppsett, elles la denne innstillinga stå tom.</br> </br>Døme på tilpassa basis-URL-ar:</br> </br>Maloja (med Last.fm v1.2 API) (http):</br><i>http://localhost:42010/apis/audioscrobbler_legacy</i></br> </br>Maloja (med ListenBrainz API):</br><i>https://maloja.yourdomain.com/apis/listenbrainz</i></br> </br>Koito (med ListenBrainz API):</br><i>https://koito.yourdomain.com/apis/listenbrainz</i></br> </br>Multi-Scrobbler (med ListenBrainz API):</br><i>https://scrobble.yourdomain.com</i>
 	PL	Wprowadź nazwę użytkownika i hasło w usłudze Last.fm lub klucz API/token dla ListenBrainz.</br>W celu przesłania informacji o utworach z różnych odtwarzaczy na różne konta można wprowadzić dane z kilku kont. Możesz również ustawić niestandardowy adres URL API dla alternatywnych konfiguracji, w przeciwnym razie pozostaw to ustawienie puste.</br> </br>Przykłady niestandardowych podstawowych adresów URL:</br> </br>Maloja (z Last.fm v1.2 API) (http):</br><i>http://localhost:42010/apis/audioscrobbler_legacy</i></br> </br>Maloja (z ListenBrainz API):</br><i>https://maloja.yourdomain.com/apis/listenbrainz</i></br> </br>Koito (z ListenBrainz API):</br><i>https://koito.yourdomain.com/apis/listenbrainz</i></br> </br>Multi-Scrobbler (z ListenBrainz API):</br><i>https://scrobble.yourdomain.com</i>
 	RU	Введите имя пользователя и пароль Last.fm или API ключ/токен для ListenBrainz.</br>Можно указать несколько учетных записей, чтобы передавать дорожки с разных плееров в разные учетные записи. Вы также можете установить пользовательский URL API для альтернативных конфигураций, иначе оставьте эту настройку пустой.</br> </br>Примеры пользовательских базовых URL:</br> </br>Maloja (с Last.fm v1.2 API) (http):</br><i>http://localhost:42010/apis/audioscrobbler_legacy</i></br> </br>Maloja (с ListenBrainz API):</br><i>https://maloja.yourdomain.com/apis/listenbrainz</i></br> </br>Koito (с ListenBrainz API):</br><i>https://koito.yourdomain.com/apis/listenbrainz</i></br> </br>Multi-Scrobbler (с ListenBrainz API):</br><i>https://scrobble.yourdomain.com</i>
+	SK	Zadajte používateľské meno a heslo pre Last.fm alebo kľúč/token API pre ListenBrainz.</br>Ak chcete odosielať skladby z rôznych prehrávačov do rôznych účtov, môžete zadať viac účtov. Pre alternatívne konfigurácie môžete nastaviť aj vlastnú URL API, inak toto nastavenie nechajte prázdne.</br> </br>Príklady vlastných základných URL:</br> </br>Maloja (s Last.fm v1.2 API) (http):</br><i>http://localhost:42010/apis/audioscrobbler_legacy</i></br> </br>Maloja (s ListenBrainz API):</br><i>https://maloja.yourdomain.com/apis/listenbrainz</i></br> </br>Koito (s ListenBrainz API):</br><i>https://koito.yourdomain.com/apis/listenbrainz</i></br> </br>Multi-Scrobbler (s ListenBrainz API):</br><i>https://scrobble.yourdomain.com</i>
 	SV	Ange användarnamn och lösenord för Last.fm eller API-nyckel/token för ListenBrainz.</br>Du kan ange flera konton för att skicka spår från olika spelare till olika konton. Du kan också ställa in en anpassad API-URL för alternativa konfigurationer, lämna annars denna inställning tom.</br> </br>Exempel på anpassade bas-URL:er:</br> </br>Maloja (med Last.fm v1.2 API) (http):</br><i>http://localhost:42010/apis/audioscrobbler_legacy</i></br> </br>Maloja (med ListenBrainz API):</br><i>https://maloja.yourdomain.com/apis/listenbrainz</i></br> </br>Koito (med ListenBrainz API):</br><i>https://koito.yourdomain.com/apis/listenbrainz</i></br> </br>Multi-Scrobbler (med ListenBrainz API):</br><i>https://scrobble.yourdomain.com</i>
 
 
@@ -72,6 +75,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_DELETE
 	NN	Merk av boksen ved sida av ein konto for å slette han.
 	PL	Aby usunąć istniejące konto, zaznacz pole wyboru obok niego.
 	RU	Чтобы удалить существующую учетную запись, установите рядом с ней флажок.
+	SK	Ak chcete existujúci účet odstrániť, začiarknite políčko vedľa neho.
 	SV	Om du vill ta bort ett befintligt konto, markerar du motsvarande kryssruta.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_USERNAME_PASSWORD
@@ -90,6 +94,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_USERNAME_PASSWORD
 	NN	Skriv inn brukarnamn og passord for Last.fm eller påloggingsopplysningar for ListenBrainz.
 	PL	Wprowadź nazwę użytkownika i hasło w usłudze Last.fm lub dane uwierzytelniające ListenBrainz.
 	RU	Введите имя пользователя и пароль Last.fm или учетные данные ListenBrainz.
+	SK	Zadajte používateľské meno a heslo pre Last.fm alebo prihlasovacie údaje pre ListenBrainz.
 	SV	Ange användarnamn och lösenord för Last.fm eller inloggningsuppgifter för ListenBrainz.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_USERNAME
@@ -108,6 +113,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_USERNAME
 	NN	Brukarnamn:
 	PL	Nazwa użytkownika:
 	RU	Имя пользователя:
+	SK	Používateľské meno:
 	SV	Användarnamn:
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_PASSWORD
@@ -126,6 +132,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_PASSWORD
 	NN	Passord / API-nøkkel:
 	PL	Hasło / Klucz API:
 	RU	Пароль / API ключ:
+	SK	Heslo / kľúč API:
 	SV	Lösenord / API-nyckel:
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_API_TYPE
@@ -144,6 +151,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_API_TYPE
 	NN	Vel API-typen (og skriv inn den tilpassa API-base-URL-en om nødvendig).
 	PL	Wybierz typ API (i wprowadź niestandardowy podstawowy adres URL API, jeśli to konieczne).
 	RU	Выберите тип API (и введите пользовательский базовый URL API при необходимости).
+	SK	Vyberte typ API (a v prípade potreby zadajte vlastnú základnú URL API).
 	SV	Välj API-typ (och ange den anpassade API-bas-URL:en om det behövs).
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_CUSTOM_URL
@@ -162,6 +170,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS_CUSTOM_URL
 	NN	Tilpassa API-base-URL:
 	PL	Niestandardowy podstawowy adres URL API:
 	RU	Пользовательский базовый URL API:
+	SK	Vlastná základná URL API:
 	SV	Anpassad API-bas-URL:
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ENABLE_SCROBBLING
@@ -180,6 +189,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ENABLE_SCROBBLING
 	NN	Send (scrobble) alle spor som blir spelte av.
 	PL	Prześlij informacje o wszystkich odtwarzanych utworach.
 	RU	Передавать (скробблить) все воспроизводимые дорожки.
+	SK	Odosielať (scrobblovať) všetky prehraté skladby.
 	SV	Rapportera spelade spår (skrobbla).
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ENABLE_SCROBBLING_DESC
@@ -198,6 +208,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ENABLE_SCROBBLING_DESC
 	NN	Slå på dette alternativet viss du vil oppdatere musikkprofilen din på Last.fm / ListenBrainz med all musikken du har lytta til.
 	PL	Włącz tę opcję, aby zaktualizować profil muzyczny w usłudze Last.fm / ListenBrainz informacjami o słuchanej muzyce.
 	RU	Включите этот параметр, чтобы обновить свой музыкальный профиль Last.fm / ListenBrainz с учетом всех прослушанных песен.
+	SK	Zapnutím tejto možnosti sa do vášho hudobného profilu na Last.fm / ListenBrainz bude zaznamenávať všetka hudba, ktorú ste počúvali.
 	SV	Aktivera det här alternativet om du vill uppdatera din musikprofil på Last.fm / ListenBrainz med all musik du lyssnar på.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ENABLE_SCROBBLE_YES
@@ -216,6 +227,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ENABLE_SCROBBLE_YES
 	NN	Ja, send informasjon om avspelte spor til Last.fm / ListenBrainz.
 	PL	Tak, wysyłaj informacje o odtwarzanych utworach do usługi Last.fm / ListenBrainz.
 	RU	Да, сообщать о воспроизводимых дорожках на Last.fm / ListenBrainz.
+	SK	Áno, odosielať prehraté skladby do Last.fm / ListenBrainz.
 	SV	Ja, rapportera spelade spår till Last.fm / ListenBrainz.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ENABLE_SCROBBLE_NO
@@ -234,6 +246,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ENABLE_SCROBBLE_NO
 	NN	Nei, ikkje send informasjon om avspelte spor til Last.fm / ListenBrainz.
 	PL	Nie, nie przesyłaj informacji o odtwarzanych utworach do usługi Last.fm / ListenBrainz.
 	RU	Нет, не сообщать о воспроизводимых дорожках на Last.fm / ListenBrainz.
+	SK	Nie, neodosielať prehraté skladby do Last.fm / ListenBrainz.
 	SV	Nej, rapportera inte spelade spår till Last.fm / ListenBrainz.
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_TITLES
@@ -247,6 +260,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_TITLES
 	NB	Ignorer titler
 	NL	Negeer titels
 	NN	Oversjå titlar
+	SK	Ignorované názvy
 	SV	Ignorera spår
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_TITLES_DESC
@@ -260,6 +274,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_TITLES_DESC
 	NB	Angi en kommadelt liste over titler eller navn. Spor som samsvarer med en av disse, blir ikke scrobblet.
 	NL	Definieer een door komma's gescheiden lijst van titels. Nummers die overeenkomen met een van deze tekenreeksen worden niet verstuurd naar Last.fm (gescrobbled).
 	NN	Skriv inn ei kommadelt liste over titlar eller namn. Spor som samsvarer med ein av desse, blir ikkje scrobbla.
+	SK	Zadajte zoznam názvov alebo mien oddelených čiarkami. Skladby, ktoré zodpovedajú niektorému z týchto reťazcov, sa nebudú scrobblovať.
 	SV	Ange en komma-separerad list med låt- eller spårnamn. Spår med namn som överenstämmer med någon av textsträngarna i listan blir inte rapporterade (scrobblade) til Last.fm.
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_ARTISTS
@@ -273,6 +288,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_ARTISTS
 	NB	Ignorer artister
 	NL	Negeer artiesten
 	NN	Oversjå artistar
+	SK	Ignorovaní interpreti
 	SV	Ignorera artister
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_ARTISTS_DESC
@@ -286,6 +302,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_ARTISTS_DESC
 	NB	Angi en kommadelt liste over artistnavn. Spor som samsvarer med en av disse, blir ikke scrobblet.
 	NL	Definieer een door komma's gescheiden lijst van artiesten. Nummers die overeenkomen met een van deze tekenreeksen worden niet verstuurd naar Last.fm (gescrobbled).
 	NN	Skriv inn ei kommadelt liste over artistnamn. Spor som samsvarer med ein av desse, blir ikkje scrobbla.
+	SK	Zadajte zoznam mien interpretov oddelených čiarkami. Skladby, ktoré zodpovedajú niektorému z týchto reťazcov, sa nebudú scrobblovať.
 	SV	Ange en komma-separerad list med artistnamn. Spår av artister som överenstämmer med någon av textsträngarna i listan blir inte rapporterade (scrobblade) til Last.fm.
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_ALBUMS
@@ -299,6 +316,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_ALBUMS
 	NB	Ignorer albumtitler
 	NL	Negeer albums
 	NN	Oversjå albumtitlar
+	SK	Ignorované názvy albumov
 	SV	Ignorera album
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_ALBUMS_DESC
@@ -312,6 +330,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_ALBUMS_DESC
 	NB	Angi en kommadelt liste over albumnavn. Spor som samsvarer med en av disse, blir ikke scrobblet.
 	NL	Definieer een door komma's gescheiden lijst van albums. Nummers die overeenkomen met een van deze tekenreeksen worden niet verstuurd naar Last.fm (gescrobbled).
 	NN	Skriv inn ei kommadelt liste over albumnamn. Spor som samsvarer med ein av desse, blir ikkje scrobbla.
+	SK	Zadajte zoznam názvov albumov oddelených čiarkami. Skladby, ktoré zodpovedajú niektorému z týchto reťazcov, sa nebudú scrobblovať.
 	SV	Ange en komma-separerad list med albumnamn. Spår från ett album som överenstämmer med någon av textsträngarna i listan blir inte rapporterade (scrobblade) til Last.fm.
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES
@@ -325,6 +344,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES
 	NB	Ignorer sjangere
 	NL	Negeer genres
 	NN	Oversjå sjangrar
+	SK	Ignorované žánre
 	SV	Ignorera genrer
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES_DESC
@@ -338,6 +358,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES_DESC
 	NB	Angi en kommadelt liste over sjangere. Spor som samsvarer med en av disse, blir ikke scrobblet.
 	NL	Definieer een door komma's gescheiden lijst van genres. Nummers die overeenkomen met een van deze tekenreeksen worden niet verstuurd naar Last.fm (gescrobbled).
 	NN	Skriv inn ei kommadelt liste over sjangrar. Spor som samsvarer med ein av desse, blir ikkje scrobbla.
+	SK	Zadajte zoznam žánrov oddelených čiarkami. Skladby, ktoré zodpovedajú niektorému z týchto reťazcov, sa nebudú scrobblovať.
 	SV	Ange en komma-separerad list med genrer. Spår med en genre som överenstämmer med någon av textsträngarna i listan blir inte rapporterade (scrobblade) til Last.fm.
 
 PLUGIN_AUDIOSCROBBLER_BANNED
@@ -356,6 +377,7 @@ PLUGIN_AUDIOSCROBBLER_BANNED
 	NN	Det ser ut til at Last.fm har blokkert denne versjonen av Lyrion Music Server. Du bør oppgradere til ein nyare versjon.
 	PL	Ta wersja programu Lyrion Music Server jest blokowana przez usługę Last.fm; uaktualnij go do nowszej wersji.
 	RU	По-видимому, эта версия Lyrion Music Server запрещена на Last.fm. Обновите версию.
+	SK	Zdá sa, že Last.fm zablokoval túto verziu Lyrion Music Server. Aktualizujte ho, prosím, na novšiu verziu.
 	SV	Den här versionen av Lyrion Music Server verkar ha spärrats av Last.fm. Uppgradera till senare version.
 
 PLUGIN_AUDIOSCROBBLER_BADAUTH
@@ -374,6 +396,7 @@ PLUGIN_AUDIOSCROBBLER_BADAUTH
 	NN	Ugyldig brukarnamn eller passord frå Last.fm.
 	PL	Nieprawidłowa nazwa użytkownika i hasło w usłudze Last.fm.
 	RU	Недействительные имя пользователя или пароль Last.fm.
+	SK	Neplatné používateľské meno alebo heslo pre Last.fm.
 	SV	Ogiltigt användarnamn eller lösenord för Last.fm.
 
 PLUGIN_AUDIOSCROBBLER_BADTIME
@@ -392,6 +415,7 @@ PLUGIN_AUDIOSCROBBLER_BADTIME
 	NN	Kan ikkje kople til Last.fm fordi klokka på systemet ditt går feil. Oppdater klokka og prøv på nytt.
 	PL	Nie można nawiązać połączenia z usługą Last.fm, ponieważ zegar systemowy jest ustawiony nieprawidłowo. Zmień ustawienia zegara i spróbuj ponownie.
 	RU	Невозможно подтверждение с Last.fm, поскольку часы вашей системы настроены некорректно. Настройте часы и повторите попытку.
+	SK	Nedá sa nadviazať spojenie s Last.fm, pretože systémové hodiny nie sú nastavené správne. Opravte, prosím, čas a skúste to znova.
 	SV	Handskakning med Last.fm misslyckades eftersom systemklockan inte är korrekt inställd. Uppdatera klockan och försök igen.
 
 PLUGIN_AUDIOSCROBBLER_VALID_LOGIN
@@ -410,6 +434,7 @@ PLUGIN_AUDIOSCROBBLER_VALID_LOGIN
 	NN	Brukarnamn og passord frå Last.fm er stadfesta.
 	PL	Weryfikacja nawy użytkownika i hasła w usłudze Last.fm powiodła się.
 	RU	Имя пользователя и пароль Last.fm успешно проверены.
+	SK	Používateľské meno a heslo pre Last.fm boli úspešne overené.
 	SV	Användarnamn och lösenord för Last.fm har verifierats.
 
 SETUP_AUDIOSCROBBLER_VALID_CREDENTIALS
@@ -421,6 +446,7 @@ SETUP_AUDIOSCROBBLER_VALID_CREDENTIALS
 	NB	Kontoopplysningene dine er bekreftet.
 	NL	Uw accountgegevens zijn succesvol gevalideerd.
 	NN	Kontoopplysningane dine er stadfesta.
+	SK	Údaje o vašom účte boli úspešne overené.
 	SV	Din kontoinformation har verifierats.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_PLAYER
@@ -439,6 +465,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_PLAYER
 	NN	Spelarinnstillingar for Last.fm Audioscrobbler
 	PL	Ustawienia odtwarzacza w usłudze Last.fm Audioscrobbler
 	RU	Настройки скробблера Last.fm
+	SK	Nastavenia prehrávača pre Last.fm Audioscrobbler
 	SV	Spelarinställningar för Last.fm Audioscrobbler
 
 SETUP_PLUGIN_AUDIOSCROBBLER_PLAYER_DESC
@@ -457,6 +484,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_PLAYER_DESC
 	NN	Viss du vil slå på Audioscrobbler for denne spelaren, må du velje ein konto.
 	PL	Aby włączyć funkcję Audioscrobbler dla tego odtwarzacza, wybierz konto do użycia.
 	RU	Чтобы активировать Audioscrobbler на этом плеере, выберите учетную запись.
+	SK	Ak chcete pre tento prehrávač zapnúť Audioscrobbler, vyberte účet, ktorý sa má použiť.
 	SV	Om du vill aktivera Audioscrobbler för den här spelaren väljer du ett konto som du vill använda.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_PLAYER_DISABLED
@@ -475,6 +503,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_PLAYER_DISABLED
 	NN	Deaktivert, ikkje send inn spor som blir spelte på denne spelaren.
 	PL	Wyłączone, nie wysyłaj informacji o odtwarzanych utworach.
 	RU	Отключено, не передавать дорожки, воспроизводимые на этом плеере.
+	SK	Vypnuté, neodosielať skladby prehraté na tomto prehrávači.
 	SV	Avaktiverad, skicka ingen information om vilka spår som spelats på den här spelaren.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_WARNING_SCROBBLE_DISABLED
@@ -493,6 +522,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_WARNING_SCROBBLE_DISABLED
 	NN	Åtvaring: Innsending av spor er slått av i heile systemet. Viss du vil sende informasjon om avspelte spor frå denne spelaren, må du slå på innstillinga Send alle spor under Avansert -> Last.fm Audioscrobbler.
 	PL	Ostrzeżenie: wysyłanie informacji o wszystkich utworach jest globalnie wyłączone. Aby przesyłać informacje do tego odtwarzacza, włącz ustawienie przesyłania informacji o wszystkich utworach, wybierając opcję Zaawansowane -> Last.fm Audioscrobbler.
 	RU	Предупреждение. Параметр "Передавать все дорожки" глобально отключен. Чтобы передавать информацию о дорожках для этого плеера, перейдите на "Дополнительно" -> "Last.fm Аудиоскробблер" и включите "Передавать все дорожки".
+	SK	Upozornenie: Odosielanie všetkých skladieb je globálne vypnuté.  Ak chcete odosielať informácie o skladbách z tohto prehrávača, zapnite nastavenie Odosielať všetky skladby v časti Rozšírené -> Last.fm Audioscrobbler.
 	SV	Varning! Rapporteringen är globalt avaktiverad. Om du vill rapportera spårinformation från den här spelaren aktiverar du inställningen under Avancerat > Last.fm Audioscrobbler.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_PLAYER_NOTE
@@ -511,6 +541,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_PLAYER_NOTE
 	NN	Merk: Du må òg slå på Audioscrobbler for kvar spelar. Klikk på kategorien Spelar, og vel Audioscrobbler-elementet for kvar spelar du vil bruke med Audioscrobbler.
 	PL	Uwaga: Funkcję Audioscrobbler należy włączyć dla każdego odtwarzacza. Kliknij kartę Odtwarzacz, a następnie wybierz pozycję Audioscrobbler dla każdego odtwarzacza, z którego chcesz wysłać informacje.
 	RU	Примечание. Нужно также включить скробблер для каждого плеера. Щелкните вкладку "Плеер" и выберите элемент "Скробблер" для каждого плеера, который необходимо скробблить.
+	SK	Poznámka: Audioscrobbler musíte zapnúť aj pre každý prehrávač.  Kliknite na kartu Prehrávač a pre každý prehrávač, z ktorého chcete scrobblovať, vyberte položku Audioscrobbler.
 	SV	Obs! Du måste också aktivera Audioscrobbler för varje spelare. Klicka på fliken Spelare och markera sedan Audioscrobbler för varje spelare du vill skrobbla från.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_LOGIN_ERROR
@@ -529,6 +560,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_LOGIN_ERROR
 	NN	Det oppstod ein feil då kontoen hos Last.fm skulle stadfestast. Prøv igjen seinare. (%s)
 	PL	Podczas weryfikacji konta w usłudze Last.fm wystąpił błąd. Spróbuj ponownie później. (%s)
 	RU	Возникла ошибка при проверке вашей учетной записи на Last.fm. Повторите попытку позже. (%s)
+	SK	Pri overovaní vášho účtu na Last.fm sa vyskytla chyba. Skúste to, prosím, neskôr. (%s)
 	SV	Ett fel uppstod vid verifieringen av Last.fm-kontot. Försök igen senare. (%s)
 
 SETUP_PLUGIN_AUDIOSCROBBLER_VALIDATION_ERROR
@@ -540,6 +572,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_VALIDATION_ERROR
 	NB	Kunne ikke bekrefte kontoopplysningene dine. Prøv igjen senere. (%s)
 	NL	Er is een fout opgetreden bij de verificatie van jouw account bij. Probeer het later opnieuw. (%s)
 	NN	Kunne ikkje stadfeste kontoopplysningane dine. Prøv igjen seinare. (%s)
+	SK	Pri overovaní údajov o vašom účte sa vyskytla chyba. Skúste to, prosím, neskôr. (%s)
 	SV	Ett fel uppstod vid verifieringen av Last.fm-kontot. Försök igen senare. (%s)
 
 SETUP_PLUGIN_AUDIOSCROBBLER_OVERVIEW
@@ -559,6 +592,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_OVERVIEW
 	NN	Last.fm er ei musikkteneste som byggjer opp ein personleg musikkprofil for deg ved å følgje med på musikken du spelar. Ut frå vala dine lagar Last.fm tilpassa radiostasjonar, spelar utvald musikk og viser relevante tips om arrangement. Du kan registrere deg gratis på <a href="https://www.last.fm/join" target="_blank">www.last.fm/join</a>, eller finne ut meir på <a href="https://www.last.fm/about" target="_blank">www.last.fm/about</a>.
 	PL	Usługa muzyczna Last.fm tworzy osobisty profil muzyczny użytkownika, śledząc informacje o słuchanej muzyce. Opierając się na upodobaniach użytkownika, usługa Last.fm udostępnia dostosowane stacje radiowe, rekomendacje muzyki i imprez, bezpłatne pliki do pobrania i nie tylko. Dołącz bezpłatnie pod adresem <a href="https://www.last.fm/join" target="_blank">www.last.fm/join</a> lub uzyskaj więcej informacji pod adresem <a href="https://www.last.fm/about" target="_blank">www.last.fm/about</a>.
 	RU	Last.fm — музыкальная служба, отслеживающая музыку, которую вы слушаете, и определяющая ваш личный музыкальный профиль. На основании ваших вкусов Last.fm создает персональные радиостанции, рекомендации по музыке и мероприятиям, бесплатные загрузки и многое другое. Подключитесь к Last.fm бесплатно на сайте <a href="https://www.last.fm/join" target="_blank">www.last.fm/join</a> или посетите <a href="https://www.last.fm/about" target="_blank">www.last.fm/about</a>, чтобы получить дополнительную информацию.
+	SK	Last.fm je hudobná služba, ktorá zo skladieb, ktoré počúvate, vytvára váš osobný hudobný profil. Na základe vášho vkusu ponúka Last.fm prispôsobené rozhlasové stanice, odporúčania hudby a podujatí, bezplatné sťahovanie a ďalšie. Zaregistrujte sa zadarmo na <a href="https://www.last.fm/join" target="_blank">www.last.fm/join</a> alebo sa dozviete viac na <a href="https://www.last.fm/about" target="_blank">www.last.fm/about</a>.
 	SV	Last.fm är en musiktjänst som skapar en personlig musikprofil för dig genom att registrera vad du lyssnar på. Du får rekommendationer och kan lyssna på anpassade radiostationer och musik som passar just dig. Det kostar ingenting att registrera sig via <a href="https://www.last.fm/join" target="_blank">www.last.fm/join</a>. Gå in på <a href="https://www.last.fm/about" target="_blank">www.last.fm/about</a> om du vill veta mer om hur det fungerar.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNT_NOTE
@@ -577,6 +611,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNT_NOTE
 	NN	Merk: Viss du vil setje opp Last.fm-kontoen din, klikkar du på kategorien Avansert og vel Last.fm Audioscrobbler.
 	PL	Uwaga: aby skonfigurować konto w usłudze Last.fm, kliknij kartę Zaawansowane, a następnie wybierz pozycję Last.fm Audioscrobbler.
 	RU	Примечание. Чтобы настроить учетную запись Last.fm, щелкните вкладку "Дополнительно" и выберите Last.fm Audioscrobbler.
+	SK	Poznámka: Ak chcete nastaviť svoj účet Last.fm, kliknite na kartu Rozšírené a vyberte položku Last.fm Audioscrobbler.
 	SV	Obs! Om du vill konfigurera Last.fm-kontot klickar du på fliken Avancerat och väljer sedan Last.fm Audioscrobbler.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO
@@ -595,6 +630,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO
 	NN	Scrobble Internett-radio.
 	PL	Prześlij informacje o internetowych stacjach radiowych.
 	RU	Скробблить радиостанции Интернета.
+	SK	Scrobblovať internetové rádio.
 	SV	Skrobbla webbradio.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO_DESC
@@ -613,6 +649,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO_DESC
 	NN	Viss du scrobblar spor frå Internett-radio, kan det føre til at uønskte data blir lagde til i Last.fm-profilen din. Du kan slå av scrobbling av alle radiospor ved å endre dette alternativet. Radiospor kan framleis merkjast som favorittar.
 	PL	Wysyłanie informacji o utworach z internetowych stacji radiowych może spowodować, że profil w usłudze Last.fm będzie zawierał niechciane dane. Wysyłanie informacji o utworach ze stacji radiowych można wyłączyć, zmieniając tę opcję. Nadal można jednak oceniać utwory ze stacji radiowych.
 	RU	В результате скробблирования дорожек радиостанций Интернета в ваш профиль Last.fm могут попасть нежелательные данные. Изменив этот параметр, вы отключите скробблирование всех дорожек радиостанций, однако сможете отмечать их как понравившиеся.
+	SK	Scrobblovanie skladieb z internetového rádia môže do vášho profilu na Last.fm pridať nechcené údaje.  Zmenou tejto možnosti môžete scrobblovanie všetkých skladieb z rádia vypnúť.  Skladby z rádia však stále môžete označiť ako obľúbené.
 	SV	Om du väljer att skrobbla webbradiospåren kan det hända att oönskade data hamnar i din Last.fm-profil. Avaktivera skrobbling genom att ändra det här alternativet. Radiospår kan fortfarande väljas som favoriter.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO_YES
@@ -631,6 +668,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO_YES
 	NN	Ja, scrobble spor frå Internett-radio.
 	PL	Tak, przesyłaj informacje o utworach z internetowych stacji radiowych.
 	RU	Да, скробблить дорожки радиостанций Интернета.
+	SK	Áno, scrobblovať skladby z internetového rádia.
 	SV	Ja, skrobbla webbradiospåren.
 
 SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO_NO
@@ -649,6 +687,7 @@ SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO_NO
 	NN	Nei, ikkje scrobble spor frå Internett-radio.
 	PL	Nie, nie pobieraj informacji o utworach w internetowych stacjach radiowych.
 	RU	Нет, не скробблить дорожки радиостанций Интернета.
+	SK	Nie, nescrobblovať skladby z internetového rádia.
 	SV	Nej, skrobbla inte webbradiospår.
 
 PLUGIN_AUDIOSCROBBLER_SCROBBLING_DISABLED
@@ -667,6 +706,7 @@ PLUGIN_AUDIOSCROBBLER_SCROBBLING_DISABLED
 	NN	Ikkje scrobble
 	PL	Nie przesyłaj informacji
 	RU	Не скробблить
+	SK	Nescrobblovať
 	SV	Skrobbla inte
 
 PLUGIN_AUDIOSCROBBLER_USE_ACCOUNT
@@ -685,6 +725,7 @@ PLUGIN_AUDIOSCROBBLER_USE_ACCOUNT
 	NN	Bruk kontoen %s
 	PL	Użyj konta: %s
 	RU	Использовать учетную запись: %s
+	SK	Použiť účet: %s
 	SV	Använd kontot: %s
 
 PLUGIN_AUDIOSCROBBLER_LOVE_TRACK
@@ -703,6 +744,7 @@ PLUGIN_AUDIOSCROBBLER_LOVE_TRACK
 	NN	Last.fm: Gje sporet ei positiv stemme
 	PL	Last.fm: lubię ten utwór
 	RU	Last.fm: дорожка нравится
+	SK	Last.fm: Označiť skladbu ako obľúbenú
 	SV	Last.fm: Visa att du älskar den här låten
 
 PLUGIN_AUDIOSCROBBLER_TRACK_LOVED
@@ -721,4 +763,5 @@ PLUGIN_AUDIOSCROBBLER_TRACK_LOVED
 	NN	Dette sporet er godt likt.
 	PL	Ten utwór otrzymał ocenę pozytywną.
 	RU	Эта дорожка понравилась.
+	SK	Skladba bola označená ako obľúbená.
 	SV	Spåret har registrerats som älskat.

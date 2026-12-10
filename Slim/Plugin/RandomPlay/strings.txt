@@ -17,6 +17,7 @@ PLUGIN_RANDOMPLAY
 	NN	Tilfeldig miks
 	PL	Składanka losowa
 	RU	Произвольный микс
+	SK	Náhodný mix
 	SV	Slumpmässig mix
 
 PLUGIN_RANDOM_DESC
@@ -35,6 +36,7 @@ PLUGIN_RANDOM_DESC
 	NN	Jukeboks til musikken
 	PL	Zmieniacz na Twoją muzykę
 	RU	Музыкальный автомат для ваших песен
+	SK	Jukebox pre vašu hudbu
 	SV	Jukebox för din musik
 
 PLUGIN_RANDOM_DISABLE
@@ -49,6 +51,7 @@ PLUGIN_RANDOM_DISABLE
 	NL	Stop Willekeurige mix
 	NN	Stopp Tilfeldig miks
 	PL	Zatrzymaj składankę losową
+	SK	Zastaviť náhodný mix
 	SV	Stoppa den slumpmässiga mixen
 
 PLUGIN_RANDOM_DISABLED
@@ -68,6 +71,7 @@ PLUGIN_RANDOM_DISABLED
 	NN	Tilfeldig miks stansa
 	PL	Składanka losowa zatrzymana
 	RU	Произвольный микс остановлен
+	SK	Náhodný mix zastavený
 	SV	Den slumpmässiga mixen har stoppats
 
 PLUGIN_RANDOM_TRACK
@@ -86,6 +90,7 @@ PLUGIN_RANDOM_TRACK
 	NN	Songmiks
 	PL	Składanka utworów
 	RU	Микс по песням
+	SK	Mix skladieb
 	SV	Låtmix
 
 PLUGIN_RANDOM_TRACK_PLAYING
@@ -105,6 +110,7 @@ PLUGIN_RANDOM_TRACK_PLAYING
 	NN	Spelar av tilfeldige songar
 	PL	Odtwarzanie losowych utworów
 	RU	Воспроизведение произвольных песен
+	SK	Prehrávajú sa náhodné skladby
 	SV	Spelar upp slumpmässigt valda låtar
 
 PLUGIN_RANDOM_TRACK_DISABLE
@@ -124,6 +130,7 @@ PLUGIN_RANDOM_TRACK_DISABLE
 	NN	slutte å leggje til songar
 	PL	zatrzymaj dodawanie utworów
 	RU	прекратить добавление песен
+	SK	prestať pridávať skladby
 	SV	sluta lägga till låtar
 
 PLUGIN_RANDOM_ALBUM
@@ -142,6 +149,7 @@ PLUGIN_RANDOM_ALBUM
 	NN	Albummiks
 	PL	Składanka albumów
 	RU	Микс по альбомам
+	SK	Mix albumov
 	SV	Albummix
 
 PLUGIN_RANDOM_ALBUM_ITEM
@@ -161,6 +169,7 @@ PLUGIN_RANDOM_ALBUM_ITEM
 	NN	Tilfeldig album
 	PL	Losowy album
 	RU	Произвольный альбом
+	SK	Náhodný album
 	SV	Slumpmässigt valt album
 
 PLUGIN_RANDOM_ALBUM_PLAYING
@@ -180,6 +189,7 @@ PLUGIN_RANDOM_ALBUM_PLAYING
 	NN	Spelar av tilfeldige album
 	PL	Odtwarzanie losowych albumów
 	RU	Воспроизведение произвольных альбомов
+	SK	Prehrávajú sa náhodné albumy
 	SV	Spelar upp slumpmässigt valda album
 
 PLUGIN_RANDOM_ALBUM_DISABLE
@@ -199,6 +209,7 @@ PLUGIN_RANDOM_ALBUM_DISABLE
 	NN	slutte å leggje til album
 	PL	zatrzymaj dodawanie albumów
 	RU	прекратить добавление альбомов
+	SK	prestať pridávať albumy
 	SV	sluta lägga till album
 
 PLUGIN_RANDOM_CONTRIBUTOR
@@ -217,6 +228,7 @@ PLUGIN_RANDOM_CONTRIBUTOR
 	NN	Miks frå artistar
 	PL	Składanka z różnych wykonawców
 	RU	Микс по исполнителям
+	SK	Mix interpretov
 	SV	Artistmix
 
 PLUGIN_RANDOM_CONTRIBUTOR_ITEM
@@ -236,6 +248,7 @@ PLUGIN_RANDOM_CONTRIBUTOR_ITEM
 	NN	Tilfeldig artist
 	PL	Losowy wykonawca
 	RU	Произвольный исполнитель
+	SK	Náhodný interpret
 	SV	Slumpmässigt vald artist
 
 PLUGIN_RANDOM_CONTRIBUTOR_PLAYING
@@ -255,6 +268,7 @@ PLUGIN_RANDOM_CONTRIBUTOR_PLAYING
 	NN	Spelar av tilfeldige artistar
 	PL	Odtwarzanie losowych wykonawców
 	RU	Воспроизведение произвольных исполнителей
+	SK	Prehrávajú sa náhodní interpreti
 	SV	Spelar upp slumpmässigt valda artister
 
 PLUGIN_RANDOM_CONTRIBUTOR_DISABLE
@@ -274,6 +288,7 @@ PLUGIN_RANDOM_CONTRIBUTOR_DISABLE
 	NN	slutte å leggje til artistar
 	PL	zatrzymaj dodawanie wykonawców
 	RU	прекратить добавление исполнителей
+	SK	prestať pridávať interpretov
 	SV	sluta lägga till artister
 
 PLUGIN_RANDOM_YEAR
@@ -292,6 +307,7 @@ PLUGIN_RANDOM_YEAR
 	NN	Miks frå år
 	PL	Składanka z różnych lat
 	RU	Микс по годам
+	SK	Mix rokov
 	SV	Årsmix
 
 PLUGIN_RANDOM_YEAR_ITEM
@@ -311,6 +327,7 @@ PLUGIN_RANDOM_YEAR_ITEM
 	NN	Tilfeldig år
 	PL	Losowy rok
 	RU	Произвольный год
+	SK	Náhodný rok
 	SV	Slumpmässigt valt år
 
 PLUGIN_RANDOM_YEAR_PLAYING
@@ -330,6 +347,7 @@ PLUGIN_RANDOM_YEAR_PLAYING
 	NN	Spelar av tilfeldige år
 	PL	Odtwarzanie utworów z losowych lat
 	RU	Воспроизведение произвольных лет
+	SK	Prehrávajú sa náhodné roky
 	SV	Spelar upp slumpmässigt valda år
 
 PLUGIN_RANDOM_YEAR_DISABLE
@@ -349,6 +367,7 @@ PLUGIN_RANDOM_YEAR_DISABLE
 	NN	slutte å leggje til fleire år
 	PL	zatrzymaj dodawanie lat
 	RU	прекратить добавление годов
+	SK	prestať pridávať roky
 	SV	sluta lägga till år
 
 PLUGIN_RANDOM_WORK
@@ -363,6 +382,7 @@ PLUGIN_RANDOM_WORK
 	NB	Verksmiks
 	NL	Werkmix
 	NN	Verksmiks
+	SK	Mix diel
 	SV	Verkmix
 
 PLUGIN_RANDOM_WORK_ITEM
@@ -377,6 +397,7 @@ PLUGIN_RANDOM_WORK_ITEM
 	NB	Tilfeldig verk
 	NL	Willekeurig werk
 	NN	Tilfeldig verk
+	SK	Náhodné dielo
 	SV	Slumpmässiga verk
 
 PLUGIN_RANDOM_WORK_PLAYING
@@ -391,6 +412,7 @@ PLUGIN_RANDOM_WORK_PLAYING
 	NB	Spiller av tilfeldige verk
 	NL	Werk worden willekeurig afgespeeld
 	NN	Spelar av tilfeldige verk
+	SK	Prehrávajú sa náhodné diela
 	SV	Slumpmässigt valda verk spelas
 
 PLUGIN_RANDOM_WORK_DISABLE
@@ -405,6 +427,7 @@ PLUGIN_RANDOM_WORK_DISABLE
 	NB	slutte å legge til verk
 	NL	stop toevoegen van werken
 	NN	slutte å leggje til verk
+	SK	prestať pridávať diela
 	SV	Sluta lägga till verk
 
 PLUGIN_RANDOM_WORK_WEB
@@ -419,6 +442,7 @@ PLUGIN_RANDOM_WORK_WEB
 	NB	Tilfeldige verk
 	NL	Willekeurige werken
 	NN	Tilfeldige verk
+	SK	Náhodné diela
 	SV	Slumpmässiga verk
 
 PLUGIN_RANDOM_GENRE_FILTER
@@ -437,6 +461,7 @@ PLUGIN_RANDOM_GENRE_FILTER
 	NN	Ta med sjangrar
 	PL	Dodaj gatunki
 	RU	Включить жанры
+	SK	Zahrnuté žánre
 	SV	Inkludera genrer
 
 PLUGIN_RANDOM_SELECT_ALL
@@ -456,6 +481,7 @@ PLUGIN_RANDOM_SELECT_ALL
 	NN	Vel alle
 	PL	Zaznacz wszystko
 	RU	Выделить все
+	SK	Vybrať všetko
 	SV	Välj alla
 
 PLUGIN_RANDOM_SELECT_NONE
@@ -475,6 +501,7 @@ PLUGIN_RANDOM_SELECT_NONE
 	NN	Vel ingen
 	PL	Nie wybieraj żadnych
 	RU	Не выбирать ничего
+	SK	Zrušiť výber
 	SV	Välj ingen
 
 PLUGIN_RANDOM_LIBRARY_FILTER
@@ -488,6 +515,7 @@ PLUGIN_RANDOM_LIBRARY_FILTER
 	NB	Bruk delbiblioteker
 	NL	Gebruik deelcollectie
 	NN	Bruk delbibliotek
+	SK	Použiť zobrazenie knižnice
 	SV	Använd delbibliotek
 
 PLUGIN_RANDOM_CHOOSE_BELOW
@@ -507,6 +535,7 @@ PLUGIN_RANDOM_CHOOSE_BELOW
 	NN	Vel ein tilfeldig musikkmiks frå biblioteket:
 	PL	Wybierz losową składankę muzyki z biblioteki:
 	RU	Выберите произвольный микс песен из вашей медиатеки:
+	SK	Vyberte náhodný mix hudby z vašej knižnice:
 	SV	Välj en slumpmässig mix av musik från ditt bibliotek:
 
 PLUGIN_RANDOM_TRACK_WEB
@@ -526,6 +555,7 @@ PLUGIN_RANDOM_TRACK_WEB
 	NN	Tilfeldige songar
 	PL	Losowe utwory
 	RU	Произвольные песни
+	SK	Náhodné skladby
 	SV	Slumpmässigt valda låtar
 
 PLUGIN_RANDOM_CONTRIBUTOR_WEB
@@ -545,6 +575,7 @@ PLUGIN_RANDOM_CONTRIBUTOR_WEB
 	NN	Tilfeldige artistar
 	PL	Losowi wykonawcy
 	RU	Произвольные исполнители
+	SK	Náhodní interpreti
 	SV	Slumpmässigt valda artister
 
 PLUGIN_RANDOM_ALBUM_WEB
@@ -564,6 +595,7 @@ PLUGIN_RANDOM_ALBUM_WEB
 	NN	Tilfeldige album
 	PL	Losowe albumy
 	RU	Произвольные альбомы
+	SK	Náhodné albumy
 	SV	Slumpmässigt valda album
 
 PLUGIN_RANDOM_YEAR_WEB
@@ -583,6 +615,7 @@ PLUGIN_RANDOM_YEAR_WEB
 	NN	Tilfeldige år
 	PL	Losowe lata
 	RU	Произвольные годы
+	SK	Náhodné roky
 	SV	Slumpmässigt valda år
 
 PLUGIN_RANDOM_GENRE_FILTER_WEB
@@ -602,6 +635,7 @@ PLUGIN_RANDOM_GENRE_FILTER_WEB
 	NN	Sjangrar som skal takast med i miksen:
 	PL	Gatunki do dodania do składanki:
 	RU	Жанры, добавляемые в микс:
+	SK	Žánre zahrnuté do mixu:
 	SV	Genrer som ska tas med i mixen:
 
 PLUGIN_RANDOM_CHOOSE_GENRES
@@ -620,6 +654,7 @@ PLUGIN_RANDOM_CHOOSE_GENRES
 	NN	Vel sjangrar
 	PL	Wybierz gatunki
 	RU	Выбрать жанры
+	SK	Vybrať žánre
 	SV	Välj genrer
 
 PLUGIN_RANDOM_BEFORE_NUM_TRACKS
@@ -639,6 +674,7 @@ PLUGIN_RANDOM_BEFORE_NUM_TRACKS
 	NN	Viser Spelar no
 	PL	Zostaną wyświetlone teraz odtwarzane elementy
 	RU	Появится надпись "Воспроизводится"
+	SK	Práve hrá zobrazí
 	SV	Visar Nu spelas
 
 PLUGIN_RANDOM_AFTER_NUM_TRACKS
@@ -658,6 +694,7 @@ PLUGIN_RANDOM_AFTER_NUM_TRACKS
 	NN	komande songar og
 	PL	kolejne utwory i
 	RU	предстоящие песни и
+	SK	nasledujúcich skladieb a
 	SV	låtar som kommer att spelas och
 
 PLUGIN_RANDOM_AFTER_NUM_OLD_TRACKS
@@ -677,6 +714,7 @@ PLUGIN_RANDOM_AFTER_NUM_OLD_TRACKS
 	NN	nyleg spelte songar.
 	PL	ostatnio odtwarzane utwory.
 	RU	недавно воспроизведенные песни.
+	SK	nedávno prehraných skladieb.
 	SV	nyligen spelade låtar.
 
 PLUGIN_RANDOM_CONTINUOUS_MODE
@@ -696,6 +734,7 @@ PLUGIN_RANDOM_CONTINUOUS_MODE
 	NN	Legg til nye element når dei gamle er ferdigspelte
 	PL	Dodaj nowe elementy po zakończeniu odtwarzania starych
 	RU	Добавить новые элементы по завершении старых
+	SK	Pridávať nové položky po dohraní starých
 	SV	Lägg till nya objekt när de gamla tar slut.
 
 PLUGIN_RANDOM_GENERAL_HELP
@@ -715,6 +754,7 @@ PLUGIN_RANDOM_GENERAL_HELP
 	NN	Du kan når som helst leggje til og fjerne songar i miksen. Viss du vil stanse ein miks, kan du anten tømme spelelista eller klikke for å
 	PL	Utwory można dodawać do składanki lub usuwać je z niej w dowolnej chwili. Aby zatrzymać odtwarzanie losowej składanki, wyczyść listę odtwarzania lub kliknij, aby
 	RU	Вы можете добавлять и удалять песни из своего микса. Чтобы остановить произвольный микс, очистите плей-лист или щелкните
+	SK	Skladby môžete do mixu kedykoľvek pridávať alebo ich z neho odoberať. Ak chcete náhodný mix zastaviť, vymažte zoznam skladieb alebo kliknite na
 	SV	Du kan alltid lägga till eller ta bort låtar från en mix. Om du vill stoppa en slumpmässig mix rensar du spellistan, eller klickar om du vill
 
 PLUGIN_RANDOM_PRESS_RIGHT
@@ -734,6 +774,7 @@ PLUGIN_RANDOM_PRESS_RIGHT
 	NN	Gå til høgre for å
 	PL	Naciśnij przycisk W PRAWO, aby
 	RU	Нажмите RIGHT, чтобы
+	SK	Stlačte VPRAVO a
 	SV	Tryck på RIGHT om du vill
 
 PLUGIN_RANDOM_TITLEMIX_WITH_GENRES
@@ -747,6 +788,7 @@ PLUGIN_RANDOM_TITLEMIX_WITH_GENRES
 	NB	Sangmiks (begrenset til nåværende sjangre)
 	NL	Nummermix (alleen binnen huidige genres)
 	NN	Songmiks (avgrensa til dei noverande sjangrane)
+	SK	Mix skladieb (obmedzený na aktuálne žánre)
 	SV	Spårmix (begränsad till den nuvarande genren)
 
 PLUGIN_RANDOM_ALBUM_MIX_WITH_GENRES
@@ -760,6 +802,7 @@ PLUGIN_RANDOM_ALBUM_MIX_WITH_GENRES
 	NB	Tilfeldig album (begrenset til nåværende sjangre)
 	NL	Willekeurig album (alleen binnen huidige genres)
 	NN	Tilfeldig album (avgrensa til dei noverande sjangrane)
+	SK	Náhodný album (obmedzený na aktuálne žánre)
 	SV	Albummix (begränsad till den nuvarande genren)
 
 PLUGIN_RANDOM_TITLEMIX_KEEP_GENRES
@@ -772,6 +815,7 @@ PLUGIN_RANDOM_TITLEMIX_KEEP_GENRES
 	HU	Dalmix (a műfajválasztás megtartása)
 	NB	Sangmiks (behold valgte sjangere)
 	NN	Songmiks (behald dei valde sjangrane)
+	SK	Mix skladieb (zachovať výber žánrov)
 	SV	Spårmix (behåll nuvarande genreurval)
 
 PLUGIN_RANDOM_ALBUM_MIX_KEEP_GENRES
@@ -784,4 +828,5 @@ PLUGIN_RANDOM_ALBUM_MIX_KEEP_GENRES
 	HU	Véletlenszerű album (a műfajválasztás megtartása)
 	NB	Tilfeldig album (behold valgte sjangere)
 	NN	Tilfeldig album (behald dei valde sjangrane)
+	SK	Náhodný album (zachovať výber žánrov)
 	SV	Albummix (behåll nuvarande genreurval)

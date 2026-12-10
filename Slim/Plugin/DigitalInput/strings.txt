@@ -17,6 +17,7 @@ PLUGIN_DIGITAL_INPUT
 	NN	Digitale inngangar
 	PL	Wejścia cyfrowe
 	RU	Цифровые входы
+	SK	Digitálne vstupy
 	SV	Digitala ingångar
 
 PLUGIN_DIGITAL_INPUT_DESC
@@ -35,6 +36,7 @@ PLUGIN_DIGITAL_INPUT_DESC
 	NN	Digital inngang for Transporter
 	PL	Wejście cyfrowe urządzenia Transporter
 	RU	Цифровой вход для Transporter
+	SK	Digitálny vstup pre Transporter
 	SV	Digital ingång för Transporter
 
 PLUGIN_DIGITAL_INPUT_BALANCED_AES
@@ -54,6 +56,7 @@ PLUGIN_DIGITAL_INPUT_BALANCED_AES
 	NN	Balansert AES/EBU
 	PL	Zbalansowane AES/EBU
 	RU	Сбалансированный AES/EBU
+	SK	Symetrický AES/EBU
 	SV	Balanserat AES/EBU
 
 PLUGIN_DIGITAL_INPUT_BNC_SPDIF
@@ -73,6 +76,7 @@ PLUGIN_DIGITAL_INPUT_BNC_SPDIF
 	NN	BNC koaks S/PDIF
 	PL	BNC koncentryczne S/PDIF
 	RU	Коаксиальный BNC S/PDIF
+	SK	Koaxiálny BNC S/PDIF
 	SV	BNC-koaxial S/PDIF
 
 PLUGIN_DIGITAL_INPUT_RCA_SPDIF
@@ -92,6 +96,7 @@ PLUGIN_DIGITAL_INPUT_RCA_SPDIF
 	NN	RCA koaks S/PDIF
 	PL	RCA koncentryczne S/PDIF
 	RU	Коаксиальный RCA S/PDIF
+	SK	Koaxiálny RCA S/PDIF
 	SV	RCA-koaxial S/PDIF
 
 PLUGIN_DIGITAL_INPUT_OPTICAL_SPDIF
@@ -111,6 +116,7 @@ PLUGIN_DIGITAL_INPUT_OPTICAL_SPDIF
 	NN	Optisk S/PDIF (TOSLINK)
 	PL	Optyczne S/PDIF (TOSLINK)
 	RU	Оптический S/PDIF (TOSLINK)
+	SK	Optický S/PDIF (TOSLINK)
 	SV	Optisk S/PDIF (TOSLINK)
 
 PLUGIN_DIGITAL_INPUT_CHOOSE_BELOW
@@ -130,4 +136,5 @@ PLUGIN_DIGITAL_INPUT_CHOOSE_BELOW
 	NN	Vel eit alternativ for digital inngang nedanfor:
 	PL	Wybierz opcję wejścia cyfrowego poniżej:
 	RU	Выберите цифровой вход из списка:
+	SK	Vyberte jednu z možností digitálneho vstupu:
 	SV	Välj digital ingång nedan:

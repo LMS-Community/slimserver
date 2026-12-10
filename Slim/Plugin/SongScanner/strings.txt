@@ -16,6 +16,7 @@ PLUGIN_SONGSCANNER
 	NN	Songsøk
 	PL	Moduł przeszukiwania utworów
 	RU	Сканер песен
+	SK	Posun v skladbe
 	SV	Låtsökaren
 
 PLUGIN_SONGSCANNER_DESC
@@ -34,6 +35,7 @@ PLUGIN_SONGSCANNER_DESC
 	NN	Spelargrensesnitt for å gå til vilkårlege plasseringar i songen som blir spelt av (Squeezebox Classic, Squeezebox Boom, Transporter)
 	PL	Interfejs odtwarzacza umożliwiający przejście do dowolnego miejsca w aktualnie odtwarzanym utworze (Squeezebox Classic, Squeezebox Boom, Transporter)
 	RU	Интерфейс плеера для перехода в произвольную позицию воспроизводимой песни (Squeezebox Classic, Squeezebox Boom, Transporter)
+	SK	Rozhranie prehrávača na skok na ľubovoľné miesto v práve prehrávanej skladbe (len Squeezebox Classic, Squeezebox Boom, Transporter)
 	SV	Spelargränssnitt för att hoppa till godtyckliga ställen i låten som spelas upp (Squeezebox Classic, Squeezebox Boom, Transporter)
 
 PLUGIN_SONGSCANNER_SET
@@ -52,6 +54,7 @@ PLUGIN_SONGSCANNER_SET
 	NN	Klokkeslett:
 	PL	Czas:
 	RU	Время:
+	SK	Čas:
 	SV	Tid:
 
 PLUGIN_SONGSCANNER_ERR_UNKNOWNSIZE
@@ -70,6 +73,7 @@ PLUGIN_SONGSCANNER_ERR_UNKNOWNSIZE
 	NN	Kan ikkje spole gjennom sporet fordi varigheita er ukjend
 	PL	Nie można przeszukać utworu z powodu nieznanego czasu trwania
 	RU	Поиск внутри дорожки невозможен, поскольку неизвестна длительность
+	SK	Skladbou nie je možné posúvať, dĺžka nie je známa
 	SV	Det går inte att söka igenom spåret eftersom varaktigheten är okänd
 
 PLUGIN_SONGSCANNER_ERR_NOTRACK
@@ -88,6 +92,7 @@ PLUGIN_SONGSCANNER_ERR_NOTRACK
 	NN	Ingen spor
 	PL	Brak utworu
 	RU	Нет дорожки
+	SK	Žiadna skladba
 	SV	Inget spår
 
 PLUGIN_SONGSCANNER_MAX_RATE_FWD
@@ -106,6 +111,7 @@ PLUGIN_SONGSCANNER_MAX_RATE_FWD
 	NN	Høgaste spolefart framover er nådd
 	PL	Osiągnięto maksymalną szybkość przewijania do przodu
 	RU	Достигнута макс. скорость перемотки вперед
+	SK	Dosiahnutá maximálna rýchlosť pretáčania dopredu
 	SV	Maximal framspolningstakt har uppnåtts
 
 PLUGIN_SONGSCANNER_MAX_RATE_REW
@@ -124,4 +130,5 @@ PLUGIN_SONGSCANNER_MAX_RATE_REW
 	NN	Høgaste spolefart bakover er nådd
 	PL	Osiągnięto maksymalną szybkość przewijania do tyłu
 	RU	Достигнута макс. скорость перемотки назад
+	SK	Dosiahnutá maximálna rýchlosť pretáčania dozadu
 	SV	Maximal tillbakaspolningstakt har uppnåtts
