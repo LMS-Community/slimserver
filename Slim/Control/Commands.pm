@@ -2224,10 +2224,16 @@ sub playlistsEditCommand {
 	my @items   = $playlist->tracks;
 	my $changed = 0;
 
+	# remember the resume position (#CURTRACK), so we can keep it when rewriting the file. It follows its track
+	# when that is moved, or when items before it are moved or deleted. If the track itself is deleted, the next one takes over.
+	my $curIndex = $playlist->content_type eq 'ssp' ? Slim::Formats::Playlists::M3U->readCurTrackForM3U($playlist->path, 1) : undef;
+
 	# Once we move to using DBIx::Class::Ordered, most of this code can go away.
 	if ($cmd eq 'delete') {
 
 		splice(@items, $itemPos, 1);
+
+		$curIndex-- if defined $curIndex && $itemPos >= 0 && $itemPos < $curIndex;
 
 		$changed = 1;
 
@@ -2239,6 +2245,10 @@ sub playlistsEditCommand {
 			my $item = $items[$itemPos];
 			$items[$itemPos] = $items[$itemPos - 1];
 			$items[$itemPos - 1] = $item;
+
+			if (defined $curIndex) {
+				$curIndex = $curIndex == $itemPos ? $itemPos - 1 : $curIndex == $itemPos - 1 ? $itemPos : $curIndex;
+			}
 
 			$changed = 1;
 		}
@@ -2252,6 +2262,10 @@ sub playlistsEditCommand {
 			$items[$itemPos] = $items[$itemPos + 1];
 			$items[$itemPos + 1] = $item;
 
+			if (defined $curIndex) {
+				$curIndex = $curIndex == $itemPos ? $itemPos + 1 : $curIndex == $itemPos + 1 ? $itemPos : $curIndex;
+			}
+
 			$changed = 1;
 		}
 
@@ -2264,6 +2278,12 @@ sub playlistsEditCommand {
 			my $item = splice @items, $itemPos, 1;
 			my @tail = splice @items, ($newPos);
 			push @items, $item, @tail;
+
+			if (defined $curIndex) {
+				if    ($curIndex == $itemPos)                        { $curIndex = $newPos }
+				elsif ($itemPos < $curIndex && $newPos >= $curIndex) { $curIndex-- }
+				elsif ($itemPos > $curIndex && $newPos <= $curIndex) { $curIndex++ }
+			}
 
 			$changed = 1;
 		}
@@ -2315,6 +2335,11 @@ sub playlistsEditCommand {
 
 		main::INFOLOG && $log->info("Playlist has changed via editing - saving new list of tracks.");
 
+		if (defined $curIndex) {
+			$curIndex = $#items if $curIndex > $#items;
+			$curIndex = 0 if $curIndex < 0;
+		}
+
 		$playlist->setTracks(\@items);
 		$playlist->update;
 
@@ -2322,7 +2347,21 @@ sub playlistsEditCommand {
 
 			main::INFOLOG && $log->info("Writing out playlist to disk..");
 
-			Slim::Formats::Playlists->writeList(\@items, undef, $playlist->url);
+			Slim::Formats::Playlists->writeList(\@items, undef, $playlist->url, $curIndex);
+
+			# a player playing this playlist would keep writing its own queue position to #CURTRACK,
+			# but its queue no longer matches the file. Detach it from the playlist, unless a track
+			# was only added at the end: its positions are still right then.
+			if (defined $curIndex && $cmd ne 'add') {
+				foreach my $client ( Slim::Player::Client::clients() ) {
+					my $current = $client->currentPlaylist;
+
+					if (blessed($current) && $current->id == $playlist->id) {
+						$client->currentPlaylist(undef);
+						$client->currentPlaylistUpdateTime(Time::HiRes::time());
+					}
+				}
+			}
 		}
 
 		$playlist = undef;

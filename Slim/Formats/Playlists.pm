@@ -133,7 +133,7 @@ sub parseList {
 }
 
 sub writeList {
-	my ($class, $listRef, $playlistName, $fullDir) = @_;
+	my ($class, $listRef, $playlistName, $fullDir, $resumeTrack) = @_;
 
 	my $type    = Slim::Music::Info::typeFromSuffix($fullDir);
 	my @results = ();
@@ -145,7 +145,7 @@ sub writeList {
 
 		@results = eval {
 
-			$playlistClass->write($listRef, $playlistName, Slim::Utils::Misc::pathFromFileURL($fullDir), 1);
+			$playlistClass->write($listRef, $playlistName, Slim::Utils::Misc::pathFromFileURL($fullDir), 1, $resumeTrack);
 		};
 
 		if ($@) {
