@@ -40,6 +40,9 @@ sub parseList {
 	# Allow the caller to pass a content type
 	my $type = shift || Slim::Music::Info::contentType($url);
 
+	# Optionally stop after this many items (only honoured by the M3U reader)
+	my $maxItems = shift;
+
 	# We want the real type from a internal playlist.
 	if ($type eq 'ssp') {
 		$type = Slim::Music::Info::typeFromSuffix($url);
@@ -80,7 +83,7 @@ sub parseList {
 		# Dynamically load the module in.
 		Slim::Formats->loadTagFormatForType($type);
 
-		@results = eval { $playlistClass->read($fh, $base, $url, ) };
+		@results = eval { $playlistClass->read($fh, $base, $url, $maxItems) };
 
 		if ($@) {
 
@@ -108,7 +111,7 @@ sub parseList {
 			# Re-parse using known content-type
 			$fh->seek(0, 0);
 
-			return $class->parseList( $url, $fh, $base, $type );
+			return $class->parseList( $url, $fh, $base, $type, $maxItems );
 		}
 
 		# no luck there, so just use URI::Find to look for URLs

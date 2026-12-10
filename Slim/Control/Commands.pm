@@ -3502,7 +3502,13 @@ sub _playlistXtracksCommand_parseSearchTerms {
 
 			$client->currentPlaylist($playlist) if $cmd && $cmd =~ /^(?:play|load)/;
 
-			return $playlist->tracks($library_id);
+			# addTracks() would drop anything beyond the queue limit anyway
+			my $tracks = $playlist->tracks($library_id);
+			if (my $max = $prefs->get('maxPlaylistLength')) {
+				$tracks = $tracks->search(undef, { rows => $max });
+			}
+
+			return $tracks->all;
 		}
 
 		return ();

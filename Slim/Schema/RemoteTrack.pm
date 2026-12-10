@@ -108,6 +108,9 @@ sub init {
 	$prefs->setChange($maxPlaylistLengthCB, 'maxPlaylistLength');
 }
 
+# The number of remote tracks the cache currently holds at most
+sub cacheSize { (tied %Cache)->max_size }
+
 # Emulate absent methods - hopefully these can be retired at some time
 sub artists {return ();}
 sub artistid {}

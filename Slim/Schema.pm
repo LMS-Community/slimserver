@@ -833,8 +833,14 @@ sub objectForUrl {
 	if (!$track && defined $playlistId && $isRemote) {
 
 		if (my $playlistObj = $self->find('Playlist', $playlistId)) {
-			# Parse the playlist file to cause the RemoteTrack objects to be created
-			Slim::Formats::Playlists->parseList($playlistObj->url);
+			# Parse the playlist file to cause the RemoteTrack objects to be created. Stop where
+			# the RemoteTrack cache is full: parsing more entries would push out the first ones
+			# again, and each of them would cause another parse of the whole file.
+			my $maxItems   = Slim::Schema::RemoteTrack->cacheSize;
+			my $maxLength  = $prefs->get('maxPlaylistLength');
+			$maxItems = $maxLength if $maxLength && $maxLength < $maxItems;
+
+			Slim::Formats::Playlists->parseList($playlistObj->url, undef, undef, undef, $maxItems);
 
 			# try again
 			$track = $self->_retrieveTrack($url, $playlist);
