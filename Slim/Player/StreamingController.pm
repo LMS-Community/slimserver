@@ -931,7 +931,7 @@ sub _RetryOrNext {		# -> Idle; IF [shouldretry && canretry] THEN continue
 	}
 
 	# see comment on _NextIfMore
-	if (scalar @{$self->{'songqueue'}} < 2) {
+	if (_roomInQueue($self)) {
 		_getNextTrack($self, $params, 1);
 	} else {
 		$log->info("streaming track not started yet, will wait until then to try next track");
@@ -1000,13 +1000,21 @@ sub _FlushGetNext {			# flush -> Idle; IF [moreTracks] THEN getNextTrack -> Trac
 	_getNextTrack($self, $params, 1);
 }
 
+# The queue holds the playing song and at most one streaming song. A song that failed to
+# resolve stays at its head until the next _Stream() clears it (bug 12653), but it will
+# never start, so it does not take up room.
+sub _roomInQueue {
+	my $self = shift;
+	return scalar(grep { $_->status() != Slim::Player::Song::STATUS_FAILED } @{$self->{'songqueue'}}) < 2;
+}
+
 sub _NextIfMore {			# -> Idle; IF [moreTracks] AND [roomInQueue] THEN getNextTrack -> TrackWait ENDIF
 	my ($self, $event, $params) = @_;
 	_setStreamingState($self, IDLE);
 	# if we already have a playing and a streaming track, then wait until the streaming
 	# one starts to play before getting the next one. That happens when player's buffer
 	# is much larger than track.
-	if (scalar @{$self->{'songqueue'}} < 2) {
+	if (_roomInQueue($self)) {
 		_getNextTrack($self, $params, 1);
 	} else {
 		$log->info("streaming track not started yet, will wait until then to try next track");
