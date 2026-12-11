@@ -42,7 +42,7 @@ sub parseList {
 	# Allow the caller to pass a content type
 	my $type = shift || Slim::Music::Info::contentType($url);
 
-	# Optionally stop after this many items (only honoured by the M3U reader)
+	# Optionally stop after this many items (honoured by the M3U, PLS and ASX readers)
 	my $maxItems = shift;
 
 	# We want the real type from a internal playlist.
