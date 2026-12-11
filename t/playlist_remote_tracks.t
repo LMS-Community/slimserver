@@ -83,10 +83,11 @@ BEGIN {
 	package Slim::Utils::Misc;
 	sub import { *{caller() . '::safe_md5_hex'} = sub { $_[0] } }
 	sub getAudioDirs { [] }
+	sub fixPath { $_[0] }
 
 	$INC{'Slim/Music/Info.pm'} = 1;
 	package Slim::Music::Info;
-	sub isRemoteURL { $_[0] =~ /^test:/ ? 1 : 0 }
+	sub isRemoteURL { $_[0] =~ /^(?:test|http|mms):/ ? 1 : 0 }
 	sub isVolatile  { 0 }
 	sub isPlaylist  { 0 }
 	sub isFileURL   { $_[0] =~ /^file:/ ? 1 : 0 }
@@ -105,6 +106,8 @@ BEGIN {
 use Slim::Schema;
 use Slim::Schema::RemoteTrack;
 use Slim::Formats::Playlists::M3U;
+use Slim::Formats::Playlists::PLS;
+use Slim::Formats::Playlists::ASX;
 
 {
 	no warnings qw(redefine once);
@@ -160,6 +163,32 @@ else {
 	# can hold get their metadata from the file, each further one causes a short parse
 	is($parses, 1 + $rows - $cacheSize, 'one parse, plus one per row beyond the cache');
 	is_deeply([ map { $_->title } @tracks[0 .. $cacheSize - 1] ], [ map { "Title $_" } 1 .. $cacheSize ], '... the tracks the cache holds have the title from the file');
+}
+
+# the PLS and ASX readers stop at the limit they are given, too
+# (the ASX 3.0 list repeats an entry and has an .nsc one among the first ten:
+# the limit counts the items returned, not the entries read)
+sub readerCount {
+	my ($reader, $content, $url, $maxItems) = @_;
+	my ($out, $file) = tempfile(UNLINK => 1);
+	print $out $content;
+	close $out;
+	open my $in, "<", $file or die "$file: $!";
+	return scalar($reader->read($in, "", $url, $maxItems));
+}
+
+my $n = 25;
+my %lists = (
+	PLS        => [ "Slim::Formats::Playlists::PLS", "test://x.pls", "[playlist]\n" . join("", map { "File$_=test://track/$_\nTitle$_=Title $_\n" } 1 .. $n) . "NumberOfEntries=$n\nVersion=2\n" ],
+	"ASX 3.0"  => [ "Slim::Formats::Playlists::ASX", "test://x.asx", "<asx version=\"3.0\">\n" . join("", map { ("<entry><title>Title $_</title><ref href=\"http://host/track/$_\" /></entry>\n", ($_ == 3 ? ("<entry><ref href=\"http://host/track/3\" /></entry>\n", "<entry><ref href=\"http://host/stream.nsc\" /></entry>\n") : ())) } 1 .. $n) . "</asx>\n" ],
+	"ASX 2.0"  => [ "Slim::Formats::Playlists::ASX", "test://x.asx", "[Reference]\n" . join("", map { "Ref$_=http://host/track/$_\n" } 1 .. $n) ],
+	"ASX 1.0"  => [ "Slim::Formats::Playlists::ASX", "test://x.asx", join("", map { "test://track/$_\n" } 1 .. $n) ],
+);
+
+for my $name (sort keys %lists) {
+	my ($reader, $url, $content) = @{ $lists{$name} };
+	is(readerCount($reader, $content, $url), $n, "$name: without a limit the reader returns all $n items");
+	is(readerCount($reader, $content, $url, 10), 10, "$name: the reader stops after the given number of items");
 }
 
 done_testing();
