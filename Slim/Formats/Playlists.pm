@@ -20,6 +20,8 @@ use Slim::Utils::Log;
 use Slim::Utils::Misc;
 use Slim::Utils::Prefs;
 
+use constant MAX_PLAYLIST_FILE_SIZE => 10 * 1024 * 1024;    # no playlist should be larger than 10MB
+
 my $log = logger('formats.playlists');
 my $prefs = preferences('server');
 
@@ -95,7 +97,15 @@ sub parseList {
 		# Try to guess what kind of playlist it is
 		$log->warn("Unknown content type $type, trying to guess");
 
-		my $content = eval { read_file($fh) };
+		my $content = '';
+
+		# assume playlists are smaller than 10MB - we don't want to accidentally parse a 300GB file!
+		if (Slim::Music::Info::isFileURL($url) && -s Slim::Utils::Misc::pathFromFileURL($url) < MAX_PLAYLIST_FILE_SIZE) {
+			$content = eval { read_file($fh) };
+		}
+		else {
+			$log->error("Playlist file is too large to parse: $url (" . Slim::Utils::Misc::delimitThousands(int((-s Slim::Utils::Misc::pathFromFileURL($url)) / 1024 / 1024)) . " MB)");
+		}
 
 		# look for known strings that would indicate a certain content-type
 		if ( $content =~ /\[playlist\]/i ) {
