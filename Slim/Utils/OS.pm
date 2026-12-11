@@ -54,7 +54,7 @@ sub postInitPrefs {}
 =head2 migratePrefsFolder()
 
 Use this sub to migrate complete prefs files before they are read.
-To be used for product migrations like eg. SqueezeCenter -> Squeezebox Server
+To be used during product migrations like eg. SqueezeCenter -> Squeezebox Server
 Windows & OSX handle this in the installer
 
 =cut
@@ -565,4 +565,3 @@ sub runningFromSource {
 }
 
 1;
-
