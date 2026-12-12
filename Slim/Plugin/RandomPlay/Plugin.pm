@@ -14,7 +14,6 @@ package Slim::Plugin::RandomPlay::Plugin;
 
 use strict;
 use base qw(Slim::Plugin::Base);
-use Tie::Cache::LRU::Expires;
 use URI::Escape qw(uri_escape_utf8 uri_unescape);
 
 use Slim::Buttons::Home;
@@ -23,6 +22,7 @@ use Slim::Player::ProtocolHandlers;
 use Slim::Utils::Alarm;
 use Slim::Utils::Cache;
 use Slim::Utils::Log;
+use Slim::Utils::LRUCache;
 use Slim::Utils::Misc;
 use Slim::Utils::Strings qw(string cstring);
 use Slim::Utils::Prefs;
@@ -56,7 +56,7 @@ my %mixTypeMap = (
 my @mixTypes = ('track', 'contributor', 'album', 'year', 'work');
 
 # Genres for each client (don't access this directly - use getGenres())
-tie my %genres, 'Tie::Cache::LRU::Expires', EXPIRES => 86400, ENTRIES => 10;
+tie my %genres, 'Slim::Utils::LRUCache', 10;
 
 my $functions;
 my $htmlTemplate = 'plugins/RandomPlay/list.html';
