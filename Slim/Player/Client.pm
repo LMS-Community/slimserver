@@ -784,7 +784,6 @@ sub mixerConstant {
 		return ( ( $client->maxSpeed() + $client->minSpeed() ) / 2 ) if $aspect eq 'mid';
 		return 1 if $aspect eq 'scale';
 		return 1 if $aspect eq 'increment';
-		return 0 if $aspect eq 'balanced';
 
 	} elsif ($feature eq 'bass') {
 
