@@ -681,11 +681,13 @@ sub mixerCommand {
 		# Capture songTime() before the pref changes - it's scaled by the current speed.
 		my $reopenAtTime;
 		if ($entity eq 'speed' && $client->isPlaying()) {
-			$reopenAtTime = Slim::Player::Source::songTime($client);
+			my $songTime = Slim::Player::Source::songTime($client);
+			my $duration = Slim::Player::Source::playingSongDuration($client);
 
 			# skip reopen near track end - avoids spurious decoder END_OF_STREAM/broken pipe errors
-			my $duration = Slim::Player::Source::playingSongDuration($client);
-			undef $reopenAtTime if $duration && $duration - $reopenAtTime <= 2;
+			if (!$duration || $duration - $songTime > 2) {
+				$reopenAtTime = $songTime;
+			}
 		}
 
 		if ($entity eq 'volume' && defined $client->tempVolume && $client->tempVolume == 0 && $oldval > 0) {
