@@ -116,7 +116,7 @@ sub prefs {
 		push @prefs, 'balance';
 	}
 
-	if ($client->isa('Slim::Player::Squeezebox')) {
+	if ($client->isa('Slim::Player::Player')) {
 		push @prefs, 'speedReset';
 	}
 

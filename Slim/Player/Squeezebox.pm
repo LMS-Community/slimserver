@@ -28,14 +28,6 @@ use Slim::Utils::Misc;
 use Slim::Utils::Network;
 use Slim::Utils::Prefs;
 
-# Speed (0.5x-2.0x) is done via transcoding, so works on all players; enabled by the 'speedReset' pref
-sub maxSpeed { return $_[0]->_speedEnabled ? 200 : 100; }
-sub minSpeed { return $_[0]->_speedEnabled ? 50  : 100; }
-
-sub _speedEnabled {
-	return Slim::Utils::Prefs::preferences('server')->client($_[0])->get('speedReset') ? 1 : 0;
-}
-
 my $prefs = preferences('server');
 
 my $log       = logger('network.protocol.slimproto');
