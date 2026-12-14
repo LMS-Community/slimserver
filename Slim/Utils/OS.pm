@@ -284,11 +284,27 @@ sub localeDetails {
 	my $lc_time  = POSIX::setlocale(POSIX::LC_TIME())  || 'C';
 	my $lc_ctype = POSIX::setlocale(POSIX::LC_CTYPE()) || 'C';
 
-	# If the locale is C or POSIX, that's ASCII - we'll set to iso-8859-1
+	# Set when the locale doesn't tell us anything about the filesystem
+	# encoding and we had to guess (see utf8decode_locale()).
+	my $fallback = 0;
+
+	# If the locale is C or POSIX, that's ASCII - try the environment, then
+	# fall back to iso-8859-1.
 	# Otherwise, normalize the codeset part of the locale.
 	if ($lc_ctype eq 'C' || $lc_ctype eq 'POSIX') {
-		warn "Your locale was detected as $lc_ctype, you may have problems with non-Latin filenames.  Consider changing your LANG variable to the correct locale, i.e. en_US.utf8\n";
-		$lc_ctype = 'iso-8859-1';
+
+		# systemd units, Docker images, proot/Termux rootfs or cron jobs
+		# often set LANG/LC_ALL, but not LC_CTYPE.  setlocale() then reports
+		# "C", although the codeset from the environment is what the file
+		# system actually uses.
+		$lc_ctype = _codesetFromEnvironment();
+		$lc_ctype = lc($lc_ctype) if $lc_ctype;
+
+		if (!$lc_ctype) {
+			warn "Your locale was detected as C/POSIX, you may have problems with non-Latin filenames.  Consider setting LC_ALL to the correct locale, i.e. en_US.UTF-8\n";
+			$lc_ctype = 'iso-8859-1';
+			$fallback = 1;
+		}
 	} else {
 		$lc_ctype = lc((split(/\./, $lc_ctype))[1]);
 	}
@@ -296,6 +312,7 @@ sub localeDetails {
 	# Locale can end up with nothing, if it's invalid, such as "en_US"
 	if (!defined $lc_ctype || $lc_ctype =~ /^\s*$/) {
 		$lc_ctype = 'iso-8859-1';
+		$fallback  = 1;
 	}
 
 	# Sometimes underscores can be aliases - Solaris
@@ -317,7 +334,43 @@ sub localeDetails {
 	$lc_ctype =~ s/big5/big5-eten/i;
 	$lc_ctype =~ s/gb2312/euc-cn/i;
 
-	return ($lc_ctype, $lc_time);
+	return ($lc_ctype, $lc_time, $fallback);
+}
+
+=head2 _codesetFromEnvironment()
+
+Return the codeset part of LC_ALL/LC_CTYPE/LANG, if the environment defines
+a locale with a codeset Perl knows about.  Used as a fallback when
+setlocale(LC_CTYPE) gives us nothing useful.
+
+=cut
+
+sub _codesetFromEnvironment {
+	require Encode;
+
+	for my $var (qw(LC_ALL LC_CTYPE LANG)) {
+
+		my $locale = $ENV{$var};
+		next unless defined $locale && $locale ne '';
+
+		# "en_US.UTF-8@euro" => UTF-8
+		my $codeset = (split(/\./, $locale, 2))[1];
+		next unless defined $codeset && $codeset ne '';
+
+		$codeset =~ s/\@.*$//;
+		$codeset =~ s/^\s+|\s+$//g;
+		next unless $codeset ne '';
+
+		# Only accept codesets Encode actually supports.
+		my $encoding = do {
+			local $SIG{__WARN__} = sub {};
+			eval { Encode::find_encoding($codeset) };
+		};
+
+		return $codeset if $encoding;
+	}
+
+	return;
 }
 
 
