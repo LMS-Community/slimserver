@@ -522,9 +522,7 @@ sub infoSpeed {
 
 	return undef unless blessed($client) && ($client->maxSpeed() - $client->minSpeed());
 
-	# playback speed is a player-level setting, not a track one - only offer it from the
-	# currently playing track's own context menu, not while just browsing/viewing info
-	# for some other, unrelated track
+	# speed is a player setting - only offer it for the currently playing track
 	my $current = Slim::Player::Playlist::track($client);
 	return undef unless $current && $track && $current->url eq $track->url;
 

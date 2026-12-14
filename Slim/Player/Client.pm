@@ -894,9 +894,7 @@ sub pitch {
 	return $client->_mixerPrefs('pitch', 'maxPitch', 'minPitch', $value);
 }
 
-# playback speed, expressed as a percentage of normal speed (100 == normal, 150 == 1.5x, ...)
-# implemented via a transcoding pipeline (see convert.conf), so it works regardless of player
-# hardware - unlike pitch() above which only works on the original mas35x9-based Squeezebox1.
+# playback speed in percent (100 == 1x); done via transcoding, so hardware-independent
 sub speed {
 	my ($client, $value) = @_;
 
