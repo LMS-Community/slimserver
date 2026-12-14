@@ -29,7 +29,7 @@ my $log = logger('database.info');
 tie my %albumCache, 'Tie::Cache::LRU::Expires', EXPIRES => 5, ENTRIES => 15;
 
 our @allColumns = (qw(
-	id urlmd5 url content_type title titlesort titlesearch album primary_artist tracknum
+	urlmd5 url content_type title titlesort titlesearch album primary_artist tracknum
 	timestamp added_time updated_time filesize disc remote audio audio_size audio_offset year secs
 	cover cover_cached vbr_scale bitrate samplerate samplesize channels block_alignment endian
 	bpm tagversion drm musicmagic_mixable dlna_profile
@@ -43,6 +43,7 @@ our @allColumns = (qw(
 	$class->table('tracks');
 
 	$class->add_columns(
+		id => { is_auto_increment => 1 },
 		@allColumns,
 		coverid => { accessor => '_coverid' }, # use a wrapper method for coverid
 	);

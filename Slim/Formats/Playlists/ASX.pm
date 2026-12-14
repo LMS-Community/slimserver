@@ -23,7 +23,7 @@ use Slim::Utils::Log;
 use Slim::Utils::Misc;
 
 sub read {
-	my ($class, $file, $baseDir, $url) = @_;
+	my ($class, $file, $baseDir, $url, $maxItems) = @_;
 
 	my @items   = ();
 	my $content = read_file($file);
@@ -115,6 +115,8 @@ sub read {
 		my %seenhref = ();
 		for my $entry ( @entries ) {
 
+			last if $maxItems && scalar @items >= $maxItems;
+
 			my $title    = $entry->{title};
 			my $author   = $entry->{author};
 			my $duration = $entry->{duration};
@@ -178,6 +180,8 @@ sub read {
 
 		while ($content =~ /^Ref(\d+)=(.*)$/gm) {
 
+			last if $maxItems && scalar @items >= $maxItems;
+
 			my $entry = URI->new($2);
 
 			# XXX We've found that ASX 2.0 refers to http: URLs, when it
@@ -200,6 +204,8 @@ sub read {
 		main::INFOLOG && $log->info("Parsing ASX 1.0: $file url: [$url]");
 
 		while ($content =~ /^(.*)$/gm) {
+
+			last if $maxItems && scalar @items >= $maxItems;
 
 			my $entry = $1;
 

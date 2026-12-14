@@ -96,8 +96,22 @@ sub source {
 sub on_connect_do {
 	my $class = shift;
 
+	my $pragmaSynchronousOff = 'PRAGMA synchronous = OFF';
+	if ( main::SCANNER ) {
+		# Avoid error "Safety level may not be changed inside a
+		# transaction".  This happens because, when running with
+		# AutoCommit => 0, a transaction will already have
+		# implicitly been started for us.
+		$pragmaSynchronousOff = join(
+			'; ',
+			'END TRANSACTION',
+			$pragmaSynchronousOff,
+			'BEGIN TRANSACTION',
+		);
+	}
+
 	my $sql = [
-		'PRAGMA synchronous = OFF',
+		$pragmaSynchronousOff,
 		'PRAGMA journal_mode = WAL',
 		'PRAGMA foreign_keys = ON',
 		'PRAGMA wal_autocheckpoint = ' . (main::SCANNER ? 10000 : 200),
@@ -160,9 +174,15 @@ sub collate {
 	}
 
 	if ($hasICU) {
-		my $lang = $prefs->get('language');
+		my $lang = Slim::Utils::Strings::getLanguage();
 
 		my $collation = Slim::Utils::Strings::getLocales()->{$lang};
+
+		# our ICU data file has no nynorsk collation, but sorts the same as bokmål
+		$collation = 'nb_NO' if $collation && $collation eq 'nn_NO';
+
+		# ...and no Slovak collation, Czech is the closest match
+		$collation = 'cs_CZ' if $collation && $collation eq 'sk_SK';
 
 		if ( $collation && $currentICU ne $collation ) {
 			if ( !$loadedICU->{$collation} ) {

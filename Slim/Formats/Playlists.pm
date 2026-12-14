@@ -20,6 +20,8 @@ use Slim::Utils::Log;
 use Slim::Utils::Misc;
 use Slim::Utils::Prefs;
 
+use constant MAX_PLAYLIST_FILE_SIZE => 10 * 1024 * 1024;    # no playlist should be larger than 10MB
+
 my $log = logger('formats.playlists');
 my $prefs = preferences('server');
 
@@ -39,6 +41,9 @@ sub parseList {
 
 	# Allow the caller to pass a content type
 	my $type = shift || Slim::Music::Info::contentType($url);
+
+	# Optionally stop after this many items (honoured by the M3U, PLS and ASX readers)
+	my $maxItems = shift;
 
 	# We want the real type from a internal playlist.
 	if ($type eq 'ssp') {
@@ -80,7 +85,7 @@ sub parseList {
 		# Dynamically load the module in.
 		Slim::Formats->loadTagFormatForType($type);
 
-		@results = eval { $playlistClass->read($fh, $base, $url, ) };
+		@results = eval { $playlistClass->read($fh, $base, $url, $maxItems) };
 
 		if ($@) {
 
@@ -92,7 +97,15 @@ sub parseList {
 		# Try to guess what kind of playlist it is
 		$log->warn("Unknown content type $type, trying to guess");
 
-		my $content = eval { read_file($fh) };
+		my $content = '';
+
+		# assume playlists are smaller than 10MB - we don't want to accidentally parse a 300GB file!
+		if (Slim::Music::Info::isFileURL($url) && -s Slim::Utils::Misc::pathFromFileURL($url) < MAX_PLAYLIST_FILE_SIZE) {
+			$content = eval { read_file($fh) };
+		}
+		else {
+			$log->error("Playlist file is too large to parse: $url (" . Slim::Utils::Misc::delimitThousands(int((-s Slim::Utils::Misc::pathFromFileURL($url)) / 1024 / 1024)) . " MB)");
+		}
 
 		# look for known strings that would indicate a certain content-type
 		if ( $content =~ /\[playlist\]/i ) {
@@ -108,7 +121,7 @@ sub parseList {
 			# Re-parse using known content-type
 			$fh->seek(0, 0);
 
-			return $class->parseList( $url, $fh, $base, $type );
+			return $class->parseList( $url, $fh, $base, $type, $maxItems );
 		}
 
 		# no luck there, so just use URI::Find to look for URLs
@@ -130,7 +143,7 @@ sub parseList {
 }
 
 sub writeList {
-	my ($class, $listRef, $playlistName, $fullDir) = @_;
+	my ($class, $listRef, $playlistName, $fullDir, $resumeTrack) = @_;
 
 	my $type    = Slim::Music::Info::typeFromSuffix($fullDir);
 	my @results = ();
@@ -142,7 +155,7 @@ sub writeList {
 
 		@results = eval {
 
-			$playlistClass->write($listRef, $playlistName, Slim::Utils::Misc::pathFromFileURL($fullDir), 1);
+			$playlistClass->write($listRef, $playlistName, Slim::Utils::Misc::pathFromFileURL($fullDir), 1, $resumeTrack);
 		};
 
 		if ($@) {

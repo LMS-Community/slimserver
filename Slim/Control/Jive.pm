@@ -2934,6 +2934,11 @@ sub _extensionsQueryCB {
 
 		for my $entry ( sort { $a->{'title'} cmp $b->{'title'} } @results ) {
 
+			# players can't do https - let them download applets through our /extension/<sha> proxy
+			if ( $entry->{'url'} && $entry->{'url'} =~ /^https:/i && $entry->{'sha'} && $entry->{'sha'} =~ /^[0-9a-f]{40}$/i ) {
+				$entry->{url} = Slim::Utils::Network::serverURL() . '/extension/' . lc($entry->{'sha'});
+			}
+
 			$request->setResultLoopHash('item_loop', $cnt++, $entry);
 		}
 

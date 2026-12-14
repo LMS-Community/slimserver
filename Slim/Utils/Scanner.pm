@@ -253,19 +253,27 @@ sub scanDirectory {
 			push @{$foundItems}, $_->{url};
 		}
 		elsif ($_->{type} =~ /playlist/) {
+			# use the item's own URL, not the folder's
+			my $itemUrl = $_->{url};
+			$itemUrl =~ s/^tmp:/file:/ if $args->{volatile};
+
 			my $playlist = Slim::Schema->updateOrCreate({
-				'url'        => Slim::Utils::Misc::fileURLFromPath($url),
+				'url'        => $itemUrl,
 				'readTags'   => 1,
 				'checkMTime' => 1,
 				'playlist'   => 1,
-			});
+			}) || next;
 
-			my $url = $_->{url};
-			if ($args->{volatile}) {
-				$url = Slim::Utils::Misc::fileURLFromPath($args->{url});
-			};
+			# FLAC with embedded cue sheet: reading the tags created the virtual tracks
+			if ( Slim::Music::Info::isCUE($playlist) ) {
+				push @{$foundItems}, _virtualTracksForContainer($itemUrl);
+				next;
+			}
 
-			my @tracks = Slim::Utils::Scanner::Local::scanPlaylistFileHandle($playlist, FileHandle->new(Slim::Utils::Misc::pathFromFileURL( $url )));
+			my @tracks = Slim::Utils::Scanner::Local::scanPlaylistFileHandle(
+				$playlist,
+				FileHandle->new(Slim::Utils::Misc::pathFromFileURL($itemUrl))
+			);
 
 			if ( scalar @tracks ) {
 				push @{$foundItems}, @tracks;
@@ -274,6 +282,24 @@ sub scanDirectory {
 	}
 
 	return $foundItems;
+}
+
+sub _virtualTracksForContainer {
+	my $url = shift;
+
+	my $sth = Slim::Schema->dbh->prepare_cached( qq{
+		SELECT url FROM tracks WHERE url LIKE ? AND `virtual` = 1
+	} );
+	$sth->execute("$url#%");
+
+	# escaped URLs contain '%', which LIKE treats as a wildcard - re-check the prefix
+	my $prefix = "$url#";
+	my @urls = grep { index($_, $prefix) == 0 } map { $_->[0] } @{ $sth->fetchall_arrayref };
+
+	# sort by start offset of the anchor
+	return map { $_->[1] }
+		sort { $a->[0] <=> $b->[0] }
+		map { [ /#([\d.]+)-/ ? $1 : 0, $_ ] } @urls;
 }
 
 sub scanPlaylistFileHandle {

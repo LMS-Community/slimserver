@@ -239,6 +239,7 @@ sub alarmsQuery {
 			$request->addResultLoop($loopname, $cnt, 'shufflemode', $alarm->shufflemode());
 			$request->addResultLoop($loopname, $cnt, 'time', $alarm->time());
 			$request->addResultLoop($loopname, $cnt, 'volume', $alarm->volume());
+			$request->addResultLoop($loopname, $cnt, 'usesdefaultvolume', $alarm->usesDefaultVolume() ? 1 : 0);
 			$request->addResultLoop($loopname, $cnt, 'url', $alarm->playlist() || 'CURRENT_PLAYLIST');
 			$cnt++;
 		}
@@ -1252,6 +1253,15 @@ sub artistsQuery {
 			$sql .= ($wantExternal ? 'LEFT ' : '') . 'JOIN library_contributor ON library_contributor.contributor = contributors.id ';
 			push @{$w}, 'library_contributor.library = ?';
 			push @{$p}, $libraryID;
+			if ( $sql =~ /JOIN albums/ ) {
+				$sql .= ($wantExternal ? 'LEFT ' : '') . 'JOIN library_album ON library_album.album = albums.id ';
+				push @{$w}, 'library_album.library = ?';
+				push @{$p}, $libraryID;
+			}
+			# Adjust VA check to only check for VA artists in the library
+			$sql_va .= 'JOIN library_album ON library_album.album = albums.id ';
+			push @{$w_va}, 'library_album.library = ?';
+			push @{$p_va}, $libraryID;
 		}
 	}
 

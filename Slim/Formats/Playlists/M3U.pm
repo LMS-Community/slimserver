@@ -25,7 +25,7 @@ my $log   = logger('formats.playlists');
 my $prefs = preferences('server');
 
 sub read {
-	my ($class, $file, $baseDir, $url) = @_;
+	my ($class, $file, $baseDir, $url, $maxItems) = @_;
 
 	my @items  = ();
 	my ($secs, $artist, $album, $title, $trackurl, $addedFromWork);
@@ -52,6 +52,8 @@ sub read {
 	main::INFOLOG && $log->info("Parsing M3U: $url");
 
 	while (my $entry = <$fh>) {
+
+		last if $maxItems && scalar @items >= $maxItems;
 
 		chomp($entry);
 
@@ -196,11 +198,14 @@ sub _item {
 }
 
 sub readCurTrackForM3U {
-	my $class = shift;
-	my $path  = shift;
+	my $class     = shift;
+	my $path      = shift;
+	my $noDefault = shift;	# return undef instead of 0 if there's no #CURTRACK line
+
+	my $default = $noDefault ? undef : 0;
 
 	# do nothing to the index if we can't open the list
-	open(FH, $path) || return 0;
+	open(FH, $path) || return $default;
 
 	# retrieve comment with track number in it
 	my $line = <FH>;
@@ -214,7 +219,7 @@ sub readCurTrackForM3U {
 		return $1;
 	}
 
-	return 0;
+	return $default;
 }
 
 sub writeCurTrackForM3U {

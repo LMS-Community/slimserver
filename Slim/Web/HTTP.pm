@@ -53,6 +53,7 @@ use Slim::Web::Graphics;
 use Slim::Web::JSONRPC;
 use Slim::Web::Cometd;
 use Slim::Web::Time;
+use Slim::Web::Extensions;
 use Slim::Utils::Prefs;
 
 use constant HALFYEAR	 => 60 * 60 * 24 * 180;
@@ -137,6 +138,9 @@ sub init {
 
 	# Initialize '/time' endpoint - /time/tz serves SqueezeOS
 	Slim::Web::Time::init();
+
+	# Initialize '/extension/<sha>' endpoint - proxies applet downloads for SqueezeOS
+	Slim::Web::Extensions::init();
 }
 
 sub init2 {
@@ -1188,8 +1192,12 @@ sub generateHTTPResponse {
 
 			# short circuit here if it's a slim/squeezebox
 			if ($sendMetaData{$httpClient}) {
+				# Encode the localised name to bytes here: the header block is measured
+				# with length() in addStreamingResponse but written with syswrite under
+				# "use bytes". With a character string and a non-ASCII language the
+				# block would be sent short and its terminating CRLF lost.
 				$response->header("icy-metaint" => METADATAINTERVAL);
-				$response->header("icy-name"    => string('WELCOME_TO_SQUEEZEBOX_SERVER'));
+				$response->header("icy-name"    => Slim::Utils::Unicode::utf8encode(string('WELCOME_TO_SQUEEZEBOX_SERVER')));
 			}
 
 			main::INFOLOG && $log->is_info && $log->info("Disabling keep-alive for stream.mp3");
@@ -2328,6 +2336,9 @@ sub sendStreamingResponse {
 
 			my $title = $url ? Slim::Music::Info::getCurrentTitle($client, $url) : string('WELCOME_TO_SQUEEZEBOX_SERVER');
 			$title =~ tr/'/ /;
+
+			# bytes, not characters: the length byte and syswrite both count bytes
+			$title = Slim::Utils::Unicode::utf8encode($title);
 
 			my $metastring = "StreamTitle='" . $title . "';";
 			my $length = length($metastring);
