@@ -123,6 +123,7 @@ COPYRIGHT
 	RU	© Lyrion, 2001-2026. Версия 9.2.0
 	SK	© 2001-2026 Lyrion verzia 9.2.0
 	SV	© 2001–2026 Lyrion Version 9.2.0
+	ZH_CN	© 2001-2026 Lyrion 版本 9.2.0
 
 VERSION
 	CA	Versió 9.2.0 / r%s
@@ -947,6 +948,7 @@ PAUSED
 
 SQUEEZEBOX_SERVER
 	EN	Lyrion Music Server
+	ZH_CN	Lyrion Music Server
 
 ABOUT
 	CA	Lyrion Music Server v. %s, escrit per:
@@ -2792,18 +2794,23 @@ ALARM_SHORT_DAY_6
 
 SLIMP3
 	EN	SLIMP3
+	ZH_CN	SLIMP3
 
 SQUEEZEBOX
 	EN	Squeezebox
+	ZH_CN	Squeezebox
 
 SQUEEZEBOX2
 	EN	Squeezebox2/v3
+	ZH_CN	Squeezebox2/v3
 
 TRANSPORTER
 	EN	Transporter
+	ZH_CN	Transporter
 
 SOFTSQUEEZE
 	EN	SoftSqueeze
+	ZH_CN	SoftSqueeze
 
 WELCOME_TO_SLIMP3
 	CA	Benvingut a SLIMP3
@@ -4985,6 +4992,7 @@ SETUP_PLAYER_TIMEZONE
 	NN	Tidssona til spelaren
 	SK	Časové pásmo prehrávača
 	SV	Spelarens tidszon
+	ZH_CN	播放器时区
 
 SETUP_PLAYER_TIMEZONE_DESC
 	CA	La zona horària del reproductor. S'utilitza per a la visualització del rellotge i les alarmes.
@@ -4997,6 +5005,7 @@ SETUP_PLAYER_TIMEZONE_DESC
 	NN	Tidssona til spelaren. Blir brukt for klokkevising og alarmar.
 	SK	Časové pásmo prehrávača. Používa sa na zobrazenie hodín a pre budíky.
 	SV	Spelarens tidszon. Används för visning av klocka och alarm.
+	ZH_CN	播放器所在时区，用于显示时钟和闹钟。
 
 SETUP_PLAYER_TIMEZONE_DESC_MANAGED
 	CA	Canvieu la zona horària a través de la configuració del dispositiu.
@@ -5009,6 +5018,7 @@ SETUP_PLAYER_TIMEZONE_DESC_MANAGED
 	NN	Endre tidssona i innstillingane på eininga.
 	SK	Časové pásmo zmeníte v nastaveniach zariadenia.
 	SV	Ändra tidszonen via inställningarna på spelaren.
+	ZH_CN	请在设备上修改时区设置。
 
 SETUP_PLAYER_TIMEZONE_SERVER
 	CA	Zona horària del servidor
@@ -5021,6 +5031,7 @@ SETUP_PLAYER_TIMEZONE_SERVER
 	NN	Tidssona til tenaren
 	SK	Časové pásmo servera
 	SV	Serverns tidszon
+	ZH_CN	服务器时区
 
 SETUP_PLAYERNAME
 	CA	Nom del reproductor
@@ -8129,6 +8140,7 @@ RESCAN_ALBUM
 	NN	Skann albumet på nytt
 	SK	Znovu prehľadať album
 	SV	Skanna om album
+	ZH_CN	重新扫描专辑
 
 SETUP_AUTO_RESCAN
 	CA	Detectar canvis automàticament
@@ -8727,6 +8739,7 @@ SETUP_EXTENSIONS_RISK_TITLE
 	NL	Voordat je plugininstellingen wijzigt
 	SK	Skôr než zmeníte nastavenia doplnkov
 	SV	Innan du ändrar inställningar för tilläggsprogram
+	ZH_CN	修改插件设置之前
 
 SETUP_EXTENSIONS_RISK_INTRO
 	DE	Plugins werden von Mitwirkenden aus der Community erstellt und vom Lyrion Music Server-Projekt nicht überprüft. Behandeln Sie sie wie Plugins für jede andere Software.
@@ -8735,6 +8748,7 @@ SETUP_EXTENSIONS_RISK_INTRO
 	NL	Plugins worden gemaakt door bijdragers uit de community en worden niet beoordeeld door het Lyrion Music Server-project. Behandel ze net als plugins voor andere software.
 	SK	Doplnky vytvárajú prispievatelia z komunity a projekt Lyrion Music Server ich nekontroluje. Pristupujte k nim ako k doplnkom akéhokoľvek iného softvéru.
 	SV	Tilläggsprogram skrivs av utvecklare från användargemenskapen och granskas inte av projektet bakom Lyrion Music Server. Betrakta dem på samma sätt som tilläggsprogram för vilken annan programvara som helst.
+	ZH_CN	插件由社区贡献者开发，Lyrion Music Server 项目不负责审核。请像对待其他软件的插件一样谨慎使用。
 
 SETUP_EXTENSIONS_RISK_PERMISSIONS
 	DE	Plugins werden mit denselben Berechtigungen wie Lyrion Music Server ausgeführt. Alles, was Sie installieren, kann:
@@ -8743,6 +8757,7 @@ SETUP_EXTENSIONS_RISK_PERMISSIONS
 	NL	Plugins draaien met dezelfde machtigingen als Lyrion Music Server. Alles wat je installeert kan:
 	SK	Doplnky bežia s rovnakými oprávneniami ako Lyrion Music Server. Čokoľvek nainštalujete, môže:
 	SV	Tilläggsprogram körs med samma behörigheter som Lyrion Music Server. Allt du installerar kan:
+	ZH_CN	插件以与 Lyrion Music Server 相同的权限运行，你安装的任何插件都可以：
 
 SETUP_EXTENSIONS_RISK_NETWORK
 	DE	Eine Verbindung zum Internet herstellen
@@ -8751,6 +8766,7 @@ SETUP_EXTENSIONS_RISK_NETWORK
 	NL	Verbinding maken met internet
 	SK	Pripájať sa na internet
 	SV	koppla upp sig mot internet
+	ZH_CN	访问互联网
 
 SETUP_EXTENSIONS_RISK_DATA
 	DE	Auf Ihre Daten zugreifen und sie mit anderen teilen
@@ -8759,6 +8775,7 @@ SETUP_EXTENSIONS_RISK_DATA
 	NL	Je gegevens bekijken en delen met anderen
 	SK	Pristupovať k vašim údajom a zdieľať ich s inými
 	SV	läsa dina data och dela dem med andra
+	ZH_CN	读取你的数据并分享给他人
 
 SETUP_EXTENSIONS_RISK_STABILITY
 	DE	Lyrion Music Server verlangsamen oder zum Absturz bringen
@@ -8767,6 +8784,7 @@ SETUP_EXTENSIONS_RISK_STABILITY
 	NL	Lyrion Music Server vertragen of laten crashen
 	SK	Spomaliť alebo zrútiť Lyrion Music Server
 	SV	sakta ner eller krascha Lyrion Music Server.
+	ZH_CN	拖慢甚至让 Lyrion Music Server 崩溃
 
 SETUP_EXTENSIONS_RISK_TRUST
 	DE	Installieren Sie Plugins nur aus Quellen, denen Sie vertrauen, und beachten Sie:
@@ -8775,6 +8793,7 @@ SETUP_EXTENSIONS_RISK_TRUST
 	NL	Installeer alleen plugins uit bronnen die je vertrouwt en let op:
 	SK	Inštalujte len doplnky zo zdrojov, ktorým dôverujete, a buďte obozretní:
 	SV	Installera bara tilläggsprogram från källor som du litar på, och tänk på att:
+	ZH_CN	只从你信任的来源安装插件，并注意：
 
 SETUP_EXTENSIONS_RISK_DOCUMENTATION
 	DE	Lesen Sie die Beschreibungen und verstehen Sie, was das Plugin tut.
@@ -8783,6 +8802,7 @@ SETUP_EXTENSIONS_RISK_DOCUMENTATION
 	NL	Lees de beschrijvingen en begrijp wat de plugin doet.
 	SK	Prečítajte si popisy a pochopte, čo doplnok robí.
 	SV	läsa beskrivningen och förstå vad tilläggsprogrammet gör
+	ZH_CN	先读插件说明，弄清它到底做什么。
 
 SETUP_EXTENSIONS_RISK_MONITOR
 	DE	Behalten Sie Ihr System nach der Installation im Auge.
@@ -8791,6 +8811,7 @@ SETUP_EXTENSIONS_RISK_MONITOR
 	NL	Houd je systeem na installatie in de gaten.
 	SK	Po inštalácii sledujte svoj systém.
 	SV	hålla ett öga på ditt system efter installationen
+	ZH_CN	安装后留意系统运行状况。
 
 SETUP_EXTENSIONS_RISK_UNINSTALL
 	DE	Wenn etwas schiefgeht, deinstallieren Sie das Plugin sofort.
@@ -8799,6 +8820,7 @@ SETUP_EXTENSIONS_RISK_UNINSTALL
 	NL	Verwijder de plugin onmiddellijk als er iets misgaat.
 	SK	Ak sa niečo pokazí, doplnok okamžite odinštalujte.
 	SV	omedelbart avinstallera tilläggsprogrammet om något går fel.
+	ZH_CN	一旦出问题，立刻卸载该插件。
 
 SETUP_EXTENSIONS_RISK_CHECK_FORUMS
 	DE	Fragen Sie im Zweifelsfall <a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">die freundliche, hilfsbereite Community</a>.
@@ -8807,6 +8829,7 @@ SETUP_EXTENSIONS_RISK_CHECK_FORUMS
 	NL	Vraag bij twijfel de <a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">vriendelijke community</a> om advies.
 	SK	Ak si nie ste istí, <a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">opýtajte sa našej skvelej komunity</a> – vždy rada pomôže!
 	SV	Kontakta den <a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">hjälpsamma communityn</a> om du är osäker.
+	ZH_CN	拿不准的话，<a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">去社区里问问</a>，大家都很乐意帮忙。
 
 SETUP_EXTENSIONS_RISK_ACCEPT
 	DE	Ich verstehe die Risiken und stimme zu.
@@ -8815,6 +8838,7 @@ SETUP_EXTENSIONS_RISK_ACCEPT
 	NL	Ik begrijp de risico's en ga akkoord.
 	SK	Rozumiem rizikám a súhlasím.
 	SV	Jag förstår riskerna och samtycker.
+	ZH_CN	我已了解风险并同意
 
 SETUP_EXTENSIONS_RISK_CONTINUE
 	DE	Weiter
@@ -8823,6 +8847,7 @@ SETUP_EXTENSIONS_RISK_CONTINUE
 	NL	Doorgaan
 	SK	Pokračovať
 	SV	Fortsätt
+	ZH_CN	继续
 
 SETUP_EXTENSIONS_WARNING_POPUP
 	CA	Esteu a punt d'instal·lar:
@@ -13821,6 +13846,7 @@ FIXED_VOLUME_100
 
 STEREOXL
 	EN	StereoXL
+	ZH_CN	StereoXL
 
 BALANCE
 	CA	Balanç
@@ -14753,6 +14779,7 @@ RELEASE_TYPE_EP
 	CS	EP
 	EN	EP
 	SK	EP
+	ZH_CN	EP
 
 RELEASE_TYPE_EPS
 	CS	EP
@@ -14761,6 +14788,7 @@ RELEASE_TYPE_EPS
 	NN	EP-ar
 	SK	EP
 	SV	EP-skivor
+	ZH_CN	EP
 
 RELEASE_TYPE_BESTOF
 	CA	El millor de
@@ -14830,12 +14858,14 @@ RELEASE_TYPE_BROADCASTS
 	NN	Kringkastingar
 	SK	Vysielania
 	SV	Utsändningar
+	ZH_CN	广播录音
 
 RELEASE_TYPE_DEMO
 	CS	Demo
 	EN	Demo
 	FR	Démo
 	SK	Demo
+	ZH_CN	小样
 
 RELEASE_TYPE_DEMOS
 	CS	Dema
@@ -14844,6 +14874,7 @@ RELEASE_TYPE_DEMOS
 	NB	Demoer
 	NN	Demoar
 	SK	Demá
+	ZH_CN	小样
 
 RELEASE_TYPE_LIVE
 	CA	Enregistrament en directe
@@ -14855,6 +14886,7 @@ RELEASE_TYPE_LIVE
 	NL	Live Opname
 	NN	Konsertopptak
 	SK	Živá nahrávka
+	ZH_CN	现场录音
 
 RELEASE_TYPE_LIVES
 	CA	Enregistraments en directe
@@ -14866,16 +14898,19 @@ RELEASE_TYPE_LIVES
 	NL	Live Opnamen
 	NN	Konsertopptak
 	SK	Živé nahrávky
+	ZH_CN	现场录音
 
 RELEASE_TYPE_MIXTAPE
 	CS	Mixtape
 	EN	Mixtape
 	SK	Mixtape
+	ZH_CN	混音带
 
 RELEASE_TYPE_MIXTAPES
 	CS	Mixtapy
 	EN	Mixtapes
 	SK	Mixtapy
+	ZH_CN	混音带
 
 RELEASE_TYPE_BONUS
 	CA	Àlbums extra
@@ -14887,6 +14922,7 @@ RELEASE_TYPE_BONUS
 	NN	Bonusalbum
 	SK	Bonusové albumy
 	SV	Bonusalbum
+	ZH_CN	附加专辑
 
 RELEASE_TYPE_COLLECTION
 	CA	Col·lecció
@@ -14898,6 +14934,7 @@ RELEASE_TYPE_COLLECTION
 	NN	Samling
 	SK	Kolekcia
 	SV	Samling
+	ZH_CN	合集
 
 RELEASE_TYPE_COLLECTIONS
 	CA	Col·leccions
@@ -14909,6 +14946,7 @@ RELEASE_TYPE_COLLECTIONS
 	NN	Samlingar
 	SK	Kolekcie
 	SV	Samlingar
+	ZH_CN	合集
 
 RELEASE_TYPE_REMIX
 	CS	Remix
@@ -14916,6 +14954,7 @@ RELEASE_TYPE_REMIX
 	NB	Remiks
 	NN	Remiks
 	SK	Remix
+	ZH_CN	混音版
 
 RELEASE_TYPE_REMIXES
 	CS	Remixy
@@ -14924,6 +14963,7 @@ RELEASE_TYPE_REMIXES
 	NB	Remikser
 	NN	Remiksar
 	SK	Remixy
+	ZH_CN	混音版
 
 RELEASE_TYPE_COMPILATION
 	CA	Recull
@@ -14934,6 +14974,7 @@ RELEASE_TYPE_COMPILATION
 	NL	Compilatie
 	NN	Samlealbum
 	SK	Kompilácia
+	ZH_CN	合辑
 
 RELEASE_TYPE_COMPILATIONS
 	CA	Reculls
@@ -14944,16 +14985,19 @@ RELEASE_TYPE_COMPILATIONS
 	NL	Compilaties
 	NN	Samlealbum
 	SK	Kompilácie
+	ZH_CN	合辑
 
 RELEASE_TYPE_BOOTLEG
 	CS	Bootleg
 	EN	Bootleg
 	SK	Bootleg
+	ZH_CN	私录
 
 RELEASE_TYPE_BOOTLEGS
 	CS	Bootlegy
 	EN	Bootlegs
 	SK	Bootlegy
+	ZH_CN	私录
 
 RELEASE_TYPE_SOUNDTRACK
 	CA	Banda sonora
@@ -14963,6 +15007,7 @@ RELEASE_TYPE_SOUNDTRACK
 	NB	Lydspor
 	NN	Lydspor
 	SK	Soundtrack
+	ZH_CN	原声带
 
 RELEASE_TYPE_SOUNDTRACKS
 	CA	Bandes sonores
@@ -14972,6 +15017,7 @@ RELEASE_TYPE_SOUNDTRACKS
 	NB	Lydspor
 	NN	Lydspor
 	SK	Soundtracky
+	ZH_CN	原声带
 
 # from https://musicbrainz.org/doc/Release_Group/Type
 RELEASE_TYPE_SPOKENWORD
@@ -14983,6 +15029,7 @@ RELEASE_TYPE_SPOKENWORD
 	NN	Opplesning
 	SK	Hovorené slovo
 	SV	Talat
+	ZH_CN	朗读
 
 RELEASE_TYPE_INTERVIEW
 	CA	Entrevista
@@ -14992,6 +15039,7 @@ RELEASE_TYPE_INTERVIEW
 	NN	Intervju
 	SK	Rozhovor
 	SV	Intervju
+	ZH_CN	访谈
 
 RELEASE_TYPE_INTERVIEWS
 	CA	Entrevistes
@@ -15001,6 +15049,7 @@ RELEASE_TYPE_INTERVIEWS
 	NN	Intervju
 	SK	Rozhovory
 	SV	Intervjuer
+	ZH_CN	访谈
 
 RELEASE_TYPE_AUDIOBOOK
 	CA	Audiollibre
@@ -15013,6 +15062,7 @@ RELEASE_TYPE_AUDIOBOOK
 	NN	Lydbok
 	SK	Audiokniha
 	SV	Hörbok
+	ZH_CN	有声书
 
 RELEASE_TYPE_AUDIOBOOKS
 	CA	Audiollibres
@@ -15025,6 +15075,7 @@ RELEASE_TYPE_AUDIOBOOKS
 	NN	Lydbøker
 	SK	Audioknihy
 	SV	Hörböcker
+	ZH_CN	有声书
 
 RELEASE_TYPE_OTHER
 	CA	Altres
@@ -15156,16 +15207,20 @@ DIR
 
 APE
 	EN	Monkey's Audio
+	ZH_CN	Monkey's Audio
 
 MP3
 	EN	MP3
+	ZH_CN	MP3
 
 MP2
 	EN	MP2
+	ZH_CN	MP2
 
 ALC
 	CA	Sense pèrdues d'Apple
 	EN	Apple Lossless
+	ZH_CN	Apple Lossless
 
 ALCX
 	CA	Àudio líder sense pèrdues d'Apple
@@ -15196,9 +15251,11 @@ MOV
 
 AAC
 	EN	AAC
+	ZH_CN	AAC
 
 MP4
 	EN	MPEG-4
+	ZH_CN	MPEG-4
 
 MP4X
 	CA	Àudio líder en MPEG-4
@@ -15209,6 +15266,7 @@ MP4X
 
 SLS
 	EN	MPEG-4 SLS / HD-AAC
+	ZH_CN	MPEG-4 SLS / HD-AAC
 
 M3U
 	CA	Llista de reproducció M3U
@@ -15256,12 +15314,15 @@ PLS
 
 MPC
 	EN	Musepack
+	ZH_CN	Musepack
 
 WVP
 	EN	WavPack
+	ZH_CN	WavPack
 
 WVPX
 	EN	WavPack DSD
+	ZH_CN	WavPack DSD
 
 SHN
 # SLT: Please note that "Shorten" is a file format name, thus doesn't need to be translated
@@ -15269,6 +15330,7 @@ SHN
 
 WMA
 	EN	Windows Media
+	ZH_CN	Windows Media
 
 WMAL
 	CA	WMA sense pèrdua
@@ -15283,12 +15345,14 @@ WMAP
 	NB	WMAPro
 	NN	WMAPro
 	PL	WMAPro
+	ZH_CN	WMA Pro
 
 MMS
 	EN	Microsoft Media Server
 	ES	Servidor de medios de Microsoft
 	NB	Microsoft Media Server
 	NN	Microsoft Media Server
+	ZH_CN	Microsoft Media Server
 
 ASX
 	CA	Llista de reproducció ASX
@@ -15335,6 +15399,7 @@ M4P
 
 AIF
 	EN	AIFF
+	ZH_CN	AIFF
 
 UNK
 	CA	Desconegut
@@ -15361,12 +15426,15 @@ UNK
 
 WAV
 	EN	WAV
+	ZH_CN	WAV
 
 FLC
 	EN	FLAC
+	ZH_CN	FLAC
 
 PCM
 	EN	PCM
+	ZH_CN	PCM
 
 FEC
 	CA	FLAC amb CUEsheet incrustat
@@ -15391,18 +15459,23 @@ FEC
 
 OGG
 	EN	Ogg Vorbis
+	ZH_CN	Ogg Vorbis
 
 OGF
 	EN	Ogg FLAC
+	ZH_CN	Ogg FLAC
 
 DFF
 	EN	DFF
+	ZH_CN	DFF
 
 DSF
 	EN	DSF
+	ZH_CN	DSF
 
 OPS
 	EN	Opus
+	ZH_CN	Opus
 
 MODIFIED
 	CA	Modificat
@@ -16004,6 +16077,7 @@ KBPS
 	RU	кбит/с
 	SK	kbps
 	SV	kbit/s
+	ZH_CN	kbps
 
 NO_LIMIT
 	CA	Sense límit
@@ -16249,7 +16323,7 @@ OF
 	RU	из
 	SK	z
 	SV	av
-	ZH_CN	的
+	ZH_CN	/
 
 TO
 	CA	a
@@ -16782,6 +16856,7 @@ DISCSUBTITLE
 	NN	Undertittel for sett/album
 	SK	Podtitul súpravy/albumu
 	SV	Set/Album undertitel
+	ZH_CN	专辑副标题
 
 WORK
 	CA	Treball
@@ -20029,6 +20104,7 @@ PATH
 	NN	Bane
 	SK	Cesta
 	SV	Sökväg
+	ZH_CN	路径
 
 RADIO_TUNEIN_DESC
 	CA	Si ja sabeu l'URL de l'emissora que voleu escoltar, introduïu-la aquí i feu clic al botó "Sintonitza". Podeu introduir l'URL de la transmissió de ràdio en si (per exemple, http://62.49.59.50:8000) o del fitxer de la llista de reproducció que apunta a la transmissió (per exemple, http://www.hitzradio.com/hitzradio.pls).
@@ -20660,6 +20736,7 @@ INFORMATION_PLAYER_IP_ABBR
 	PL	Adres IP
 	RU	IP-адрес
 	SK	IP
+	ZH_CN	IP
 
 INFORMATION_PLAYER_PORT
 	CA	Número de port del reproductor
@@ -20720,6 +20797,7 @@ INFORMATION_PLAYER_MAC
 
 INFORMATION_PLAYER_MAC_ABBR
 	EN	MAC
+	ZH_CN	MAC
 
 INFORMATION_PLAYER_SIGNAL_STRENGTH
 	CA	Intensitat del senyal sense fil
@@ -20941,6 +21019,7 @@ INFORMATION_SERVER_IP_ABBR
 	PL	Adres IP
 	RU	IP-адрес
 	SK	IP
+	ZH_CN	IP
 
 INFORMATION_SERVER_PORT
 	CA	Número de port del servidor
@@ -21488,6 +21567,7 @@ NOT_IN_RANGE
 COLON
 	EN	:
 	FR	 :
+	ZH_CN	:
 
 SETUP_SCROLLPIXELS
 	CA	Píxels de desplaçament
@@ -22070,6 +22150,7 @@ SETUP_USETIT1ASWORK_DESC
 	NL	Voor bestanden die ID3-tags gebruiken, moet u dit aanpassen aan het gedrag van uw tagger. Sommige gebruiken TIT1 voor Werk, andere voor Groepering (en in sommige gevallen is dit configureerbaar).
 	NN	For filer med ID3-taggar bør dette svare til korleis taggeprogrammet ditt verkar. Nokre brukar TIT1 for verk, andre for gruppering (og i nokre kan det stillast inn).
 	SK	Pri súboroch s tagmi ID3 nastavte túto možnosť podľa správania vášho editora tagov. Niektoré používajú TIT1 pre dielo, iné pre zoskupenie (a v niektorých sa to dá nastaviť).
+	ZH_CN	对于使用 ID3 标签的文件，请按你所用标签工具的习惯设置：有的工具用 TIT1 表示「作品」，有的用来表示「分组」（部分工具可配置）。
 
 SETUP_USETIT1ASWORK_1
 	CA	Tracta l'etiqueta MP3 TIT1 com a Treball i l'etiqueta MP3 GRP1 com a Agrupació
@@ -22082,6 +22163,7 @@ SETUP_USETIT1ASWORK_1
 	NL	Behandel MP3-tag TIT1 als Werk en MP3-tag GRP1 als Groepering
 	NN	Bruk MP3-taggen TIT1 som verk og MP3-taggen GRP1 som gruppering
 	SK	Považovať MP3 tag TIT1 za dielo a MP3 tag GRP1 za zoskupenie
+	ZH_CN	把 MP3 标签 TIT1 视为「作品」，GRP1 视为「分组」
 
 SETUP_USETIT1ASWORK_0
 	CA	Tracta l'etiqueta MP3 TIT1 com a Agrupació (crea una etiqueta WORK definida per l'usuari si també necessites Work)
@@ -22094,6 +22176,7 @@ SETUP_USETIT1ASWORK_0
 	NL	Behandel MP3-tag TIT1 als Groepering (maak een door de gebruiker gedefinieerde tag WORK aan als je Work ook nodig hebt).
 	NN	Bruk MP3-taggen TIT1 som gruppering (lag ein eigendefinert WORK-tagg viss du òg treng verk)
 	SK	Považovať MP3 tag TIT1 za zoskupenie (ak potrebujete aj dielo, vytvorte používateľský tag WORK)
+	ZH_CN	把 MP3 标签 TIT1 视为「分组」（如果同样需要「作品」，请另建一个 WORK 标签）
 
 SETUP_USETPE2ASALBUMARTIST_DESC
 	CA	El format d'etiqueta MP3 no proporciona una manera estàndard de definir un artista d'àlbum. Algunes eines d'etiquetatge MP3 utilitzen el camp TPE2 per a l'artista d'àlbum (iTunes, Winamp, Windows Media Player), mentre que d'altres poden utilitzar-lo per al significat previst de "Banda/orquestra". Seleccioneu el significat que voleu que utilitzi el Lyrion Music Server. Si canvieu aquesta configuració, s'iniciarà una nova exploració de la vostra biblioteca musical.
@@ -23417,9 +23500,11 @@ SETUP_DIGITALOUTPUTENCODING_DESC
 
 DIGITALOUTPUTENCODING_SPDIF
 	EN	S/PDIF
+	ZH_CN	S/PDIF
 
 DIGITALOUTPUTENCODING_AESEBU
 	EN	AES/EBU
+	ZH_CN	AES/EBU
 
 AUDIO_SOURCE_BALANCED_AES
 	CA	AES/EBU equilibrat
@@ -26710,9 +26795,11 @@ JIVE_SAVEPLAYLIST_HELP
 
 JIVE_ALLOWEDCHARS_WITHCAPS
 	EN	 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+{}|:\"'<>?-=,./~`[];0123456789
+	ZH_CN	 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+{}|:\"'<>?-=,./~`[];0123456789
 
 JIVE_ALLOWEDCHARS_NOCAPS
 	EN	 abcdefghijklmnopqrstuvwxyz!@#$%^&*()_+{}|:\"'<>?-=,./~`[];0123456789
+	ZH_CN	 abcdefghijklmnopqrstuvwxyz!@#$%^&*()_+{}|:\"'<>?-=,./~`[];0123456789
 
 JIVE_ALARMSET_HELP
 	CA	Utilitzeu la roda de desplaçament per canviar els dígits del rellotge i, a continuació, premeu el botó central per seleccionar-lo. Premeu el botó central després d'introduir l'hora per definir l'hora de l'alarma.
@@ -28191,6 +28278,7 @@ USB
 	NB	Usb-port
 	NN	Usb-port
 	SK	USB
+	ZH_CN	USB
 
 SD
 	CA	Tarja SD
@@ -28502,6 +28590,7 @@ MORE_ON_GITHUB
 	NN	Sjå endringane på GitHub...
 	SK	Pozrite si zmeny na GitHube...
 	SV	Kolla förändringarna på Github
+	ZH_CN	去 GitHub 看这次的改动…
 
 UPDATE
 	CA	Actualització
