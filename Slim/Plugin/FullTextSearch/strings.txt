@@ -12,6 +12,7 @@ PLUGIN_FULLTEXT
 	PL	Wyszukiwanie pełnotekstowe
 	SK	Fulltextové vyhľadávanie
 	SV	Fulltextssökning
+	ZH_CN	全文搜索
 
 PLUGIN_FULLTEXT_DESC
 	CA	Aquesta extensió substitueix la cerca de títol, força simplista, per una cerca de text complet. Això permetria, per exemple, trobar llistes de reproducció amb una pista del títol cercat o filtrar els fitxers amb pèrdua afegint "flac" al terme de cerca. Si desactiveu aquest connector, es restaura l'antiga cerca de títol simple. Usuaris avançats, tingueu en compte que la cerca de text complet no està disponible quan s'utilitza MySQL.
@@ -27,6 +28,7 @@ PLUGIN_FULLTEXT_DESC
 	PL	Ten dodatek zastępuje proste wyszukiwanie tytułów utworów wyszukiwaniem pełnotekstowym. To pozwoli np. na znalezienie list odtwarzania, które zawierają szukaną nazwę utworu lub na filtrowanie stratnych plików przez dodanie "flac" do wyszukiwanej frazy. Wyłączenie dodatku przywraca starą, prostą wyszukiwarkę. Notka dla poweruserów: wyszukiwanie pełnotekstowe nie jest dostępne dla MySQL.
 	SK	Toto rozšírenie nahrádza pomerne jednoduché vyhľadávanie v názvoch fulltextovým vyhľadávaním. Nájde napríklad zoznamy skladieb, ktoré obsahujú skladbu s hľadaným názvom, alebo odfiltruje stratové súbory, ak k hľadanému výrazu pridáte „flac“. Vypnutím tohto doplnku sa obnoví pôvodné jednoduché vyhľadávanie v názvoch. Upozornenie pre pokročilých používateľov: fulltextové vyhľadávanie nie je k dispozícii pri použití MySQL.
 	SV	Detta pluginprogram ersätter den enkla titelsökningen med en fulltextsökning. Den hittar t.ex. spellistor med ett spår från den sökta titeln, eller filtrera ut förlustbehäftade genom att lägga till strängen "flac" sökkriteriet. Avaktivering av detta pluginprogram återställer gamla enkla sökfunktionen.
+	ZH_CN	此扩展用全文搜索取代原来过于简单的标题搜索。例如可以找到播放列表中包含所搜标题曲目的列表，或在搜索词中加入 "flac" 以过滤掉有损文件。禁用此插件可恢复旧的简单标题搜索。高级用户注意：使用 MySQL 时无法使用全文搜索。
 
 PLUGIN_FULLTEXT_PROGRESS
 	CA	Creació d'un índex de text complet
@@ -42,3 +44,4 @@ PLUGIN_FULLTEXT_PROGRESS
 	PL	Budowanie indeksu wyszukiwarki pełnotekstowej
 	SK	Vytvára sa fulltextový index
 	SV	Skapar fulltextindex
+	ZH_CN	正在构建全文索引

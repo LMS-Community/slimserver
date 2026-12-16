@@ -16,6 +16,7 @@ PLUGIN_MY_APPS_MODULE_NAME
 	RU	Мои приложения
 	SK	Moje aplikácie
 	SV	Mina program
+	ZH_CN	我的应用
 
 PLUGIN_MY_APPS_NO_APPS
 	CA	Cap aplicació instal·lada
@@ -31,3 +32,4 @@ PLUGIN_MY_APPS_NO_APPS
 	PL	Brak zainstalowanych aplikacji
 	SK	Nie je nainštalovaná žiadna aplikácia
 	SV	Inga program är installerade
+	ZH_CN	未安装应用

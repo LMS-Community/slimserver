@@ -11,6 +11,7 @@ PLUGIN_VIEW_TAGS
 	NN	Avansert taggvising
 	SK	Rozšírené zobrazenie značiek
 	SV	Avancerad tag-vy
+	ZH_CN	高级标签视图
 
 PLUGIN_VIEW_TAGS_WCOM
 	CA	Informació comercial (WCOM)
@@ -25,6 +26,7 @@ PLUGIN_VIEW_TAGS_WCOM
 	NN	Kommersiell informasjon (WCOM)
 	SK	Obchodné informácie (WCOM)
 	SV	Kommersiell information (WCOM)
+	ZH_CN	商业信息 (WCOM)
 
 PLUGIN_VIEW_TAGS_WCOP
 	CA	Drets/informació legal (WCOP, LLICÈNCIA)
@@ -39,6 +41,7 @@ PLUGIN_VIEW_TAGS_WCOP
 	NN	Opphavsrett/juridisk informasjon (WCOP, LICENSE)
 	SK	Autorské práva/právne informácie (WCOP, LICENSE)
 	SV	Upphovsrätt/Jrididsk information (WCOP, LICENS)
+	ZH_CN	版权/法律信息 (WCOP, LICENSE)
 
 PLUGIN_VIEW_TAGS_WOAF
 	CA	Pàgina web oficial de fitxers d'àudio (WOAF)
@@ -53,6 +56,7 @@ PLUGIN_VIEW_TAGS_WOAF
 	NN	Offisiell nettside for lydfilen (WOAF)
 	SK	Oficiálna webová stránka zvukového súboru (WOAF)
 	SV	Officiell download websida (WOAF)
+	ZH_CN	官方音频文件网页 (WOAF)
 
 PLUGIN_VIEW_TAGS_WOAR
 	CA	Pàgina oficial de l'intèrpret (WOAR, LLOC WEB)
@@ -67,6 +71,7 @@ PLUGIN_VIEW_TAGS_WOAR
 	NN	Offisiell nettside for artisten (WOAR, WEBSITE)
 	SK	Oficiálna webová stránka interpreta (WOAR, WEBSITE)
 	SV	Officiell artistwebsida (WOAR, WEBSITE)
+	ZH_CN	官方艺术家网页 (WOAR, WEBSITE)
 
 PLUGIN_VIEW_TAGS_WOAS
 	CA	Pàgina web oficial de fonts d'àudio (WOAS)
@@ -81,6 +86,7 @@ PLUGIN_VIEW_TAGS_WOAS
 	NN	Offisiell nettside for lydkjelda (WOAS)
 	SK	Oficiálna webová stránka zdroja zvuku (WOAS)
 	SV	Officiell ursprungssida för ljudfilerna (WOAS)
+	ZH_CN	官方音频来源网页 (WOAS)
 
 PLUGIN_VIEW_TAGS_WORS
 	CA	Pàgina d'inici de l'estació de ràdio (WORS)
@@ -95,6 +101,7 @@ PLUGIN_VIEW_TAGS_WORS
 	NN	Heimesida til radiostasjonen (WORS)
 	SK	Domovská stránka rozhlasovej stanice (WORS)
 	SV	Websida för radiostation (WORS)
+	ZH_CN	电台主页 (WORS)
 
 PLUGIN_VIEW_TAGS_WPUB
 	CA	Lloc web de l'editorial (EPUB)
@@ -109,6 +116,7 @@ PLUGIN_VIEW_TAGS_WPUB
 	NN	Nettsida til utgivaren (WPUB)
 	SK	Webová stránka vydavateľa (WPUB)
 	SV	Utgivarens websida (WPUB)
+	ZH_CN	出版者网页 (WPUB)
 
 PLUGIN_VIEW_TAGS_STD_URL
 	CA	Etiquetes d'URL estàndard
@@ -123,6 +131,7 @@ PLUGIN_VIEW_TAGS_STD_URL
 	NN	Vanlege URL-taggar
 	SK	Štandardné značky URL
 	SV	Standard URL-taggar
+	ZH_CN	标准 URL 标签
 
 PLUGIN_VIEW_TAGS_CUSTOM_TAGS
 	CA	Etiquetes addicionals per mostrar
@@ -137,6 +146,7 @@ PLUGIN_VIEW_TAGS_CUSTOM_TAGS
 	NN	Fleire taggar som skal visast
 	SK	Ďalšie zobrazované značky
 	SV	Visa även följande taggar
+	ZH_CN	要显示的额外标签
 
 PLUGIN_VIEW_TAGS_CUSTOM_TAGS_DESC
 	CA	"Nom de l'etiqueta" es refereix a l'etiqueta real, tal com s'emmagatzema al fitxer, p. "LLOC WEB". El menú "Mostra les etiquetes" les mostra. El "Nom que es mostrarà" és un nom més fàcil d'utilitzar a la interfície d'usuari. "URL" defineix si el camp conté un URL. En aquest cas, les interfícies d'usuari capaços d'enllaçar amb URL poden representar el contingut amb un enllaç.
@@ -151,6 +161,7 @@ PLUGIN_VIEW_TAGS_CUSTOM_TAGS_DESC
 	NN	«Taggnamn» er sjølve taggen slik han er lagra i fila, t.d. «WEBSITE». Menyen «Vis taggar» viser desse. «Namn som blir vist» er eit meir brukarvenleg namn som blir brukt i grensesnittet. «URL» seier om feltet inneheld ein URL. I så fall kan grensesnitt som støttar lenkjer, vise innhaldet som ei lenkje.
 	SK	„Názov značky“ označuje skutočnú značku uloženú v súbore, napr. „WEBSITE“. Zobrazuje ich ponuka „Zobraziť značky“. „Zobrazovaný názov“ je zrozumiteľnejší názov, ktorý sa použije v rozhraní. „URL“ určuje, či pole obsahuje URL. V takom prípade ho rozhrania, ktoré podporujú odkazy, môžu zobraziť ako odkaz.
 	SV	"Tag namn" är det namnet som används i filen, t.ex "WEBSITE". Det namnet visas också i "Visa Taggar" menyn. "Tagnamn som visas" är ett mer användarvänligt namn som visas in användargränssnittet. "URL" bestämmer om det visade värdet visas som en länk eller inte.
+	ZH_CN	“标签名”是文件中实际保存的标签名，例如 "WEBSITE"。“查看标签”菜单会显示这些内容。“显示名称”是在界面中使用的更友好的名称。“URL”表示该字段是否包含 URL，若包含，能处理链接的界面会将其显示为链接。
 
 PLUGIN_VIEW_TAGS_TAG_NAME
 	CA	Nom de l'etiqueta
@@ -165,6 +176,7 @@ PLUGIN_VIEW_TAGS_TAG_NAME
 	NN	Taggnamn
 	SK	Názov značky
 	SV	Tagnamn
+	ZH_CN	标签名
 
 PLUGIN_VIEW_TAGS_TAG_HUMAN_READABLE
 	CA	Nom de l'etiqueta que es mostra
@@ -179,6 +191,7 @@ PLUGIN_VIEW_TAGS_TAG_HUMAN_READABLE
 	NN	Namn som blir vist
 	SK	Zobrazovaný názov značky
 	SV	Tagnamn som visas
+	ZH_CN	显示的名称
 
 PLUGIN_VIEW_TAGS_LEVEL
 	CA	Nivell al qual mostrar aquestes etiquetes
@@ -193,6 +206,7 @@ PLUGIN_VIEW_TAGS_LEVEL
 	NN	Nivå der taggane blir viste
 	SK	Úroveň, na ktorej sa majú značky zobraziť
 	SV	Nivå på vilken denna tag visas
+	ZH_CN	这些标签显示在哪个层级
 
 PLUGIN_VIEW_TAGS_TOPLEVEL
 	CA	Mostra les etiquetes al nivell superior
@@ -207,6 +221,7 @@ PLUGIN_VIEW_TAGS_TOPLEVEL
 	NN	Vis taggane på øvste nivå
 	SK	Zobraziť značky na najvyššej úrovni
 	SV	Visa taggen på översta nivån
+	ZH_CN	在顶层显示标签
 
 PLUGIN_VIEW_TAGS_MOREINFO
 	CA	Mostra les etiquetes a "Més informació"
@@ -221,6 +236,7 @@ PLUGIN_VIEW_TAGS_MOREINFO
 	NN	Vis taggane i «Meir info»
 	SK	Zobraziť značky v „Ďalšie informácie“
 	SV	Visa taggen i "Mer information"
+	ZH_CN	在“更多信息”中显示标签
 
 PLUGIN_VIEW_TAGS_URL
 	CA	URL
@@ -231,3 +247,4 @@ PLUGIN_VIEW_TAGS_URL
 	NB	URL
 	NN	URL
 	SK	URL
+	ZH_CN	URL

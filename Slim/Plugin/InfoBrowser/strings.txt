@@ -18,6 +18,7 @@ PLUGIN_INFOBROWSER
 	RU	Информационный браузер
 	SK	Informačný prehliadač
 	SV	Infoläsaren
+	ZH_CN	信息浏览器
 
 PLUGIN_INFOBROWSER_DESC
 	CA	Recupereu informació de fonts d'Internet i mostreu-la a través de pantalles remotes, de servidor o de reproductor. Consulteu la secció de configuració per obtenir informació sobre com afegir fonts d'informació addicionals.
@@ -37,6 +38,7 @@ PLUGIN_INFOBROWSER_DESC
 	RU	Извлекайте информацию из Интернета и отображайте ее на экране плеера, сервера или пульта ДУ. Сведения о добавлении дополнительных источников информации см. в разделе "Настройки".
 	SK	Získava informácie z internetových zdrojov a zobrazuje ich na diaľkovom ovládači, na serveri alebo na displeji prehrávača.  Informácie o pridávaní ďalších zdrojov nájdete v časti nastavení.
 	SV	Hämta information från Internet och visa den på fjärrkontrollen, servern eller spelarnas skärmar. Se avsnittet om inställningar för mer information om att lägga till fler informationskällor.
+	ZH_CN	从互联网来源获取信息，并通过遥控器、服务器或播放器显示屏显示。有关添加额外信息来源的说明，请参阅设置部分。
 
 SETUP_PLUGIN_INFOBROWSER_DESC
 	CA	El Navegador d'informació us permet llegir informació de fonts d'Internet al comandament a distància, al servidor o a la pantalla del reproductor Squeezebox. Podeu afegir més fonts d'informació mitjançant la interfície web, a Extres/Navegador d'informació.

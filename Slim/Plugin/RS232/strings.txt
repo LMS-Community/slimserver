@@ -18,6 +18,7 @@ PLUGIN_RS232_NAME
 	RU	RS232
 	SK	RS232
 	SV	RS232
+	ZH_CN	RS232
 
 PLUGIN_RS232_NAME_DESC
 	CA	Accés RS232 per a Transporter
@@ -37,6 +38,7 @@ PLUGIN_RS232_NAME_DESC
 	RU	Доступ RS232 для Transporter
 	SK	Prístup cez RS232 pre Transporter
 	SV	RS232-åtkomst för Transporter
+	ZH_CN	Transporter 的 RS232 接口
 
 SETUP_CLI_OVER_RS232
 	CA	Interfície CLI sobre RS232

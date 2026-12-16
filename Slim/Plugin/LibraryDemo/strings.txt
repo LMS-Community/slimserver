@@ -10,6 +10,7 @@ PLUGIN_LIBRARY_DEMO
 	NN	Delbibliotek-demo
 	SK	Ukážka podknižníc
 	SV	Delbiblioteksdemo
+	ZH_CN	子音乐库演示
 
 PLUGIN_LIBRARY_DEMO_DESC
 	CA	Complement per demostrar la compatibilitat amb biblioteques múltiples (o virtuals). Aquest complement crearà algunes biblioteques virtuals (en part inútils). Està pensat principalment com a inspiració per als desenvolupadors de complements.
@@ -23,6 +24,7 @@ PLUGIN_LIBRARY_DEMO_DESC
 	NN	Plugin-modul som viser støtta for fleire (eller virtuelle) samlingar. Modulen lagar nokre (delvis ubrukelege) virtuelle samlingar og er mest meint som inspirasjon for plugin-utviklarar.
 	SK	Doplnok na ukážku podpory viacerých (alebo virtuálnych) knižníc. Tento doplnok vytvorí niekoľko (čiastočne nepoužiteľných) virtuálnych knižníc. Slúži najmä ako inšpirácia pre vývojárov doplnkov.
 	SV	Ett pluginprogram för att demonstrera hur delbibliotek kan implementeras. Programmet kommer att skapa flera, delvis oanvändbara delbibliotek. Programmet är mest tänkt som inspiration till pluginprogramsutvecklare.
+	ZH_CN	用于演示多音乐库（虚拟音乐库）支持的插件。它会创建一些（部分没什么用的）虚拟音乐库，主要是给插件开发者作参考。
 
 PLUGIN_LIBRARY_DEMO_ARTISTS
 	CA	Intèrprets que prefereixen les cançons llargues
@@ -36,6 +38,7 @@ PLUGIN_LIBRARY_DEMO_ARTISTS
 	NN	Artistar som er glade i lange spor
 	SK	Interpreti, ktorí milujú dlhé skladby
 	SV	Artister som gärna gör långa låtar
+	ZH_CN	喜欢长曲目的艺术家
 
 PLUGIN_LIBRARY_DEMO_ALBUMS
 	CA	Àlbums amb outro i altres pistes llargues
@@ -49,3 +52,4 @@ PLUGIN_LIBRARY_DEMO_ALBUMS
 	NN	Album med outroar og andre lange spor
 	SK	Albumy s outrami a inými dlhšími skladbami
 	SV	Album med outros och andra långa låtar
+	ZH_CN	含尾奏等较长曲目的专辑

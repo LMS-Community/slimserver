@@ -1,5 +1,6 @@
 PLUGIN_DI_FM_NAME
 	EN	DI.FM - Digitally Imported
+	ZH_CN	DI.FM - Digitally Imported
 
 PLUGIN_DI_FM_DESC
 	CA	DI.FM - Música electrònica addictiva
@@ -14,6 +15,7 @@ PLUGIN_DI_FM_DESC
 	NN	DI.FM - Vanedannande elektronisk musikk
 	SK	DI.FM - návyková elektronická hudba
 	SV	DI.FM - Vanebildande elektronisk musik
+	ZH_CN	DI.FM — 令人上瘾的电子音乐
 
 PLUGIN_DI_FM_MISSING_CREDS
 	CA	Si us plau, visiteu DI.FM a la configuració del Lyrion Music Server per afegir les vostres credencials.
@@ -28,6 +30,7 @@ PLUGIN_DI_FM_MISSING_CREDS
 	NN	Gå til DI.FM i innstillingane for Lyrion Music Server for å leggje inn påloggingsopplysningane dine.
 	SK	Ak chcete pridať svoje prihlasovacie údaje, otvorte DI.FM v nastaveniach Lyrion Music Server.
 	SV	Gå till DI.FM in Lyrion Music Server-inställningarna för att lägga till dina loginuppgifter.
+	ZH_CN	请到 Lyrion Music Server 设置的 DI.FM 页面填写您的账号信息。
 
 PLUGIN_DI_FM_LINK
 	CA	Per crear o gestionar el vostre compte, visiteu <a href="https://www.di.fm" target="_blank">DI.FM</a>.
@@ -42,3 +45,4 @@ PLUGIN_DI_FM_LINK
 	NN	Gå til <a href="https://www.di.fm" target="_blank">DI.FM</a> for å opprette eller administrere kontoen din.
 	SK	Ak si chcete vytvoriť účet alebo ho spravovať, navštívte <a href="https://www.di.fm" target="_blank">DI.FM</a>.
 	SV	Gå till <a href="https://www.di.fm" target="_blank">DI.FM</a> för att skapa eller ändra ditt konto.
+	ZH_CN	如需创建或管理账号，请访问 <a href="https://www.di.fm" target="_blank">DI.FM</a>。

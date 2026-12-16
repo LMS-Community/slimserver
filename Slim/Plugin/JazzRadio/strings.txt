@@ -1,5 +1,6 @@
 PLUGIN_JAZZRADIO_NAME
 	EN	JAZZRADIO.com
+	ZH_CN	JAZZRADIO.com
 
 PLUGIN_JAZZRADIO_DESC
 	CA	JAZZRADIO.com - Gaudeix de bona música de jazz
@@ -14,6 +15,7 @@ PLUGIN_JAZZRADIO_DESC
 	NN	JAZZRADIO.com - Nyt god jazzmusikk
 	SK	JAZZRADIO.com – vychutnajte si skvelý jazz
 	SV	JAZZRADIO.com - Njut av fantastisk jazz
+	ZH_CN	JAZZRADIO.com — 畅享爵士好音乐
 
 PLUGIN_JAZZRADIO_MISSING_CREDS
 	CA	Si us plau, visiteu JAZZRADIO.com a la configuració del Lyrion Music Server per afegir les vostres credencials.
@@ -28,6 +30,7 @@ PLUGIN_JAZZRADIO_MISSING_CREDS
 	NN	Gå til JAZZRADIO.com i innstillingane for Lyrion Music Server for å leggje inn påloggingsopplysningane dine.
 	SK	Ak chcete pridať svoje prihlasovacie údaje, otvorte JAZZRADIO.com v nastaveniach Lyrion Music Server.
 	SV	Gå till JAZZRADIO.com i Lyrion Music Server-inställningarna och lägg till din inloggningsuppgifter.
+	ZH_CN	请到 Lyrion Music Server 设置的 JAZZRADIO.com 页面填写您的账号信息。
 
 PLUGIN_JAZZRADIO_LINK
 	CA	Per crear o gestionar el vostre compte, visiteu <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a>.
@@ -42,3 +45,4 @@ PLUGIN_JAZZRADIO_LINK
 	NN	Gå til <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a> for å opprette eller administrere kontoen din.
 	SK	Ak si chcete vytvoriť alebo spravovať účet, navštívte <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a>.
 	SV	Gå til <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a> för att skapa eller ändra ditt konto.
+	ZH_CN	如需创建或管理账号，请访问 <a href="https://www.jazzradio.com" target="_blank">JAZZRADIO.com</a>。
