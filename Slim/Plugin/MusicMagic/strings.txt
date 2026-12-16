@@ -1,23 +1,7 @@
 # String file for MusicIP plugin
 
 MUSICMAGIC
-	CA	MusicIP
-	CS	MusicIP
-	DA	MusicIP
-	DE	MusicIP
 	EN	MusicIP
-	ES	MusicIP
-	FI	MusicIP
-	FR	MusicIP
-	HU	MusicIP
-	IT	MusicIP
-	NB	MusicIP
-	NL	MusicIP
-	NN	MusicIP
-	PL	MusicIP
-	RU	MusicIP
-	SK	MusicIP
-	SV	MusicIP
 
 MUSICMAGIC_DESC
 	CA	Integració amb MusicIP
@@ -565,25 +549,7 @@ DONT_USE_MUSICMAGIC
 	ZH_CN	不使用MusicIP
 
 SETUP_MUSICMAGIC
-	CA	MusicIP
-	CS	MusicIP
-	DA	MusicIP
-	DE	MusicIP
 	EN	MusicIP
-	ES	MusicIP
-	FI	MusicIP
-	FR	MusicIP
-	HE	MusicIP
-	HU	MusicIP
-	IT	MusicIP
-	NB	MusicIP
-	NL	MusicIP
-	NN	MusicIP
-	PL	MusicIP
-	RU	MusicIP
-	SK	MusicIP
-	SV	MusicIP
-	ZH_CN	MusicIP
 
 SETUP_MUSICMAGIC_DESC
 	CA	El Lyrion Music Server pot utilitzar el vostre programa MusicIP com a font d'informació sobre el títol i el gènere. O el podeu utilitzar per generar mescles instantànies només a nivell de gènere, artista i cançó. Llegir la informació del títol i el gènere és molt més lent que llegir només l'estat de mesclabilitat, sobretot quan es busca només cançons noves i modificades.
@@ -847,15 +813,12 @@ SETUP_MMSPORT_DESC
 
 MUSICMAGIC_MIX
 	CA	Mescla MusicIP
-	CS	MusicIP Mix
-	DA	MusicIP Mix
 	DE	MusicIP-Mix
 	EN	MusicIP Mix
 	ES	Mezcla de MusicIP
 	FI	MusicIP-miksi
 	FR	Mix MusicIP
 	HE	מיקס של MusicIP
-	HU	MusicIP Mix
 	IT	Raccolta MusicIP
 	NB	MusicIP-miks
 	NL	MusicIP-mix
@@ -863,28 +826,22 @@ MUSICMAGIC_MIX
 	PL	Składanka usługi MusicIP
 	RU	Микс MusicIP
 	SK	Mix MusicIP
-	SV	MusicIP Mix
 	ZH_CN	MusicIP混音
 
 MUSICMAGIC_MOODS
 	CA	Mescla d'estats d'ànim de MusicIP
 	CS	MusicIP Mood Mix (podle nálady)
-	DA	MusicIP Mood Mix
 	DE	MusicIP-Stimmungs-Mix
 	EN	MusicIP Mood Mix
 	ES	Mezcla de ambiente de MusicIP
-	FI	MusicIP Mood Mix
 	FR	Mix d'ambiances MusicIP
 	HE	מיקס מצב רוח של MusicIP
 	HU	MusicIP hangulat Mix
 	IT	Raccolta MusicIP per stati d'animo
-	NB	MusicIP Mood Mix
 	NL	MusicIP-stemmingsmix
-	NN	MusicIP Mood Mix
 	PL	Nastrojowa składania w usłudze MusicIP
 	RU	Тематический микс MusicIP
 	SK	Mix MusicIP podľa nálady
-	SV	MusicIP Mood Mix
 	ZH_CN	MusicIP气氛混音
 
 DEBUG_PLUGIN_MUSICIP

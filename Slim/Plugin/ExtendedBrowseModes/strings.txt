@@ -144,7 +144,6 @@ PLUGIN_EXTENDED_BROWSEMODES_RELEASE_TYPE
 	FR	Type de sortie :
 	HU	Kiadás típusa:
 	NB	Utgivelsestype:
-	NL	Release type:
 	NN	Utgivingstype:
 	SK	Typ vydania:
 	SV	Utgåvetyp
@@ -205,7 +204,6 @@ PLUGIN_EXTENDED_BROWSEMODES_COMPILATIONS
 	EN	Compilations
 	ES	Recopilaciones
 	FI	Kokoelmat
-	FR	Compilations
 	HE	אוספים
 	HU	Válogatások
 	IT	Compilation
@@ -528,7 +526,6 @@ PLUGIN_EXTENDED_BROWSEMODES_AUDIOBOOK_GENRES
 	NN	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast, Lydbok, Lydbøker, Opplesning, Tale, Komedie, Kabaret, Humor, Podkast
 	SK	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast, Audiokniha, Audioknihy, Hovorené slovo, Reč, Komédia, Kabaret, Humor
 	SV	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast, Talat, Tal, Ljudbok, Hörbok, Audiobok
-	ZH_CN	Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books & Spoken, Cabaret, Humour, Podcast
 
 PLUGIN_EXTENDED_BROWSEMODES_AUTHORS
 	CA	Autors

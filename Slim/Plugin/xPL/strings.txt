@@ -158,7 +158,6 @@ SETUP_XPLIR_RAW
 	CA	Cru
 	CS	Základní
 	DA	Rå
-	DE	Raw
 	EN	Raw
 	ES	Sin formato
 	FI	Raaka

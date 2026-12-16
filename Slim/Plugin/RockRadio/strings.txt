@@ -1,7 +1,5 @@
 PLUGIN_ROCKRADIO_NAME
-	CA	ROCKRADIO.COM
 	EN	ROCKRADIO.COM
-	ZH_CN	ROCKRADIO.COM
 
 PLUGIN_ROCKRADIO_DESC
 	CA	ROCKRADIO.COM | música rock per a la vida
@@ -14,7 +12,6 @@ PLUGIN_ROCKRADIO_DESC
 	HU	ROCKRADIO.COM | rockzene egy életre
 	NB	ROCKRADIO.COM | rockemusikk for livet
 	NN	ROCKRADIO.COM | rockemusikk for livet
-	SK	ROCKRADIO.COM | rock music for life
 	SV	ROCKRADIO.COM | rockmusik för livet
 	ZH_CN	ROCKRADIO.COM | 摇滚终身
 

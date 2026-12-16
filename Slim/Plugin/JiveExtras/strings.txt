@@ -84,7 +84,6 @@ PLUGIN_JIVEEXTRAS_SOUNDS
 	CA	Sons
 	CS	Zvuky
 	DA	Lyde
-	DE	Sounds
 	EN	Sounds
 	ES	Sonidos
 	FI	Äänet

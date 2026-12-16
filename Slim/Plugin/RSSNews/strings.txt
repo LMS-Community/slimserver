@@ -11,7 +11,6 @@ PLUGIN_RSSNEWS
 	FR	Agrégateur RSS
 	HE	טיקר RSS של חדשות
 	HU	RSS Hírek
-	IT	RSS News Ticker
 	NB	Rss-nyhetstelegraf
 	NL	RSS feeds
 	NN	Rss-nyheitstelegraf
@@ -126,7 +125,6 @@ PLUGIN_RSSNEWS_NO_TITLE
 	ZH_CN	无可用标题
 
 PLUGIN_RSSNEWS_SCREENSAVER
-	CA	RSS News Ticker
 	CS	Proužek informačního kanálu RSS
 	DA	RSS-lysavis med nyheder
 	DE	RSS-Nachrichtenticker
@@ -136,7 +134,6 @@ PLUGIN_RSSNEWS_SCREENSAVER
 	FR	Agrégateur RSS
 	HE	טיקר RSS של חדשות
 	HU	RSS Hírek
-	IT	RSS News Ticker
 	NB	Rss-nyhetstelegraf
 	NL	RSS feeds
 	NN	Rss-nyheitstelegraf
@@ -147,7 +144,6 @@ PLUGIN_RSSNEWS_SCREENSAVER
 	ZH_CN	RSS 新闻滚动条
 
 PLUGIN_RSSNEWS_NAME
-	CA	RSS News Ticker
 	CS	Proužek informačního kanálu RSS
 	DA	RSS-lysavis med nyheder
 	DE	RSS-Nachrichtenticker
@@ -157,7 +153,6 @@ PLUGIN_RSSNEWS_NAME
 	FR	Agrégateur RSS
 	HE	טיקר RSS של חדשות
 	HU	RSS Hírek
-	IT	RSS News Ticker
 	NB	Rss-nyhetstelegraf
 	NL	RSS feeds
 	NN	Rss-nyheitstelegraf

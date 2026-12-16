@@ -7,7 +7,6 @@ PLUGIN_DSTM
 	FR	N'arrêtez pas la musique
 	HU	Ne hagyja abba a zenét
 	NB	Ikke stopp musikken
-	NL	Don't Stop The Music
 	NN	Ikkje stopp musikken
 	SK	Nezastavujte hudbu
 	SV	Stoppa inte musiken

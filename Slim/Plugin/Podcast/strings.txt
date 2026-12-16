@@ -3,17 +3,12 @@
 PLUGIN_PODCAST
 	CA	Pòdcast
 	CS	Podcasty
-	DA	Podcasts
-	DE	Podcasts
 	EN	Podcasts
-	ES	Podcasts
 	FI	Podcast-lähetykset
-	FR	Podcasts
 	HE	פריטי Podcast
 	HU	Podcastok
 	IT	Podcast
 	NB	Podkaster
-	NL	Podcasts
 	NN	Podkastar
 	PL	Podcasty
 	RU	Подкасты

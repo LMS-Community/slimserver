@@ -113,7 +113,6 @@ PLUGIN_FAVORITES_USE_DSTM
 	FR	N'arrêtez pas la musique
 	HU	Ne hagyd abba a zenét
 	NB	Ikke stopp musikken
-	NL	Don't Stop The Music
 	NN	Ikkje stopp musikken
 	SK	Nezastavujte hudbu
 	SV	Stoppa inte musiken
@@ -582,7 +581,6 @@ PLUGIN_FAVORITES_NAME
 	CA	Nom
 	CS	Název
 	DA	Navn
-	DE	Name
 	EN	Name
 	ES	Nombre
 	FI	Nimi
@@ -599,24 +597,13 @@ PLUGIN_FAVORITES_NAME
 	ZH_CN	名称
 
 PLUGIN_FAVORITES_URL
-	CA	URL
 	CS	Adresa URL
 	DA	Internetadresse
-	DE	URL
 	EN	URL
-	ES	URL
-	FI	URL
-	FR	URL
-	HU	URL
-	IT	URL
 	NB	Url
-	NL	URL
 	NN	Url
 	PL	Adres URL
-	RU	URL
-	SK	URL
 	SV	Webbadress
-	ZH_CN	URL
 
 PLUGIN_FAVORITES_SAVE
 	CA	Desa a Preferits

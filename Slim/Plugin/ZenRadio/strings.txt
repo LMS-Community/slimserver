@@ -1,7 +1,5 @@
 PLUGIN_ZENRADIO_NAME
-	CA	Zen Radio
 	EN	Zen Radio
-	ZH_CN	Zen Radio
 
 PLUGIN_ZENRADIO_DESC
 	CA	Zen Radio - Música de relaxació i meditació

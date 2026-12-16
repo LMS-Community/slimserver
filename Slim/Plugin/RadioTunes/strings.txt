@@ -1,7 +1,5 @@
 PLUGIN_RADIOTUNES_NAME
-	CA	RadioTunes.com
 	EN	RadioTunes.com
-	ZH_CN	RadioTunes.com
 
 PLUGIN_RADIOTUNES_DESC
 	CA	RadioTunes.com - La teva dosi musical diària

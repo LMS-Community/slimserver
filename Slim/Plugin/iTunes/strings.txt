@@ -1,24 +1,7 @@
 # String file for iTunes plugin
 
 ITUNES
-	CA	iTunes
-	CS	iTunes
-	DA	iTunes
-	DE	iTunes
 	EN	iTunes
-	ES	iTunes
-	FI	iTunes
-	FR	iTunes
-	HU	iTunes
-	IT	iTunes
-	NB	iTunes
-	NL	iTunes
-	NN	iTunes
-	PL	iTunes
-	RU	iTunes
-	SK	iTunes
-	SV	iTunes
-	ZH_CN	iTunes
 
 ITUNES_DESC
 	CA	Integració d'iTunes
@@ -102,7 +85,6 @@ ITUNES_PODCASTS
 	RU	Подкасты iTunes
 	SK	Podcasty iTunes
 	SV	iTunes-poddsändningar
-	ZH_CN	iTunes Podcasts
 
 USE_ITUNES
 	CA	Utilitzeu iTunes
@@ -128,27 +110,7 @@ USE_ITUNES
 	ZH_CN	使用iTunes
 
 SETUP_ITUNES
-	CA	iTunes
-	CS	iTunes
-	DA	iTunes
-	DE	iTunes
 	EN	iTunes
-	ES	iTunes
-	FI	iTunes
-	FR	iTunes
-	HE	iTunes
-	HU	iTunes
-	IT	iTunes
-	JA	iTunes
-	NB	iTunes
-	NL	iTunes
-	NN	iTunes
-	PL	iTunes
-	PT	iTunes
-	RU	iTunes
-	SK	iTunes
-	SV	iTunes
-	ZH_CN	iTunes
 
 SETUP_ITUNES_DESC
 	CA	Lyrion Music Server pot utilitzar la vostra biblioteca de música i llistes de reproducció d'iTunes. Qualsevol canvi que feu a iTunes es reflectirà al vostre reproductor. Marqueu la casella següent si voleu importar la informació de la vostra biblioteca musical d'iTunes.
@@ -412,12 +374,10 @@ ITUNES_PROGRESS
 	CA	Importació d'iTunes
 	CS	Import iTunes
 	DA	Import af iTunes
-	DE	iTunes Import
 	EN	iTunes Import
 	ES	Importación de iTunes
 	FI	iTunesin tuonti
 	FR	Importation iTunes
-	HU	iTunes Import
 	IT	Importazione da iTunes
 	NB	iTunes-importering
 	NL	iTunes importeren

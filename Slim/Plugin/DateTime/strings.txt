@@ -10,7 +10,6 @@ PLUGIN_SCREENSAVER_DATETIME
 	FI	Päivämäärä ja aika
 	FR	Date et heure
 	HE	שומר מסך של תאריך ושעה
-	HU	Date and Time
 	IT	Data e ora
 	NB	Dato og klokkeslett
 	NL	Datum en tijd

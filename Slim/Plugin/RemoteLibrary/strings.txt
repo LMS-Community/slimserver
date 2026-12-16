@@ -64,7 +64,6 @@ PLUGIN_REMOTE_LIBRARY_PASSWORD
 	FI	Salasana
 	FR	Mot de passe
 	HU	Jelszó
-	IT	Password
 	NB	Passord
 	NL	Wachtwoord
 	NN	Passord
@@ -413,7 +412,6 @@ PLUGIN_REMOTE_LIBRARY_REMOTE_LMS_DESC
 	ZH_CN	在某些情况下远程 Lyrion Music Server 无法被自动发现（例如使用 VPN 连接时）。您可以手动输入服务器地址来应对这些情况。可以使用 IP 地址或完整域名。端口通常是 9000，但也可能不同，请检查您的远程服务器。
 
 PLUGIN_REMOTE_LIBRARY_REMOTE_LMS_PROMPT
-	CA	http://yourserver:<Port> or http://<IP address>:9000
 	CS	http://vasserver:<port> nebo http://<IP adresa>:9000
 	DA	http://dinserver:<Port> or http://<IP addresse>:9000
 	DE	http://deinserver:<Port> oder http://<IP-Adresse>:9000
@@ -474,4 +472,3 @@ PLUGIN_REMOTE_LIBRARY_IGNORE_MENU_DEFAULT
 	PL	Movies, Video, Pictures, Images, Filmy, Obrazy, Zdjęcia, Wideo
 	SK	Filmy, Video, Obrázky, Fotografie
 	SV	Film, Video, Fotos, Bilder, Videos, Foto, Bild
-	ZH_CN	Movies, Video, Pictures, Images

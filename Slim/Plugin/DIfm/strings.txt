@@ -1,6 +1,5 @@
 PLUGIN_DI_FM_NAME
 	EN	DI.FM - Digitally Imported
-	ZH_CN	DI.FM - Digitally Imported
 
 PLUGIN_DI_FM_DESC
 	CA	DI.FM - Música electrònica addictiva

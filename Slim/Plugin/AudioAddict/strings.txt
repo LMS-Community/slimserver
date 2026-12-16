@@ -1,6 +1,5 @@
 PLUGIN_AUDIO_ADDICT_NAME
 	EN	AudioAddict
-	ZH_CN	AudioAddict
 
 PLUGIN_AUDIO_ADDICT_DESC
 	CA	AudioAddict - proporciona accés a ClassicalRadio, DI.fm, JazzRadio, RadioTunes, RockRadio i ZenRadio

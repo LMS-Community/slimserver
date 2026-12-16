@@ -1,7 +1,6 @@
 PLUGIN_UPNP_MODULE_NAME
 	CS	Rozhraní médií UPnP/DLNA
 	DA	UPnP/DLNA-mediegrænseflade
-	DE	UPnP/DLNA Media Interface
 	EN	UPnP/DLNA Media Interface
 	ES	Interfaz multimedia UPnP/DLNA
 	FI	UPnP/DLNA Media -käyttöliittymä
@@ -9,7 +8,6 @@ PLUGIN_UPNP_MODULE_NAME
 	HU	UPnP/DLNA média interfész
 	IT	Interfaccia multimediale UPnP/DLNA
 	NB	UPnP/DLNA-mediegrensesnitt
-	NL	UPnP/DLNA Media Interface
 	NN	UPnP/DLNA-mediegrensesnitt
 	PL	Interfejs multimedialny UPnP/DLNA
 	RU	Интерфейс UPnP/DLNA Media

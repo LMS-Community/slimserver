@@ -1,15 +1,12 @@
 PLUGIN_AUDIOSCROBBLER_MODULE_NAME
 	EN	Audioscrobbler
 	RU	Скробблер
-	ZH_CN	Audioscrobbler
 
 PLUGIN_AUDIOSCROBBLER_LASTFM
 	EN	Last.fm
-	ZH_CN	Last.fm
 
 PLUGIN_AUDIOSCROBBLER_LISTENBRAINZ
 	EN	ListenBrainz
-	ZH_CN	ListenBrainz
 
 PLUGIN_AUDIOSCROBBLER_LISTENBRAINZ_LABEL
 	CA	API ListenBrainz (Experimental)
@@ -639,7 +636,6 @@ SETUP_PLUGIN_AUDIOSCROBBLER_INCLUDE_RADIO
 	ES	Scrobble en radio por Internet.
 	FI	Lähetä nettiradion tiedot.
 	FR	Envoyer la radio Internet.
-	HU	Scrobble Internet Radio.
 	IT	Registra i brani della radio su Internet.
 	NB	Scrobble Internett-radio.
 	NL	Scrobbel internetradio.

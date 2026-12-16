@@ -1,6 +1,5 @@
 PLUGIN_JAZZRADIO_NAME
 	EN	JAZZRADIO.com
-	ZH_CN	JAZZRADIO.com
 
 PLUGIN_JAZZRADIO_DESC
 	CA	JAZZRADIO.com - Gaudeix de bona música de jazz

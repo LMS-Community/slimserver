@@ -21,45 +21,10 @@ PLUGIN_INTERNET_RADIO_MODULE_NAME_DESC
 	ZH_CN	网络电台目录
 
 PLUGIN_RADIOTIME_MODULE_NAME
-	CA	TuneIn Radio
-	CS	TuneIn Radio
-	DA	TuneIn Radio
-	DE	TuneIn Radio
 	EN	TuneIn Radio
-	ES	TuneIn Radio
-	FI	TuneIn Radio
-	FR	TuneIn Radio
-	HE	TuneIn Radio
-	HU	TuneIn Radio
-	IT	TuneIn Radio
-	NB	TuneIn Radio
-	NL	TuneIn Radio
-	NN	TuneIn Radio
-	PL	TuneIn Radio
-	RU	TuneIn Radio
-	SK	TuneIn Radio
-	SV	TuneIn Radio
-	ZH_CN	TuneIn Radio
 
 PLUGIN_RADIOTIME_MODULE_TITLE
-	CA	TuneIn Radio
-	CS	TuneIn Radio
-	DA	TuneIn Radio
-	DE	TuneIn Radio
 	EN	TuneIn Radio
-	ES	TuneIn Radio
-	FI	TuneIn Radio
-	FR	TuneIn Radio
-	HU	TuneIn Radio
-	IT	TuneIn Radio
-	NB	TuneIn Radio
-	NL	TuneIn Radio
-	NN	TuneIn Radio
-	PL	TuneIn Radio
-	RU	TuneIn Radio
-	SK	TuneIn Radio
-	SV	TuneIn Radio
-	ZH_CN	TuneIn Radio
 
 PLUGIN_RADIOTIME_LOADING
 	CA	S'està carregant TuneIn Radio...
@@ -219,16 +184,11 @@ RADIOTIME_NEWS
 RADIOTIME_PODCAST
 	CA	Pòdcasts
 	CS	Podcasty
-	DA	Podcasts
-	DE	Podcasts
 	EN	Podcasts
-	ES	Podcasts
 	FI	Podcastit
-	FR	Podcasts
 	HU	Podcastok
 	IT	Podcast
 	NB	Podkaster
-	NL	Podcasts
 	NN	Podkastar
 	PL	Podcasty
 	RU	Подкасты
@@ -262,7 +222,6 @@ RADIOTIME_SPORTS
 	EN	Sports
 	ES	Deportes
 	FI	Urheilu
-	FR	Sports
 	HU	Sport
 	IT	Sport
 	NB	Sport
@@ -282,7 +241,6 @@ RADIOTIME_TALK
 	ES	Conversación
 	FI	Keskustelu
 	FR	Émissions / Débats
-	IT	Talk
 	HU	Beszélgetés
 	NB	Prat
 	NL	Gesproken
