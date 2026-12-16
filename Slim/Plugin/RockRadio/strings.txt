@@ -1,6 +1,7 @@
 PLUGIN_ROCKRADIO_NAME
 	CA	ROCKRADIO.COM
 	EN	ROCKRADIO.COM
+	ZH_CN	ROCKRADIO.COM
 
 PLUGIN_ROCKRADIO_DESC
 	CA	ROCKRADIO.COM | música rock per a la vida
@@ -15,6 +16,7 @@ PLUGIN_ROCKRADIO_DESC
 	NN	ROCKRADIO.COM | rockemusikk for livet
 	SK	ROCKRADIO.COM | rock music for life
 	SV	ROCKRADIO.COM | rockmusik för livet
+	ZH_CN	ROCKRADIO.COM | 摇滚终身
 
 PLUGIN_ROCKRADIO_MISSING_CREDS
 	CA	Si us plau, visiteu ROCKRADIO.COM a la configuració del Lyrion Music Server per afegir les vostres credencials.
@@ -29,6 +31,7 @@ PLUGIN_ROCKRADIO_MISSING_CREDS
 	NN	Gå til ROCKRADIO.COM i innstillingane for Lyrion Music Server for å leggje inn påloggingsopplysningane dine.
 	SK	Ak chcete pridať svoje prihlasovacie údaje, prejdite na ROCKRADIO.COM v nastaveniach Lyrion Music Server.
 	SV	Gå till ROCKRADION.COM in Lyrion Music Server-inställningarna för att lägga till dina loginuppgifter.
+	ZH_CN	请到 Lyrion Music Server 设置的 ROCKRADIO.COM 页面填写您的账号信息。
 
 PLUGIN_ROCKRADIO_LINK
 	CA	Per crear o gestionar el vostre compte, visiteu <a href="https://www.rockradio.com" target="_blank">ROCKRADIO.COM</a>.
@@ -43,3 +46,4 @@ PLUGIN_ROCKRADIO_LINK
 	NN	Gå til <a href="https://www.rockradio.com" target="_blank">ROCKRADIO.COM</a> for å opprette eller administrere kontoen din.
 	SK	Ak si chcete vytvoriť účet alebo ho spravovať, navštívte <a href="https://www.rockradio.com" target="_blank">ROCKRADIO.COM</a>.
 	SV	Gå till <a href="https://www.rockradio.com" target="_blank">ROCKRADIO.COM</a> för att skapa eller ändra ditt konto.
+	ZH_CN	如需创建或管理账号，请访问 <a href="https://www.rockradio.com" target="_blank">ROCKRADIO.COM</a>。

@@ -1,12 +1,15 @@
 PLUGIN_AUDIOSCROBBLER_MODULE_NAME
 	EN	Audioscrobbler
 	RU	Скробблер
+	ZH_CN	Audioscrobbler
 
 PLUGIN_AUDIOSCROBBLER_LASTFM
 	EN	Last.fm
+	ZH_CN	Last.fm
 
 PLUGIN_AUDIOSCROBBLER_LISTENBRAINZ
 	EN	ListenBrainz
+	ZH_CN	ListenBrainz
 
 PLUGIN_AUDIOSCROBBLER_LISTENBRAINZ_LABEL
 	CA	API ListenBrainz (Experimental)
@@ -19,6 +22,7 @@ PLUGIN_AUDIOSCROBBLER_LISTENBRAINZ_LABEL
 	NN	ListenBrainz API (eksperimentell)
 	SK	ListenBrainz API (experimentálne)
 	SV	ListenBrainz API (experimentellt)
+	ZH_CN	ListenBrainz API（实验性）
 
 SETUP_PLUGIN_AUDIOSCROBBLER_ACCOUNTS
 	CA	Compte(s) de Last.fm / ListenBrainz
@@ -262,6 +266,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_TITLES
 	NN	Oversjå titlar
 	SK	Ignorované názvy
 	SV	Ignorera spår
+	ZH_CN	忽略标题
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_TITLES_DESC
 	CA	Defineix una llista de títols o noms separats per comes. Les pistes que coincideixin amb una d'aquestes cadenes no es mostraran a l'Scrobbler.
@@ -276,6 +281,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_TITLES_DESC
 	NN	Skriv inn ei kommadelt liste over titlar eller namn. Spor som samsvarer med ein av desse, blir ikkje scrobbla.
 	SK	Zadajte zoznam názvov alebo mien oddelených čiarkami. Skladby, ktoré zodpovedajú niektorému z týchto reťazcov, sa nebudú scrobblovať.
 	SV	Ange en komma-separerad list med låt- eller spårnamn. Spår med namn som överenstämmer med någon av textsträngarna i listan blir inte rapporterade (scrobblade) til Last.fm.
+	ZH_CN	输入以逗号分隔的标题或名称列表。匹配其中任一项的曲目不会被记录。
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_ARTISTS
 	CA	Ignora els intèrprets
@@ -290,6 +296,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_ARTISTS
 	NN	Oversjå artistar
 	SK	Ignorovaní interpreti
 	SV	Ignorera artister
+	ZH_CN	忽略艺术家
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_ARTISTS_DESC
 	CA	Defineix una llista de noms d'intèrprets separada per comes. Les pistes que coincideixin amb una d'aquestes cadenes no s'enviaran (no scrobbler).
@@ -304,6 +311,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_ARTISTS_DESC
 	NN	Skriv inn ei kommadelt liste over artistnamn. Spor som samsvarer med ein av desse, blir ikkje scrobbla.
 	SK	Zadajte zoznam mien interpretov oddelených čiarkami. Skladby, ktoré zodpovedajú niektorému z týchto reťazcov, sa nebudú scrobblovať.
 	SV	Ange en komma-separerad list med artistnamn. Spår av artister som överenstämmer med någon av textsträngarna i listan blir inte rapporterade (scrobblade) til Last.fm.
+	ZH_CN	输入以逗号分隔的艺术家名称列表。匹配其中任一项的曲目不会被记录。
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_ALBUMS
 	CA	Ignora els títols dels àlbums
@@ -318,6 +326,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_ALBUMS
 	NN	Oversjå albumtitlar
 	SK	Ignorované názvy albumov
 	SV	Ignorera album
+	ZH_CN	忽略专辑标题
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_ALBUMS_DESC
 	CA	Defineix una llista de noms d'àlbums separats per comes. Les pistes que coincideixin amb una d'aquestes cadenes no s'enviaran (no scrobbler).
@@ -332,6 +341,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_ALBUMS_DESC
 	NN	Skriv inn ei kommadelt liste over albumnamn. Spor som samsvarer med ein av desse, blir ikkje scrobbla.
 	SK	Zadajte zoznam názvov albumov oddelených čiarkami. Skladby, ktoré zodpovedajú niektorému z týchto reťazcov, sa nebudú scrobblovať.
 	SV	Ange en komma-separerad list med albumnamn. Spår från ett album som överenstämmer med någon av textsträngarna i listan blir inte rapporterade (scrobblade) til Last.fm.
+	ZH_CN	输入以逗号分隔的专辑名称列表。匹配其中任一项的曲目不会被记录。
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES
 	CA	Ignora els gèneres
@@ -346,6 +356,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES
 	NN	Oversjå sjangrar
 	SK	Ignorované žánre
 	SV	Ignorera genrer
+	ZH_CN	忽略流派
 
 PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES_DESC
 	CA	Defineix una llista de gèneres separats per comes. Les pistes que coincideixin amb una d'aquestes cadenes no s'enviaran (no scrobbler).
@@ -360,6 +371,7 @@ PLUGIN_AUDIOSCROBBLER_IGNORE_GENRES_DESC
 	NN	Skriv inn ei kommadelt liste over sjangrar. Spor som samsvarer med ein av desse, blir ikkje scrobbla.
 	SK	Zadajte zoznam žánrov oddelených čiarkami. Skladby, ktoré zodpovedajú niektorému z týchto reťazcov, sa nebudú scrobblovať.
 	SV	Ange en komma-separerad list med genrer. Spår med en genre som överenstämmer med någon av textsträngarna i listan blir inte rapporterade (scrobblade) til Last.fm.
+	ZH_CN	输入以逗号分隔的流派列表。匹配其中任一项的曲目不会被记录。
 
 PLUGIN_AUDIOSCROBBLER_BANNED
 	CA	Sembla que aquesta versió de Lyrion Music Server ha estat prohibida per Last.fm. Si us plau, actualitzeu-la a una versió més recent.
@@ -379,6 +391,7 @@ PLUGIN_AUDIOSCROBBLER_BANNED
 	RU	По-видимому, эта версия Lyrion Music Server запрещена на Last.fm. Обновите версию.
 	SK	Zdá sa, že Last.fm zablokoval túto verziu Lyrion Music Server. Aktualizujte ho, prosím, na novšiu verziu.
 	SV	Den här versionen av Lyrion Music Server verkar ha spärrats av Last.fm. Uppgradera till senare version.
+	ZH_CN	此版本的 Lyrion Music Server 似乎已被 Last.fm 封禁，请升级到较新版本。
 
 PLUGIN_AUDIOSCROBBLER_BADAUTH
 	CA	Nom d'usuari o contrasenya de Last.fm no vàlids.
@@ -398,6 +411,7 @@ PLUGIN_AUDIOSCROBBLER_BADAUTH
 	RU	Недействительные имя пользователя или пароль Last.fm.
 	SK	Neplatné používateľské meno alebo heslo pre Last.fm.
 	SV	Ogiltigt användarnamn eller lösenord för Last.fm.
+	ZH_CN	Last.fm 用户名或密码无效。
 
 PLUGIN_AUDIOSCROBBLER_BADTIME
 	CA	No s'ha pogut establir la connexió amb Last.fm perquè el rellotge del sistema és incorrecte. Actualitzeu el rellotge i torneu-ho a provar.
@@ -417,6 +431,7 @@ PLUGIN_AUDIOSCROBBLER_BADTIME
 	RU	Невозможно подтверждение с Last.fm, поскольку часы вашей системы настроены некорректно. Настройте часы и повторите попытку.
 	SK	Nedá sa nadviazať spojenie s Last.fm, pretože systémové hodiny nie sú nastavené správne. Opravte, prosím, čas a skúste to znova.
 	SV	Handskakning med Last.fm misslyckades eftersom systemklockan inte är korrekt inställd. Uppdatera klockan och försök igen.
+	ZH_CN	无法与 Last.fm 完成握手，因为系统时钟不正确。请校准时间后重试。
 
 PLUGIN_AUDIOSCROBBLER_VALID_LOGIN
 	CA	Nom d'usuari i contrasenya de Last.fm verificats correctament.
@@ -436,6 +451,7 @@ PLUGIN_AUDIOSCROBBLER_VALID_LOGIN
 	RU	Имя пользователя и пароль Last.fm успешно проверены.
 	SK	Používateľské meno a heslo pre Last.fm boli úspešne overené.
 	SV	Användarnamn och lösenord för Last.fm har verifierats.
+	ZH_CN	已成功验证 Last.fm 用户名和密码。
 
 SETUP_AUDIOSCROBBLER_VALID_CREDENTIALS
 	CA	La informació del vostre compte s'ha validat correctament.
@@ -708,6 +724,7 @@ PLUGIN_AUDIOSCROBBLER_SCROBBLING_DISABLED
 	RU	Не скробблить
 	SK	Nescrobblovať
 	SV	Skrobbla inte
+	ZH_CN	不记录播放
 
 PLUGIN_AUDIOSCROBBLER_USE_ACCOUNT
 	CA	Utilitza el compte: %s
@@ -727,6 +744,7 @@ PLUGIN_AUDIOSCROBBLER_USE_ACCOUNT
 	RU	Использовать учетную запись: %s
 	SK	Použiť účet: %s
 	SV	Använd kontot: %s
+	ZH_CN	使用账号：%s
 
 PLUGIN_AUDIOSCROBBLER_LOVE_TRACK
 	CA	Last.fm: M'encanta aquesta cançó.
@@ -746,6 +764,7 @@ PLUGIN_AUDIOSCROBBLER_LOVE_TRACK
 	RU	Last.fm: дорожка нравится
 	SK	Last.fm: Označiť skladbu ako obľúbenú
 	SV	Last.fm: Visa att du älskar den här låten
+	ZH_CN	Last.fm：喜欢这首歌
 
 PLUGIN_AUDIOSCROBBLER_TRACK_LOVED
 	CA	Aquesta cançó s'ha marcat com preferida
@@ -765,3 +784,4 @@ PLUGIN_AUDIOSCROBBLER_TRACK_LOVED
 	RU	Эта дорожка понравилась.
 	SK	Skladba bola označená ako obľúbená.
 	SV	Spåret har registrerats som älskat.
+	ZH_CN	已标记为喜欢。

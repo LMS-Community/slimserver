@@ -1,6 +1,7 @@
 PLUGIN_RADIOTUNES_NAME
 	CA	RadioTunes.com
 	EN	RadioTunes.com
+	ZH_CN	RadioTunes.com
 
 PLUGIN_RADIOTUNES_DESC
 	CA	RadioTunes.com - La teva dosi musical diària
@@ -15,6 +16,7 @@ PLUGIN_RADIOTUNES_DESC
 	NN	RadioTunes.com - Din daglige dose musikk
 	SK	RadioTunes.com – vaša denná dávka hudby
 	SV	RadioTunes.com - Din dagliga dos av musik
+	ZH_CN	RadioTunes.com — 每天的音乐补给
 
 PLUGIN_RADIOTUNES_MISSING_CREDS
 	CA	Si us plau, visiteu RadioTunes.com a la configuració del Lyrion Music Server per afegir les vostres credencials.
@@ -29,6 +31,7 @@ PLUGIN_RADIOTUNES_MISSING_CREDS
 	NN	Gå til RadioTunes.com i innstillingane for Lyrion Music Server for å leggje inn påloggingsopplysningane dine.
 	SK	Ak chcete pridať svoje prihlasovacie údaje, otvorte RadioTunes.com v nastaveniach Lyrion Music Server.
 	SV	Gå till RadioTunes.com i Lyrion Music Server-inställningarna för att lägga till dina loginuppgifter.
+	ZH_CN	请到 Lyrion Music Server 设置的 RadioTunes.com 页面填写您的账号信息。
 
 PLUGIN_RADIOTUNES_LINK
 	CA	Per crear o gestionar el vostre compte, visiteu <a href="https://www.radiotunes.com" target="_blank">RadioTunes.com</a>.
@@ -43,3 +46,4 @@ PLUGIN_RADIOTUNES_LINK
 	NN	Gå til <a href="https://www.radiotunes.com" target="_blank">RadioTunes.com</a> for å opprette eller administrere kontoen din.
 	SK	Ak si chcete vytvoriť alebo spravovať účet, navštívte <a href="https://www.radiotunes.com" target="_blank">RadioTunes.com</a>.
 	SV	Gå till <a href="https://www.radiotunes.com" target="_blank">RadioTunes.com</a> för att skapa eller ändra ditt konto.
+	ZH_CN	如需创建或管理账号，请访问 <a href="https://www.radiotunes.com" target="_blank">RadioTunes.com</a>。

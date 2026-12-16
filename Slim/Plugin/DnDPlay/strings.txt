@@ -12,6 +12,7 @@ PLUGIN_DNDPLAY
 	PL	Przeciągnij i upuść pliki muzyczne do odtworzenia
 	SK	Prehrávanie hudobných súborov presunutím
 	SV	Drag & Drop musikfiler för att spela
+	ZH_CN	拖放音乐文件播放
 
 PLUGIN_DNDPLAY_SHORT
 	CA	Arrossegar i deixar anar fitxers de música
@@ -27,6 +28,7 @@ PLUGIN_DNDPLAY_SHORT
 	PL	Przeciągnij i upuść pliki muzyczne
 	SK	Presúvanie hudobných súborov
 	SV	Drag & Drop musikfiler
+	ZH_CN	拖放音乐文件
 
 PLUGIN_DNDPLAY_DESC
 	CA	Aquest complement permet arrossegar i deixar anar fitxers d'àudio des del gestor de fitxers de l'escriptori (Finder, Explorer, etc.) a la interfície web del Lyrion Music Server per reproduir-los. Els fitxers que no estan disponibles al Lyrion Music Server es transfereixen temporalment per a la reproducció.
@@ -42,6 +44,7 @@ PLUGIN_DNDPLAY_DESC
 	PL	Ten dodatek pozwala na otwarzanie plików muzycznych poprzez "przeciągnięcie" z twojego pulpitu i "upuszczenie" na interfejsie internetowym programu Lyrion Music Server. Pliki, które nie są bezpośrednio dostępne dla Lyrion Music Server zostaną przesłane i tymczasowo zapisane na serwerze, w celu odtworzenia.
 	SK	Tento doplnok umožňuje presúvať zvukové súbory zo správcu súborov (Finder, Prieskumník atď.) do webového rozhrania Lyrion Music Server a prehrávať ich. Súbory, ktoré na Lyrion Music Server nie sú k dispozícii, sa na prehrávanie dočasne prenesú.
 	SV	Detta pluginprogram låter dig dra och släppa musikfiler från din dators filhanteringsprogram (file explorer, etc) till Lyrion Music Servers webgränssnitt för att spela upp dem. Filer som inte är tillgängliga på Lyrion Music Server kopieras temporärt till servern.
+	ZH_CN	此插件允许您从电脑的文件管理器（Finder、资源管理器等）将音频文件拖放到 Lyrion Music Server 网页界面进行播放。服务器本地无法访问的文件会临时传输以供播放。
 
 PLUGIN_DNDPLAY_NO_ITEMS
 	CA	No s'han trobat elements que es puguin reproduir. Només es poden reproduir fitxers d'àudio.
@@ -57,6 +60,7 @@ PLUGIN_DNDPLAY_NO_ITEMS
 	PL	Brak plików do odtworzenia. Akceptowane są wyłącznie pliki muzyczne.
 	SK	Nenašli sa žiadne prehrateľné položky. Prehrať sa dajú iba zvukové súbory.
 	SV	Inga spelbara filer hittades. Bara ljudfiler kan spelas upp.
+	ZH_CN	未找到可播放的项目。只有音频文件可以播放。
 
 PLUGIN_DNDPLAY_NO_PLAYER_CONNECTED
 	CA	No es pot reproduir música sense un reproductor connectat.
@@ -72,6 +76,7 @@ PLUGIN_DNDPLAY_NO_PLAYER_CONNECTED
 	PL	Nie można uruchomić odtwarzania bez podpiętego odtwarzacza.
 	SK	Bez pripojeného prehrávača nie je možné prehrávať hudbu.
 	SV	Utan en spelare kan inget spelas upp.
+	ZH_CN	未连接播放器，无法播放音乐。
 
 PLUGIN_DNDPLAY_FILE_TOO_LARGE
 	CA	La mida del fitxer (%s) supera la mida màxima de càrrega (%s).
@@ -87,6 +92,7 @@ PLUGIN_DNDPLAY_FILE_TOO_LARGE
 	PL	Rozmiar pliku (%s) przekracza dozwolony rozmiar (%s).
 	SK	Veľkosť súboru (%s) prekračuje maximálnu veľkosť nahrávania (%s).
 	SV	Filen är för stor (%s), den största tillåtna storleken är (%s).
+	ZH_CN	文件大小 (%s) 超过最大上传大小 (%s)。
 
 PLUGIN_DNDPLAY_INVALID_DATA
 	CA	Sol·licitud no vàlida.
@@ -102,6 +108,7 @@ PLUGIN_DNDPLAY_INVALID_DATA
 	PL	Nieprawidłowe żądanie.
 	SK	Neplatná požiadavka.
 	SV	Ogiltig förfrågan
+	ZH_CN	请求无效。
 
 PLUGIN_DNDPLAY_MAX_FILESIZE
 	CA	Mida màxima de càrrega (en MB)
@@ -117,6 +124,7 @@ PLUGIN_DNDPLAY_MAX_FILESIZE
 	PL	Maksymalny rozmiar przesyłanego pliku (MB)
 	SK	Maximálna veľkosť nahrávania (v MB)
 	SV	Maximalt tillåten kopieringsstorlek (i MB)
+	ZH_CN	最大上传大小（MB）
 
 PLUGIN_DNDPLAY_MAX_FILESIZE_DESC
 	CA	Pujar fitxers al servidor requerirà una quantitat considerable de memòria al servidor. Per tant, la mida màxima del fitxer està limitada a 100 MB per defecte. Si creieu que necessiteu poder reproduir fitxers més grans i el vostre servidor ofereix recursos addicionals, podeu ajustar la mida màxima de fitxer acceptada aquí.
@@ -132,3 +140,4 @@ PLUGIN_DNDPLAY_MAX_FILESIZE_DESC
 	PL	Przesyłanie plików na serwer wymaga użycia znacznej ilości pamięci na serwerze. Dlatego też domyślny maksymalny rozmiar przesyłanego pliku to 100 MB. Jeśli uznasz, że twój serwer jest w stanie obsłużyć większe pliki, możesz tutaj zwiększyć dopuszczalny rozmiar przesyłanego pliku.
 	SK	Nahrávanie súborov na server vyžaduje značné množstvo pamäte servera. Maximálna veľkosť súboru je preto predvolene obmedzená na 100 MB. Ak potrebujete prehrávať väčšie súbory a váš server má dostatok prostriedkov, môžete tu maximálnu povolenú veľkosť súboru upraviť.
 	SV	Kopiering av filer för att spela upp dem, kräver mycket minne på servern. En begränsning till 100 MB har därför satts som standard. Skall större filer spelas upp, och din server har tillräckligt mycket minne, kan du öka gränsen här.  
+	ZH_CN	向服务器上传文件会占用较多内存，因此默认最大文件大小限制为 100MB。如果您确实需要播放更大的文件且服务器资源充足，可在此调高允许的最大文件大小。

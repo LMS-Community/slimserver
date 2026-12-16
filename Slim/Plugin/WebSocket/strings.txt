@@ -6,6 +6,7 @@ PLUGIN_WEBSOCKET
 	NL	WebSocket-interface
 	NN	WebSocket-grensesnitt
 	SK	Rozhranie WebSocket
+	ZH_CN	WebSocket 接口
 
 PLUGIN_WEBSOCKET_DESC
 	DE	Stellt einen WebSocket-Endpunkt (/ws) bereit, über den Clients Befehle senden und Serverbenachrichtigungen abonnieren können, ähnlich wie beim klassischen CLI, jedoch über eine browserfreundliche WebSocket-Verbindung. Wird vom Standard-Webinterface die Aktualisierung der Wiedergabeinformationen verwendet.
@@ -15,3 +16,4 @@ PLUGIN_WEBSOCKET_DESC
 	NL	Biedt een WebSocket-eindpunt (/ws) waarmee clients opdrachten kunnen verzenden en zich kunnen abonneren op servermeldingen, vergelijkbaar met de klassieke CLI maar via een browservriendelijke WebSocket-verbinding.
 	NN	Gir eit WebSocket-endepunkt (/ws) der klientar kan sende kommandoar og abonnere på varsel frå tenaren, omtrent som det klassiske CLI-et, men over ei nettlesarvenleg WebSocket-tilkopling. Blir brukt av Standard-skalet til sanntidsoppdateringar.
 	SK	Poskytuje koncový bod WebSocket (/ws), cez ktorý môžu klienti posielať príkazy a odoberať notifikácie servera, podobne ako klasické CLI, ale cez pripojenie WebSocket vhodné pre prehliadače. Používa ho predvolená téma Default na aktualizácie v reálnom čase.
+	ZH_CN	提供 WebSocket 端点 (/ws)，允许客户端发送命令并订阅服务器通知，类似经典 CLI，但使用浏览器友好的 WebSocket 连接。默认皮肤用它实现实时更新。

@@ -18,6 +18,7 @@ PLUGIN_INTERNET_RADIO_MODULE_NAME_DESC
 	SV	Kataloger för webbradio
 
 # String file for TuneIn Radio plugin
+	ZH_CN	网络电台目录
 
 PLUGIN_RADIOTIME_MODULE_NAME
 	CA	TuneIn Radio
@@ -38,6 +39,7 @@ PLUGIN_RADIOTIME_MODULE_NAME
 	RU	TuneIn Radio
 	SK	TuneIn Radio
 	SV	TuneIn Radio
+	ZH_CN	TuneIn Radio
 
 PLUGIN_RADIOTIME_MODULE_TITLE
 	CA	TuneIn Radio
@@ -57,6 +59,7 @@ PLUGIN_RADIOTIME_MODULE_TITLE
 	RU	TuneIn Radio
 	SK	TuneIn Radio
 	SV	TuneIn Radio
+	ZH_CN	TuneIn Radio
 
 PLUGIN_RADIOTIME_LOADING
 	CA	S'està carregant TuneIn Radio...
@@ -77,6 +80,7 @@ PLUGIN_RADIOTIME_LOADING
 	RU	Идет загрузка TuneIn Radio...
 	SK	Načítava sa TuneIn Radio...
 	SV	Läser in TuneIn Radio...
+	ZH_CN	正在加载 TuneIn Radio…
 
 PLUGIN_RADIOTIME_OPTIONS
 	CA	Opcions de TuneIn Radio
@@ -96,6 +100,7 @@ PLUGIN_RADIOTIME_OPTIONS
 	RU	Параметры TuneIn Radio
 	SK	Možnosti TuneIn Radio
 	SV	Alternativ för TuneIn Radio
+	ZH_CN	TuneIn Radio 选项
 
 RADIOTIME_LANGUAGE
 	CA	Per idioma

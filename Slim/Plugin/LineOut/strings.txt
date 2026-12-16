@@ -18,6 +18,7 @@ PLUGIN_LINE_OUT
 	RU	Линейный выход
 	SK	Linkový výstup
 	SV	Utgång
+	ZH_CN	线路输出
 
 PLUGIN_LINE_OUT_DESC
 	CA	Alterna entre el mode de subwoofer, auriculars i sortida de línia al Boom
@@ -37,3 +38,4 @@ PLUGIN_LINE_OUT_DESC
 	RU	Переключение между сабвуфером, наушниками и линейным выходом на Squeezebox Boom
 	SK	Prepínanie medzi režimom subwoofera, slúchadiel a linkového výstupu na zariadení Boom
 	SV	Växla mellan baselement, hörlurar och ljudutgång på Boom.
+	ZH_CN	在 Boom 上切换低音炮、耳机和线路输出模式

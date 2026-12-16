@@ -19,6 +19,7 @@ PLUGIN_DIGITAL_INPUT
 	RU	Цифровые входы
 	SK	Digitálne vstupy
 	SV	Digitala ingångar
+	ZH_CN	数字输入
 
 PLUGIN_DIGITAL_INPUT_DESC
 	CA	Entrada digital per Transporter
@@ -38,6 +39,7 @@ PLUGIN_DIGITAL_INPUT_DESC
 	RU	Цифровой вход для Transporter
 	SK	Digitálny vstup pre Transporter
 	SV	Digital ingång för Transporter
+	ZH_CN	Transporter 的数字输入
 
 PLUGIN_DIGITAL_INPUT_BALANCED_AES
 	CA	AES/EBU equilibrat
@@ -58,6 +60,7 @@ PLUGIN_DIGITAL_INPUT_BALANCED_AES
 	RU	Сбалансированный AES/EBU
 	SK	Symetrický AES/EBU
 	SV	Balanserat AES/EBU
+	ZH_CN	平衡 AES/EBU
 
 PLUGIN_DIGITAL_INPUT_BNC_SPDIF
 	CA	BNC Coaxial S/PDIF
@@ -78,6 +81,7 @@ PLUGIN_DIGITAL_INPUT_BNC_SPDIF
 	RU	Коаксиальный BNC S/PDIF
 	SK	Koaxiálny BNC S/PDIF
 	SV	BNC-koaxial S/PDIF
+	ZH_CN	BNC 同轴 S/PDIF
 
 PLUGIN_DIGITAL_INPUT_RCA_SPDIF
 	CA	RCA Coaxial S/PDIF
@@ -98,6 +102,7 @@ PLUGIN_DIGITAL_INPUT_RCA_SPDIF
 	RU	Коаксиальный RCA S/PDIF
 	SK	Koaxiálny RCA S/PDIF
 	SV	RCA-koaxial S/PDIF
+	ZH_CN	RCA 同轴 S/PDIF
 
 PLUGIN_DIGITAL_INPUT_OPTICAL_SPDIF
 	CA	S/PDIF òptic (TOSLINK)
@@ -118,6 +123,7 @@ PLUGIN_DIGITAL_INPUT_OPTICAL_SPDIF
 	RU	Оптический S/PDIF (TOSLINK)
 	SK	Optický S/PDIF (TOSLINK)
 	SV	Optisk S/PDIF (TOSLINK)
+	ZH_CN	光纤 S/PDIF (TOSLINK)
 
 PLUGIN_DIGITAL_INPUT_CHOOSE_BELOW
 	CA	Trieu una opció d'entrada digital a continuació:
@@ -138,3 +144,4 @@ PLUGIN_DIGITAL_INPUT_CHOOSE_BELOW
 	RU	Выберите цифровой вход из списка:
 	SK	Vyberte jednu z možností digitálneho vstupu:
 	SV	Välj digital ingång nedan:
+	ZH_CN	请在下方选择数字输入：
