@@ -7,3 +7,6 @@ perl -I$PWD/CPAN/arch/5.34/ -I$PWD/CPAN/arch/5.34/darwin-thread-multi-2level/aut
 ```
 
 Adjust the `-I` path to your platform to allow the tests to pick up the correct binaries if needed.
+
+`path_traversal.t` checks preference namespace validation and DnDPlay upload path
+containment, reserved multipart fields, write failures and CSRF policy without a running server.

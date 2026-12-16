@@ -46,6 +46,8 @@ Supports both global and client preferences within a namespace.
 This implementation stores preferences in YAML files with one YAML file per namespace.
 Namespaces of the form 'dir.name' are saved as filename 'name.prefs' in sub directory 'dir'.
 Preferences for plugins are expected to be stored in namespaces prefixed by 'plugin.'
+Namespace components must be nonempty and contain only ASCII letters, digits, underscores
+or hyphens, separated by dots. Invalid namespaces are rejected before filesystem access.
 
 =head2 Each preference may be associated with:
 

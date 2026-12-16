@@ -3047,7 +3047,7 @@ sub prefQuery {
 		$prefName = $2;
 	}
 
-	if (!defined $prefName || !defined $namespace) {
+	if (!defined $prefName || !Slim::Utils::Prefs::Namespace->isValidName($namespace)) {
 		$request->setStatusBadParams();
 		return;
 	}
@@ -3083,7 +3083,7 @@ sub prefValidateQuery {
 		$prefName = $2;
 	}
 
-	if (!defined $prefName || !defined $namespace || !defined $newValue) {
+	if (!defined $prefName || !Slim::Utils::Prefs::Namespace->isValidName($namespace) || !defined $newValue) {
 		$request->setStatusBadParams();
 		return;
 	}

@@ -2709,7 +2709,7 @@ sub prefCommand {
 		$newValue =~ s/^value://;
 	}
 
-	if (!defined $prefName || !defined $newValue || !defined $namespace) {
+	if (!defined $prefName || !defined $newValue || !Slim::Utils::Prefs::Namespace->isValidName($namespace)) {
 		$request->setStatusBadParams();
 		return;
 	}

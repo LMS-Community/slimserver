@@ -94,6 +94,12 @@ PLUGIN_DNDPLAY_FILE_TOO_LARGE
 	SV	Filen är för stor (%s), den största tillåtna storleken är (%s).
 	ZH_CN	文件大小 (%s) 超过最大上传大小 (%s)。
 
+PLUGIN_DNDPLAY_CSRF_ERROR
+	DE	Upload abgelehnt: Ungültiges CSRF-Token oder ungültiger Referer.
+	EN	Upload rejected: invalid CSRF token or Referer.
+	FR	Téléversement rejeté : jeton CSRF ou référent invalide.
+	NL	Upload geweigerd: ongeldig CSRF-token of ongeldig verwijzingsadres.
+
 PLUGIN_DNDPLAY_INVALID_DATA
 	CA	Sol·licitud no vàlida.
 	CS	Neplatný požadavek.
@@ -139,5 +145,5 @@ PLUGIN_DNDPLAY_MAX_FILESIZE_DESC
 	NN	Opplasting av filer til tenaren krev ein god del minne på tenaren. Filstorleiken er difor avgrensa til 100 MB som standard. Viss du vil kunne spele av større filer, og tenaren din er kraftig nok, kan du endre den største filstorleiken her.
 	PL	Przesyłanie plików na serwer wymaga użycia znacznej ilości pamięci na serwerze. Dlatego też domyślny maksymalny rozmiar przesyłanego pliku to 100 MB. Jeśli uznasz, że twój serwer jest w stanie obsłużyć większe pliki, możesz tutaj zwiększyć dopuszczalny rozmiar przesyłanego pliku.
 	SK	Nahrávanie súborov na server vyžaduje značné množstvo pamäte servera. Maximálna veľkosť súboru je preto predvolene obmedzená na 100 MB. Ak potrebujete prehrávať väčšie súbory a váš server má dostatok prostriedkov, môžete tu maximálnu povolenú veľkosť súboru upraviť.
-	SV	Kopiering av filer för att spela upp dem, kräver mycket minne på servern. En begränsning till 100 MB har därför satts som standard. Skall större filer spelas upp, och din server har tillräckligt mycket minne, kan du öka gränsen här.  
+	SV	Kopiering av filer för att spela upp dem, kräver mycket minne på servern. En begränsning till 100 MB har därför satts som standard. Skall större filer spelas upp, och din server har tillräckligt mycket minne, kan du öka gränsen här.
 	ZH_CN	向服务器上传文件会占用较多内存，因此默认最大文件大小限制为 100MB。如果您确实需要播放更大的文件且服务器资源充足，可在此调高允许的最大文件大小。
