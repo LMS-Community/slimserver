@@ -30,7 +30,7 @@ sub needsClient {
 sub prefs {
 	my ($class, $client) = @_;
 
-	my @prefs = qw(powerOnResume lameQuality maxBitrate fadeInDuration);
+	my @prefs = qw(powerOnResume lameQuality maxBitrate fadeInDuration speedReset);
 
 	if ($client->hasPowerControl()) {
 		push @prefs,'powerOffDac';
@@ -114,10 +114,6 @@ sub prefs {
 
 	if ($client->hasBalance()) {
 		push @prefs, 'balance';
-	}
-
-	if ($client->isa('Slim::Player::Player')) {
-		push @prefs, 'speedReset';
 	}
 
 	return ($prefs->client($client), @prefs);
