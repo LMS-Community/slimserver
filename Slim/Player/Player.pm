@@ -130,8 +130,8 @@ sub reportsTrackStart { 1 }
 
 # Speed (0.5x-2.0x) is done server-side via transcoding, so it doesn't depend on player hardware;
 # enabled by the 'speedReset' pref
-sub maxSpeed { return $_[0]->_speedEnabled ? 200 : 100; }
-sub minSpeed { return $_[0]->_speedEnabled ? 50  : 100; }
+sub maxSpeed { return $_[0]->_speedEnabled ? $_[0]->maxSpeedChoice : 100; }
+sub minSpeed { return $_[0]->_speedEnabled ? $_[0]->minSpeedChoice : 100; }
 
 sub _speedEnabled {
 	return $prefs->client($_[0])->get('speedReset') ? 1 : 0;

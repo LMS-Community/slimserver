@@ -685,6 +685,43 @@ sub minPitch {	return 100; }
 sub maxSpeed {	return 100; }
 sub minSpeed {	return 100; }
 
+# Playback speeds (percent, 100 == 1x) offered by the UIs and accepted by 'mixer speed'.
+# Single definition: players derive their speed range from it, menus and the web UI list it.
+my @SPEEDS = (50, 75, 100, 110, 120, 130, 150, 175, 200);
+
+sub speedChoices {
+	return [ map {
+		my $label = $_ / 100;
+		$label .= '.0' unless $label =~ /\./;
+		{ value => $_, label => "${label}x" };
+	} @SPEEDS ];
+}
+
+sub minSpeedChoice { $SPEEDS[0] }
+sub maxSpeedChoice { $SPEEDS[-1] }
+
+# Map a requested speed to an allowed one: the nearest, or the next one up/down if $round is 'up'/'down'.
+sub validSpeed {
+	my ($class, $value, $round) = @_;
+
+	return 100 unless defined $value && $value =~ /^\d+(?:\.\d+)?$/;
+
+	$round ||= '';
+
+	if ($round eq 'up') {
+		my ($speed) = grep { $_ >= $value } @SPEEDS;
+		return defined $speed ? $speed : $SPEEDS[-1];
+	}
+
+	if ($round eq 'down') {
+		my ($speed) = grep { $_ <= $value } reverse @SPEEDS;
+		return defined $speed ? $speed : $SPEEDS[0];
+	}
+
+	my ($nearest) = sort { abs($a - $value) <=> abs($b - $value) } @SPEEDS;
+	return $nearest;
+}
+
 sub maxTreble {	return 50; }
 sub minTreble {	return 50; }
 
@@ -896,6 +933,8 @@ sub pitch {
 # playback speed in percent (100 == 1x); done via transcoding, so hardware-independent
 sub speed {
 	my ($client, $value) = @_;
+
+	$value = $client->validSpeed($value) if defined $value;
 
 	return $client->_mixerPrefs('speed', 'maxSpeed', 'minSpeed', $value);
 }

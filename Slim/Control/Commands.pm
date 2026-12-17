@@ -673,6 +673,9 @@ sub mixerCommand {
 
 		if ($newvalue =~ /^[\+\-]/) {
 			$newval = $oldval + $newvalue;
+
+			# relative speed changes move to the next allowed speed in that direction
+			$newval = $client->validSpeed($newval, $newvalue < 0 ? 'down' : 'up') if $entity eq 'speed';
 		} else {
 			$newval = $newvalue;
 		}

@@ -511,12 +511,6 @@ sub playTrack {
 	return $items;
 }
 
-# mirrors the <option> values/labels in HTML/Default/status_header.html's #ctrlSpeed
-my @speedChoices = (
-	[100 => '1.0x'], [110 => '1.1x'], [120 => '1.2x'], [130 => '1.3x'],
-	[150 => '1.5x'], [175 => '1.75x'], [200 => '2.0x'],
-);
-
 sub infoSpeed {
 	my ( $client, $url, $track, $remoteMeta, $tags ) = @_;
 
@@ -529,8 +523,8 @@ sub infoSpeed {
 	my $speed = $client->speed();
 	my $items = [];
 
-	for my $choice ( @speedChoices ) {
-		my ( $value, $label ) = @{$choice};
+	for my $choice ( @{ $client->speedChoices() } ) {
+		my ( $value, $label ) = @{$choice}{qw(value label)};
 
 		push @{$items}, {
 			type => 'text',
