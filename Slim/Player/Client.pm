@@ -971,7 +971,15 @@ sub pitch {
 sub speed {
 	my ($client, $value) = @_;
 
-	$value = $client->validSpeed($value) if defined $value;
+	if (defined $value) {
+		$value = $client->validSpeed($value);
+
+		# no speeding up streams without a duration (eg. live radio): the player would run out of data
+		if ($value > 100) {
+			my $song = $client->playingSong();
+			$value = 100 if $song && !$song->duration();
+		}
+	}
 
 	return $client->_mixerPrefs('speed', 'maxSpeed', 'minSpeed', $value);
 }
