@@ -42,7 +42,6 @@ my $log = logger('control.command');
 
 my $prefs = preferences('server');
 
-
 sub abortScanCommand {
 	my $request = shift;
 
@@ -553,7 +552,7 @@ sub mixerCommand {
 	my $request = shift;
 
 	# check this is the correct command.
-	if ($request->isNotCommand([['mixer'], ['volume', 'muting', 'treble', 'bass', 'pitch', 'stereoxl']])) {
+	if ($request->isNotCommand([['mixer'], ['volume', 'muting', 'treble', 'bass', 'pitch', 'stereoxl', 'speed']])) {
 		$request->setStatusBadDispatch();
 		return;
 	}
@@ -639,8 +638,24 @@ sub mixerCommand {
 
 		if ($newvalue =~ /^[\+\-]/) {
 			$newval = $oldval + $newvalue;
+
+			# relative speed changes move to the next allowed speed in that direction
+			$newval = $client->validSpeed($newval, $newvalue < 0 ? 'down' : 'up') if $entity eq 'speed';
 		} else {
 			$newval = $newvalue;
+		}
+
+		# speed is applied via transcoding, so reopen the playing track at its current position.
+		# Capture songTime() before the pref changes - it's scaled by the current speed.
+		my $reopenAtTime;
+		if ($entity eq 'speed' && $client->isPlaying()) {
+			my $songTime = Slim::Player::Source::songTime($client);
+			my $duration = Slim::Player::Source::playingSongDuration($client);
+
+			# skip reopen near track end - avoids spurious decoder END_OF_STREAM/broken pipe errors
+			if (!$duration || $duration - $songTime > 2) {
+				$reopenAtTime = $songTime;
+			}
 		}
 
 		if ($entity eq 'volume' && defined $client->tempVolume && $client->tempVolume == 0 && $oldval > 0) {
@@ -649,6 +664,16 @@ sub mixerCommand {
 		} else {
 			# change current setting - this will also set the pref
 			$newval = $client->$entity($newval);
+		}
+
+		# relies on speed transcode profiles supporting seek (T); not gated on canSeek(), which is stale here
+		if (defined $reopenAtTime && $newval != $oldval) {
+			# clear cached canSeek() so the reopen requests transcoder seek (T) instead of restarting at 0
+			if (my $song = $client->playingSong()) {
+				$song->_canSeek(undef);
+			}
+			main::INFOLOG && $log->is_info && $log->info("speed change reopen: entity=$entity oldval=$oldval newval=$newval reopenAtTime=$reopenAtTime");
+			Slim::Player::Source::gototime($client, $reopenAtTime);
 		}
 
 		# Bug 18165: do not sync volume if client's volume itself is not synced

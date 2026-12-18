@@ -31,6 +31,9 @@ use Slim::Player::StreamingController;
 if ( !main::SCANNER ) {
 	require Slim::Control::Request;
 	require Slim::Web::HTTP;
+
+	# reset 'mixer speed' on track/album change, per the player's 'speedReset' setting
+	Slim::Control::Request::subscribe( \&_speedResetOnNewSong, [['playlist'], ['newsong']] );
 }
 
 my $prefs = preferences('server');
@@ -682,6 +685,80 @@ sub minVolume {	return 100; }
 sub maxPitch {	return 100; }
 sub minPitch {	return 100; }
 
+sub maxSpeed {	return 100; }
+sub minSpeed {	return 100; }
+
+# Playback speeds (percent, 100 == 1x) offered by the UIs and accepted by 'mixer speed'.
+# Single definition: players derive their speed range from it, menus and the web UI list it.
+my @SPEEDS = (50, 75, 100, 110, 120, 130, 150, 175, 200);
+
+sub speedChoices {
+	return [ map {
+		my $label = $_ / 100;
+		$label .= '.0' unless $label =~ /\./;
+		{ value => $_, label => "${label}x" };
+	} @SPEEDS ];
+}
+
+sub minSpeedChoice { $SPEEDS[0] }
+sub maxSpeedChoice { $SPEEDS[-1] }
+
+# Map a requested speed to an allowed one: the nearest, or the next one up/down if $round is 'up'/'down'.
+sub validSpeed {
+	my ($class, $value, $round) = @_;
+
+	return 100 unless defined $value && $value =~ /^\d+(?:\.\d+)?$/;
+
+	$round ||= '';
+
+	if ($round eq 'up') {
+		my ($speed) = grep { $_ >= $value } @SPEEDS;
+		return defined $speed ? $speed : $SPEEDS[-1];
+	}
+
+	if ($round eq 'down') {
+		my ($speed) = grep { $_ <= $value } reverse @SPEEDS;
+		return defined $speed ? $speed : $SPEEDS[0];
+	}
+
+	my ($nearest) = sort { abs($a - $value) <=> abs($b - $value) } @SPEEDS;
+	return $nearest;
+}
+
+# Reset 'mixer speed' to 1x per the player's 'speedReset' pref.
+sub _speedResetOnNewSong {
+	my $request = shift;
+	my $client  = $request->client() || return;
+
+	# newsong also fires on seeks/speed reopens within the same track - only act on a real track change.
+	# pluginData($key) returns the whole hash for non-plugin callers, so fetch the hash and index it.
+	my $data      = $client->pluginData() || {};
+	my $index     = Slim::Player::Source::playingSongIndex($client);
+	my $lastIndex = $data->{'speedResetLastIndex'};
+	$client->pluginData('speedResetLastIndex', $index);
+
+	return if defined $lastIndex && $lastIndex == $index;
+
+	my $resetPolicy = $prefs->client($client)->get('speedReset') || 0;
+	return unless $resetPolicy;
+
+	if ($resetPolicy == 2) {
+		# reset only on album change (e.g. audiobook chapters keep their speed)
+		my $track       = Slim::Player::Playlist::track($client);
+		my $albumid     = $track ? $track->albumid : undef;
+		my $lastAlbumId = $data->{'speedResetAlbumId'};
+
+		$client->pluginData('speedResetAlbumId', $albumid);
+
+		return if defined $albumid && defined $lastAlbumId && $albumid == $lastAlbumId;
+	}
+
+	return if $client->speed() == 100;
+
+	$client->speed(100);
+	Slim::Player::Source::gototime($client, Slim::Player::Source::songTime($client)) if $client->isPlaying();
+}
+
 sub maxTreble {	return 50; }
 sub minTreble {	return 50; }
 
@@ -703,7 +780,7 @@ sub canHTTPS { return 0; }
 
 Returns the requested aspect of a given mixer feature.
 
-Supported features: volume, pitch, bass & treble.
+Supported features: volume, pitch, speed, bass & treble.
 
 Supported aspects:
 
@@ -773,6 +850,14 @@ sub mixerConstant {
 		return 1 if $aspect eq 'scale';
 		return 1 if $aspect eq 'increment';
 		return 0 if $aspect eq 'balanced';
+
+	} elsif ($feature eq 'speed') {
+
+		return $client->maxSpeed() if $aspect eq 'max';
+		return $client->minSpeed() if $aspect eq 'min';
+		return ( ( $client->maxSpeed() + $client->minSpeed() ) / 2 ) if $aspect eq 'mid';
+		return 1 if $aspect eq 'scale';
+		return 1 if $aspect eq 'increment';
 
 	} elsif ($feature eq 'bass') {
 
@@ -880,6 +965,23 @@ sub pitch {
 	my ($client, $value) = @_;
 
 	return $client->_mixerPrefs('pitch', 'maxPitch', 'minPitch', $value);
+}
+
+# playback speed in percent (100 == 1x); done via transcoding, so hardware-independent
+sub speed {
+	my ($client, $value) = @_;
+
+	if (defined $value) {
+		$value = $client->validSpeed($value);
+
+		# no speeding up streams without a duration (eg. live radio): the player would run out of data
+		if ($value > 100) {
+			my $song = $client->playingSong();
+			$value = 100 if $song && !$song->duration();
+		}
+	}
+
+	return $client->_mixerPrefs('speed', 'maxSpeed', 'minSpeed', $value);
 }
 
 sub stereoXL {
