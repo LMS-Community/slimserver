@@ -31,6 +31,9 @@ use Slim::Player::StreamingController;
 if ( !main::SCANNER ) {
 	require Slim::Control::Request;
 	require Slim::Web::HTTP;
+
+	# reset 'mixer speed' on track/album change, per the player's 'speedReset' setting
+	Slim::Control::Request::subscribe( \&_speedResetOnNewSong, [['playlist'], ['newsong']] );
 }
 
 my $prefs = preferences('server');
@@ -720,6 +723,40 @@ sub validSpeed {
 
 	my ($nearest) = sort { abs($a - $value) <=> abs($b - $value) } @SPEEDS;
 	return $nearest;
+}
+
+# Reset 'mixer speed' to 1x per the player's 'speedReset' pref.
+sub _speedResetOnNewSong {
+	my $request = shift;
+	my $client  = $request->client() || return;
+
+	# newsong also fires on seeks/speed reopens within the same track - only act on a real track change.
+	# pluginData($key) returns the whole hash for non-plugin callers, so fetch the hash and index it.
+	my $data      = $client->pluginData() || {};
+	my $index     = Slim::Player::Source::playingSongIndex($client);
+	my $lastIndex = $data->{'speedResetLastIndex'};
+	$client->pluginData('speedResetLastIndex', $index);
+
+	return if defined $lastIndex && $lastIndex == $index;
+
+	my $resetPolicy = $prefs->client($client)->get('speedReset') || 0;
+	return unless $resetPolicy;
+
+	if ($resetPolicy == 2) {
+		# reset only on album change (e.g. audiobook chapters keep their speed)
+		my $track       = Slim::Player::Playlist::track($client);
+		my $albumid     = $track ? $track->albumid : undef;
+		my $lastAlbumId = $data->{'speedResetAlbumId'};
+
+		$client->pluginData('speedResetAlbumId', $albumid);
+
+		return if defined $albumid && defined $lastAlbumId && $albumid == $lastAlbumId;
+	}
+
+	return if $client->speed() == 100;
+
+	$client->speed(100);
+	Slim::Player::Source::gototime($client, Slim::Player::Source::songTime($client)) if $client->isPlaying();
 }
 
 sub maxTreble {	return 50; }
