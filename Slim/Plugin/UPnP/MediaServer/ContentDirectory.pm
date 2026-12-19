@@ -597,8 +597,21 @@ sub Search {
 		return [ 708 => 'Unsupported or invalid search criteria' ];
 	}
 
-	# Construct query
-	$cmd = [ $cmd, $start, $limit, "tags:$tags", "search:sql=($searchsql)", "sort:sql=$sortsql" ];
+	# Construct query. For albums and artists $searchsql is plain text, not SQL.
+	my $id = '/t';
+	my @textsearch = defined $searchsql ? ( "search:$searchsql" ) : ();
+
+	if ( $cmd eq 'albums' ) {
+		$cmd = [ $cmd, $start, $limit, 'sort:album', 'tags:alyj', @textsearch ];
+		$id  = '/l';
+	}
+	elsif ( $cmd eq 'artists' ) {
+		$cmd = [ $cmd, $start, $limit, @textsearch ];
+		$id  = '/a';
+	}
+	else {
+		$cmd = [ $cmd, $start, $limit, "tags:$tags", "search:sql=($searchsql)", "sort:sql=$sortsql" ];
+	}
 
 	main::INFOLOG && $log->is_info && $log->info("Executing command: " . Data::Dump::dump($cmd));
 
@@ -620,7 +633,7 @@ sub Search {
 		cmd      => $cmd,
 		results  => $results,
 		flag     => '',
-		id       => '/t',
+		id       => $id,
 		filter   => $filter,
 
 		request_addr => $request_addr,
@@ -943,6 +956,22 @@ sub _decodeSearchCriteria {
 	# Fix quotes and apos
 	$search =~ s/&quot;/"/g;
 	$search =~ s/&apos;/'/g;
+
+	# upnp:class picks tracks, albums or artists. Albums and artists are searched
+	# by name, with the first "contains" text.
+	if ( $search =~ /upnp:class\s+(?:=|derivedfrom)\s+"([^"]+)"/i ) {
+		my $class = $1;
+
+		if ( $class eq 'object.container.album.musicAlbum' || $class eq 'object.container.person.musicArtist' ) {
+			my ($text) = $search =~ /contains\s+"([^"]+)"/i;
+			return ( $class =~ /musicAlbum/ ? 'albums' : 'artists', $table, $text, $tags );
+		}
+
+		# We have no images, videos...
+		return ( $cmd, $table, '1=0', $tags ) if $class !~ /^object\.item\.audioItem/;
+
+		$search =~ s/upnp:class\s+(?:=|derivedfrom)\s+"[^"]+"/1=1/ig;
+	}
 
 	# Tweak all title/namesearch columns to use the normalized version
 	if ( $search =~ /(dc:title|dc:creator|upnp:artist|upnp:album|upnp:genre)\s+contains\s+"([^"]+)"/ ) {
