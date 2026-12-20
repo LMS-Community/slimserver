@@ -1206,6 +1206,11 @@ sub parsePlaylist {
 	# Link the found tracks with the playlist
 	$playlist->setTracks( \@results );
 
+	# the Song walks the list of its own scan: another player's scan of this URL replaces the playlist's
+	if ( my $song = $args->{song} ) {
+		$song->_entries( \@results ) unless $song->_entries;
+	}
+
 	if ( main::INFOLOG && $log->is_info ) {
 		$log->info( 'Found ' . scalar( @results ) . ' items in playlist ' . $playlist->url );
 		main::DEBUGLOG && $log->debug( map { $_->url . "\n" } @results );
@@ -1238,6 +1243,12 @@ sub parsePlaylist {
 				# we need to adjust the playlist
 				if ( blessed($result) && $result->id != $entry->id ) {
 					main::DEBUGLOG && $log->is_debug && $log->debug('Scanned track changed, updating playlist');
+
+					# the Song may already be playing this entry
+					my $song = $args->{song};
+					if ( $song && $song->_currentTrack && $song->_currentTrack->id == $entry->id ) {
+						$song->_currentTrack($result);
+					}
 
 					my $i = 0;
 					for my $e ( @results ) {

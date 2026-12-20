@@ -51,7 +51,7 @@ sub getNextEntry {
 		return;
 	}
 	
-	for my $track ( $playlist->tracks ) {
+	for my $track ( $args->{tracks} ? @{ delete $args->{tracks} } : $playlist->tracks ) {
 		my $type = $track->content_type;
 		
 		if ( main::DEBUGLOG && $log->is_debug ) {
