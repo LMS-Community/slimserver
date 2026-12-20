@@ -1421,6 +1421,9 @@ sub _cliQuery_done {
 
 		if ($menuMode) {
 
+			# whatever a plugin knows about this list, passed on as it is for clients which can use it
+			$request->addResult('metadata', $subFeed->{'metadata'}) if $subFeed->{'metadata'};
+
 			if ($request->getResult('base')) {
 				my $baseActions = $request->getResult('base')->{'actions'};
 
@@ -1568,6 +1571,7 @@ sub _cliQuerySubFeed_done {
 	$subFeed->{'total'} = $feed->{'total'};
 	$subFeed->{'offset'} = $feed->{'offset'};
 	$subFeed->{'menuComplete'} = $feed->{'menuComplete'};
+	$subFeed->{'metadata'} = $feed->{'metadata'} if $feed->{'metadata'};
 
 	# Mark this as coming from subFeed, so that we know to ignore forceRefresh
 	$params->{fromSubFeed} = 1;
