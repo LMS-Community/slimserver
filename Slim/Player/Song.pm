@@ -74,6 +74,7 @@ my @_playlistCloneAttributes = qw(
 			samplerate samplesize channels totalbytes offset blockalign isLive
 
 			retryData replayGain
+			speed
 		),
 	);
 }
@@ -470,6 +471,9 @@ sub open {
 
 	# don't modify $song in getConverterCommand2
 	$self->stripHeader($transcoder->{'stripHeader'});
+
+	# speed actually applied by the transcoder (100 if the format can't change speed), used to scale elapsed time
+	$self->speed($transcoder->{'speed'} || 100);
 
 	# TODO work this out for each player in the sync-group
 	my $directUrl;

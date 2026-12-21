@@ -16,7 +16,7 @@ use strict;
 
 use base qw(Slim::Utils::Accessor);
 
-use Scalar::Util qw(blessed);
+use Scalar::Util qw(blessed weaken);
 use Storable qw(nfreeze);
 
 use Slim::Player::Sync;
@@ -732,12 +732,15 @@ sub _speedResetOnNewSong {
 
 	# newsong also fires on seeks/speed reopens within the same track - only act on a real track change.
 	# pluginData($key) returns the whole hash for non-plugin callers, so fetch the hash and index it.
-	my $data      = $client->pluginData() || {};
-	my $index     = Slim::Player::Source::playingSongIndex($client);
-	my $lastIndex = $data->{'speedResetLastIndex'};
-	$client->pluginData('speedResetLastIndex', $index);
+	my $data     = $client->pluginData() || {};
+	my $song     = $client->playingSong() || return;
+	my $lastSong = $data->{'speedResetLastSong'};
 
-	return if defined $lastIndex && $lastIndex == $index;
+	# weak, so a freed Song can't be mistaken for a new one at the same address
+	$client->pluginData('speedResetLastSong', $song);
+	weaken($client->pluginData()->{'speedResetLastSong'});
+
+	return if $lastSong && $lastSong == $song;
 
 	my $resetPolicy = $prefs->client($client)->get('speedReset') || 0;
 	return unless $resetPolicy;
