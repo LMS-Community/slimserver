@@ -229,7 +229,7 @@ sub add {
 
 	# Pass args by name
 	my $artist     = $args->{'artist'} || return;
-	my $brainzID   = $args->{'brainzID'};
+	my $brainzID   = $prefs->get('ignoreArtistMBIDs') ? undef : $args->{'brainzID'};
 
 	my @contributors = ();
 

@@ -226,6 +226,15 @@
 		</select>
 	[% END %]
 
+	[% WRAPPER setting title="SETUP_IGNOREARTISTMBIDS" desc="SETUP_IGNOREARTISTMBIDS_DESC"%]
+		<select class="stdedit" name="pref_ignoreArtistMBIDs" id="ignoreArtistMBIDs">
+
+			<option [% IF NOT prefs.pref_ignoreArtistMBIDs %]selected [% END %]value="0">[% 'SETUP_IGNOREARTISTMBIDS_0' | string %]</option>
+			<option [% IF prefs.pref_ignoreArtistMBIDs %]selected [% END %]value="1">[% 'SETUP_IGNOREARTISTMBIDS_1' | string %]</option>
+
+		</select>
+	[% END %]
+
 	[% WRAPPER setting title="SETUP_SPLITLIST" desc="SETUP_SPLITLIST_DESC"%]
 			<input type="text"class="stdedit" name="pref_splitList" id="splitList" value="[% prefs.pref_splitList | html %]" size="40">
 	[% END %]

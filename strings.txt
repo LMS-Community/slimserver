@@ -10633,6 +10633,18 @@ SETUP_IGNORESORTTAGS_1
 SETUP_IGNORESORTTAGS_2
 	EN	Ignore all sort tags
 
+SETUP_IGNOREARTISTMBIDS
+	EN	MusicBrainz Artist IDs
+
+SETUP_IGNOREARTISTMBIDS_DESC
+	EN	If your files are tagged with MusicBrainz artist IDs, artists, album artists, composers etc. are identified by that ID rather than by their name. Artists of the same name with different IDs are listed separately, and an artist is listed under the name found in the first file scanned with its ID. You can ignore these IDs to identify artists by the name in your tags alone, eg. if you can't remove the IDs because other software uses them. Changing this setting will start a rescan of your music library.
+
+SETUP_IGNOREARTISTMBIDS_0
+	EN	Use MusicBrainz artist IDs to identify artists
+
+SETUP_IGNOREARTISTMBIDS_1
+	EN	Ignore MusicBrainz artist IDs
+
 SETUP_SPLITLIST
 	CA	Separador per a diversos elements en etiquetes
 	CS	Oddělovač více položek v tazích
