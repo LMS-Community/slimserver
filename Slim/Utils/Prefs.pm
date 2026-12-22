@@ -177,6 +177,7 @@ sub init {
 		'noRoleFilter'          => 0,
 		'searchSubString'       => 0,
 		'ignoredarticles'       => "The El La Los Las Le Les",
+		'ignoreSortTags'        => 0,
 		'splitList'             => ';',
 		'browseagelimit'        => 100,
 		'browsePopularityMaxDays' => 180,
@@ -412,7 +413,7 @@ sub init {
 
 	$prefs->setChange(
 		sub { Slim::Control::Request::executeRequest(undef, ['wipecache', $prefs->get('dontTriggerScanOnPrefChange') ? 'queue' : undef]) },
-		qw(splitList groupdiscs useTPE2AsAlbumArtist useTIT1AsWork cleanupReleaseTypes worksScan)
+		qw(splitList groupdiscs useTPE2AsAlbumArtist useTIT1AsWork cleanupReleaseTypes worksScan ignoreSortTags)
 	);
 
 	$prefs->setChange( sub {

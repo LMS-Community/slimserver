@@ -216,6 +216,16 @@
 		<input type="text"class="stdedit" name="pref_ignoredarticles" id="ignoredarticles" value="[% prefs.pref_ignoredarticles | html %]" size="40">
 	[% END %]
 
+	[% WRAPPER setting title="SETUP_IGNORESORTTAGS" desc="SETUP_IGNORESORTTAGS_DESC"%]
+		<select class="stdedit" name="pref_ignoreSortTags" id="ignoreSortTags">
+
+			<option [% IF NOT prefs.pref_ignoreSortTags %]selected [% END %]value="0">[% 'SETUP_IGNORESORTTAGS_0' | string %]</option>
+			<option [% IF prefs.pref_ignoreSortTags == 1 %]selected [% END %]value="1">[% 'SETUP_IGNORESORTTAGS_1' | string %]</option>
+			<option [% IF prefs.pref_ignoreSortTags == 2 %]selected [% END %]value="2">[% 'SETUP_IGNORESORTTAGS_2' | string %]</option>
+
+		</select>
+	[% END %]
+
 	[% WRAPPER setting title="SETUP_SPLITLIST" desc="SETUP_SPLITLIST_DESC"%]
 			<input type="text"class="stdedit" name="pref_splitList" id="splitList" value="[% prefs.pref_splitList | html %]" size="40">
 	[% END %]
