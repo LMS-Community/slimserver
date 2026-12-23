@@ -14,6 +14,7 @@ PLUGIN_CLASSICALRADIO_DESC
 	NN	ClassicalRadio.com - Nøye utvald klassisk musikk
 	SK	ClassicalRadio.com - starostlivo vyberaná klasická hudba
 	SV	ClassicalRadio.com - Vackert arrangerad klassisk musik
+	ZH_CN	ClassicalRadio.com — 精心挑选的古典音乐
 
 PLUGIN_CLASSICALRADIO_MISSING_CREDS
 	CA	Si us plau, visiteu ClassicalRadio.com a la configuració del Lyrion Music Server per afegir les vostres credencials.
@@ -28,6 +29,7 @@ PLUGIN_CLASSICALRADIO_MISSING_CREDS
 	NN	Gå til ClassicalRadio.com i innstillingane for Lyrion Music Server for å leggje inn påloggingsopplysningane dine.
 	SK	Ak chcete pridať svoje prihlasovacie údaje, otvorte ClassicalRadio.com v nastaveniach Lyrion Music Server.
 	SV	Gå till Classical.com i Lyrion Music Server-inställningarna för att lägga till dina login-uppgfter
+	ZH_CN	请到 Lyrion Music Server 设置的 ClassicalRadio.com 页面填写您的账号信息。
 
 PLUGIN_CLASSICALRADIO_LINK
 	CA	Per crear o gestionar el vostre compte, visiteu <a href="https://www.classicalradio.com" target="_blank">ClassicalRadio.com</a>.
@@ -42,3 +44,4 @@ PLUGIN_CLASSICALRADIO_LINK
 	NN	Gå til <a href="https://www.classicalradio.com" target="_blank">ClassicalRadio.com</a> for å opprette eller administrere kontoen din.
 	SK	Ak si chcete vytvoriť účet alebo ho spravovať, navštívte <a href="https://www.classicalradio.com" target="_blank">ClassicalRadio.com</a>.
 	SV	Gå till <a href="https://www.classicalradio.com" target="_blank">ClassicalRadio.com</a> för att skapa eller ändra ditt konto.
+	ZH_CN	如需创建或管理账号，请访问 <a href="https://www.classicalradio.com" target="_blank">ClassicalRadio.com</a>。

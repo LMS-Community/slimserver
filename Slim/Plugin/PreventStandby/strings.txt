@@ -18,6 +18,7 @@ PLUGIN_PREVENTSTANDBY
 	RU	не переходить в режим ожидания
 	SK	Zabrániť pohotovostnému režimu systému
 	SV	Förhindra viloläge
+	ZH_CN	防止系统待机
 
 PLUGIN_PREVENTSTANDBY_DESC
 	CA	Aquest complement supervisa els reproductors SqueezeBox i evita que el sistema entri en mode d'espera d'estalvi d'energia mentre es reprodueix música, el Lyrion Music Server està escanejant, els reproductors s'estan actualitzant, etc. També evitarà que el sistema entri prematurament en mode d'espera dos minuts després de la reactivació per xarxa.
@@ -37,6 +38,7 @@ PLUGIN_PREVENTSTANDBY_DESC
 	RU	Этот подключаемый модуль выполняет мониторинг плееров SqueezeBox и предотвращает переход в энергосберегающий режим ожидания во время воспроизведения музыки, сканирования Lyrion Music Server, обновления плееров и др. Он также не позволяет преждевременно переходить в режим ожидания через две минуты после пробуждения по сети.
 	SK	Tento doplnok sleduje vaše prehrávače Squeezebox a bráni systému prejsť do úsporného pohotovostného režimu, kým hrá hudba, Lyrion Music Server prehľadáva knižnicu, prehrávače sa aktualizujú a pod. Zabráni tiež predčasnému prechodu systému do pohotovostného režimu dve minúty po prebudení cez wake-on-lan.
 	SV	Detta plugin-program övervakar SqueezeBox-spelarna och förhindrar att systemet försätts i viloläge när du spelar musik, när sökning sker, spelare uppdateras o.s.v. Det förhindrar även att systemet automatiskt försätts i viloläge två minuter efter wake-on-lan.
+	ZH_CN	此插件监视您的 Squeezebox 播放器，在播放音乐、Lyrion Music Server 扫描、播放器更新等期间阻止系统进入节能待机模式。它还能防止系统在 Wake-on-LAN 唤醒后两分钟就过早进入待机。
 
 PLUGIN_PREVENTSTANDBY_IDLETIME
 	CA	Permetre l'estat d'espera després de quants minuts d'inactivitat?
@@ -56,6 +58,7 @@ PLUGIN_PREVENTSTANDBY_IDLETIME
 	RU	Через сколько минут неактивности переходить в режим ожидания?
 	SK	Povoliť pohotovostný režim po koľkých minútach nečinnosti?
 	SV	Efter hur många minuter ska viloläge tillåtas?
+	ZH_CN	空闲多少分钟后允许待机？
 
 PLUGIN_PREVENTSTANDBY_IDLETIME_DESC
 	CA	Introduïu el nombre de minuts (després que la reproducció s'aturi o després que el sistema es reprengui) al final dels quals el connector tornarà a permetre que el sistema entri en mode d'espera. Introduïu 0 (zero) per prohibir completament l'espera automàtica en aquest sistema.
@@ -75,6 +78,7 @@ PLUGIN_PREVENTSTANDBY_IDLETIME_DESC
 	RU	Введите число минут (после остановки воспроизведения или после возобновления работы системы), по истечении которых подключаемый модуль вновь разрешит переход в режим ожидания. Чтобы полностью запретить автоматический переход в режим ожидания, введите 0 (ноль).
 	SK	Zadajte počet minút (po zastavení prehrávania alebo po prebudení systému), po uplynutí ktorých doplnok znova povolí systému prejsť do pohotovostného režimu. Zadaním 0 (nula) úplne zakážete automatický pohotovostný režim v tomto systéme.
 	SV	Ange antal minuter (efter att spelaren stoppas eller systemet återupptas) som ska förflyta innan systemet åter kan försättas i viloläge. Ange 0 (noll) om du inte vill att det ska försättas i viloläge.
+	ZH_CN	输入分钟数（在停止播放或系统恢复之后），到达该时间后插件将重新允许系统进入待机。输入 0 可完全禁止此系统自动待机。
 
 PLUGIN_PREVENTSTANDBY_PLAYERSON
 	CA	Prohibir el mode d'espera si els reproductors estan activats?
@@ -94,6 +98,7 @@ PLUGIN_PREVENTSTANDBY_PLAYERSON
 	RU	Запретить переход в режим ожидания во время работы плееров?
 	SK	Zakázať pohotovostný režim, ak sú prehrávače zapnuté?
 	SV	Ska viloläge förhindras när spelarna är påslagna?
+	ZH_CN	播放器开启时禁止待机？
 
 PLUGIN_PREVENTSTANDBY_PLAYERSON_DESC
 	CA	Activeu aquesta opció per prohibir el mode de repòs del sistema mentre els reproductors estan encesos, és a dir, que no mostrin el rellotge.
@@ -113,3 +118,4 @@ PLUGIN_PREVENTSTANDBY_PLAYERSON_DESC
 	RU	Включите этот параметр, чтобы запретить переход в режим ожидания во время работы плееров (не отображать часы).
 	SK	Zapnite toto nastavenie, ak chcete zakázať pohotovostný režim systému, kým sú prehrávače zapnuté, t. j. nezobrazujú hodiny.
 	SV	Aktivera den här inställningen för att förhindra viloläge när spelare är påslagna (klockan visas inte).
+	ZH_CN	启用此设置后，只要播放器处于开启状态（即未显示时钟），就禁止系统待机。

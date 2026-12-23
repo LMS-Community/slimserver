@@ -16,6 +16,7 @@ PLUGIN_SOUNDS_MODULE_NAME
 	RU	Звуки и эффекты
 	SK	Zvuky a efekty
 	SV	Ljud och effekter
+	ZH_CN	声音与音效
 
 PLUGIN_SOUNDS_ERROR
 	CA	Error de sons i efectes
@@ -35,6 +36,7 @@ PLUGIN_SOUNDS_ERROR
 	RU	Звуки и эффекты: ошибка
 	SK	Chyba doplnku Zvuky a efekty
 	SV	Ljud och effekter: fel
+	ZH_CN	声音与音效出错
 
 PLUGIN_SOUNDS_ALARMS
 	CA	Sons d'alarma
@@ -47,6 +49,7 @@ PLUGIN_SOUNDS_ALARMS
 	NN	Alarmlydar
 	SK	Zvuky budíka
 	SV	Alarmljud
+	ZH_CN	闹钟铃声
 
 PLUGIN_SOUNDS_EFFECTS
 	CA	Efectes de so
@@ -66,6 +69,7 @@ PLUGIN_SOUNDS_EFFECTS
 	RU	Звуковые эффекты
 	SK	Zvukové efekty
 	SV	Ljudeffekter
+	ZH_CN	音效
 
 PLUGIN_SOUNDS_NATURAL
 	CA	Sons de la natura
@@ -85,6 +89,7 @@ PLUGIN_SOUNDS_NATURAL
 	RU	Звуки природы
 	SK	Zvuky prírody
 	SV	Naturljud
+	ZH_CN	自然声音
 
 PLUGIN_SOUNDS_MUSICAL
 	CA	Sons musicals
@@ -104,10 +109,10 @@ PLUGIN_SOUNDS_MUSICAL
 	RU	Музыкальные звукозаписи
 	SK	Hudobné zvuky
 	SV	Musikljud
+	ZH_CN	音乐声音
 
 PLUGIN_SOUNDS_BARN_FIRE
 	CA	Foc de graner
-	CS	Barn Fire
 	DA	Laden brænder
 	DE	Scheunenbrand
 	EN	Barn Fire
@@ -119,71 +124,39 @@ PLUGIN_SOUNDS_BARN_FIRE
 	NB	Låvebrann
 	NL	Schuurbrand
 	NN	Løebrann
-	PL	Barn Fire
 	RU	Сарай в огне
-	SK	Barn Fire
 	SV	Ladan brinner
+	ZH_CN	谷仓炉火
 
 PLUGIN_SOUNDS_BLUE_HENRY
 	CA	Flascó
-	CS	Blue Henry
-	DA	Blue Henry
-	DE	Blue Henry
 	EN	Blue Henry
-	ES	Blue Henry
-	FI	Blue Henry
-	FR	Blue Henry
 	HU	Kék Henrik
 	IT	Aspirapolvere
-	NB	Blue Henry
-	NL	Blue Henry
-	NN	Blue Henry
-	PL	Blue Henry
-	RU	Blue Henry
-	SK	Blue Henry
-	SV	Blue Henry
+	ZH_CN	蓝色亨利
 
 PLUGIN_SOUNDS_BLUE_ORCHID
 	CA	Orquídia blava
-	CS	Blue Orchid
-	DA	Blue Orchid
 	DE	Blaue Orchidee
 	EN	Blue Orchid
 	ES	Orquídea azul
 	FI	Sininen orkidea
-	FR	Blue Orchid
 	HU	Kék orchidea
 	IT	Orchidea blu
-	NB	Blue Orchid
 	NL	Blauwe orchidee
-	NN	Blue Orchid
 	PL	Błękitna orchidea
 	RU	Синяя орхидея
-	SK	Blue Orchid
 	SV	Blå Orchidé
+	ZH_CN	蓝色兰花
 
 PLUGIN_SOUNDS_BONGO_TECH
-	CA	Bongo Tech
-	CS	Bongo Tech
 	DA	Bongotech
-	DE	Bongo Tech
 	EN	Bongo Tech
-	ES	Bongo Tech
-	FI	Bongo Tech
-	FR	Bongo Tech
-	HU	Bongo Tech
 	IT	Bongo
-	NB	Bongo Tech
-	NL	Bongo Tech
-	NN	Bongo Tech
-	PL	Bongo Tech
-	RU	Bongo Tech
-	SK	Bongo Tech
-	SV	Bongo Tech
+	ZH_CN	邦戈科技
 
 PLUGIN_SOUNDS_BRAINFLUID
 	CA	Líquid cerebral
-	CS	Brainfluid
 	DA	Hjernemasse
 	DE	Hirnflüssigkeit
 	EN	Brainfluid
@@ -195,71 +168,41 @@ PLUGIN_SOUNDS_BRAINFLUID
 	NB	Hjernevæske
 	NL	Hersenvloeistof
 	NN	Hjernevæske
-	PL	Brainfluid
 	RU	Мозговая жидкость
-	SK	Brainfluid
 	SV	Hjärnvätska
+	ZH_CN	脑波流体
 
 PLUGIN_SOUNDS_BUTTERY
 	CA	Mantegosa
-	CS	Buttery
-	DA	Buttery
 	DE	Cafeteria
 	EN	Buttery
 	ES	Despensa
-	FI	Buttery
 	FR	Butyreux
 	HU	Vajas
-	IT	Buttery
-	NB	Buttery
 	NL	Kantine
-	NN	Buttery
-	PL	Buttery
 	RU	Архив
-	SK	Buttery
-	SV	Buttery
+	ZH_CN	奶油般
 
 PLUGIN_SOUNDS_CAPPUCINO
-	CA	Cappucino
-	CS	Cappucino
 	DA	Cappuccino
-	DE	Cappucino
 	EN	Cappucino
 	ES	Capuchino
-	FI	Cappucino
-	FR	Cappucino
-	HU	Cappucino
 	IT	Cappuccino
-	NB	Cappucino
-	NL	Cappucino
-	NN	Cappucino
-	PL	Cappucino
 	RU	Капучино
-	SK	Cappucino
 	SV	Cappuccino
+	ZH_CN	卡布奇诺
 
 PLUGIN_SOUNDS_COOL_CATS
 	CA	Gats genials
-	CS	Cool Cats
-	DA	Cool Cats
 	DE	Coole Katzen
 	EN	Cool Cats
 	ES	Gatos
-	FI	Cool Cats
 	FR	Chats
-	HU	Cool Cats
-	IT	Cool Cats
-	NB	Cool Cats
-	NL	Cool Cats
-	NN	Cool Cats
-	PL	Cool Cats
 	RU	Счастливые коты
-	SK	Cool Cats
-	SV	Cool Cats
+	ZH_CN	酷猫
 
 PLUGIN_SOUNDS_CORNFLOWER
 	CA	Blavet
-	CS	Cornflower
 	DA	Kornblomst
 	DE	Kornblume
 	EN	Cornflower
@@ -269,39 +212,27 @@ PLUGIN_SOUNDS_CORNFLOWER
 	HU	Búzavirág
 	IT	Fiordaliso
 	NB	Kornblomst
-	NL	Cornflower
 	NN	Kornblomst
 	PL	Bławatek
 	RU	Василек
-	SK	Cornflower
-	SV	Cornflower
+	ZH_CN	矢车菊
 
 PLUGIN_SOUNDS_CRYSTALIZE
 	CA	Cristalització
-	CS	Crystalize
-	DA	Crystalize
 	DE	Kristall
 	EN	Crystalize
 	ES	Cristalización
-	FI	Crystalize
 	FR	Cristallisation
 	HU	Kristályos
 	IT	Cristallizzazione
-	NB	Crystalize
-	NL	Crystalize
-	NN	Crystalize
 	PL	Krystalizacja
 	RU	Кристаллизация
-	SK	Crystalize
-	SV	Crystalize
+	ZH_CN	水晶化
 
 PLUGIN_SOUNDS_EXPERIMENTAL
-	CA	Experimental
-	CS	Experimental
 	DA	Eksperimental
 	DE	Experimentell
 	EN	Experimental
-	ES	Experimental
 	FI	Kokeellinen
 	FR	Expérimental
 	HU	Kísérleti
@@ -311,50 +242,35 @@ PLUGIN_SOUNDS_EXPERIMENTAL
 	NN	Eksperimentell
 	PL	Eksperymentalne
 	RU	Экспериментальный
-	SK	Experimental
-	SV	Experimental
+	ZH_CN	实验
 
 PLUGIN_SOUNDS_HIBISCUS
 	CA	Hibisc
-	CS	Hibiscus
-	DA	Hibiscus
 	DE	Hibiskus
 	EN	Hibiscus
 	ES	Hibisco
-	FI	Hibiscus
-	FR	Hibiscus
 	HU	Hibiszkusz
 	IT	Ibisco
-	NB	Hibiscus
-	NL	Hibiscus
-	NN	Hibiscus
 	PL	Hibiskus
 	RU	Гибискус
-	SK	Hibiscus
-	SV	Hibiscus
+	ZH_CN	木槿
 
 PLUGIN_SOUNDS_JUNK_ARMOR
 	CA	Armadura escombraria
-	CS	Junk Armor
 	DA	Skrammelrustning
 	DE	Schrott
 	EN	Junk Armor
 	ES	Blindaje
 	FI	Romuhaarniska
 	FR	Armure
-	HU	Junk Armor
-	IT	Junk Armor
 	NB	Søppelrustning
-	NL	Junk Armor
 	NN	Skraprustning
-	PL	Junk Armor
 	RU	Ржавые доспехи
-	SK	Junk Armor
 	SV	Skrotrustning
+	ZH_CN	废旧装甲
 
 PLUGIN_SOUNDS_MELANCHOLY_DAY
 	CA	Dia melancòlic
-	CS	Melancholy Day
 	DA	Melankolsk dag
 	DE	Melancholischer Tag
 	EN	Melancholy Day
@@ -364,221 +280,96 @@ PLUGIN_SOUNDS_MELANCHOLY_DAY
 	HU	Melankolikus nap
 	IT	Giorno malinconico
 	NB	Melankolsk dag
-	NL	Melancholy Day
 	NN	Melankolsk dag
-	PL	Melancholy Day
 	RU	Грустный день
-	SK	Melancholy Day
 	SV	Melankolisk dag
+	ZH_CN	忧郁的一天
 
 PLUGIN_SOUNDS_SLICKBABY
-	CA	Slickbaby
-	CS	Slickbaby
-	DA	Slickbaby
-	DE	Slickbaby
 	EN	Slickbaby
-	ES	Slickbaby
-	FI	Slickbaby
-	FR	Slickbaby
-	HU	Slickbaby
-	IT	Slickbaby
-	NB	Slickbaby
-	NL	Slickbaby
-	NN	Slickbaby
-	PL	Slickbaby
 	RU	Ловкая малышка
-	SK	Slickbaby
 	SV	Slick baby
+	ZH_CN	滑头宝贝
 
 PLUGIN_SOUNDS_SLOG_IT_OUT
 	CA	Torna-hi
-	CS	Slog It Out
-	DA	Slog It Out
 	DE	Rauferei
 	EN	Slog It Out
 	ES	Dale que dale
 	FI	Anna palaa
-	FR	Slog It Out
-	HU	Slog It Out
 	IT	Discussione animata
-	NB	Slog It Out
-	NL	Slog It Out
-	NN	Slog It Out
-	PL	Slog It Out
 	RU	До победного конца
-	SK	Slog It Out
-	SV	Slog It Out
+	ZH_CN	奋力挥棒
 
 PLUGIN_SOUNDS_SOFT_HORIZON
 	CA	Horitzó suau
-	CS	Soft Horizon
-	DA	Soft Horizon
 	DE	Weicher Horizont
 	EN	Soft Horizon
 	ES	Horizonte
-	FI	Soft Horizon
-	FR	Soft Horizon
 	HU	Lágy horizont
-	IT	Soft Horizon
-	NB	Soft Horizon
 	NL	Zachte horizon
-	NN	Soft Horizon
-	PL	Soft Horizon
 	RU	Горизонт
-	SK	Soft Horizon
-	SV	Soft Horizon
+	ZH_CN	柔和地平线
 
 PLUGIN_SOUNDS_SRI_LAMA
-	CA	Sri Lama
-	CS	Sri Lama
-	DA	Sri Lama
-	DE	Sri Lama
 	EN	Sri Lama
-	ES	Sri Lama
-	FI	Sri Lama
-	FR	Sri Lama
-	HU	Sri Lama
-	IT	Sri Lama
-	NB	Sri Lama
-	NL	Sri Lama
-	NN	Sri Lama
-	PL	Sri Lama
 	RU	Шри Лама
-	SK	Sri Lama
-	SV	Sri Lama
+	ZH_CN	喇嘛高僧
 
 PLUGIN_SOUNDS_STARGAZER
 	CA	Observador d'estels
-	CS	Stargazer
-	DA	Stargazer
 	DE	Sternengucker
 	EN	Stargazer
 	ES	Astrónomo
-	FI	Stargazer
-	FR	Stargazer
-	HU	Stargazer
 	IT	Sognatore
-	NB	Stargazer
 	NL	Sterrenkijker
-	NN	Stargazer
 	PL	Astrolog
 	RU	Звездочет
-	SK	Stargazer
-	SV	Stargazer
+	ZH_CN	观星者
 
 PLUGIN_SOUNDS_SUPER_CHEESE
 	CA	Super formatge
-	CS	Super Cheese
-	DA	Super Cheese
 	DE	Superkäse
 	EN	Super Cheese
 	ES	Superqueso
-	FI	Super Cheese
-	FR	Super Cheese
-	HU	Super Cheese
-	IT	Super Cheese
-	NB	Super Cheese
-	NL	Super Cheese
-	NN	Super Cheese
-	PL	Super Cheese
 	RU	Суперсыр
-	SK	Super Cheese
-	SV	Super Cheese
+	ZH_CN	超级奶酪
 
 PLUGIN_SOUNDS_TAIL_HONKER
-	CA	Tail Honker
-	CS	Tail Honker
 	DA	Båthorn
 	DE	Hupe
 	EN	Tail Honker
-	ES	Tail Honker
 	FI	Töötöttäjä
-	FR	Tail Honker
-	HU	Tail Honker
-	IT	Tail Honker
 	NB	Tuting
-	NL	Tail Honker
 	NN	Tuting
-	PL	Tail Honker
 	RU	Клаксон
-	SK	Tail Honker
-	SV	Tail Honker
+	ZH_CN	尾随鸣笛
 
 PLUGIN_SOUNDS_TONGUE_CHEEK
 	CA	Llengua i galta
-	CS	Tongue & Cheek
-	DA	Tongue & Cheek
 	DE	Zunge und Wange
 	EN	Tongue & Cheek
 	ES	Chasquido
-	FI	Tongue & Cheek
 	FR	Claquement de langue
-	HU	Tongue & Cheek
-	IT	Tongue & Cheek
-	NB	Tongue & Cheek
-	NL	Tongue & Cheek
-	NN	Tongue & Cheek
 	PL	Ironia
 	RU	Иронический
-	SK	Tongue & Cheek
-	SV	Tongue & Cheek
+	ZH_CN	调皮
 
 PLUGIN_SOUNDS_TRANSLAB
 	CA	Translab
-	CS	TransLab
-	DA	TransLab
-	DE	TransLab
 	EN	TransLab
 	ES	Laboratorio
-	FI	TransLab
-	FR	TransLab
-	HU	TransLab
-	IT	TransLab
-	NB	TransLab
-	NL	TransLab
-	NN	TransLab
-	PL	TransLab
-	RU	TransLab
-	SK	TransLab
-	SV	TransLab
+	ZH_CN	传输实验室
 
 PLUGIN_SOUNDS_TWEEDLEDUM
 	CA	Pocasolta
-	CS	Tweedledum
-	DA	Tweedledum
-	DE	Tweedledum
 	EN	Tweedledum
-	ES	Tweedledum
-	FI	Tweedledum
-	FR	Tweedledum
-	HU	Tweedledum
-	IT	Tweedledum
-	NB	Tweedledum
-	NL	Tweedledum
-	NN	Tweedledum
-	PL	Tweedledum
 	RU	Труляля
-	SK	Tweedledum
-	SV	Tweedledum
+	ZH_CN	叮叮
 
 PLUGIN_SOUNDS_TWENSA
-	CA	Twensa
-	CS	Twensa
-	DA	Twensa
-	DE	Twensa
 	EN	Twensa
-	ES	Twensa
-	FI	Twensa
-	FR	Twensa
-	HU	Twensa
-	IT	Twensa
-	NB	Twensa
-	NL	Twensa
-	NN	Twensa
-	PL	Twensa
-	RU	Twensa
-	SK	Twensa
-	SV	Twensa
+	ZH_CN	特文萨
 
 PLUGIN_SOUNDS_BABBLING_BROOK
 	CA	Rierol murmurant
@@ -589,15 +380,14 @@ PLUGIN_SOUNDS_BABBLING_BROOK
 	ES	Arroyo
 	FI	Soliseva puro
 	FR	Cascade ruisselante
-	HU	Babbling Brook
 	IT	Gorgoglio di ruscello
 	NB	Klukkende bekk
 	NL	Kabbelend beekje
 	NN	Klukkande bekk
-	PL	Babbling Brook
 	RU	Журчащий ручей
 	SK	Bublajúci potok
 	SV	Porlande bäck
+	ZH_CN	潺潺小溪
 
 PLUGIN_SOUNDS_BUBBLES
 	CA	Bombolles
@@ -608,7 +398,6 @@ PLUGIN_SOUNDS_BUBBLES
 	ES	Burbujas
 	FI	Kuplia
 	FR	Bulles
-	HU	Bubbles
 	IT	Bollicine
 	NB	Bobler
 	NL	Luchtbellen
@@ -617,6 +406,7 @@ PLUGIN_SOUNDS_BUBBLES
 	RU	Пузырьки
 	SK	Bubliny
 	SV	Bubblor
+	ZH_CN	泡泡
 
 PLUGIN_SOUNDS_CRICKETS
 	CA	Grills
@@ -630,12 +420,12 @@ PLUGIN_SOUNDS_CRICKETS
 	HU	Tücskök
 	IT	Grilli
 	NB	Gresshopper
-	NL	Crickets
 	NN	Grashopper
 	PL	Świerszcze
 	RU	Сверчки
 	SK	Svrčky
 	SV	Syrsor
+	ZH_CN	蟋蟀
 
 PLUGIN_SOUNDS_FIRE
 	CA	Foc
@@ -655,6 +445,7 @@ PLUGIN_SOUNDS_FIRE
 	RU	Огонь
 	SK	Oheň
 	SV	Eld
+	ZH_CN	火焰
 
 PLUGIN_SOUNDS_HARD_RAIN_THUNDER
 	CA	Pluja forta i trons
@@ -668,12 +459,12 @@ PLUGIN_SOUNDS_HARD_RAIN_THUNDER
 	HU	Kemény eső és mennydörgés
 	IT	Pioggia battente e tuoni
 	NB	Kraftig regn og torden
-	NL	Hard Rain & Thunder
 	NN	Kraftig regn og torden
 	PL	Ulewa i burza
 	RU	Ливень и гром
 	SK	Silný dážď a hrom
 	SV	Ösregn och åska
+	ZH_CN	暴雨雷电
 
 PLUGIN_SOUNDS_HEARTBEAT_FAST
 	CA	Batec de cor accelerat
@@ -693,6 +484,7 @@ PLUGIN_SOUNDS_HEARTBEAT_FAST
 	RU	Биение сердца (быстрое)
 	SK	Rýchly tlkot srdca
 	SV	Snabba hjärtslag
+	ZH_CN	快速心跳
 
 PLUGIN_SOUNDS_HEARTBEAT
 	CA	Batec de cor
@@ -712,6 +504,7 @@ PLUGIN_SOUNDS_HEARTBEAT
 	RU	Биение сердца
 	SK	Tlkot srdca
 	SV	Hjärtslag
+	ZH_CN	心跳
 
 PLUGIN_SOUNDS_HORSE_WALKING
 	CA	Passejada a cavall
@@ -731,6 +524,7 @@ PLUGIN_SOUNDS_HORSE_WALKING
 	RU	Конная прогулка
 	SK	Kráčajúci kôň
 	SV	Häst i skritt
+	ZH_CN	马儿漫步
 
 PLUGIN_SOUNDS_HORSE_WHINNY
 	CA	Renill de cavall
@@ -746,10 +540,10 @@ PLUGIN_SOUNDS_HORSE_WHINNY
 	NB	Hestevrinsk
 	NL	Gehinnik
 	NN	Hestekneggjing
-	PL	Horse Whinny
 	RU	Лошадка Винни
 	SK	Erdžanie koňa
 	SV	Hästgnägg
+	ZH_CN	马嘶
 
 PLUGIN_SOUNDS_LAPPING_WAVES
 	CA	Ones que llisquen
@@ -769,6 +563,7 @@ PLUGIN_SOUNDS_LAPPING_WAVES
 	RU	Плеск волн
 	SK	Šplechot vĺn
 	SV	Skvalpande vågor
+	ZH_CN	拍岸浪花
 
 PLUGIN_SOUNDS_MEADOWLARK
 	CA	Garsa dels prats
@@ -778,16 +573,13 @@ PLUGIN_SOUNDS_MEADOWLARK
 	EN	Meadowlark
 	ES	Alondra
 	FI	Kiurutrupiaali
-	FR	Meadowlark
-	HU	Meadowlark
 	IT	Sturnella
 	NB	Lerke
-	NL	Meadowlark
 	NN	Lerke
-	PL	Meadowlark
 	RU	Жаворонок
 	SK	Lúčny škovránok
 	SV	Stare
+	ZH_CN	草地鹨
 
 PLUGIN_SOUNDS_OCEAN_SURF
 	CA	Ones de l'oceà
@@ -807,6 +599,7 @@ PLUGIN_SOUNDS_OCEAN_SURF
 	RU	Океанский прибой
 	SK	Morský príboj
 	SV	Surfning
+	ZH_CN	海浪
 
 PLUGIN_SOUNDS_RAIN_THUNDER
 	CA	Pluja i trons
@@ -826,6 +619,7 @@ PLUGIN_SOUNDS_RAIN_THUNDER
 	RU	Дождь и гром
 	SK	Dážď a hrom
 	SV	Regn och åska
+	ZH_CN	雷雨
 
 PLUGIN_SOUNDS_RAIN_OUTSIDE
 	CA	Plou a fora
@@ -845,6 +639,7 @@ PLUGIN_SOUNDS_RAIN_OUTSIDE
 	RU	Дождь за окном
 	SK	Dážď vonku
 	SV	Regn utanför
+	ZH_CN	窗外雨声
 
 PLUGIN_SOUNDS_RAIN_SPLASHING
 	CA	Esquitxades de pluja
@@ -864,6 +659,7 @@ PLUGIN_SOUNDS_RAIN_SPLASHING
 	RU	Шум дождя
 	SK	Čľapot dažďa
 	SV	Regn
+	ZH_CN	雨滴飞溅
 
 PLUGIN_SOUNDS_RIVER
 	CA	Riu
@@ -883,6 +679,7 @@ PLUGIN_SOUNDS_RIVER
 	RU	Река
 	SK	Rieka
 	SV	Flod
+	ZH_CN	河流
 
 PLUGIN_SOUNDS_ROBINS
 	CA	Pit-roig
@@ -893,15 +690,14 @@ PLUGIN_SOUNDS_ROBINS
 	ES	Petirrojos
 	FI	Punarintoja
 	FR	Rouges-gorges
-	HU	Robins
 	IT	Pettirossi
 	NB	Meiser
 	NL	Roodborstjes
 	NN	Meiser
-	PL	Robins
 	RU	Малиновки
 	SK	Drozdy
 	SV	Rödhakar
+	ZH_CN	知更鸟
 
 PLUGIN_SOUNDS_ROOSTER_CROW
 	CA	El cant del gall
@@ -921,16 +717,14 @@ PLUGIN_SOUNDS_ROOSTER_CROW
 	RU	Кукареканье петуха
 	SK	Kikiríkanie kohúta
 	SV	Tuppgalande
+	ZH_CN	公鸡打鸣
 
 PLUGIN_SOUNDS_RURAL
-	CA	Rural
 	CS	Venkov
 	DA	Landliv
 	DE	Land
 	EN	Rural
-	ES	Rural
 	FI	Maaseutu
-	FR	Rural
 	HU	Vidéki
 	IT	Rurale
 	NB	Landlig
@@ -940,6 +734,7 @@ PLUGIN_SOUNDS_RURAL
 	RU	Деревня
 	SK	Vidiek
 	SV	Landsbyggd
+	ZH_CN	田园
 
 PLUGIN_SOUNDS_SHORE_SEAGULLS
 	CA	Costa i gavines
@@ -959,6 +754,7 @@ PLUGIN_SOUNDS_SHORE_SEAGULLS
 	RU	Чайки на побережье
 	SK	Pobrežie a čajky
 	SV	Strand med måsar
+	ZH_CN	海岸与海鸥
 
 PLUGIN_SOUNDS_SPRING_PEEPERS
 	CA	Granotes de primavera
@@ -974,10 +770,10 @@ PLUGIN_SOUNDS_SPRING_PEEPERS
 	NB	Småfugler
 	NL	Kruisboomkikkers
 	NN	Småfuglar
-	PL	Spring Peepers
 	RU	Прибрежная квакша
 	SK	Jarné žabky
 	SV	Grodor
+	ZH_CN	春雨蛙
 
 PLUGIN_SOUNDS_STREAM_BIRDS
 	CA	Rierol i ocells
@@ -997,25 +793,22 @@ PLUGIN_SOUNDS_STREAM_BIRDS
 	RU	Река и птицы
 	SK	Potok a vtáky
 	SV	Bäck och fågelkvitter
+	ZH_CN	溪流与鸟鸣
 
 PLUGIN_SOUNDS_STREAM
 	CA	Riera
 	CS	Potok
-	DA	Stream
-	DE	Stream
 	EN	Stream
-	ES	Stream
 	FI	Virta
 	FR	Flux
 	HU	Folyam
-	IT	Stream
 	NB	Strøm
-	NL	Stream
 	NN	Straum
 	PL	Strumień
 	RU	Поток
 	SK	Potok
 	SV	Ström
+	ZH_CN	溪流
 
 PLUGIN_SOUNDS_TROPICAL_AMBIENCE
 	CA	Ambient tropical
@@ -1028,13 +821,12 @@ PLUGIN_SOUNDS_TROPICAL_AMBIENCE
 	FR	Ambiance tropicale
 	HU	Trópusi hangulat
 	IT	Ambiente tropicale
-	NB	Tropical Ambience
 	NL	Tropische sfeer
-	NN	Tropical Ambience
 	PL	Tropikalny ambient
 	RU	Тропики
 	SK	Tropická atmosféra
 	SV	Tropisk atmosfär
+	ZH_CN	热带氛围
 
 PLUGIN_SOUNDS_WAVES
 	CA	Onades
@@ -1054,6 +846,7 @@ PLUGIN_SOUNDS_WAVES
 	RU	Волны
 	SK	Vlny
 	SV	Vågor
+	ZH_CN	浪潮
 
 PLUGIN_SOUNDS_WIND_WHISTLE
 	CA	Xiulet del vent
@@ -1067,55 +860,48 @@ PLUGIN_SOUNDS_WIND_WHISTLE
 	HU	Szélsíp
 	IT	Sibilo del vento
 	NB	Vind
-	NL	Wind Whistle
 	NN	Vind
 	PL	Gwizdek
 	RU	Свист ветра
 	SK	Hvízdanie vetra
 	SV	Vindpipa
+	ZH_CN	风啸
 
 PLUGIN_SOUNDS_WIND
 	CA	Vent
 	CS	Vítr
 	DA	Vind
-	DE	Wind
 	EN	Wind
 	ES	Viento
 	FI	Tuuli
 	FR	Vent
 	HU	Szél
 	IT	Vento
-	NB	Wind
-	NL	Wind
-	NN	Wind
 	PL	Wiatr
 	RU	Ветер
 	SK	Vietor
 	SV	Vind
+	ZH_CN	风
 
 PLUGIN_SOUNDS_AMBULANCE
 	CA	Ambulància
-	CS	Ambulance
-	DA	Ambulance
 	DE	Martinshorn
 	EN	Ambulance
 	ES	Ambulancia
 	FI	Ambulanssi
-	FR	Ambulance
 	HU	Mentőautó
 	IT	Ambulanza
 	NB	Ambulanse
-	NL	Ambulance
 	NN	Ambulanse
 	PL	Karetka pogotowia
 	RU	Скорая помощь
 	SK	Sanitka
 	SV	Ambulans
+	ZH_CN	救护车
 
 PLUGIN_SOUNDS_BLENDER
 	CA	Batedora
 	CS	Mixér
-	DA	Blender
 	DE	Mixer
 	EN	Blender
 	ES	Licuadora
@@ -1123,13 +909,10 @@ PLUGIN_SOUNDS_BLENDER
 	FR	Mixeur
 	HU	Mixer
 	IT	Frullatore
-	NB	Blender
-	NL	Blender
-	NN	Blender
-	PL	Blender
 	RU	Микшер
 	SK	Mixér
 	SV	Mixer
+	ZH_CN	搅拌机
 
 PLUGIN_SOUNDS_CITY
 	CA	Ciutat
@@ -1149,6 +932,7 @@ PLUGIN_SOUNDS_CITY
 	RU	Город
 	SK	Mesto
 	SV	Ort
+	ZH_CN	城市
 
 PLUGIN_SOUNDS_COINS
 	CA	Monedes
@@ -1168,6 +952,7 @@ PLUGIN_SOUNDS_COINS
 	RU	Монеты
 	SK	Mince
 	SV	Mynt
+	ZH_CN	硬币
 
 PLUGIN_SOUNDS_CROSSING_BELLS
 	CA	Campanes de pas
@@ -1178,34 +963,25 @@ PLUGIN_SOUNDS_CROSSING_BELLS
 	ES	Campana de cruce
 	FI	Ristikelloja
 	FR	Passage à niveau
-	HU	Crossing Bells
 	IT	Campanelle
 	NB	Planovergang
 	NL	Belsignaal
 	NN	Planovergang
-	PL	Crossing Bells
 	RU	Cигнальный колокол на переезде
 	SK	Zvonce na priecestí
 	SV	Varningsklockor
+	ZH_CN	道口铃声
 
 PLUGIN_SOUNDS_ELECTRO_FUZZ
-	CA	Electro Fuzz
 	CS	Elektronický zvuk
 	DA	Elektroniske lyde
 	DE	Elektrisches Britzeln
 	EN	Electro Fuzz
-	ES	Electro Fuzz
 	FI	Sähkön huminaa
-	FR	Electro Fuzz
-	HU	Electro Fuzz
-	IT	Electro Fuzz
 	NB	Elektrofuzz
-	NL	Electro Fuzz
 	NN	Elektrofuzz
-	PL	Electro Fuzz
-	RU	Electro Fuzz
-	SK	Electro Fuzz
 	SV	Elektroniska ljud
+	ZH_CN	电子失真
 
 PLUGIN_SOUNDS_FOGHORN
 	CA	Sirena de boira
@@ -1225,6 +1001,7 @@ PLUGIN_SOUNDS_FOGHORN
 	RU	Сирена
 	SK	Hmlová siréna
 	SV	Mistlur
+	ZH_CN	雾号
 
 PLUGIN_SOUNDS_FREIGHT_TRAIN_PASSING
 	CA	Tren de mercaderies passant
@@ -1244,6 +1021,7 @@ PLUGIN_SOUNDS_FREIGHT_TRAIN_PASSING
 	RU	Товарный поезд прибывает
 	SK	Prechádzajúci nákladný vlak
 	SV	Godståg kör förbi
+	ZH_CN	货运列车驶过
 
 PLUGIN_SOUNDS_FREIGHT_TRAIN
 	CA	Tren de mercaderies
@@ -1257,12 +1035,12 @@ PLUGIN_SOUNDS_FREIGHT_TRAIN
 	HU	Tehervonat
 	IT	Treno merci
 	NB	Godstog
-	NL	Freight Train
 	NN	Godstog
 	PL	Pociąg towarowy
 	RU	Товарный поезд
 	SK	Nákladný vlak
 	SV	Godståg
+	ZH_CN	货运列车
 
 PLUGIN_SOUNDS_HAIR_DRYER
 	CA	Secador de cabells
@@ -1282,25 +1060,12 @@ PLUGIN_SOUNDS_HAIR_DRYER
 	RU	Фен
 	SK	Sušič vlasov
 	SV	Hårtork
+	ZH_CN	吹风机
 
 PLUGIN_SOUNDS_MAGNETO_VAPOR
-	CA	Magneto Vapor
-	CS	Magneto Vapor
-	DA	Magneto Vapor
-	DE	Magneto Vapor
 	EN	Magneto Vapor
-	ES	Magneto Vapor
-	FI	Magneto Vapor
 	FR	Vapeur magnétique
-	HU	Magneto Vapor
-	IT	Magneto Vapor
-	NB	Magneto Vapor
-	NL	Magneto Vapor
-	NN	Magneto Vapor
-	PL	Magneto Vapor
-	RU	Magneto Vapor
-	SK	Magneto Vapor
-	SV	Magneto Vapor
+	ZH_CN	磁电蒸汽
 
 PLUGIN_SOUNDS_MOTORCYCLES
 	CA	Motocicletes
@@ -1314,12 +1079,12 @@ PLUGIN_SOUNDS_MOTORCYCLES
 	HU	Motorkerékpárok
 	IT	Motocicli
 	NB	Motorsykler
-	NL	Motorcycles
 	NN	Motorsyklar
 	PL	Motocykle
 	RU	Мотоциклы
 	SK	Motocykle
 	SV	Motorcyklar
+	ZH_CN	摩托车
 
 PLUGIN_SOUNDS_SCUBA_DIVER
 	CA	Submarinista
@@ -1339,6 +1104,7 @@ PLUGIN_SOUNDS_SCUBA_DIVER
 	RU	Аквалангист
 	SK	Potápač
 	SV	Dykare
+	ZH_CN	水肺潜水
 
 PLUGIN_SOUNDS_SPOOKY_FEEDBACK
 	CA	Comentaris esgarrifosos
@@ -1350,14 +1116,12 @@ PLUGIN_SOUNDS_SPOOKY_FEEDBACK
 	FI	Pelottava palaute
 	FR	Spooky
 	HU	Kísérteties
-	IT	Spooky Feedback
 	NB	Skummel feedback
-	NL	Spooky Feedback
 	NN	Skummel feedback
-	PL	Spooky Feedback
 	RU	Шумовая обратная связь
 	SK	Strašidelná spätná väzba
 	SV	Spöklik rundgång
+	ZH_CN	诡异回授
 
 PLUGIN_SOUNDS_STEAM_TRAIN_WHISTLE
 	CA	Tren de vapor i xiulet
@@ -1368,15 +1132,14 @@ PLUGIN_SOUNDS_STEAM_TRAIN_WHISTLE
 	ES	Locomotora y pitido
 	FI	Höyryjuna ja pilli
 	FR	Train à vapeur et coup de sifflet
-	HU	Steam Train & Whistle
 	IT	Locomotiva a vapore e fischio
 	NB	Damptog og fløyte
-	NL	Steam Train & Whistle
 	NN	Damptog og fløyte
 	PL	Lokomotywa parowa i gwizd
 	RU	Свисток паровоза
 	SK	Parný vlak a píšťala
 	SV	Ånglok och vissla
+	ZH_CN	蒸汽火车与汽笛
 
 PLUGIN_SOUNDS_SUB_ALERT
 	CA	Avís de submarí
@@ -1396,6 +1159,7 @@ PLUGIN_SOUNDS_SUB_ALERT
 	RU	Предупреждающий сигнал
 	SK	Poplach na ponorke
 	SV	Dyklarm
+	ZH_CN	潜艇警报
 
 PLUGIN_SOUNDS_TEA_KETTLE
 	CA	Tetera
@@ -1409,12 +1173,12 @@ PLUGIN_SOUNDS_TEA_KETTLE
 	HU	Tea vízforraló
 	IT	Bollitore
 	NB	Tekjele
-	NL	Tea Kettle
 	NN	Tekjel
 	PL	Czajnik
 	RU	Чайник
 	SK	Čajník
 	SV	Tekanna
+	ZH_CN	茶壶
 
 PLUGIN_SOUNDS_TRAFFIC
 	CA	Trànsit
@@ -1434,6 +1198,7 @@ PLUGIN_SOUNDS_TRAFFIC
 	RU	Трафик
 	SK	Doprava
 	SV	Trafik
+	ZH_CN	车流
 
 PLUGIN_SOUNDS_WIND_CHIME_FLOURISH
 	CA	Carilló de vent
@@ -1447,12 +1212,11 @@ PLUGIN_SOUNDS_WIND_CHIME_FLOURISH
 	HU	Szélcsengő
 	IT	Tintinnio forte
 	NB	Lengre vindorgel
-	NL	Wind Chime Flourish
 	NN	Lengre vindspel
-	PL	Wind Chime Flourish
 	RU	Музыка ветра
 	SK	Zvonkohra – záver
 	SV	Vindspelstoner
+	ZH_CN	风铃摇曳
 
 PLUGIN_SOUNDS_WIND_CHIME
 	CA	Caramell de vent
@@ -1472,6 +1236,7 @@ PLUGIN_SOUNDS_WIND_CHIME
 	RU	Мелодия ветра
 	SK	Zvonkohra
 	SV	Vindspel
+	ZH_CN	风铃
 
 PLUGIN_SOUNDS_ALARM_BUZZER
 	CA	So d'alarma
@@ -1485,6 +1250,7 @@ PLUGIN_SOUNDS_ALARM_BUZZER
 	NN	Alarmsummer
 	SK	Bzučiak budíka
 	SV	Alarmsummer
+	ZH_CN	蜂鸣警报
 
 PLUGIN_SOUNDS_ALARM_ACCELERATING
 	CA	Beep accelerat
@@ -1497,6 +1263,7 @@ PLUGIN_SOUNDS_ALARM_ACCELERATING
 	NN	Stadig raskare pip
 	SK	Zrýchľujúce sa pípanie
 	SV	Accelererande pip
+	ZH_CN	加速哔声
 
 PLUGIN_SOUNDS_ALARM_HIGH_BEEP
 	CA	To agut
@@ -1509,6 +1276,7 @@ PLUGIN_SOUNDS_ALARM_HIGH_BEEP
 	NN	Høgt pip
 	SK	Vysoké pípanie
 	SV	Högt pip
+	ZH_CN	高音哔声
 
 PLUGIN_SOUNDS_ALARM_SIMPLE_CLOCK
 	CA	To simple
@@ -1521,6 +1289,7 @@ PLUGIN_SOUNDS_ALARM_SIMPLE_CLOCK
 	NN	Enkelt pip
 	SK	Jednoduché pípanie
 	SV	Enkel signalton
+	ZH_CN	简单哔声
 
 PLUGIN_SOUNDS_ALARM_BEDSIDE
 	CA	To quàdruple
@@ -1533,6 +1302,7 @@ PLUGIN_SOUNDS_ALARM_BEDSIDE
 	NN	Firedobbelt pip
 	SK	Štvoré pípanie
 	SV	Fyrfaldigt pip
+	ZH_CN	四连哔声
 
 PLUGIN_SOUNDS_ALARM_ELECTRONIC_BEEP
 	CA	Bip electrònic
@@ -1545,6 +1315,7 @@ PLUGIN_SOUNDS_ALARM_ELECTRONIC_BEEP
 	NN	Elektronisk pip
 	SK	Elektronické pípanie
 	SV	Elektroniskt pip
+	ZH_CN	电子哔声
 
 PLUGIN_SOUNDS_ALARM_DIGITAL
 	CA	To greu
@@ -1557,6 +1328,7 @@ PLUGIN_SOUNDS_ALARM_DIGITAL
 	NN	Lågt pip
 	SK	Nízke pípanie
 	SV	Lågt pip
+	ZH_CN	低音哔声
 
 PLUGIN_SOUNDS_ALARM_DISTORTED
 	CA	To distorsionat
@@ -1569,6 +1341,7 @@ PLUGIN_SOUNDS_ALARM_DISTORTED
 	NN	Forvrengt pip
 	SK	Skreslené pípanie
 	SV	Förvrängt pip
+	ZH_CN	失真哔声
 
 PLUGIN_SOUNDS_ALARM_DUAL_TONE
 	CA	To alternatiu
@@ -1581,6 +1354,7 @@ PLUGIN_SOUNDS_ALARM_DUAL_TONE
 	NN	Vekslande pip
 	SK	Striedavé pípanie
 	SV	Växlande pip
+	ZH_CN	交替哔声
 
 PLUGIN_SOUNDS_ALARM_ELECTRONICAL
 	CA	Bip electrònic 2
@@ -1593,6 +1367,7 @@ PLUGIN_SOUNDS_ALARM_ELECTRONICAL
 	NN	Elektronisk pip 2
 	SK	Elektronické pípanie 2
 	SV	Elektroniskt pip 2
+	ZH_CN	电子哔声 2
 
 PLUGIN_SOUNDS_ALARM_FUTURISTIC
 	CA	Alarma futurista
@@ -1605,6 +1380,7 @@ PLUGIN_SOUNDS_ALARM_FUTURISTIC
 	NN	Futuristisk alarm
 	SK	Futuristický budík
 	SV	Futuristiskt alarm
+	ZH_CN	未来警报
 
 PLUGIN_SOUNDS_ALARM_PHONE
 	CA	Telèfon repicant
@@ -1617,6 +1393,7 @@ PLUGIN_SOUNDS_ALARM_PHONE
 	NN	Telefon som ringjer
 	SK	Zvoniaci telefón
 	SV	Ringande telefon
+	ZH_CN	电话铃声
 
 PLUGIN_SOUNDS_ALARM_RINGING
 	CA	Alarma repicant
@@ -1629,6 +1406,7 @@ PLUGIN_SOUNDS_ALARM_RINGING
 	NN	Ringjande alarm
 	SK	Zvoniaci budík
 	SV	Ringande alarm
+	ZH_CN	闹铃
 
 PLUGIN_SOUNDS_ALARM_RINGTONE
 	CA	To de trucada
@@ -1641,18 +1419,18 @@ PLUGIN_SOUNDS_ALARM_RINGTONE
 	NN	Ringjetone
 	SK	Zvonenie
 	SV	Rington
+	ZH_CN	手机铃音
 
 PLUGIN_SOUNDS_ALARM_TIC_TAC
-	CA	Tic-Tac
 	CS	Tik-tak
 	DE	Tick-Tack
 	EN	Tic-Tac
-	FR	Tic-Tac
 	NB	Tikk-takk
 	NL	Tik-Tak
 	NN	Tikk-takk
 	SK	Tik-tak
 	SV	Tick-tack
+	ZH_CN	滴答声
 
 PLUGIN_SOUNDS_ALARM_TICKING
 	CA	Rellotge caminant
@@ -1665,3 +1443,4 @@ PLUGIN_SOUNDS_ALARM_TICKING
 	NN	Tikkande klokke
 	SK	Tikajúce hodiny
 	SV	Tickande klocka
+	ZH_CN	时钟滴答

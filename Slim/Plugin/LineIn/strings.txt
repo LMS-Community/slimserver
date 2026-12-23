@@ -18,6 +18,7 @@ PLUGIN_LINE_IN
 	RU	Линейный вход
 	SK	Linkový vstup
 	SV	Ljudingång
+	ZH_CN	线路输入
 
 PLUGIN_LINE_IN_DESC
 	CA	Entrada de línia per a Boom
@@ -37,6 +38,7 @@ PLUGIN_LINE_IN_DESC
 	RU	Линейный вход для Squeezebox Boom
 	SK	Linkový vstup pre Boom
 	SV	Ljudingång för Boom
+	ZH_CN	Boom 的线路输入
 
 PLUGIN_LINE_IN_LINE_IN
 	CA	Entrada de línia
@@ -56,6 +58,7 @@ PLUGIN_LINE_IN_LINE_IN
 	RU	Линейный вход
 	SK	Linkový vstup
 	SV	Ljudingång
+	ZH_CN	线路输入
 
 PLUGIN_LINE_IN_IN_USE
 	CA	L'entrada de línia està activa
@@ -75,6 +78,7 @@ PLUGIN_LINE_IN_IN_USE
 	RU	Линейный вход активен
 	SK	Linkový vstup je aktívny
 	SV	Ljudingången är aktiv
+	ZH_CN	线路输入已启用
 
 LINE_IN_LEVEL
 	CA	Nivell d'entrada de línia

@@ -123,6 +123,7 @@ COPYRIGHT
 	RU	© Lyrion, 2001-2026. Версия 9.2.0
 	SK	© 2001-2026 Lyrion verzia 9.2.0
 	SV	© 2001–2026 Lyrion Version 9.2.0
+	ZH_CN	© 2001-2026 Lyrion 版本 9.2.0
 
 VERSION
 	CA	Versió 9.2.0 / r%s
@@ -167,7 +168,6 @@ EN_SKIN
 	CA	Lleuger
 	CS	Lehký
 	DA	Let
-	DE	Light
 	EN	Light
 	ES	Ligera
 	FI	Valo
@@ -219,7 +219,6 @@ LOGIC_SKIN
 	NN	Logic blågrønn
 	SK	Logic tyrkysový
 	SV	Logic blågrön
-	ZH_CN	Logic Teal
 
 DEFAULT_MAP
 	CA	Estàndard
@@ -230,9 +229,7 @@ DEFAULT_MAP
 	HE	רגיל
 	HU	Alapértelmezett
 	JA	スタンダード
-	NB	Standard
 	NL	Standaard
-	NN	Standard
 	PL	Standardowe
 	RU	Стандартный
 	SK	Štandardná
@@ -296,7 +293,6 @@ SLIMP3_HOME
 	FI	SLIMP3-koti
 	FR	Menu SLIMP3
 	HE	ברוכים המאזינים
-	HU	SLIMP3 Home
 	IT	Pagina iniziale SLIMP3
 	JA	SLIMP3 ホーム
 	NB	SLIMP3 hovedmeny
@@ -319,7 +315,6 @@ SQUEEZEBOX_HOME
 	FI	Squeezebox - koti
 	FR	Menu Squeezebox
 	HE	Squeezebox - ראשי
-	HU	Squeezebox Home
 	IT	Pagina iniziale Squeezebox
 	JA	Squeezebox ホーム
 	NB	Squeezebox hovedmeny
@@ -342,7 +337,6 @@ SQUEEZEBOX2_HOME
 	FI	Squeezebox - koti
 	FR	Menu Squeezebox
 	HE	Squeezebox - ראשי
-	HU	Squeezebox Home
 	IT	Pagina iniziale Squeezebox
 	JA	Squeezebox �ーム
 	NB	Squeezebox hovedmeny
@@ -365,7 +359,6 @@ TRANSPORTER_HOME
 	FI	Transporter - koti
 	FR	Menu Transporter
 	HE	Transporter - ראשי
-	HU	Transporter Home
 	IT	Pagina iniziale Transporter
 	JA	Transporter �ーム
 	NB	Transporter hovedmeny
@@ -388,7 +381,6 @@ SOFTSQUEEZE_HOME
 	FI	SoftSqueeze - koti
 	FR	Menu SoftSqueeze
 	HE	SoftSqueeze - ראשי
-	HU	SoftSqueeze Home
 	IT	Pagina iniziale SoftSqueeze
 	JA	SoftSqueeze ホーム
 	NB	SoftSqueeze hovedmeny
@@ -411,7 +403,6 @@ HOMEMENU
 	FI	Koti
 	FR	Accueil
 	HE	ראשי
-	HU	Home
 	IT	Pagina iniziale
 	JA	ホーム
 	NB	Hovedmeny
@@ -586,8 +577,6 @@ RADIO
 	CS	Rádio
 	EN	Radio
 	HU	Rádió
-	NB	Radio
-	NN	Radio
 	RU	Радиостанция
 	SK	Rádio
 	ZH_CN	电台
@@ -669,7 +658,6 @@ GAMES
 	IT	Giochi
 	JA	ゲーム
 	NB	Spill
-	NL	Games
 	NN	Spel
 	PL	Gry
 	PT	Jogos
@@ -1493,7 +1481,6 @@ X_MINUTES
 	EN	%s minutes
 	ES	%s minutos
 	FI	%s minuuttia
-	FR	%s minutes
 	HU	%s perc
 	IT	%s minuti
 	NB	%s minutter
@@ -1757,14 +1744,11 @@ ALARM_ALARM
 	FR	Réveil
 	HU	Riasztás
 	IT	Sveglia
-	NB	Alarm
 	NL	Wekker
-	NN	Alarm
 	PL	Budzik
 	PT	Alarme
 	RU	Будильник
 	SK	Budík
-	SV	Alarm
 	ZH_CN	闹钟
 
 ALARM_SET
@@ -2668,7 +2652,6 @@ ALARM_SHORT_DAY_1
 	CA	Dl
 	CS	Po
 	DA	Man
-	DE	Mo
 	EN	Mo
 	ES	Lu
 	FI	ma
@@ -2752,7 +2735,6 @@ ALARM_SHORT_DAY_5
 	CA	Dv
 	CS	Pá
 	DA	Fre
-	DE	Fr
 	EN	Fr
 	ES	Vi
 	FI	pe
@@ -2773,13 +2755,10 @@ ALARM_SHORT_DAY_6
 	CA	Ds
 	CS	So
 	DA	Lør
-	DE	Sa
 	EN	Sa
 	ES	Sá
 	FI	la
-	FR	Sa
 	HU	Szo
-	IT	Sa
 	NB	lør
 	NL	Za
 	NN	lau
@@ -3324,12 +3303,10 @@ BUFFERING
 	FR	Mise en tampon
 	HE	אגירה
 	HU	Pufferelés
-	IT	Buffering
 	NB	Fyller bufferen
 	NL	Opslaan in buffer
 	NN	Fyller bufferen
 	PL	Buforowanie
-	PT	Buffering
 	RU	Буферизация
 	SK	Načítava sa do vyrovnávacej pamäte
 	SV	Buffrar
@@ -3346,12 +3323,10 @@ REBUFFERING
 	FR	Remise en tampon...
 	HE	מבצע אגירה מחדש...
 	HU	Újrapufferelés...
-	IT	Rebuffering...
 	NB	Fyller bufferen på nytt...
 	NL	Opnieuw bufferen...
 	NN	Fyller bufferen på nytt...
 	PL	Ponowne buforowanie...
-	PT	Rebuffering...
 	RU	Повторная буферизация...
 	SK	Opätovné načítavanie do vyrovnávacej pamäte...
 	SV	Buffrar om...
@@ -3672,8 +3647,6 @@ STATUS
 	HU	Státusz
 	IT	Stato
 	JA	ステータス
-	NB	Status
-	NN	Status
 	PL	Stan
 	PT	Estado
 	RU	Статус
@@ -3682,25 +3655,18 @@ STATUS
 
 SERVER
 	CA	Servidor
-	CS	Server
-	DA	Server
-	DE	Server
 	EN	Server
 	ES	Servidor
 	FI	Palvelin
 	FR	Serveur
 	HE	שרת
 	HU	Szerver
-	IT	Server
 	JA	サーバー
 	NB	Tjener
-	NL	Server
 	NN	Tenar
 	PL	Serwer
 	PT	Servidor
 	RU	Сервер
-	SK	Server
-	SV	Server
 	ZH_CN	服务器
 
 WEB_XML_ERROR
@@ -3726,12 +3692,10 @@ WEB_XML_ERROR
 	ZH_CN	载入 %s 的远端信息时出错：（%s）
 
 XML_ERROR
-	CA	Error
 	CS	Chyba
 	DA	Fejl
 	DE	Fehler
 	EN	Error
-	ES	Error
 	FI	Virhe
 	FR	Erreur
 	HE	שגיאה
@@ -3795,7 +3759,6 @@ XML_DATE
 	EN	Date
 	ES	Fecha
 	FI	Pvm
-	FR	Date
 	HE	תאריך
 	HU	Dátum
 	IT	Data
@@ -3810,12 +3773,9 @@ XML_DATE
 	ZH_CN	日期
 
 XML_EDITOR
-	CA	Editor
-	CS	Editor
 	DA	Redigeringsprogram
 	DE	Herausgeber
 	EN	Editor
-	ES	Editor
 	FI	Editori
 	FR	Edition
 	HE	עורך
@@ -3825,9 +3785,7 @@ XML_EDITOR
 	NL	Redacteur
 	NN	Redigeringsprogram
 	PL	Edytor
-	PT	Editor
 	RU	Редактор
-	SK	Editor
 	SV	Redigeringsprogram
 	ZH_CN	编辑
 
@@ -3847,7 +3805,6 @@ XML_ENCLOSURE
 	NL	Bijlage
 	NN	Vedlegg
 	PL	Załącznik
-	PT	Enclosure
 	RU	Вложение
 	SK	Príloha
 	SV	Kabinett
@@ -3959,7 +3916,6 @@ XML_EXPLICIT
 	PT	Explícito
 	RU	Непристойный
 	SK	Explicitný obsah
-	SV	Explicit
 	ZH_CN	成人内容
 
 NUMBER_OF_LISTENERS
@@ -3992,7 +3948,6 @@ DESCRIPTION
 	EN	Description
 	ES	Descripción
 	FI	Kuvaus
-	FR	Description
 	HE	תיאור
 	HU	Leírás
 	IT	Descrizione
@@ -4014,7 +3969,6 @@ SOURCE
 	EN	Source
 	ES	Origen
 	FI	Lähde
-	FR	Source
 	HE	מקור
 	HU	Forrás
 	IT	Sorgente
@@ -4255,7 +4209,6 @@ SETUP_GROUP_NONMENUITEMS_INTRO
 	ZH_CN	未启用的菜单项：
 
 SETUP_ACTIVEFONT
-	CA	Font
 	CS	Písmo
 	DA	Skrifttype
 	DE	Schriftart
@@ -4578,18 +4531,15 @@ SETUP_GROUP_PLUGINS
 	CA	Complements
 	CS	Zásuvné moduly (pluginy)
 	DA	Udvidelsesmoduler
-	DE	Plugins
 	EN	Plugins
 	ES	Complementos
 	FI	Laajennukset
-	FR	Plugins
 	HU	Beépülő modulok
 	IT	Plugin
 	NB	Plugin-moduler
 	NL	Plug-ins
 	NN	Plugin-moduler
 	PL	Dodatki
-	PT	Plugins
 	RU	Подключаемые модули
 	SK	Doplnky
 	SV	Tilläggsprogram
@@ -4953,7 +4903,6 @@ DECODER
 	IT	Decodificatore
 	JA	デコーダー
 	NB	Dekoder
-	NL	Decoder
 	NN	Dekoder
 	PL	Dekoder
 	PT	Descodificador
@@ -4985,6 +4934,7 @@ SETUP_PLAYER_TIMEZONE
 	NN	Tidssona til spelaren
 	SK	Časové pásmo prehrávača
 	SV	Spelarens tidszon
+	ZH_CN	播放器时区
 
 SETUP_PLAYER_TIMEZONE_DESC
 	CA	La zona horària del reproductor. S'utilitza per a la visualització del rellotge i les alarmes.
@@ -4997,6 +4947,7 @@ SETUP_PLAYER_TIMEZONE_DESC
 	NN	Tidssona til spelaren. Blir brukt for klokkevising og alarmar.
 	SK	Časové pásmo prehrávača. Používa sa na zobrazenie hodín a pre budíky.
 	SV	Spelarens tidszon. Används för visning av klocka och alarm.
+	ZH_CN	播放器所在时区，用于显示时钟和闹钟。
 
 SETUP_PLAYER_TIMEZONE_DESC_MANAGED
 	CA	Canvieu la zona horària a través de la configuració del dispositiu.
@@ -5009,6 +4960,7 @@ SETUP_PLAYER_TIMEZONE_DESC_MANAGED
 	NN	Endre tidssona i innstillingane på eininga.
 	SK	Časové pásmo zmeníte v nastaveniach zariadenia.
 	SV	Ändra tidszonen via inställningarna på spelaren.
+	ZH_CN	请在设备上修改时区设置。
 
 SETUP_PLAYER_TIMEZONE_SERVER
 	CA	Zona horària del servidor
@@ -5021,6 +4973,7 @@ SETUP_PLAYER_TIMEZONE_SERVER
 	NN	Tidssona til tenaren
 	SK	Časové pásmo servera
 	SV	Serverns tidszon
+	ZH_CN	服务器时区
 
 SETUP_PLAYERNAME
 	CA	Nom del reproductor
@@ -6948,7 +6901,6 @@ SETUP_TRANSITIONTYPE
 	HU	Áttűnés
 	IT	Dissolvenza incrociata
 	NB	Krysstoning
-	NL	Crossfade
 	NN	Krysstoning
 	PL	Przenikanie
 	RU	Перекрестное затухание
@@ -7083,7 +7035,6 @@ TRANSITION_CROSSFADE
 	HU	Áttűnés
 	IT	Dissolvenza incrociata
 	NB	Krysstoning
-	NL	Crossfade
 	NN	Krysstoning
 	PL	Przenikanie
 	RU	Перекрестное затухание
@@ -7302,7 +7253,6 @@ FOLDER
 	NB	Mappe
 	NL	Map
 	NN	Mappe
-	PL	Folder
 	RU	Папка
 	SK	Priečinok
 	SV	Mapp
@@ -7352,17 +7302,14 @@ YES
 	ZH_CN	是
 
 NO
-	CA	No
 	CS	Ne
 	DA	Nej
 	DE	Nein
 	EN	No
-	ES	No
 	FI	Ei
 	FR	Non
 	HE	לא
 	HU	Nem
-	IT	No
 	NB	Nei
 	NL	Nee
 	NN	Nei
@@ -7374,7 +7321,6 @@ NO
 	ZH_CN	否
 
 SETUP_PLAYLISTPREFIX
-	CA	Prefix:
 	CS	Předpona:
 	DA	Præfiks:
 	DE	Präfix:
@@ -7392,14 +7338,12 @@ SETUP_PLAYLISTPREFIX
 	PT	Prefixo:
 	RU	Префикс:
 	SK	Predpona:
-	SV	Prefix:
 	ZH_CN	前缀：
 
 SETUP_PLAYLISTSUFFIX
 	CA	Sufix:
 	CS	Přípona:
 	DA	Suffiks:
-	DE	Suffix:
 	EN	Suffix:
 	ES	Sufijo:
 	FI	Jälkiliite:
@@ -7414,7 +7358,6 @@ SETUP_PLAYLISTSUFFIX
 	PT	Sufixo:
 	RU	Суффикс:
 	SK	Prípona:
-	SV	Suffix:
 	ZH_CN	后缀：
 
 SETUP_SHOWYEAR
@@ -8129,6 +8072,7 @@ RESCAN_ALBUM
 	NN	Skann albumet på nytt
 	SK	Znovu prehľadať album
 	SV	Skanna om album
+	ZH_CN	重新扫描专辑
 
 SETUP_AUTO_RESCAN
 	CA	Detectar canvis automàticament
@@ -8453,8 +8397,6 @@ SETUP_EXTENSIONS_CATEGORY_DATABASE
 
 SETUP_EXTENSIONS_CATEGORY_HARDWARE
 	CA	Maquinari
-	CS	Hardware
-	DA	Hardware
 	EN	Hardware
 	FR	Matériel
 	HU	Hardver
@@ -8727,6 +8669,7 @@ SETUP_EXTENSIONS_RISK_TITLE
 	NL	Voordat je plugininstellingen wijzigt
 	SK	Skôr než zmeníte nastavenia doplnkov
 	SV	Innan du ändrar inställningar för tilläggsprogram
+	ZH_CN	修改插件设置之前
 
 SETUP_EXTENSIONS_RISK_INTRO
 	DE	Plugins werden von Mitwirkenden aus der Community erstellt und vom Lyrion Music Server-Projekt nicht überprüft. Behandeln Sie sie wie Plugins für jede andere Software.
@@ -8735,6 +8678,7 @@ SETUP_EXTENSIONS_RISK_INTRO
 	NL	Plugins worden gemaakt door bijdragers uit de community en worden niet beoordeeld door het Lyrion Music Server-project. Behandel ze net als plugins voor andere software.
 	SK	Doplnky vytvárajú prispievatelia z komunity a projekt Lyrion Music Server ich nekontroluje. Pristupujte k nim ako k doplnkom akéhokoľvek iného softvéru.
 	SV	Tilläggsprogram skrivs av utvecklare från användargemenskapen och granskas inte av projektet bakom Lyrion Music Server. Betrakta dem på samma sätt som tilläggsprogram för vilken annan programvara som helst.
+	ZH_CN	插件由社区贡献者开发，Lyrion Music Server 项目不负责审核。请像对待其他软件的插件一样谨慎使用。
 
 SETUP_EXTENSIONS_RISK_PERMISSIONS
 	DE	Plugins werden mit denselben Berechtigungen wie Lyrion Music Server ausgeführt. Alles, was Sie installieren, kann:
@@ -8743,6 +8687,7 @@ SETUP_EXTENSIONS_RISK_PERMISSIONS
 	NL	Plugins draaien met dezelfde machtigingen als Lyrion Music Server. Alles wat je installeert kan:
 	SK	Doplnky bežia s rovnakými oprávneniami ako Lyrion Music Server. Čokoľvek nainštalujete, môže:
 	SV	Tilläggsprogram körs med samma behörigheter som Lyrion Music Server. Allt du installerar kan:
+	ZH_CN	插件以与 Lyrion Music Server 相同的权限运行，你安装的任何插件都可以：
 
 SETUP_EXTENSIONS_RISK_NETWORK
 	DE	Eine Verbindung zum Internet herstellen
@@ -8751,6 +8696,7 @@ SETUP_EXTENSIONS_RISK_NETWORK
 	NL	Verbinding maken met internet
 	SK	Pripájať sa na internet
 	SV	koppla upp sig mot internet
+	ZH_CN	访问互联网
 
 SETUP_EXTENSIONS_RISK_DATA
 	DE	Auf Ihre Daten zugreifen und sie mit anderen teilen
@@ -8759,6 +8705,7 @@ SETUP_EXTENSIONS_RISK_DATA
 	NL	Je gegevens bekijken en delen met anderen
 	SK	Pristupovať k vašim údajom a zdieľať ich s inými
 	SV	läsa dina data och dela dem med andra
+	ZH_CN	读取你的数据并分享给他人
 
 SETUP_EXTENSIONS_RISK_STABILITY
 	DE	Lyrion Music Server verlangsamen oder zum Absturz bringen
@@ -8767,6 +8714,7 @@ SETUP_EXTENSIONS_RISK_STABILITY
 	NL	Lyrion Music Server vertragen of laten crashen
 	SK	Spomaliť alebo zrútiť Lyrion Music Server
 	SV	sakta ner eller krascha Lyrion Music Server.
+	ZH_CN	拖慢甚至让 Lyrion Music Server 崩溃
 
 SETUP_EXTENSIONS_RISK_TRUST
 	DE	Installieren Sie Plugins nur aus Quellen, denen Sie vertrauen, und beachten Sie:
@@ -8775,6 +8723,7 @@ SETUP_EXTENSIONS_RISK_TRUST
 	NL	Installeer alleen plugins uit bronnen die je vertrouwt en let op:
 	SK	Inštalujte len doplnky zo zdrojov, ktorým dôverujete, a buďte obozretní:
 	SV	Installera bara tilläggsprogram från källor som du litar på, och tänk på att:
+	ZH_CN	只从你信任的来源安装插件，并注意：
 
 SETUP_EXTENSIONS_RISK_DOCUMENTATION
 	DE	Lesen Sie die Beschreibungen und verstehen Sie, was das Plugin tut.
@@ -8783,6 +8732,7 @@ SETUP_EXTENSIONS_RISK_DOCUMENTATION
 	NL	Lees de beschrijvingen en begrijp wat de plugin doet.
 	SK	Prečítajte si popisy a pochopte, čo doplnok robí.
 	SV	läsa beskrivningen och förstå vad tilläggsprogrammet gör
+	ZH_CN	先读插件说明，弄清它到底做什么。
 
 SETUP_EXTENSIONS_RISK_MONITOR
 	DE	Behalten Sie Ihr System nach der Installation im Auge.
@@ -8791,6 +8741,7 @@ SETUP_EXTENSIONS_RISK_MONITOR
 	NL	Houd je systeem na installatie in de gaten.
 	SK	Po inštalácii sledujte svoj systém.
 	SV	hålla ett öga på ditt system efter installationen
+	ZH_CN	安装后留意系统运行状况。
 
 SETUP_EXTENSIONS_RISK_UNINSTALL
 	DE	Wenn etwas schiefgeht, deinstallieren Sie das Plugin sofort.
@@ -8799,6 +8750,7 @@ SETUP_EXTENSIONS_RISK_UNINSTALL
 	NL	Verwijder de plugin onmiddellijk als er iets misgaat.
 	SK	Ak sa niečo pokazí, doplnok okamžite odinštalujte.
 	SV	omedelbart avinstallera tilläggsprogrammet om något går fel.
+	ZH_CN	一旦出问题，立刻卸载该插件。
 
 SETUP_EXTENSIONS_RISK_CHECK_FORUMS
 	DE	Fragen Sie im Zweifelsfall <a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">die freundliche, hilfsbereite Community</a>.
@@ -8807,6 +8759,7 @@ SETUP_EXTENSIONS_RISK_CHECK_FORUMS
 	NL	Vraag bij twijfel de <a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">vriendelijke community</a> om advies.
 	SK	Ak si nie ste istí, <a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">opýtajte sa našej skvelej komunity</a> – vždy rada pomôže!
 	SV	Kontakta den <a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">hjälpsamma communityn</a> om du är osäker.
+	ZH_CN	拿不准的话，<a href="https://forums.lyrion.org/forum/user-forums/3rd-party-software" target="_blank">去社区里问问</a>，大家都很乐意帮忙。
 
 SETUP_EXTENSIONS_RISK_ACCEPT
 	DE	Ich verstehe die Risiken und stimme zu.
@@ -8815,6 +8768,7 @@ SETUP_EXTENSIONS_RISK_ACCEPT
 	NL	Ik begrijp de risico's en ga akkoord.
 	SK	Rozumiem rizikám a súhlasím.
 	SV	Jag förstår riskerna och samtycker.
+	ZH_CN	我已了解风险并同意
 
 SETUP_EXTENSIONS_RISK_CONTINUE
 	DE	Weiter
@@ -8823,6 +8777,7 @@ SETUP_EXTENSIONS_RISK_CONTINUE
 	NL	Doorgaan
 	SK	Pokračovať
 	SV	Fortsätt
+	ZH_CN	继续
 
 SETUP_EXTENSIONS_WARNING_POPUP
 	CA	Esteu a punt d'instal·lar:
@@ -8956,7 +8911,6 @@ SETUP_EXTENSIONS_AUTO_DESC
 	ES	Permite a Lyrion Music Server buscar actualizaciones para los complementos instalados y descargarlas automáticamente para que estén listas la próxima vez que se reinicie el servidor. Si no selecciona esta opción, podrá actualizar los complementos manualmente a través de la página de configuración.
 	FI	Salli Lyrion Music Serverin hakea asennettujen laajennusten päivitykset automaattisesti ja ladata ne, jotta ne ovat käyttövalmiita seuraavalla palvelimen käynnistyskerralla. Jos tämä asetus ei ole valittuna, voit päivittää laajennukset manuaalisesti Asetukset-sivun kautta.
 	FR	Autoriser le Lyrion Music Server à rechercher automatiquement les mises à jour des plugins installés et à les télécharger pour les appliquer au prochain redémarrage du serveur. Si cette option n'est pas sélectionnée, vous pouvez mettre à jour les plugins manuellement en accédant à cette page de paramètres.
-	HU	Allow the Lyrion Music Server to automatically check for updates to installed plugins and download them ready to be used when the server is next restarted.  If this option is not selected you may manually update plugins through this settings page.
 	IT	Consente a Lyrion Music Server di verificare automaticamente la disponibilità di aggiornamenti ai plugin installati e di scaricarli ed utilizzarli la prossima volta che si riavvia il server. Se questa opzione non è selezionata, è possibile aggiornare i plugin manualmente tramite questa pagina di impostazioni.
 	NB	La Lyrion Music Server se etter oppdateringer for installerte plugin-moduler automatisk, og laste dem ned så de kan brukes neste gang tjeneren startes på nytt. Hvis du ikke merker av for dette, kan du oppdatere plugin-modulene manuelt på denne siden.
 	NL	Lyrion Music Server toestaan automatisch op updates voor geïnstalleerde plug-ins te controleren en deze te downloaden voor gebruik wanneer de server opnieuw wordt opgestart. Als deze optie niet is geselecteerd, kun je op deze pagina de plug-ins handmatig bijwerken.
@@ -10941,23 +10895,15 @@ SETUP_DBHIGHMEM_DESC
 	ZH_CN	服务器内存够的话，给数据库多分点内存能提升性能。改这项需要重启服务器。
 
 SETUP_DBHIGHMEM_NORMAL
-	CA	Normal
 	CS	Normální
-	DA	Normal
-	DE	Normal
 	EN	Normal
-	ES	Normal
 	FI	Normaali
-	FR	Normal
 	HU	Normál
 	IT	Normale
-	NB	Normal
 	NL	Normaal
-	NN	Normal
 	PL	Normalna
 	RU	Обычный
 	SK	Normálna
-	SV	Normal
 	ZH_CN	正常
 
 SETUP_DBHIGHMEM_HIGH
@@ -11113,7 +11059,6 @@ SETUP_ENHANCEDHTTP_DESC
 SETUP_ENABLE_PERSISTENTHTTP
 	CA	Mode persistent
 	CS	Trvalý režim
-	DA	Persistent mode
 	DE	Persistenter Modus
 	EN	Persistent mode
 	FR	Mode persistent
@@ -11143,7 +11088,6 @@ SETUP_ENABLE_BUFFEREDHTTP
 SETUP_DISABLE_ENHANCEDHTTP
 	CA	Transmissió normal
 	CS	Normální přehrávání datového proudu
-	DA	Normal streaming
 	DE	Normaler Modus
 	EN	Normal streaming
 	FR	Streaming normal
@@ -11220,7 +11164,6 @@ SETUP_LONGDATEFORMAT_DEFAULT
 	RU	|%d %B %Y г.
 	SK	%A, |%d. %B %Y
 	SV	|%d %B %Y
-	ZH_CN	%A, %B |%d, %Y
 
 SETUP_LONGDATEFORMAT_DEFAULT_N
 # SLT: a long date format description, which should fit in to about 20 characters, eg. "Mo, 22. Okt. 09" ([[http://www.opengroup.org/onlinepubs/009695399/functions/strptime.html]])
@@ -11241,7 +11184,6 @@ SETUP_LONGDATEFORMAT_DEFAULT_N
 	RU	|%d %b %y
 	SK	%a, |%d. %b %Y
 	SV	|%d %b %Y
-	ZH_CN	%a, %b |%d, %Y
 
 SETUP_SHORTDATEFORMAT
 	CA	Format de data curt
@@ -11530,7 +11472,6 @@ SETUP_WEBPROXY
 	FI	WWW-välityspalvelin
 	FR	Proxy Web
 	HE	שרת Proxy באינטרנט
-	HU	Web Proxy
 	IT	Proxy Web
 	JA	ウェブ プロキシー
 	NB	Webproxy
@@ -12006,7 +11947,6 @@ SETUP_PASSWORD
 	FR	Mot de passe
 	HE	סיסמה
 	HU	Jelszó
-	IT	Password
 	JA	パスワード
 	NB	Passord
 	NL	Wachtwoord
@@ -12867,7 +12807,6 @@ PLAYER
 	CA	Reproductor
 	CS	Přehrávač
 	DA	Afspiller
-	DE	Player
 	EN	Player
 	ES	Reproductor
 	FI	Soitin
@@ -13120,9 +13059,7 @@ PAUSE
 	HU	Szünet
 	IT	Pausa
 	JA	一時停止
-	NB	Pause
 	NL	Pauzeren
-	NN	Pause
 	PL	Wstrzymaj
 	PT	Pausar
 	RU	Пауза
@@ -13133,7 +13070,6 @@ PAUSE
 STOP
 	CA	Atura
 	CS	Zastavit
-	DA	Stop
 	DE	Stopp
 	EN	Stop
 	ES	Detener
@@ -13308,7 +13244,6 @@ MOVEUP
 	NL	Naar boven
 	NN	Flytt opp
 	PL	W górę
-	PT	Move Up
 	RU	Вверх
 	SK	Posunúť nahor
 	SV	Flytta upp
@@ -13331,7 +13266,6 @@ MOVEDOWN
 	NL	Naar beneden
 	NN	Flytt ned
 	PL	W dół
-	PT	Move Down
 	RU	Вниз
 	SK	Posunúť nadol
 	SV	Flytta ned
@@ -13747,7 +13681,6 @@ TREBLE
 	IT	Alti
 	JA	高音
 	NB	Diskant
-	NL	Treble
 	NN	Diskant
 	PL	Wysokie tony
 	PT	Agudos
@@ -13769,9 +13702,7 @@ BASS
 	HU	Mély
 	IT	Bassi
 	JA	低音
-	NB	Bass
 	NL	Bas
-	NN	Bass
 	PL	Niskie tony
 	PT	Graves
 	RU	Низкие частоты
@@ -13825,9 +13756,7 @@ STEREOXL
 BALANCE
 	CA	Balanç
 	CS	Vyvážení
-	DA	Balance
 	EN	Balance
-	FR	Balance
 	HU	Balansz
 	NB	Balanse
 	NN	Balanse
@@ -14091,7 +14020,6 @@ FULL
 	PL	Pełny
 	RU	Полный
 	SK	Plné
-	SV	Full
 	ZH_CN	满
 
 LIGHT
@@ -14099,7 +14027,6 @@ LIGHT
 	CA	Lleuger
 	CS	Tenký
 	DA	Let
-	DE	Light
 	EN	Light
 	ES	Ligera
 	FI	Valo
@@ -14144,9 +14071,7 @@ STANDARD
 	ES	Estándar
 	FI	Standardi
 	HE	רגיל
-	NB	Standard
 	NL	Standaard
-	NN	Standard
 	PL	Domyślny
 	RU	Стандартный
 	SK	Štandardné
@@ -14308,7 +14233,6 @@ NAME
 	CA	Nom:
 	CS	Název:
 	DA	Navn:
-	DE	Name:
 	EN	Name:
 	ES	Nombre:
 	FI	Nimi:
@@ -14616,14 +14540,11 @@ ARTIST
 	HU	Előadó
 	IT	Artista
 	JA	アーチスト
-	NB	Artist
 	NL	Artiest
-	NN	Artist
 	PL	Wykonawca
 	PT	Artista
 	RU	Исполнитель
 	SK	Interpret
-	SV	Artist
 	ZH_CN	艺术家
 
 COMPOSER
@@ -14719,17 +14640,13 @@ BAND
 
 ALBUM
 	CA	Àlbum
-	CS	Album
 	EN	Album
 	ES	Álbum
 	FI	Levy
 	HE	אלבום
 	JA	アルバム
-	NB	Album
-	NN	Album
 	PT	Álbum
 	RU	Альбом
-	SK	Album
 	ZH_CN	专辑
 
 RELEASE_TYPE
@@ -14768,9 +14685,7 @@ RELEASE_TYPE_SINGLES
 	ZH_CN	单曲
 
 RELEASE_TYPE_EP
-	CS	EP
 	EN	EP
-	SK	EP
 
 RELEASE_TYPE_EPS
 	CS	EP
@@ -14792,7 +14707,7 @@ RELEASE_TYPE_BESTOF
 RELEASE_TYPE_BESTOFS
 	CA	Els millors àlbums
 	CS	Výběry
-	DE	Best of Alben
+	DE	Best Of Alben
 	EN	Best Of Albums
 	FR	Albums Best Of
 	NB	Best of-album
@@ -14848,12 +14763,12 @@ RELEASE_TYPE_BROADCASTS
 	NN	Kringkastingar
 	SK	Vysielania
 	SV	Utsändningar
+	ZH_CN	广播录音
 
 RELEASE_TYPE_DEMO
-	CS	Demo
 	EN	Demo
 	FR	Démo
-	SK	Demo
+	ZH_CN	小样
 
 RELEASE_TYPE_DEMOS
 	CS	Dema
@@ -14862,6 +14777,7 @@ RELEASE_TYPE_DEMOS
 	NB	Demoer
 	NN	Demoar
 	SK	Demá
+	ZH_CN	小样
 
 RELEASE_TYPE_LIVE
 	CA	Enregistrament en directe
@@ -14873,6 +14789,7 @@ RELEASE_TYPE_LIVE
 	NL	Live Opname
 	NN	Konsertopptak
 	SK	Živá nahrávka
+	ZH_CN	现场录音
 
 RELEASE_TYPE_LIVES
 	CA	Enregistraments en directe
@@ -14884,16 +14801,17 @@ RELEASE_TYPE_LIVES
 	NL	Live Opnamen
 	NN	Konsertopptak
 	SK	Živé nahrávky
+	ZH_CN	现场录音
 
 RELEASE_TYPE_MIXTAPE
-	CS	Mixtape
 	EN	Mixtape
-	SK	Mixtape
+	ZH_CN	混音带
 
 RELEASE_TYPE_MIXTAPES
 	CS	Mixtapy
 	EN	Mixtapes
 	SK	Mixtapy
+	ZH_CN	混音带
 
 RELEASE_TYPE_BONUS
 	CA	Àlbums extra
@@ -14905,6 +14823,7 @@ RELEASE_TYPE_BONUS
 	NN	Bonusalbum
 	SK	Bonusové albumy
 	SV	Bonusalbum
+	ZH_CN	附加专辑
 
 RELEASE_TYPE_COLLECTION
 	CA	Col·lecció
@@ -14916,6 +14835,7 @@ RELEASE_TYPE_COLLECTION
 	NN	Samling
 	SK	Kolekcia
 	SV	Samling
+	ZH_CN	合集
 
 RELEASE_TYPE_COLLECTIONS
 	CA	Col·leccions
@@ -14927,13 +14847,13 @@ RELEASE_TYPE_COLLECTIONS
 	NN	Samlingar
 	SK	Kolekcie
 	SV	Samlingar
+	ZH_CN	合集
 
 RELEASE_TYPE_REMIX
-	CS	Remix
 	EN	Remix
 	NB	Remiks
 	NN	Remiks
-	SK	Remix
+	ZH_CN	混音版
 
 RELEASE_TYPE_REMIXES
 	CS	Remixy
@@ -14942,6 +14862,7 @@ RELEASE_TYPE_REMIXES
 	NB	Remikser
 	NN	Remiksar
 	SK	Remixy
+	ZH_CN	混音版
 
 RELEASE_TYPE_COMPILATION
 	CA	Recull
@@ -14952,6 +14873,7 @@ RELEASE_TYPE_COMPILATION
 	NL	Compilatie
 	NN	Samlealbum
 	SK	Kompilácia
+	ZH_CN	合辑
 
 RELEASE_TYPE_COMPILATIONS
 	CA	Reculls
@@ -14962,25 +14884,25 @@ RELEASE_TYPE_COMPILATIONS
 	NL	Compilaties
 	NN	Samlealbum
 	SK	Kompilácie
+	ZH_CN	合辑
 
 RELEASE_TYPE_BOOTLEG
-	CS	Bootleg
 	EN	Bootleg
-	SK	Bootleg
+	ZH_CN	私录
 
 RELEASE_TYPE_BOOTLEGS
 	CS	Bootlegy
 	EN	Bootlegs
 	SK	Bootlegy
+	ZH_CN	私录
 
 RELEASE_TYPE_SOUNDTRACK
 	CA	Banda sonora
-	CS	Soundtrack
 	EN	Soundtrack
 	FR	Bande sonore
 	NB	Lydspor
 	NN	Lydspor
-	SK	Soundtrack
+	ZH_CN	原声带
 
 RELEASE_TYPE_SOUNDTRACKS
 	CA	Bandes sonores
@@ -14990,6 +14912,7 @@ RELEASE_TYPE_SOUNDTRACKS
 	NB	Lydspor
 	NN	Lydspor
 	SK	Soundtracky
+	ZH_CN	原声带
 
 # from https://musicbrainz.org/doc/Release_Group/Type
 RELEASE_TYPE_SPOKENWORD
@@ -15001,6 +14924,7 @@ RELEASE_TYPE_SPOKENWORD
 	NN	Opplesning
 	SK	Hovorené slovo
 	SV	Talat
+	ZH_CN	朗读
 
 RELEASE_TYPE_INTERVIEW
 	CA	Entrevista
@@ -15010,6 +14934,7 @@ RELEASE_TYPE_INTERVIEW
 	NN	Intervju
 	SK	Rozhovor
 	SV	Intervju
+	ZH_CN	访谈
 
 RELEASE_TYPE_INTERVIEWS
 	CA	Entrevistes
@@ -15019,6 +14944,7 @@ RELEASE_TYPE_INTERVIEWS
 	NN	Intervju
 	SK	Rozhovory
 	SV	Intervjuer
+	ZH_CN	访谈
 
 RELEASE_TYPE_AUDIOBOOK
 	CA	Audiollibre
@@ -15031,6 +14957,7 @@ RELEASE_TYPE_AUDIOBOOK
 	NN	Lydbok
 	SK	Audiokniha
 	SV	Hörbok
+	ZH_CN	有声书
 
 RELEASE_TYPE_AUDIOBOOKS
 	CA	Audiollibres
@@ -15043,6 +14970,7 @@ RELEASE_TYPE_AUDIOBOOKS
 	NN	Lydbøker
 	SK	Audioknihy
 	SV	Hörböcker
+	ZH_CN	有声书
 
 RELEASE_TYPE_OTHER
 	CA	Altres
@@ -15060,7 +14988,6 @@ RELEASE_TYPE_OTHER
 	ZH_CN	其他
 
 DISC
-	CA	Disc
 	CS	Disk
 	DA	Disk
 	DE	Disk
@@ -15073,7 +15000,6 @@ DISC
 	IT	Disco
 	JA	ディスク
 	NB	Disk
-	NL	Disc
 	NN	Disk
 	PL	Dysk
 	PT	Disco
@@ -15162,9 +15088,7 @@ DIR
 	FR	Dossier
 	HE	ספרייה
 	HU	Mappa
-	IT	Directory
 	NB	Katalog
-	NL	Directory
 	NN	Katalog
 	PL	Katalog
 	RU	Каталог
@@ -15201,11 +15125,8 @@ MOV
 	ES	Película QuickTime
 	FI	AAC- tai .mov-tiedosto
 	FR	Vidéo QuickTime
-	HU	QuickTime Movie
 	IT	Filmato QuickTime
-	NB	QuickTime Movie
 	NL	QuickTime film
-	NN	QuickTime Movie
 	PL	Film QuickTime
 	RU	Видеоролик QuickTime
 	SK	Video QuickTime
@@ -15305,8 +15226,6 @@ WMAP
 MMS
 	EN	Microsoft Media Server
 	ES	Servidor de medios de Microsoft
-	NB	Microsoft Media Server
-	NN	Microsoft Media Server
 
 ASX
 	CA	Llista de reproducció ASX
@@ -15489,7 +15408,6 @@ DATE
 	EN	Date
 	ES	Fecha
 	FI	Pvm
-	FR	Date
 	HE	תאריך
 	HU	Dátum
 	IT	Data
@@ -15644,28 +15562,21 @@ THOUSANDS_SEP
 # SLT: this is the separator used to separate thousands as in 10'000'000.00 ([[http://en.wikipedia.org/wiki/Thousands_separator]])
 	CA	.
 	CS	 
-	DA	,
 	DE	.
 	EN	,
 	ES	.
 	FI	 
 	FR	 
-	HE	,
 	HU	 
 	IT	.
-	JA	,
 	NB	.
-	NL	,
 	NN	.
 	PL	 
 	PT	.
-	RU	,
 	SK	 
 	SV	 
-	ZH_CN	,
 
 BYTES
-	CA	Bytes
 	CS	Bytů
 	DA	Byte
 	EN	Bytes
@@ -15680,7 +15591,6 @@ BYTES
 	PL	Bajty
 	RU	Байты
 	SK	Bajty
-	SV	Bytes
 	ZH_CN	字节
 
 SAMPLESIZE
@@ -15705,19 +15615,15 @@ SAMPLESIZE
 	ZH_CN	采样位深
 
 BITS
-	CA	Bits
 	CS	Bitů
 	DA	Bit
 	DE	Bit
 	EN	Bits
-	ES	Bits
 	FI	bittiä
-	FR	Bits
 	HE	סיביות
 	HU	Bit
 	IT	Bit
 	NB	Bit
-	NL	Bits
 	NN	Bit
 	PL	Bity
 	RU	Биты
@@ -15750,18 +15656,15 @@ BITRATE
 	CA	Taxa de bits
 	CS	Přenosová rychlost (bitrate)
 	DA	Bithastighed
-	DE	Bitrate
 	EN	Bitrate
 	ES	Velocidad de bits
 	FI	Bittinopeus
 	FR	Débit binaire
 	HE	קצב סיביות
 	HU	Bitráta
-	IT	Bitrate
 	JA	ビットレート
 	NB	Bithastighet
 	NL	Bitsnelheid
-	NN	Bitrate
 	PL	Szybkość transmisji bitów
 	PT	Bits por seg.
 	RU	Битрейт
@@ -15859,24 +15762,19 @@ YEAR
 GENRE
 	CA	Gènere
 	CS	Žánr
-	DA	Genre
 	DE	Stilrichtung
 	EN	Genre
 	ES	Género
-	FI	Genre
-	FR	Genre
 	HE	סגנון
 	HU	Műfaj
 	IT	Genere musicale
 	JA	ジャンル
 	NB	Sjanger
-	NL	Genre
 	NN	Sjanger
 	PL	Gatunek
 	PT	Género
 	RU	Жанр
 	SK	Žáner
-	SV	Genre
 	ZH_CN	流派
 
 COMMENT
@@ -16015,12 +15913,9 @@ KBPS
 	DE	kb/s
 	EN	kbps
 	FR	Kbps
-	NB	kbps
 	NL	kb/s
-	NN	kbps
 	PL	kb/s
 	RU	кбит/с
-	SK	kbps
 	SV	kbit/s
 
 NO_LIMIT
@@ -16140,13 +16035,11 @@ LCALBUMS
 	EN	albums
 	ES	álbumes
 	FI	levyt
-	FR	albums
 	HE	אלבומים
 	HU	albumok
 	IT	album
 	JA	アルバム
 	NB	album
-	NL	albums
 	NN	album
 	PL	albumy
 	PT	álbums
@@ -16267,7 +16160,7 @@ OF
 	RU	из
 	SK	z
 	SV	av
-	ZH_CN	的
+	ZH_CN	/
 
 TO
 	CA	a
@@ -16322,7 +16215,6 @@ PAGES
 	EN	Pages
 	ES	Páginas
 	FI	Sivut
-	FR	Pages
 	HE	דפים
 	HU	Oldal
 	IT	Pagine
@@ -16350,7 +16242,6 @@ ITEMS
 	HU	elem
 	IT	Elementi
 	NB	Elementer
-	NL	Items
 	NN	Element
 	PL	Elementy
 	RU	Элементы
@@ -16417,7 +16308,6 @@ SONG
 	JA	曲
 	NB	Sang
 	NL	Nummer
-	NN	Song
 	PL	Utwór
 	PT	Música
 	RU	Песня
@@ -16800,6 +16690,7 @@ DISCSUBTITLE
 	NN	Undertittel for sett/album
 	SK	Podtitul súpravy/albumu
 	SV	Set/Album undertitel
+	ZH_CN	专辑副标题
 
 WORK
 	CA	Treball
@@ -17630,9 +17521,7 @@ FOR
 	HU	számára
 	IT	per
 	JA	の為
-	NB	for
 	NL	voor
-	NN	for
 	PL	dla
 	PT	em
 	RU	для
@@ -17693,7 +17582,6 @@ MENU_SETTINGS
 	EN	Menus
 	ES	Menús
 	FI	Valikot
-	FR	Menus
 	HE	תפריטים
 	HU	Menü
 	IT	Menu
@@ -17710,7 +17598,6 @@ MENU_SETTINGS
 DISPLAY_SETTINGS
 	CA	Pantalla
 	CS	Zobrazení
-	DA	Display
 	DE	Anzeige
 	EN	Display
 	ES	Pantalla
@@ -17721,7 +17608,6 @@ DISPLAY_SETTINGS
 	IT	Visualizza
 	JA	ディスプレー
 	NB	Skjerm
-	NL	Display
 	NN	Skjerm
 	PL	Wyświetlacz
 	RU	Экран
@@ -17753,17 +17639,12 @@ AUDIO_SETTINGS
 	CA	Àudio
 	CS	Zvuk
 	DA	Lyd
-	DE	Audio
 	EN	Audio
-	ES	Audio
 	FI	Ääni
-	FR	Audio
 	HE	שמע
 	HU	Audió
-	IT	Audio
 	JA	オーディオ
 	NB	Lyd
-	NL	Audio
 	NN	Lyd
 	PL	Dźwięk
 	RU	Аудио
@@ -17931,16 +17812,13 @@ INTERFACE_SETTINGS
 	EN	Interface
 	ES	Interfaz
 	FI	Käyttöliittymä
-	FR	Interface
 	HE	ממשק
 	HU	Felület
 	IT	Interfaccia
 	JA	インターフェース
 	NB	Grensesnitt
-	NL	Interface
 	NN	Grensesnitt
 	PL	Interfejs
-	PT	Interface
 	RU	Интерфейс
 	SK	Rozhranie
 	SV	Gränssnitt
@@ -18021,7 +17899,6 @@ PERFORMANCE_SETTINGS
 	EN	Performance
 	ES	Rendimiento
 	FI	Suorituskyky
-	FR	Performance
 	HE	ביצועים
 	HU	Teljesítmény
 	IT	Prestazioni
@@ -18030,7 +17907,6 @@ PERFORMANCE_SETTINGS
 	NL	Prestaties
 	NN	Yting
 	PL	Działanie
-	PT	Performance
 	RU	Производительность
 	SK	Výkon
 	SV	Prestanda
@@ -18188,9 +18064,7 @@ DEBUG_TRANSCODING
 	FI	Muunnin
 	FR	Transcodeur
 	HU	Átkódoló
-	IT	Transcoder
 	NB	Omkoding
-	NL	Transcoder
 	NN	Omkoding
 	PL	Transkoder
 	RU	Перекодировщик
@@ -18200,7 +18074,6 @@ DEBUG_TRANSCODING
 
 DEBUG_SERVER_CHOOSE
 	CA	Servidor
-	CS	Server
 	EN	Server
 	ES	Servidor
 	FI	Palvelin
@@ -18210,7 +18083,6 @@ DEBUG_SERVER_CHOOSE
 	NN	Tenar
 	PL	Serwer
 	RU	Сервер
-	SK	Server
 	ZH_CN	服务器
 
 DEBUG_SCANNER_CHOOSE
@@ -18782,7 +18654,6 @@ MINUTES
 	EN	minutes
 	ES	minutos
 	FI	minuuttia
-	FR	minutes
 	HE	דקות
 	HU	perc
 	IT	minuti
@@ -20029,9 +19900,6 @@ URL
 	CS	Adresa URL
 	EN	URL
 	HE	כתובת URL
-	NB	URL
-	NN	URL
-	SK	URL
 	ZH_CN	网址
 
 PATH
@@ -20047,6 +19915,7 @@ PATH
 	NN	Bane
 	SK	Cesta
 	SV	Sökväg
+	ZH_CN	路径
 
 RADIO_TUNEIN_DESC
 	CA	Si ja sabeu l'URL de l'emissora que voleu escoltar, introduïu-la aquí i feu clic al botó "Sintonitza". Podeu introduir l'URL de la transmissió de ràdio en si (per exemple, http://62.49.59.50:8000) o del fitxer de la llista de reproducció que apunta a la transmissió (per exemple, http://www.hitzradio.com/hitzradio.pls).
@@ -20146,7 +20015,6 @@ HELP
 	IT	Guida in linea
 	JA	ヘルプ
 	NB	Hjelp
-	NL	Help
 	NN	Hjelp
 	PL	Pomoc
 	PT	Ajuda
@@ -20470,7 +20338,6 @@ INFORMATION_MENU_SERVER
 	JA	サーバー情報
 	NB	Tjenerinformasjon
 	NN	Tenarinformasjon
-	SK	Lyrion Music Server
 	SV	Server-information
 	ZH_CN	服务器信息
 
@@ -20556,7 +20423,6 @@ INFORMATION_PLAYER_NAME_ABBR
 	CA	Nom
 	CS	Název
 	DA	Navn
-	DE	Name
 	EN	Name
 	ES	Nombre
 	FI	Nimi
@@ -20596,8 +20462,6 @@ INFORMATION_PLAYER_MODEL
 	ZH_CN	播放器型号
 
 INFORMATION_PLAYER_MODEL_ABBR
-	CA	Model
-	CS	Model
 	DE	Modell
 	EN	Model
 	ES	Modelo
@@ -20608,7 +20472,6 @@ INFORMATION_PLAYER_MODEL_ABBR
 	NB	Modell
 	NN	Modell
 	RU	Модель
-	SK	Model
 	SV	Modell
 	ZH_CN	模型
 
@@ -20635,7 +20498,6 @@ INFORMATION_FIRMWARE
 	ZH_CN	播放器固件版本
 
 INFORMATION_FIRMWARE_ABBR
-	CS	Firmware
 	EN	Firmware
 	FI	Laitteisto-ohjelmisto
 	FR	Micrologiciel
@@ -20673,11 +20535,8 @@ INFORMATION_PLAYER_IP
 INFORMATION_PLAYER_IP_ABBR
 	CS	IP adresa
 	EN	IP
-	NB	IP
-	NN	IP
 	PL	Adres IP
 	RU	IP-адрес
-	SK	IP
 
 INFORMATION_PLAYER_PORT
 	CA	Número de port del reproductor
@@ -20701,16 +20560,12 @@ INFORMATION_PLAYER_PORT
 	ZH_CN	播放器端口号
 
 INFORMATION_PLAYER_PORT_ABBR
-	CS	Port
 	EN	Port
 	ES	Puerto
 	FI	Portti
 	IT	Porta
-	NB	Port
 	NL	Poort
-	NN	Port
 	RU	Порт
-	SK	Port
 	ZH_CN	端口
 
 INFORMATION_PLAYER_MAC
@@ -20910,16 +20765,13 @@ INFORMATION_ARCHITECTURE
 INFORMATION_ARCHITECTURE_ABBR
 	CA	Plataforma
 	CS	Platforma
-	DA	Platform
 	DE	Plattform
 	EN	Platform
 	ES	Plataforma
 	FI	Järjestelmä
 	FR	Plate-forme
-	HU	Platform
 	IT	Piattaforma
 	NB	Plattform
-	NL	Platform
 	NN	Plattform
 	PL	Platforma
 	PT	Platforma
@@ -20954,11 +20806,8 @@ INFORMATION_SERVER_IP
 INFORMATION_SERVER_IP_ABBR
 	CS	IP adresa
 	EN	IP
-	NB	IP
-	NN	IP
 	PL	Adres IP
 	RU	IP-адрес
-	SK	IP
 
 INFORMATION_SERVER_PORT
 	CA	Número de port del servidor
@@ -21024,7 +20873,6 @@ INFORMATION_SERVER_HTTP_ABBR
 	RU	HTTP-порт
 	SK	HTTP port
 	SV	HTTP-port
-	ZH_CN	HTTP Port
 
 INFORMATION_ALBUMS
 	CA	Total d'àlbums
@@ -21202,7 +21050,6 @@ INFORMATION_HOSTNAME
 	CA	Nom d'amfitrió
 	CS	Název hostitele
 	DA	Værtsnavn
-	DE	Hostname
 	EN	Hostname
 	ES	Nombre de host
 	FI	Isäntänimi
@@ -21242,23 +21089,16 @@ INFORMATION_OPERATINGSYSTEM
 	ZH_CN	操作系统
 
 INFORMATION_OPERATINGSYSTEM_ABBR
-	CS	OS
 	DA	Operativsystem
 	DE	BS
 	EN	OS
 	ES	Sistema operativo
 	FI	Käyttöjärjestelmä
 	FR	SE
-	HU	OS
 	IT	Sistema operativo
-	NB	OS
-	NL	OS
-	NN	OS
 	PL	System
 	PT	Sistema operativo
 	RU	ОС
-	SK	OS
-	ZH_CN	OS
 
 INFORMATION_INSTALLED
 	CA	Instal·lat
@@ -21366,7 +21206,6 @@ IS
 	IT	è
 	JA	ある
 	NB	er
-	NL	is
 	NN	er
 	PL	jest
 	PT	é
@@ -21613,16 +21452,8 @@ ANY_TYPE
 	ZH_CN	任何文件格式
 
 MIDWORDS_UPPER
-	CS	0
-	DA	0
 	DE	1
 	EN	0
-	NB	0
-	NL	0
-	NN	0
-	SK	0
-	SV	0
-	ZH_CN	0
 
 MUSICSOURCE
 	CA	Orígen de la música
@@ -21837,7 +21668,6 @@ COMPILATIONS
 	EN	Compilations
 	ES	Compilación
 	FI	Kokoelma
-	FR	Compilations
 	HE	אוסף
 	HU	Válogatásek
 	IT	Compilation
@@ -21873,7 +21703,6 @@ COMPOSITIONS
 	DA	Kompositioner
 	DE	Kompositionen
 	EN	Compositions
-	FR	Compositions
 	NB	Komposisjoner
 	NL	Composities
 	NN	Komposisjonar
@@ -21890,7 +21719,6 @@ SETUP_VARIOUSARTISTS
 	EN	Compilations
 	ES	Recopilaciones
 	FI	Kokoelmat
-	FR	Compilations
 	HE	אוספים
 	HU	Válogatás
 	IT	Compilation
@@ -22088,6 +21916,7 @@ SETUP_USETIT1ASWORK_DESC
 	NL	Voor bestanden die ID3-tags gebruiken, moet u dit aanpassen aan het gedrag van uw tagger. Sommige gebruiken TIT1 voor Werk, andere voor Groepering (en in sommige gevallen is dit configureerbaar).
 	NN	For filer med ID3-taggar bør dette svare til korleis taggeprogrammet ditt verkar. Nokre brukar TIT1 for verk, andre for gruppering (og i nokre kan det stillast inn).
 	SK	Pri súboroch s tagmi ID3 nastavte túto možnosť podľa správania vášho editora tagov. Niektoré používajú TIT1 pre dielo, iné pre zoskupenie (a v niektorých sa to dá nastaviť).
+	ZH_CN	对于使用 ID3 标签的文件，请按你所用标签工具的习惯设置：有的工具用 TIT1 表示「作品」，有的用来表示「分组」（部分工具可配置）。
 
 SETUP_USETIT1ASWORK_1
 	CA	Tracta l'etiqueta MP3 TIT1 com a Treball i l'etiqueta MP3 GRP1 com a Agrupació
@@ -22100,6 +21929,7 @@ SETUP_USETIT1ASWORK_1
 	NL	Behandel MP3-tag TIT1 als Werk en MP3-tag GRP1 als Groepering
 	NN	Bruk MP3-taggen TIT1 som verk og MP3-taggen GRP1 som gruppering
 	SK	Považovať MP3 tag TIT1 za dielo a MP3 tag GRP1 za zoskupenie
+	ZH_CN	把 MP3 标签 TIT1 视为「作品」，GRP1 视为「分组」
 
 SETUP_USETIT1ASWORK_0
 	CA	Tracta l'etiqueta MP3 TIT1 com a Agrupació (crea una etiqueta WORK definida per l'usuari si també necessites Work)
@@ -22112,6 +21942,7 @@ SETUP_USETIT1ASWORK_0
 	NL	Behandel MP3-tag TIT1 als Groepering (maak een door de gebruiker gedefinieerde tag WORK aan als je Work ook nodig hebt).
 	NN	Bruk MP3-taggen TIT1 som gruppering (lag ein eigendefinert WORK-tagg viss du òg treng verk)
 	SK	Považovať MP3 tag TIT1 za zoskupenie (ak potrebujete aj dielo, vytvorte používateľský tag WORK)
+	ZH_CN	把 MP3 标签 TIT1 视为「分组」（如果同样需要「作品」，请另建一个 WORK 标签）
 
 SETUP_USETPE2ASALBUMARTIST_DESC
 	CA	El format d'etiqueta MP3 no proporciona una manera estàndard de definir un artista d'àlbum. Algunes eines d'etiquetatge MP3 utilitzen el camp TPE2 per a l'artista d'àlbum (iTunes, Winamp, Windows Media Player), mentre que d'altres poden utilitzar-lo per al significat previst de "Banda/orquestra". Seleccioneu el significat que voleu que utilitzi el Lyrion Music Server. Si canvieu aquesta configuració, s'iniciarà una nova exploració de la vostra biblioteca musical.
@@ -22443,7 +22274,6 @@ SETUP_LARGETEXTFONT_0
 	NL	Klassiek
 	NN	Klassisk
 	PL	Klasyczna
-	RU	Classic
 	SK	Klasické
 	SV	Klassisk
 	ZH_CN	常规
@@ -22524,7 +22354,6 @@ SORT_ARTISTALBUM
 	PL	Wykonawca, album
 	RU	Исполнитель, альбом
 	SK	Interpret, album
-	SV	Artist, Album
 	ZH_CN	艺术家、专辑
 
 SORT_ARTISTYEARALBUM
@@ -22598,17 +22427,14 @@ SORT_GENREALBUM
 	EN	Genre, Album
 	ES	Género, álbum
 	FI	Genre, levy
-	FR	Genre, Album
 	HE	סגנון, אלבום
 	HU	Műfaj, album
 	IT	Genere, album
 	NB	Sjanger, album
-	NL	Genre, Album
 	NN	Sjanger, album
 	PL	Gatunek, album
 	RU	Жанр, альбом
 	SK	Žáner, album
-	SV	Genre, Album
 	ZH_CN	流派、专辑
 
 SORT_GENREARTISTALBUM
@@ -22629,7 +22455,6 @@ SORT_GENREARTISTALBUM
 	PL	Gatunek, wykonawca, album
 	RU	Жанр, исполнитель, альбом
 	SK	Žáner, interpret, album
-	SV	Genre, Artist, Album
 	ZH_CN	流派、艺术家、专辑
 
 SETUP_CLOCKSOURCE
@@ -23340,9 +23165,7 @@ SETUP_PRIORITY_NORMAL
 	HE	רגילה
 	HU	Nomrál
 	IT	Normale
-	NB	Normal
 	NL	Normaal
-	NN	Normal
 	PL	Normalny
 	RU	Обычный
 	SK	Normálna
@@ -23466,11 +23289,8 @@ AUDIO_SOURCE_BNC_SPDIF
 	DA	BNC, Koaksial, S/PDIF
 	DE	BNC Koax S/PDIF
 	EN	BNC Coax S/PDIF
-	ES	BNC Coax S/PDIF
 	FI	BNC S/PDIF -koaksiaalijohto
 	FR	Coax BNC S/PDIF
-	HE	BNC Coax S/PDIF
-	HU	BNC Coax S/PDIF
 	IT	S/PDIF coassiale per BNC
 	NB	BNC koaks S/PDIF
 	NL	BNC coaxiale S/PDIF
@@ -23487,11 +23307,8 @@ AUDIO_SOURCE_RCA_SPDIF
 	DA	RCA, Koaksial, S/PDIF
 	DE	Cinch Koax S/PDIF
 	EN	RCA Coax S/PDIF
-	ES	RCA Coax S/PDIF
 	FI	RCA S/PDIF -koaksiaalijohto
 	FR	Coax RCA S/PDIF
-	HE	RCA Coax S/PDIF
-	HU	RCA Coax S/PDIF
 	IT	S/PDIF RCA coassiale
 	NB	RCA koaks S/PDIF
 	NL	RCA coaxiale S/PDIF
@@ -23616,7 +23433,6 @@ SETUP_ROLLOFFSLOW
 	HU	DAC roll-off szűrő
 	IT	Filtro DAC roll-off
 	NB	DAC-dempingsfilter
-	NL	DAC Roll-off Filter
 	NN	DAC-dempingsfilter
 	PL	Filtr tłumienia przetwornika
 	RU	Сглаживающий фильтр цифроаналогового преобразователя (ЦАП)
@@ -23893,13 +23709,11 @@ SETUP_ANALOGOUTMODE_DESC
 	ZH_CN	选择 Boom 耳机/副输出口的功能。选耳机模式会关掉内置喇叭；选「始终开启」则插着耳机也保持内置喇叭出声。
 
 ANALOGOUTMODE_SUBOUT
-	CS	Subwoofer
 	EN	Subwoofer
 	HU	Mélynyomó
 	NB	Basshøyttaler
 	NN	Basshøgtalar
 	RU	Сабвуфер
-	SK	Subwoofer
 	ZH_CN	低音扬声器
 
 ANALOGOUTMODE_HEADPHONE
@@ -24059,7 +23873,6 @@ INFORMATION_PLAYER_VOLTAGE
 	HU	Volt
 	IT	Voltaggio
 	NB	Spenning
-	NL	Voltage
 	NN	Spenning
 	PL	Napięcie
 	RU	Напряжение
@@ -24080,7 +23893,6 @@ INFORMATION_PLAYER_VOLTAGE_ABBR
 	HU	Bolt
 	IT	Voltaggio
 	NB	Spenning
-	NL	Voltage
 	NN	Spenning
 	PL	Napięcie
 	RU	Напряжение
@@ -24522,7 +24334,6 @@ DEBUG_NETWORK_JSONRPC
 	CA	Registre de l'API JSON-RPC
 	CS	Protokolování JSON-RPC API
 	DA	JSON-RPC API-logføring
-	DE	JSON-RPC API Logging
 	EN	JSON-RPC API Logging
 	ES	Registro JSON-RPC API
 	FI	JSON-RPC API -kirjaus
@@ -25386,7 +25197,6 @@ SETUP_DEBUG_LEVEL_FATAL
 	EN	Fatal
 	ES	Grave
 	FI	Vakava
-	FR	Fatal
 	HU	Végzetes
 	IT	Irreversibile
 	NB	Uopprettelig
@@ -25399,12 +25209,10 @@ SETUP_DEBUG_LEVEL_FATAL
 	ZH_CN	致命的
 
 SETUP_DEBUG_LEVEL_ERROR
-	CA	Error
 	CS	Chyba
 	DA	Fejl
 	DE	Fehler
 	EN	Error
-	ES	Error
 	FI	Virhe
 	FR	Erreur
 	HU	Hiba
@@ -25449,9 +25257,6 @@ SETUP_DEBUG_LEVEL_INFO
 	FR	Infos
 	HU	Infó
 	IT	Informazioni
-	NB	Info
-	NL	Info
-	NN	Info
 	PL	Informacje
 	RU	Информация
 	SK	Informácie
@@ -25467,7 +25272,6 @@ SETUP_DEBUG_LEVEL_DEBUG
 	FI	Virheenkorjaus
 	FR	Débogage
 	HU	Hibakeresés
-	IT	Debug
 	NB	Feilsøking
 	NL	Debuggen
 	NN	Feilsøking
@@ -27578,7 +27382,6 @@ CLEANUP
 	ES	Limpieza
 	FI	Puhdistus
 	FR	Purge
-	HU	Cleanup
 	IT	Pulizia
 	NB	Opprydding
 	NL	Opschonen
@@ -27834,8 +27637,6 @@ INTERNET_RADIO
 	CS	Rádio
 	EN	Radio
 	HU	Radió
-	NB	Radio
-	NN	Radio
 	RU	Радиостанция
 	SK	Rádio
 	ZH_CN	电台
@@ -28208,7 +28009,6 @@ USB
 	EN	USB
 	NB	Usb-port
 	NN	Usb-port
-	SK	USB
 
 SD
 	CA	Tarja SD
@@ -28520,6 +28320,7 @@ MORE_ON_GITHUB
 	NN	Sjå endringane på GitHub...
 	SK	Pozrite si zmeny na GitHube...
 	SV	Kolla förändringarna på Github
+	ZH_CN	去 GitHub 看这次的改动…
 
 UPDATE
 	CA	Actualització
@@ -28533,7 +28334,6 @@ UPDATE
 	HU	Frissítés
 	IT	Aggiornamento
 	NB	Oppdaterer
-	NL	Update
 	NN	Oppdaterer
 	PL	Aktualizacja
 	PT	Actualização
@@ -28695,7 +28495,6 @@ SETUP_USERDEFINEDROLES_TAG
 	EN	Role tag
 	DE	Rollen-Tag
 	FR	Tag Rôle
-	ES	Role tag
 	HU	Szerepcímke
 	NB	Rolletagg
 	NL	Rol tag

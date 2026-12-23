@@ -1,7 +1,6 @@
 PLUGIN_UPNP_MODULE_NAME
 	CS	Rozhraní médií UPnP/DLNA
 	DA	UPnP/DLNA-mediegrænseflade
-	DE	UPnP/DLNA Media Interface
 	EN	UPnP/DLNA Media Interface
 	ES	Interfaz multimedia UPnP/DLNA
 	FI	UPnP/DLNA Media -käyttöliittymä
@@ -9,12 +8,12 @@ PLUGIN_UPNP_MODULE_NAME
 	HU	UPnP/DLNA média interfész
 	IT	Interfaccia multimediale UPnP/DLNA
 	NB	UPnP/DLNA-mediegrensesnitt
-	NL	UPnP/DLNA Media Interface
 	NN	UPnP/DLNA-mediegrensesnitt
 	PL	Interfejs multimedialny UPnP/DLNA
 	RU	Интерфейс UPnP/DLNA Media
 	SK	Mediálne rozhranie UPnP/DLNA
 	SV	Mediagränssnittet UPnP/DLNA
+	ZH_CN	UPnP/DLNA 媒体接口
 
 PLUGIN_UPNP_MODULE_NAME_DESC
 	CS	Přidá UPnP/DLNA AV MediaServer a MediaRenderer, a povolí přístup ostatních zařízení na místní síti.
@@ -33,3 +32,4 @@ PLUGIN_UPNP_MODULE_NAME_DESC
 	RU	Добавляет UPnP/DLNA AV MediaServer и MediaRenderer, предоставляя возможность доступа с других устройств в локальной сети.
 	SK	Pridá UPnP/DLNA AV MediaServer a MediaRenderer, čím umožní prístup ďalším zariadeniam v lokálnej sieti.
 	SV	Lägger till en UPnP/DLNA AV MediaServer och MediaRenderer som möjliggör åtkomst för andra enheter i det lokala nätverket.
+	ZH_CN	添加 UPnP/DLNA AV MediaServer 和 MediaRenderer，使局域网内其他设备可以访问。

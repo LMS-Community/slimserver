@@ -11,6 +11,7 @@ PLUGIN_PRESETS_EDITOR
 	NN	Redigering av førehandsval
 	SK	Editor predvolieb
 	SV	Redigera förinställningar
+	ZH_CN	预设编辑器
 
 PLUGIN_PRESETS_EDITOR_DESC
 	CA	Aquest complement us permet editar visualment la configuració de les tecles de preajustos de Squeezebox.
@@ -25,6 +26,7 @@ PLUGIN_PRESETS_EDITOR_DESC
 	NN	Med denne plugin-modulen kan du redigere oppsettet av førehandsvalknappane på Squeezebox visuelt.
 	SK	Tento doplnok vám umožňuje vizuálne upravovať konfiguráciu tlačidiel predvolieb Squeezebox.
 	SV	Detta pluginprogram gör det möjligt att visuellt programmera vilka förinställningar som skall ligga på spelarnas knappar.
+	ZH_CN	此插件允许您可视化编辑 Squeezebox 预设按键的配置。
 
 PLUGIN_PRESETS_EDITOR_NEED_WEBUI
 	CA	Cal activar la interfície web per utilitzar l'editor de preajustos.
@@ -39,3 +41,4 @@ PLUGIN_PRESETS_EDITOR_NEED_WEBUI
 	NN	Du må slå på nettgrensesnittet for å bruke redigering av førehandsval.
 	SK	Ak chcete používať Editor predvolieb, musíte zapnúť webové rozhranie.
 	SV	För att kunna använda förinställningsredigeraren måste webgränssnittet aktiveras.
+	ZH_CN	需要启用网页界面才能使用预设编辑器。

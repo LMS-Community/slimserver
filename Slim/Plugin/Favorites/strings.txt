@@ -102,6 +102,7 @@ PLUGIN_FAVORITES_DESC
 	RU	Сохраните и отредактируйте выбранное
 	SK	Ukladanie a úprava obľúbených položiek
 	SV	Spara och redigera favoriter
+	ZH_CN	保存和编辑您的收藏夹
 
 PLUGIN_FAVORITES_USE_DSTM
 	CA	Que no s'aturi la música
@@ -112,10 +113,10 @@ PLUGIN_FAVORITES_USE_DSTM
 	FR	N'arrêtez pas la musique
 	HU	Ne hagyd abba a zenét
 	NB	Ikke stopp musikken
-	NL	Don't Stop The Music
 	NN	Ikkje stopp musikken
 	SK	Nezastavujte hudbu
 	SV	Stoppa inte musiken
+	ZH_CN	音乐不要停
 
 PLUGIN_FAVORITES_USE_DSTM_DESC
 	CA	Registra els preferits com a opcions per a "Don't Stop The Music".
@@ -131,6 +132,7 @@ PLUGIN_FAVORITES_USE_DSTM_DESC
 	NN	Legg inn favorittar som val for "Ikkje stopp musikken".
 	SK	Zaregistrovať obľúbené ako možnosti pre „Nezastavujte hudbu“.
 	SV	Använd favoriter som en option för Stoppa inte musiken
+	ZH_CN	将收藏夹注册为“音乐不要停”的可选项。
 
 PLUGIN_FAVORITES_PLAYLIST_EDITOR
 	CA	Navegador i editor de llistes de reproducció OPML
@@ -150,6 +152,7 @@ PLUGIN_FAVORITES_PLAYLIST_EDITOR
 	RU	Браузер и редактор плей-листов OPML
 	SK	Prehliadač a editor zoznamov skladieb OPML
 	SV	Bläddring och redigering för opml-spellistor
+	ZH_CN	OPML 播放列表浏览器与编辑器
 
 PLUGIN_FAVORITES_PLAYLIST_EDITOR_DESC
 	CA	El connector de preferits també us permetrà navegar per les llistes de reproducció basades en opml i editar les llistes de reproducció opml emmagatzemades al vostre servidor. Seleccioneu l'opció següent per afegir aquest mode a "Extres" a la pàgina d'inici del servidor.
@@ -170,6 +173,7 @@ PLUGIN_FAVORITES_PLAYLIST_EDITOR_DESC
 	RU	Плагин "Выбранное" позволяет просматривать плей-листы OPML, а также редактировать те из них, что хранятся на сервере. Выберите вариант ниже, чтобы добавить этот режим в раздел "Дополнения" на домашней странице сервера.
 	SK	Doplnok Obľúbené vám umožňuje aj prehliadať zoznamy skladieb vo formáte OPML a upravovať zoznamy OPML uložené na vašom serveri. Ak chcete tento režim pridať do časti „Extra“ na domovskej stránke servera, vyberte možnosť nižšie.
 	SV	Plugin-programmet för favoriter ger dig också möjlighet att bläddra i opml-baserade spellistor och att redigera opml-spellistor som sparats på din server. Markera alternativet nedan om du vill lägga till det här läget under Extrafunktioner på det webbaserade användargränssnittet.
+	ZH_CN	收藏夹插件还允许您浏览基于 OPML 的播放列表，并编辑服务器上保存的 OPML 播放列表。选中下面的选项可将此模式添加到服务器首页的“更多”下。
 
 PLUGIN_FAVORITES_LOAD
 	CA	Carrega
@@ -189,6 +193,7 @@ PLUGIN_FAVORITES_LOAD
 	RU	Загрузить
 	SK	Načítať
 	SV	Läs in
+	ZH_CN	加载
 
 PLUGIN_FAVORITES_ADD
 	CA	Desa
@@ -208,6 +213,7 @@ PLUGIN_FAVORITES_ADD
 	RU	Сохранить
 	SK	Uložiť
 	SV	Spara
+	ZH_CN	保存
 
 PLUGIN_FAVORITES_IMPORT
 	CA	Importa
@@ -227,6 +233,7 @@ PLUGIN_FAVORITES_IMPORT
 	RU	Импорт
 	SK	Importovať
 	SV	Importera
+	ZH_CN	导入
 
 PLUGIN_FAVORITES_LOADFILE
 	CA	URL o nom de fitxer
@@ -246,6 +253,7 @@ PLUGIN_FAVORITES_LOADFILE
 	RU	URL или имя файла
 	SK	URL alebo názov súboru
 	SV	Webbadress eller filnamn
+	ZH_CN	URL 或文件名
 
 PLUGIN_FAVORITES_SAVEFILE
 	CA	Nom de fitxer
@@ -265,6 +273,7 @@ PLUGIN_FAVORITES_SAVEFILE
 	RU	Имя файла
 	SK	Názov súboru
 	SV	Filnamn
+	ZH_CN	文件名
 
 PLUGIN_FAVORITES_IMPORTFILE
 	CA	URL o nom de fitxer
@@ -284,6 +293,7 @@ PLUGIN_FAVORITES_IMPORTFILE
 	RU	URL или имя файла
 	SK	URL alebo názov súboru
 	SV	Webbadress eller filnamn
+	ZH_CN	URL 或文件名
 
 PLUGIN_FAVORITES_NOFILE
 	CA	Fitxer no trobat
@@ -303,6 +313,7 @@ PLUGIN_FAVORITES_NOFILE
 	RU	Файл не найден
 	SK	Súbor sa nenašiel
 	SV	Det går inte att hitta filen
+	ZH_CN	找不到文件
 
 PLUGIN_FAVORITES_CANCEL
 	CA	Cancel·la
@@ -322,6 +333,7 @@ PLUGIN_FAVORITES_CANCEL
 	RU	Отмена
 	SK	Zrušiť
 	SV	Avbryt
+	ZH_CN	取消
 
 PLUGIN_FAVORITES_CANCELLING
 	CA	Cancel·lant...
@@ -341,6 +353,7 @@ PLUGIN_FAVORITES_CANCELLING
 	RU	Отмена...
 	SK	Ruší sa...
 	SV	Avbryter...
+	ZH_CN	正在取消…
 
 PLUGIN_FAVORITES_CUT
 	CA	Talla
@@ -360,6 +373,7 @@ PLUGIN_FAVORITES_CUT
 	RU	Вырезать
 	SK	Vystrihnúť
 	SV	Klipp ut
+	ZH_CN	剪切
 
 PLUGIN_FAVORITES_PASTE
 	CA	Enganxa
@@ -379,6 +393,7 @@ PLUGIN_FAVORITES_PASTE
 	RU	Вставить
 	SK	Prilepiť
 	SV	Klistra in
+	ZH_CN	粘贴
 
 PLUGIN_FAVORITES_LOADING
 	CA	S'estan carregant els preferits...
@@ -399,6 +414,7 @@ PLUGIN_FAVORITES_LOADING
 	RU	Загрузка выбранного...
 	SK	Načítavajú sa obľúbené...
 	SV	Läser in favoriter...
+	ZH_CN	正在加载收藏夹…
 
 PLUGIN_FAVORITES_NEWFOLDER
 	CA	Nova carpeta
@@ -418,6 +434,7 @@ PLUGIN_FAVORITES_NEWFOLDER
 	RU	Новая папка
 	SK	Nový priečinok
 	SV	Ny mapp
+	ZH_CN	新建文件夹
 
 PLUGIN_FAVORITES_NEWENTRY
 	CA	Nova entrada
@@ -437,6 +454,7 @@ PLUGIN_FAVORITES_NEWENTRY
 	RU	Новая запись
 	SK	Nová položka
 	SV	Ny post
+	ZH_CN	新建条目
 
 PLUGIN_FAVORITES_NEWFAVORITE
 	CA	Nou preferit
@@ -457,6 +475,7 @@ PLUGIN_FAVORITES_NEWFAVORITE
 	RU	Новое выбранное
 	SK	Nová obľúbená položka
 	SV	Ny favorit
+	ZH_CN	新建收藏
 
 PLUGIN_FAVORITES_LOADERROR
 	CA	S'ha produït un error en carregar el fitxer
@@ -476,6 +495,7 @@ PLUGIN_FAVORITES_LOADERROR
 	RU	Ошибка при загрузке файла
 	SK	Chyba pri načítaní súboru
 	SV	Fel vid inläsning av filen
+	ZH_CN	加载文件出错
 
 PLUGIN_FAVORITES_REMOTELOADERROR
 	CA	S'ha produït un error en carregar l'URL
@@ -495,6 +515,7 @@ PLUGIN_FAVORITES_REMOTELOADERROR
 	RU	Ошибка при загрузке URL
 	SK	Chyba pri načítaní URL
 	SV	Fel vid inläsning av webbadressen
+	ZH_CN	加载 URL 出错
 
 PLUGIN_FAVORITES_SAVEERROR
 	CA	S'ha produït un error en desar el fitxer
@@ -514,6 +535,7 @@ PLUGIN_FAVORITES_SAVEERROR
 	RU	Ошибка при сохранении файла
 	SK	Chyba pri ukladaní súboru
 	SV	Fel vid sparande av filen
+	ZH_CN	保存文件出错
 
 PLUGIN_FAVORITES_IMPORTERROR
 	CA	Error en importar la llista de reproducció
@@ -533,6 +555,7 @@ PLUGIN_FAVORITES_IMPORTERROR
 	RU	Ошибка при импортировании плей-листа
 	SK	Chyba pri importe zoznamu skladieb
 	SV	Fel vid import av spellista
+	ZH_CN	导入播放列表出错
 
 PLUGIN_FAVORITES_NOTITLE
 	CA	Sense títol
@@ -552,12 +575,12 @@ PLUGIN_FAVORITES_NOTITLE
 	RU	Нет названия
 	SK	Bez názvu
 	SV	Ingen titel
+	ZH_CN	无标题
 
 PLUGIN_FAVORITES_NAME
 	CA	Nom
 	CS	Název
 	DA	Navn
-	DE	Name
 	EN	Name
 	ES	Nombre
 	FI	Nimi
@@ -571,24 +594,15 @@ PLUGIN_FAVORITES_NAME
 	RU	Имя
 	SK	Názov
 	SV	Namn
+	ZH_CN	名称
 
 PLUGIN_FAVORITES_URL
-	CA	URL
 	CS	Adresa URL
 	DA	Internetadresse
-	DE	URL
 	EN	URL
-	ES	URL
-	FI	URL
-	FR	URL
-	HU	URL
-	IT	URL
 	NB	Url
-	NL	URL
 	NN	Url
 	PL	Adres URL
-	RU	URL
-	SK	URL
 	SV	Webbadress
 
 PLUGIN_FAVORITES_SAVE
@@ -610,6 +624,7 @@ PLUGIN_FAVORITES_SAVE
 	RU	Сохранить в избранном
 	SK	Uložiť do obľúbených
 	SV	Spara i Favoriter
+	ZH_CN	保存到收藏夹
 
 PLUGIN_FAVORITES_REMOVE
 	CA	Elimina dels preferits
@@ -630,6 +645,7 @@ PLUGIN_FAVORITES_REMOVE
 	RU	Удалить из выбранного
 	SK	Odstrániť z obľúbených
 	SV	Ta bort från favoriter
+	ZH_CN	从收藏夹移除
 
 PLUGIN_FAVORITES_DONT_BROWSEDB
 	CA	Comportament dels elements musicals locals
@@ -646,6 +662,7 @@ PLUGIN_FAVORITES_DONT_BROWSEDB
 	PL	Sposób przeglądania ulubionych
 	SK	Správanie lokálnych hudobných položiek
 	SV	Funktion med lokal musik
+	ZH_CN	本地音乐项目行为
 
 PLUGIN_FAVORITES_DONT_BROWSEDB_ON
 	CA	No naveguis pels elements quan estiguin seleccionats, només reprodueix-los (comportament antic)
@@ -662,6 +679,7 @@ PLUGIN_FAVORITES_DONT_BROWSEDB_ON
 	PL	Nie przeglądaj utworów, po prostu je odtwarzaj (klasyczne zachowanie)
 	SK	Pri výbere položky neprehliadať, iba ju prehrať (pôvodné správanie)
 	SV	Bläddra inte i spåren när de har valts, bara spela dem (gamla funktionen) 
+	ZH_CN	选中时直接播放，不逐级浏览（旧行为）
 
 PLUGIN_FAVORITES_DONT_BROWSEDB_OFF
 	CA	Quan seleccioneu un col·laborador, gènere o àlbum preferit, aprofundiu en el seu contingut.
@@ -678,3 +696,4 @@ PLUGIN_FAVORITES_DONT_BROWSEDB_OFF
 	PL	Gdy wybierzesz ulubionego wykonawcę, gatunek lub album, wyświetl utwory im odpowiadające
 	SK	Po výbere obľúbeného interpreta, žánru alebo albumu zobraziť jeho obsah
 	SV	När en favorit väljs, så visa detaljerat innehåll (nya funktionen)
+	ZH_CN	选择收藏的艺术家、流派或专辑时，逐级进入其内容

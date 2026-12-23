@@ -19,6 +19,7 @@ PLUGIN_SCREENSAVER_SNOW
 	RU	Экранная заставка "Снег"
 	SK	Šetrič obrazovky Sneh
 	SV	Snöskärmsläckare
+	ZH_CN	雪花屏保
 
 PLUGIN_SCREENSAVER_SNOW_SETTINGS
 	CA	Configuració del protector de pantalla de neu
@@ -39,6 +40,7 @@ PLUGIN_SCREENSAVER_SNOW_SETTINGS
 	RU	Настройки экранной заставки "Снег"
 	SK	Nastavenia šetriča obrazovky Sneh
 	SV	Inställningar för snöskärmsläckare
+	ZH_CN	雪花屏保设置
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY
 	CA	Quantitat de neu
@@ -59,6 +61,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY
 	RU	Количество снега
 	SK	Množstvo snehu
 	SV	Snömängd
+	ZH_CN	雪花数量
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_TITLE
 	CA	Protector de pantalla de neu: Quantitat de neu
@@ -79,6 +82,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_TITLE
 	RU	Экранная заставка "Снег": количество снега
 	SK	Šetrič obrazovky Sneh: množstvo snehu
 	SV	Snöskärmsläckare: snömängd
+	ZH_CN	雪花屏保：雪花数量
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_0
 	CA	Ruixats lleugers
@@ -99,6 +103,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_0
 	RU	Легкий порыв ветра
 	SK	Poletovanie vločiek
 	SV	Snöbyar
+	ZH_CN	小雪纷飞
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_1
 	CA	Nadalenc
@@ -119,10 +124,10 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_1
 	RU	Рождественский
 	SK	Vianočné sneženie
 	SV	Julstämning
+	ZH_CN	圣诞氛围
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_2
 	CA	Torb
-	CS	Blizzard
 	DA	Snestorm
 	DE	Schneesturm
 	EN	Blizzard
@@ -139,6 +144,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_2
 	RU	Снежная буря
 	SK	Fujavica
 	SV	Snöstorm
+	ZH_CN	暴风雪
 
 PLUGIN_SCREENSAVER_SNOW_QUANTITY_3
 	CA	Blanc total
@@ -159,6 +165,7 @@ PLUGIN_SCREENSAVER_SNOW_QUANTITY_3
 	RU	Снежная пелена
 	SK	Biela tma
 	SV	Igensnöat
+	ZH_CN	白茫茫一片
 
 PLUGIN_SCREENSAVER_SNOW_STYLE
 	CA	Estil de la neu quan està activat
@@ -179,6 +186,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE
 	RU	Стиль снега, когда включено
 	SK	Štýl snehu pri zapnutí
 	SV	Snötyp i påslaget läge
+	ZH_CN	开启时的雪花样式
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_OFF
 	CA	Estil de la neu quan està desactivat
@@ -199,6 +207,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_OFF
 	RU	Стиль снега, когда выключено
 	SK	Štýl snehu pri vypnutí
 	SV	Snötyp i avstängt läge
+	ZH_CN	关闭时的雪花样式
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_TITLE
 	CA	Protector de pantalla de neu: Estil de neu
@@ -219,6 +228,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_TITLE
 	RU	Экранная заставка "Снег": стиль снега
 	SK	Šetrič obrazovky Sneh: štýl snehu
 	SV	Snöskärmsläckare: Snötyp
+	ZH_CN	雪花屏保：雪花样式
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_1
 	CA	Reproduint ara, neu caient per darrera
@@ -239,6 +249,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_1
 	RU	Воспроизводится, позади падает снег
 	SK	Práve hrá, sneh padá v pozadí
 	SV	Snö i bakgrunden när Nu spelas visas
+	ZH_CN	正在播放，雪花在后
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_2
 	CA	Reproduint ara, neu caient per davant
@@ -259,6 +270,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_2
 	RU	Воспроизводится, на переднем плане падает снег
 	SK	Práve hrá, sneh padá v popredí
 	SV	Snö i förgrunden när Nu spelas visas
+	ZH_CN	正在播放，雪花在前
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_3
 	CA	Dia/Hora
@@ -279,6 +291,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_3
 	RU	Дата/время
 	SK	Dátum/čas
 	SV	Datum/Tid
+	ZH_CN	日期/时间
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_4
 	CA	Només neu
@@ -299,6 +312,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_4
 	RU	Просто снег
 	SK	Len sneh
 	SV	Vanlig snö
+	ZH_CN	只有雪花
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_5
 	CA	Automàtic
@@ -319,6 +333,7 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_5
 	RU	Автоматический
 	SK	Automaticky
 	SV	Automatiskt
+	ZH_CN	自动
 
 PLUGIN_SCREENSAVER_SNOW_STYLE_6
 	CA	Bones festes
@@ -339,26 +354,11 @@ PLUGIN_SCREENSAVER_SNOW_STYLE_6
 	RU	Сезонные поздравления
 	SK	Sviatočné pozdravy
 	SV	Julhälsning
+	ZH_CN	节日祝福
 
 PLUGIN_SCREENSAVER_SNOW_NUMBER_OF_WORDS
-	CA	5
 	CS	4
-	DA	5
-	DE	5
 	EN	5
-	ES	5
-	FI	5
-	FR	5
-	HE	5
-	HU	5
-	IT	5
-	NB	5
-	NL	5
-	NN	5
-	PL	5
-	RU	5
-	SK	5
-	SV	5
 
 PLUGIN_SCREENSAVER_SNOW_WORD_0
 	CA	BON
@@ -379,6 +379,7 @@ PLUGIN_SCREENSAVER_SNOW_WORD_0
 	RU	ВЕСЕЛОГО
 	SK	VESELE
 	SV	GOD
+	ZH_CN	圣诞
 
 PLUGIN_SCREENSAVER_SNOW_WORD_1
 	CA	NADAL
@@ -399,6 +400,7 @@ PLUGIN_SCREENSAVER_SNOW_WORD_1
 	RU	РОЖДЕСТВА
 	SK	VIANOCE
 	SV	JUL
+	ZH_CN	快乐
 
 PLUGIN_SCREENSAVER_SNOW_WORD_2
 	CA	I
@@ -419,6 +421,7 @@ PLUGIN_SCREENSAVER_SNOW_WORD_2
 	RU	И ОЧЕНЬ
 	SK	A STASTNY
 	SV	OCH ETT
+	ZH_CN	祝你
 
 PLUGIN_SCREENSAVER_SNOW_WORD_3
 	CA	FELIÇ
@@ -439,6 +442,7 @@ PLUGIN_SCREENSAVER_SNOW_WORD_3
 	RU	СЧАСТЛИВОГО
 	SK	NOVY
 	SV	GOTT
+	ZH_CN	新年
 
 PLUGIN_SCREENSAVER_SNOW_WORD_4
 	CA	ANY NOU!
@@ -458,3 +462,4 @@ PLUGIN_SCREENSAVER_SNOW_WORD_4
 	RU	НОВОГО ГОДА!
 	SK	ROK !
 	SV	NYTT ÅR!
+	ZH_CN	快乐！

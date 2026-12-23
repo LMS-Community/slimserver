@@ -11,6 +11,7 @@ PLUGIN_ONLINE_LIBRARY_MODULE_NAME
 	NN	Integrering av nettbaserte musikkbibliotek
 	SK	Integrácia online hudobnej knižnice
 	SV	Integration av online-musikbibliotek
+	ZH_CN	在线音乐库整合
 
 PLUGIN_ONLINE_LIBRARY_MODULE_NAME_DESC
 	CA	Obtingueu més control sobre com s'integren les vostres biblioteques musicals en línia amb la vostra música local.
@@ -25,6 +26,7 @@ PLUGIN_ONLINE_LIBRARY_MODULE_NAME_DESC
 	NN	Få meir kontroll over korleis dei nettbaserte musikkbiblioteka dine blir integrerte med den lokale musikken.
 	SK	Získajte väčšiu kontrolu nad tým, ako sa vaše online hudobné knižnice integrujú s miestnou hudbou.
 	SV	Få mer kontroll över hur ditt online-musikbibliotek är integrerat med din lokala musik
+	ZH_CN	更精细地控制在线音乐库与本地音乐的整合方式。
 
 PLUGIN_ONLINE_LIBRARY_INTEGRATE_NO_POLL
 	CA	Integra la biblioteca en línia però no comprova automàticament si hi ha canvis
@@ -39,6 +41,7 @@ PLUGIN_ONLINE_LIBRARY_INTEGRATE_NO_POLL
 	NN	Integrer nettbiblioteket, men ikkje sjå etter endringar automatisk
 	SK	Integrovať online knižnicu, ale automaticky nekontrolovať zmeny
 	SV	Integrera online-bibliotek men kolla inte automatiskt efter förändringar
+	ZH_CN	整合在线音乐库，但不自动检查更新
 
 PLUGIN_ONLINE_LIBRARY_FULL_INTEGRATION
 	CA	Integra la biblioteca en línia i comprova automàticament si hi ha canvis
@@ -53,6 +56,7 @@ PLUGIN_ONLINE_LIBRARY_FULL_INTEGRATION
 	NN	Integrer nettbiblioteket og sjå etter endringar automatisk
 	SK	Integrovať online knižnicu a automaticky kontrolovať zmeny
 	SV	Integrera online-bibliotek och kolla automatiskt efter förändringar
+	ZH_CN	整合在线音乐库并自动检查更新
 
 PLUGIN_ONLINE_LIBRARY_NO_INTEGRATION
 	CA	No integreu la col·lecció de música en línia
@@ -67,6 +71,7 @@ PLUGIN_ONLINE_LIBRARY_NO_INTEGRATION
 	NN	Ikkje integrer den nettbaserte musikksamlinga
 	SK	Neintegrovať online hudobnú zbierku
 	SV	Integrera inte online-bibliotek
+	ZH_CN	不整合在线音乐收藏
 
 PLUGIN_ONLINE_LIBRARY_POLL_UPDATES_NOT_AVAILABLE
 	CA	No hi ha cap implementació de servei de streaming compatible disponible.
@@ -81,6 +86,7 @@ PLUGIN_ONLINE_LIBRARY_POLL_UPDATES_NOT_AVAILABLE
 	NN	Inga straumeteneste med støtte for dette er tilgjengeleg.
 	SK	Nie je k dispozícii žiadna podporovaná implementácia streamovacej služby.
 	SV	Ingen understödd strömningstjänst hittades
+	ZH_CN	没有可用的受支持流媒体服务实现。
 
 PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL
 	CA	Música sense duplicats en línia
@@ -95,6 +101,7 @@ PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL
 	NN	Musikk utan duplikat frå nettet
 	SK	Hudba bez online duplikátov
 	SV	Musikbibliotek utan online-dubbletter
+	ZH_CN	不含在线重复项的音乐
 
 PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL_DESC
 	CA	Mostra només l'àlbum local si tens una altra còpia a la teva col·lecció de música en línia.
@@ -109,6 +116,7 @@ PLUGIN_ONLINE_LIBRARY_DEDUPE_PREFER_LOCAL_DESC
 	NN	Vis berre det lokale albumet viss du har ein kopi til i den nettbaserte musikksamlinga.
 	SK	Zobraziť len miestny album, ak máte jeho ďalšiu kópiu v online hudobnej zbierke.
 	SV	Visa bara det lokala albumet när en kopia finns i ditt online-bibliotek
+	ZH_CN	如果在线音乐收藏中有同一专辑的另一份拷贝，则只显示本地专辑。
 
 PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY
 	CA	Només pistes locals (sense servei de música)
@@ -123,6 +131,7 @@ PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY
 	NN	Berre lokale spor (inga musikkteneste)
 	SK	Iba miestne skladby (bez hudobnej služby)
 	SV	Bara lokala spår (ingen strömningstjänst)
+	ZH_CN	仅本地曲目（无音乐服务）
 
 PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY_DESC
 	CA	Crea una vista de biblioteca només amb pistes locals (sense serveis de música)
@@ -137,6 +146,7 @@ PLUGIN_ONLINE_LIBRARY_LOCAL_MUSIC_ONLY_DESC
 	NN	Lag ei bibliotekvising med berre lokale spor (ingen musikktenester)
 	SK	Vytvoriť zobrazenie knižnice len s miestnymi skladbami (bez hudobných služieb)
 	SV	Bara lokala spår (ingen strömningstjänst)
+	ZH_CN	创建仅含本地曲目（无音乐服务）的音乐库视图
 
 PLUGIN_ONLINE_LIBRARY_NO_PLAYLIST_IMPORT
 	CA	No importis llistes de reproducció.
@@ -150,6 +160,7 @@ PLUGIN_ONLINE_LIBRARY_NO_PLAYLIST_IMPORT
 	NN	Ikkje importer spelelister.
 	SK	Neimportovať zoznamy skladieb.
 	SV	Importera inte spellistor
+	ZH_CN	不导入播放列表。
 
 PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO
 	CA	Logotip del servei musical
@@ -164,6 +175,7 @@ PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO
 	NN	Logo for musikkteneste
 	SK	Logo hudobnej služby
 	SV	Strömningstjänst-logo
+	ZH_CN	音乐服务标志
 
 PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO_DESC
 	CA	Posa el logotip del servei de streaming a sobre de la portada de l'àlbum (si n'hi ha).
@@ -178,6 +190,7 @@ PLUGIN_ONLINE_LIBRARY_SERVICE_LOGO_DESC
 	NN	Vis logoen til straumetenesta oppå albumomslaget (viss tilgjengeleg).
 	SK	Zobraziť logo streamovacej služby na obale albumu (ak je k dispozícii).
 	SV	Markera online-album med strömningstjänstens logo (om den är tillgänglig).
+	ZH_CN	在专辑封面顶部显示流媒体服务标志（若有）。
 
 PLUGIN_ONLINE_LIBRARY_SETUP_RESCAN
 	CA	Només torna a escanejar la biblioteca musical en línia
@@ -192,6 +205,7 @@ PLUGIN_ONLINE_LIBRARY_SETUP_RESCAN
 	NN	Skann berre nettbiblioteket på nytt
 	SK	Znovu prehľadať iba online hudobnú knižnicu
 	SV	Skanna bara online-musikbiblioteket
+	ZH_CN	仅重新扫描在线音乐库
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT
 	CA	Substitució de gènere
@@ -206,6 +220,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT
 	NN	Sjangererstatting
 	SK	Nahradenie žánrov
 	SV	Byt ut genrer
+	ZH_CN	流派替换
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_DESC
 	CA	Malauradament no tots els serveis de reproducció en temps real admeten gèneres. Aquesta configuració permet assignar pistes a gèneres segons el seu títol o nom d'artista. Òbviament, això no s'escala per a col·leccions reals. Però, per exemple, permet etiquetar certes pistes amb un gènere específic per aplicar-ho a la vista de la biblioteca.
@@ -220,6 +235,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_DESC
 	NN	Diverre støttar ikkje alle straumetenester sjangrar. Med denne innstillinga kan du knyte spor til sjangrar ut frå tittel eller artistnamn. Dette passar sjølvsagt ikkje for store samlingar, men du kan til dømes gje bestemte spor ein sjanger som blir brukt i ei bibliotekvising.
 	SK	Bohužiaľ, nie všetky streamovacie služby podporujú žánre. Toto nastavenie vám umožňuje priradiť skladbám žánre podľa ich názvu alebo mena interpreta. Pre skutočné zbierky to samozrejme nie je praktické. Umožňuje však napr. označiť určité skladby konkrétnym žánrom, ktorý sa použije v zobrazení knižnice.
 	SV	Inte alla strömningstjänster använder genrer. Den här inställningen gör det möjligt att sätta en genre på en låt baserat på namnet eller artistens namn. Det kommer givetvis inte att fungera speciellt bra för stora bibliotek men det gör det möjligt att ge vissa låtar en genre som kan användas i biblioteksvyer.
+	ZH_CN	遗憾的是并非所有流媒体服务都支持流派。此设置允许根据曲目标题或艺术家名称将其映射到流派。对真正的收藏集来说这显然难以扩展，但例如可以给某些曲目打上特定流派，以便在音乐库视图中应用。
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_ADVANCED
 	CA	Substitució avançada de gènere i tipus de llançament
@@ -234,6 +250,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_ADVANCED
 	NN	Avansert erstatting av sjanger og utgivingstype
 	SK	Rozšírené nahradenie žánrov a typov vydania
 	SV	Avancerade genre- och utgåvetypersättningar
+	ZH_CN	高级流派和发行版类型替换
 
 PLUGIN_ONLINE_LIBRARY_RELEASE_TYPE
 	CA	Tipus de llançament
@@ -246,6 +263,7 @@ PLUGIN_ONLINE_LIBRARY_RELEASE_TYPE
 	NN	Utgivingstype
 	SK	Typ vydania
 	SV	Utgåvetyp
+	ZH_CN	发行版类型
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_BASIC
 	CA	Torna a la configuració bàsica
@@ -260,20 +278,18 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_BASIC
 	NN	Tilbake til dei enkle innstillingane
 	SK	Späť na základné nastavenia
 	SV	Tillbaka till standardinställningar
+	ZH_CN	返回基本设置
 
 PLUGIN_ONLINE_LIBRARY_TAG
 	CA	Etiqueta:
-	CS	Tag:
 	DA	Mærke:
 	DE	Feld:
 	EN	Tag:
 	FR	Tag :
-	HU	Tag:
 	NB	Tagg:
-	NL	Tag:
 	NN	Tagg:
 	SK	Značka:
-	SV	Tag:
+	ZH_CN	标签：
 
 PLUGIN_ONLINE_LIBRARY_MATCHING
 	CA	Text coincident:
@@ -288,6 +304,7 @@ PLUGIN_ONLINE_LIBRARY_MATCHING
 	NN	Tekst som skal samsvare:
 	SK	Zhodný text:
 	SV	Matchande text:
+	ZH_CN	匹配文本：
 
 PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_PROGRESS
 	CA	Substitució de gènere i tipus de llançament en línia
@@ -302,6 +319,7 @@ PLUGIN_ONLINE_LIBRARY_GENRE_REPLACEMENT_PROGRESS
 	NN	Erstatting av sjanger og utgivingstype på nettet
 	SK	Nahradenie online žánrov a typov vydania
 	SV	Ersätt online genre och utgåvetyp
+	ZH_CN	在线流派和发行版类型替换
 
 PLUGIN_ONLINE_LIBRARY_INFORMATION_PLAYLISTTRACKS
 	CA	Total de pistes a les llistes de reproducció
@@ -316,3 +334,4 @@ PLUGIN_ONLINE_LIBRARY_INFORMATION_PLAYLISTTRACKS
 	NN	Totalt tal på spor i spelelister
 	SK	Celkový počet skladieb v zoznamoch skladieb
 	SV	Antal spår i spellistan
+	ZH_CN	播放列表中的曲目总数

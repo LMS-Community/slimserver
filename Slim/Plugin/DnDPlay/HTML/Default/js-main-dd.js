@@ -139,6 +139,7 @@ if (window.File && window.FileList) {
 		uploadFile: function(file, action) {
 			var xhr = new XMLHttpRequest();    // den AJAX Request anlegen
 			xhr.open('POST', '/plugins/dndplay/upload');    // Angeben der URL und des Requesttyps
+			xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
 			
 			var scope = this;
 			xhr.onreadystatechange = function() {

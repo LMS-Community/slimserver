@@ -10,6 +10,7 @@ PLUGIN_ACL_FILETEST
 	NN	Slå på ACL-filtest
 	SK	Povoliť testy súborov ACL
 	SV	Aktivera ACL-filtester
+	ZH_CN	启用 ACL 文件测试
 
 PLUGIN_ACL_FILETEST_DESC
 	CA	Aquest connector us permet comprovar els permisos de fitxers basats en les ACL en alguns sistemes. No activeu aquest connector si no sabeu que el vostre sistema admet les ACL i l'opció "use filetest" de Perl.
@@ -23,3 +24,4 @@ PLUGIN_ACL_FILETEST_DESC
 	NN	Med denne plugin-modulen kan du kontrollere filtilgangar ut frå ACL-ar på nokre system. Ikkje slå på denne modulen med mindre du veit at systemet ditt støttar ACL-ar og 'use filetest' i Perl.
 	SK	Tento doplnok umožňuje v niektorých systémoch kontrolovať oprávnenia k súborom na základe ACL. Doplnok nezapínajte, pokiaľ si nie ste istí, že váš systém podporuje ACL a Perl 'use filetest'.
 	SV	Detta pluginprogram gör det möjligt att kontrollera filrättigheter baserade på ACL (Access Control List) på system som använder ACLs. Aktivera inte detta pluginprogram såvida du inte vet om ditt system stöder ACL och Perl-modulen 'use filetest"-
+	ZH_CN	此插件允许您在某些系统上基于 ACL 检查文件权限。除非您确定系统支持 ACL 以及 Perl 的 'use filetest'，否则请不要启用此插件。

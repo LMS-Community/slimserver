@@ -19,6 +19,7 @@ PLUGIN_RESCAN_MUSIC_LIBRARY
 	RU	Повторно проверить медиатеку
 	SK	Znovu prehľadať hudobnú knižnicu
 	SV	Sök igenom musikbiblioteket igen
+	ZH_CN	重新扫描音乐库
 
 PLUGIN_RESCAN_MUSIC_LIBRARY_DESC
 	CA	Escaneig automàtic de biblioteques
@@ -38,6 +39,7 @@ PLUGIN_RESCAN_MUSIC_LIBRARY_DESC
 	RU	Автоматическая проверка медиатеки
 	SK	Automatické prehľadávanie knižnice
 	SV	Automatisk bibliotekssökning
+	ZH_CN	自动扫描音乐库
 
 PLUGIN_RESCAN_RESCANNING
 	CA	El servidor està tornant a escanejar...
@@ -58,6 +60,7 @@ PLUGIN_RESCAN_RESCANNING
 	RU	Сервер производит повторное сканирование...
 	SK	Server práve prehľadáva...
 	SV	Servern genomför en ny sökning...
+	ZH_CN	服务器正在重新扫描…
 
 PLUGIN_RESCAN_PRESS_PLAY
 	CA	Premeu PLAY per tornar a escanejar ara.
@@ -78,6 +81,7 @@ PLUGIN_RESCAN_PRESS_PLAY
 	RU	Нажмите PLAY, чтобы начать повторное сканирование.
 	SK	Stlačte PLAY pre okamžité prehľadanie.
 	SV	Tryck på Play om du vill genomföra en ny sökning nu.
+	ZH_CN	按 PLAY 立即重新扫描。
 
 PLUGIN_RESCAN_TIMER_NAME
 	CA	Temporitzador de reescaneig
@@ -98,6 +102,7 @@ PLUGIN_RESCAN_TIMER_NAME
 	RU	Таймер повторного сканирования
 	SK	Časovač prehľadávania
 	SV	Sökningstimer
+	ZH_CN	定时重新扫描
 
 PLUGIN_RESCAN_TIMER_SET
 	CA	Estableix l'hora de reescaneig
@@ -118,6 +123,7 @@ PLUGIN_RESCAN_TIMER_SET
 	RU	Настроить время повторного сканирования
 	SK	Nastaviť čas prehľadávania
 	SV	Ange tid för ny sökning
+	ZH_CN	设置扫描时间
 
 PLUGIN_RESCAN_TIMER_SAVED
 	CA	S'està desant l'hora...
@@ -137,6 +143,7 @@ PLUGIN_RESCAN_TIMER_SAVED
 	RU	Сохранение времени...
 	SK	Ukladá sa čas...
 	SV	Sparar tid...
+	ZH_CN	正在保存时间…
 
 PLUGIN_RESCAN_TIMER_TURNING_OFF
 	CA	Desactivant el temporitzador de reescaneig...
@@ -157,6 +164,7 @@ PLUGIN_RESCAN_TIMER_TURNING_OFF
 	RU	Выключение таймера повторного сканирования...
 	SK	Vypína sa časovač prehľadávania...
 	SV	Avaktiverar sökningstimern...
+	ZH_CN	正在关闭重新扫描定时器…
 
 PLUGIN_RESCAN_TIMER_TURNING_ON
 	CA	Activant el temporitzador de reescaneig...
@@ -177,6 +185,7 @@ PLUGIN_RESCAN_TIMER_TURNING_ON
 	RU	Включение таймера повторного сканирования...
 	SK	Zapína sa časovač prehľadávania...
 	SV	Aktiverar sökningstimern...
+	ZH_CN	正在开启重新扫描定时器…
 
 PLUGIN_RESCAN_TIMER_ON
 	CA	Temporitzador de reescaneig ACTIVAT
@@ -197,6 +206,7 @@ PLUGIN_RESCAN_TIMER_ON
 	RU	Таймер повторного сканирования включен
 	SK	Časovač prehľadávania ZAP
 	SV	Sökningstimern är aktiverad.
+	ZH_CN	重新扫描定时器 开
 
 PLUGIN_RESCAN_TIMER_DESC
 	CA	Podeu triar permetre una reescanejada programada de la vostra biblioteca musical cada 24 hores. Definiu l'hora i configureu el temporitzador de reescanejada a ON per utilitzar aquesta funció.
@@ -217,6 +227,7 @@ PLUGIN_RESCAN_TIMER_DESC
 	RU	Вы можете запланировать проверку своей медиатеки каждые 24 часа. Для этого укажите время и включите таймер повторного сканирования.
 	SK	Môžete povoliť plánované opätovné prehľadanie hudobnej knižnice každých 24 hodín.  Ak chcete túto funkciu použiť, nastavte čas a prepnite časovač prehľadávania na ZAP.
 	SV	Du kan välja att aktivera en schemalagd sökning av ditt musikbibliotek en gång per dygn. Ange ett klockslag och aktivera sökningstimern om du vill använda den här funktionen.
+	ZH_CN	您可以让音乐库每 24 小时定时重新扫描一次。设置时间，并将“重新扫描定时器”设为“开”即可启用。
 
 PLUGIN_RESCAN_TIMER_OFF
 	CA	Temporitzador de reescaneig DESACTIVAT
@@ -237,6 +248,7 @@ PLUGIN_RESCAN_TIMER_OFF
 	RU	Таймер повторного сканирования выключен
 	SK	Časovač prehľadávania VYP
 	SV	Sökningstimern är avaktiverad.
+	ZH_CN	重新扫描定时器 关
 
 PLUGIN_RESCAN_TIMER_TYPE
 	CA	Tipus de reescaneig
@@ -257,6 +269,7 @@ PLUGIN_RESCAN_TIMER_TYPE
 	RU	Тип повторного сканирования
 	SK	Typ prehľadávania
 	SV	Typ av ny sökning
+	ZH_CN	扫描类型
 
 PLUGIN_RESCAN_PLEASE_WAIT
 	CA	Si us plau, espereu
@@ -276,3 +289,4 @@ PLUGIN_RESCAN_PLEASE_WAIT
 	RU	Подождите
 	SK	Čakajte, prosím
 	SV	Ett ögonblick...
+	ZH_CN	请稍候

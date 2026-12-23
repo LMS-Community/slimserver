@@ -3,22 +3,18 @@
 PLUGIN_PODCAST
 	CA	Pòdcast
 	CS	Podcasty
-	DA	Podcasts
-	DE	Podcasts
 	EN	Podcasts
-	ES	Podcasts
 	FI	Podcast-lähetykset
-	FR	Podcasts
 	HE	פריטי Podcast
 	HU	Podcastok
 	IT	Podcast
 	NB	Podkaster
-	NL	Podcasts
 	NN	Podkastar
 	PL	Podcasty
 	RU	Подкасты
 	SK	Podcasty
 	SV	Poddsändningar
+	ZH_CN	播客
 
 PLUGIN_PODCAST_DESC
 	CA	Accés a pòdcasts
@@ -38,6 +34,7 @@ PLUGIN_PODCAST_DESC
 	RU	Доступ к подкастам
 	SK	Prístup k podcastom
 	SV	Tillgång till poddsändningar
+	ZH_CN	访问播客
 
 PODCAST_GROUP_DESC
 	CA	El connector Podcast Browser us permet veure i escoltar pòdcasts.
@@ -130,6 +127,7 @@ PLUGIN_PODCAST_PLAY_FROM_BEGINNING
 	PL	Odtwórz od początku
 	SK	Prehrať od začiatku
 	SV	Spela från början
+	ZH_CN	从头播放
 
 PLUGIN_PODCAST_PLAY_FROM_POSITION_X
 	CA	Reprodueix des de l'última posició (%s)
@@ -145,6 +143,7 @@ PLUGIN_PODCAST_PLAY_FROM_POSITION_X
 	PL	Wznów od ostatniej pozycji (%s)
 	SK	Prehrať od poslednej pozície (%s)
 	SV	Spela vidare från senaste positionen (%s)
+	ZH_CN	从上次位置播放 (%s)
 
 PLUGIN_PODCAST_SKIP_BACK_SECS
 	CA	Retrocedir segons
@@ -160,6 +159,7 @@ PLUGIN_PODCAST_SKIP_BACK_SECS
 	PL	Przewijanie do tyłu
 	SK	Počet sekúnd skoku späť
 	SV	Hoppa tillbaka X sekunder
+	ZH_CN	快退秒数
 
 PLUGIN_PODCAST_SKIP_BACK_DESC
 	CA	El menú contextual dels pòdcasts ofereix una opció per retrocedir ràpidament dins del pòdcast. Per defecte, aquesta opció salta 15 segons enrere.
@@ -175,6 +175,7 @@ PLUGIN_PODCAST_SKIP_BACK_DESC
 	PL	Menu kontekstowe podcastu zawiera opcję do szybkiego przewinięcia do tyłu. Domyślnie ta opcja przewija o 15 sekund do tyłu.
 	SK	Kontextová ponuka podcastov ponúka možnosť rýchlo skočiť v podcaste späť. Predvolene sa skočí o 15 sekúnd späť.
 	SV	Det är möjligt att från podsändningens meny snabbt hoppa tillbaka. Standarden är att hoppa tillbak 15 sekunder. Ange här hur många sekunder du vill hoppa tillbaka.
+	ZH_CN	播客的右键菜单提供在播客内快速回退的选项。默认回退 15 秒。
 
 PLUGIN_PODCAST_SKIP_BACK
 	CA	Retrocedeix %s segons
@@ -190,6 +191,7 @@ PLUGIN_PODCAST_SKIP_BACK
 	PL	Przewiń do tyłu o %s sekund
 	SK	Skočiť o %s s späť
 	SV	Hoppa tillbaka %s sekunder 
+	ZH_CN	回退 %s 秒
 
 PLUGIN_PODCAST_RECENTLY_PLAYED
 	CA	Reproduït recentment
@@ -204,6 +206,7 @@ PLUGIN_PODCAST_RECENTLY_PLAYED
 	NN	Nyleg spelt
 	SK	Naposledy prehrávané
 	SV	Nyligen spelade
+	ZH_CN	最近播放
 
 PLUGIN_PODCAST_SEARCH
 	CA	Cerca canals
@@ -218,6 +221,7 @@ PLUGIN_PODCAST_SEARCH
 	NN	Søk i feedar
 	SK	Hľadať zdroje
 	SV	Sök efter podsändningar
+	ZH_CN	搜索订阅源
 
 PLUGIN_PODCAST_PROVIDER
 	CA	Proveïdor de pòdcasts
@@ -232,6 +236,7 @@ PLUGIN_PODCAST_PROVIDER
 	NN	Podkastleverandør
 	SK	Poskytovateľ podcastov
 	SV	Podsändningsleverantör
+	ZH_CN	播客源
 
 PLUGIN_PODCAST_PROVIDER_DESC
 	CA	Defineix el proveïdor de canals de pòdcast (agregador).
@@ -246,6 +251,7 @@ PLUGIN_PODCAST_PROVIDER_DESC
 	NN	Vel leverandør (aggregator) av podkastfeedar.
 	SK	Nastavte poskytovateľa (agregátor) zdrojov podcastov.
 	SV	Välj podsändningsleverantör
+	ZH_CN	设置播客订阅源提供商（聚合器）。
 
 PLUGIN_PODCAST_SEARCH_FAILED
 	CA	La cerca ha fallat
@@ -259,6 +265,7 @@ PLUGIN_PODCAST_SEARCH_FAILED
 	NN	Søket mislukkast
 	SK	Hľadanie zlyhalo
 	SV	Sökningen misslyckades
+	ZH_CN	搜索失败
 
 PLUGIN_PODCAST_WHATSNEW
 	CA	Episodis nous dels darrers %s dies
@@ -273,6 +280,7 @@ PLUGIN_PODCAST_WHATSNEW
 	NN	Nye episodar dei siste %s dagane
 	SK	Nové epizódy za posledné dni: %s
 	SV	Nya avsnitt från de senaste %s dagarna
+	ZH_CN	最近 %s 天的新节目
 
 PLUGIN_PODCAST_AUTHOR
 	CA	Autor:
@@ -287,6 +295,7 @@ PLUGIN_PODCAST_AUTHOR
 	NN	Forfattar:
 	SK	Autor:
 	SV	Upphovsman:
+	ZH_CN	作者：
 
 PLUGIN_PODCAST_WHATSNEW_DESC
 	CA	Definiu quants dies passats voleu consultar els episodis nous i el nombre màxim d'episodis per flux. Tingueu en compte que és possible que el proveïdor no faci un seguiment dels canals afegits manualment.
@@ -301,6 +310,7 @@ PLUGIN_PODCAST_WHATSNEW_DESC
 	NN	Vel kor mange dagar tilbake det skal leitast etter nye episodar, og høgaste tal på episodar per feed. Merk at leverandøren kanskje ikkje følgjer med på feedar som er lagde til manuelt
 	SK	Nastavte, koľko dní dozadu sa majú hľadať nové epizódy, a maximálny počet epizód na zdroj. Upozorňujeme, že ručne pridané zdroje nemusí poskytovateľ sledovať
 	SV	Definiera det maximala antalet dagar för att söka efter nya avsnitt och det maximala antalet avsnitt per flöde. Observera att manuellt tillagda podsändningar kanske inte uppdateras av leverantören.
+	ZH_CN	设置回看新节目的天数，以及每个订阅源最多显示的节目数。手动添加的订阅源可能不会被提供商跟踪
 
 PLUGIN_PODCAST_NEWSINCE
 	CA	Nombre de dies d'història
@@ -315,6 +325,7 @@ PLUGIN_PODCAST_NEWSINCE
 	NN	Tal på dagar tilbake
 	SK	Počet dní histórie
 	SV	Antal dagars historik
+	ZH_CN	历史天数
 
 PLUGIN_PODCAST_MAXNEW
 	CA	Nombre de nous episodis per canal
@@ -329,6 +340,7 @@ PLUGIN_PODCAST_MAXNEW
 	NN	Tal på nye episodar per feed
 	SK	Počet nových epizód na zdroj
 	SV	Antal nya avsnitt per flöde
+	ZH_CN	每个订阅源的新节目数
 
 PLUGIN_PODCAST_COUNTRY_DESC
 	CA	Limita la cerca a un país (opcional)
@@ -343,6 +355,7 @@ PLUGIN_PODCAST_COUNTRY_DESC
 	NN	Avgrens søket til eitt land (valfritt)
 	SK	Obmedziť hľadanie na krajinu (voliteľné)
 	SV	Begränsa sökningen till et land (valfritt)
+	ZH_CN	将搜索限制到某个国家（可选）
 
 PLUGIN_PODCAST_COUNTRY
 	CA	País
@@ -357,6 +370,7 @@ PLUGIN_PODCAST_COUNTRY
 	NN	Land
 	SK	Krajina
 	SV	Land
+	ZH_CN	国家
 
 PLUGIN_PODCAST_SUBSCRIBE
 	CA	Subscripció a '%s'
@@ -371,6 +385,7 @@ PLUGIN_PODCAST_SUBSCRIBE
 	NN	Abonner på «%s»
 	SK	Odoberať „%s“
 	SV	Prenumerera på '%s'
+	ZH_CN	订阅「%s」
 
 PLUGIN_PODCAST_UNSUBSCRIBE
 	CA	Cancel·la la subscripció a '%s'
@@ -385,6 +400,7 @@ PLUGIN_PODCAST_UNSUBSCRIBE
 	NN	Avslutt abonnementet på «%s»
 	SK	Zrušiť odber „%s“
 	SV	Avbeställ prenumerationen '%s'
+	ZH_CN	取消订阅「%s」
 
 PLUGIN_PODCAST_DONE
 	CA	Subscripció/Cancel·lada la subscripció al programa...
@@ -399,3 +415,4 @@ PLUGIN_PODCAST_DONE
 	NN	Abonnementet på podkasten er endra...
 	SK	Odber relácie bol prihlásený/zrušený...
 	SV	Prenumerationsstatus uppdaterad
+	ZH_CN	已订阅/取消订阅该节目…

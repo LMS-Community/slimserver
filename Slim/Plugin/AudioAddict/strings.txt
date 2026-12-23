@@ -14,3 +14,4 @@ PLUGIN_AUDIO_ADDICT_DESC
 	NN	AudioAddict - gir tilgang til ClassicalRadio, DI.fm, JazzRadio, RadioTunes, RockRadio, ZenRadio
 	SK	AudioAddict - prístup ku ClassicalRadio, DI.fm, JazzRadio, RadioTunes, RockRadio, ZenRadio
 	SV	AudioAddict - ger tillgång till ClassicalRadio, DI.fm, JazzRadio, RadioTunes, RockRadio, ZenRadio
+	ZH_CN	AudioAddict — 提供 ClassicalRadio、DI.fm、JazzRadio、RadioTunes、RockRadio、ZenRadio 的访问

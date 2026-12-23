@@ -46,7 +46,7 @@ my @_playlistCloneAttributes = qw(
 	_track _currentTrack _currentTrackHandler
 	streamUrl
 	owner
-	_playlist _scanDone
+	_playlist _scanDone _entries
 
 	_pluginData wmaMetadataStream wmaMetaData scanData
 );
@@ -207,7 +207,10 @@ sub _getNextPlaylistTrack {
 	# Get the next good audio track
 	my $playlist = Slim::Schema->objectForUrl( {url => $self->_track()->url, playlist => 1} );
 	main::DEBUGLOG && $log->is_debug && $log->debug( "Getting next audio URL from playlist (after " . ($self->_currentTrack() ? $self->_currentTrack()->url : '') . ")" );
-	my $track = $playlist->getNextEntry($self->_currentTrack() ? {after => $self->_currentTrack()} : undef);
+	my $track = $playlist->getNextEntry({
+		($self->_entries() ? (tracks => $self->_entries()) : ()),
+		($self->_currentTrack() ? (after => $self->_currentTrack()) : ()),
+	});
 	if ($track) {
 		$self->_currentTrack($track);
 		$self->_currentTrackHandler(Slim::Player::ProtocolHandlers->handlerForURL($track->url));

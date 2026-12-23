@@ -1,24 +1,8 @@
 # String file for SlimTris plugin
 
 SLIMTRIS
-	CA	SlimTris
-	CS	SlimTris
-	DA	SlimTris
-	DE	SlimTris
 	EN	SlimTris
-	ES	SlimTris
-	FI	SlimTris
-	FR	SlimTris
 	HE	טטריס
-	HU	SlimTris
-	IT	SlimTris
-	NB	SlimTris
-	NL	SlimTris
-	NN	SlimTris
-	PL	SlimTris
-	RU	SlimTris
-	SK	SlimTris
-	SV	SlimTris
 
 SLIMTRIS_DESC
 	CA	Tetris per al teu Squeezebox o Transporter!

@@ -7,10 +7,10 @@ PLUGIN_DSTM
 	FR	N'arrêtez pas la musique
 	HU	Ne hagyja abba a zenét
 	NB	Ikke stopp musikken
-	NL	Don't Stop The Music
 	NN	Ikkje stopp musikken
 	SK	Nezastavujte hudbu
 	SV	Stoppa inte musiken
+	ZH_CN	音乐不要停
 
 PLUGIN_DSTM_DESC
 	CA	Don't Stop The Music s'assegurarà que el silenci no mati el teu ritme. Un cop s'arribi al final de la teva llista de reproducció, afegirà automàticament música similar a la que has estat escoltant.
@@ -26,6 +26,7 @@ PLUGIN_DSTM_DESC
 	NN	Ikkje stopp musikken sørgjer for at stilla ikkje forstyrrar flyten din. Han legg automagisk til liknande musikk som den du har høyrt på, så snart slutten på spelelista er nådd.
 	SK	Doplnok Nezastavujte hudbu sa postará o to, aby ticho neprerušilo vašu náladu. Keď sa dostanete na koniec zoznamu skladieb, automaticky pridá hudbu podobnú tej, ktorú ste práve počúvali.
 	SV	Stoppa inte musiken säkerställer att tystnad inte dödar ditt flyt. Pluginprogrammet lägger automatiskt till mer musik av samma typ som du har lyssnat till när slutet av din spellista nås. 
+	ZH_CN	“音乐不要停”确保曲终人散时不会陷入沉默。播放列表播完后，它会自动添加与您刚才所听风格相似的音乐。
 
 PLUGIN_DSTM_HELP
 	CA	Seleccioneu què voleu reproduir un cop finalitzada una llista de reproducció. L'opció pot variar segons els complements que hàgiu instal·lat i configurat.
@@ -40,3 +41,4 @@ PLUGIN_DSTM_HELP
 	NN	Vel kva du vil skal spelast av når slutten på spelelista er nådd. Vala kan variere etter kva tilleggsmodular du har installert og sett opp.
 	SK	Vyberte, čo sa má prehrať po skončení zoznamu skladieb. Ponuka sa môže líšiť podľa toho, aké doplnky máte nainštalované a nastavené.
 	SV	Välj vad du vill spela när spellistan tar slut. Valet kan variera beroende på vilka pluginprogram som är installerade och konfigurerade.
+	ZH_CN	选择播放列表结束后想播放的内容。可选项取决于您已安装并配置的插件。

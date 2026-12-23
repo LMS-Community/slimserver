@@ -26,19 +26,26 @@ jobs:
 
       - name: Install dependencies
         if: ${{ !env.ACT }}
-        uses: awalsh128/cache-apt-pkgs-action@v1.6.0
+        uses: awalsh128/cache-apt-pkgs-action@latest
         with:
-          packages: libio-socket-ssl-perl libnet-ssleay-perl netcat-traditional
+          packages: libio-socket-ssl-perl libnet-ssleay-perl libjson-perl libtest-most-perl libwww-perl netcat-traditional
           version: 1
 
       - name: Install dependencies (ACT fallback)
         if: ${{ env.ACT }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y libio-socket-ssl-perl libnet-ssleay-perl netcat-traditional
+          sudo apt-get install -y libio-socket-ssl-perl libnet-ssleay-perl libjson-perl libtest-most-perl libwww-perl netcat-traditional
 
       - name: Test Strings File
         run: perl -ICPAN t/verifyStrings.pl
 
       - name: Run Startup Test
         run: bash t/00_smoketest.sh
+
+      - name: Run Additional Tests
+        run: |
+          for test in t/*.t; do
+            perl -ICPAN/arch/5.38 -ICPAN/arch/5.38/x86_64-linux-thread-multi -ICPAN/arch/5.38/x86_64-linux-thread-multi/auto "$test"
+            # perl "$test"
+          done

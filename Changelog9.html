@@ -34,8 +34,9 @@
 		<li>Allow a plugin to provide custom bitrate/sample size handling by providing a Slim::Player::Song::handleSampleAndBitrate() method.</li>
 		<li>The plugin manager now shows a warning about the potential security implications of installing third-party plugins on first access.</li>
 		<li>Try to fix a few memory leaks in various places.</li>
-		<li>Updated Slovak translation - thanks @majko96!</li>
+		<li>Updated Chinese translation - thanks @pchun9527!</li>
 		<li>Updated French translation - thanks @Franck-Berry!</li>
+		<li>Updated Slovak translation - thanks @majko96!</li>
 		<li>Updated Swedish translation - thanks @JohanSaaw!</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1548">#1548</a> - Updated Czech translation (@mipa87)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1549">#1549</a> - Update CODE2000 font to 1.176 (@mipa87)</li>
@@ -95,14 +96,22 @@
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1735">#1735</a> - don't unescape a remote URL because of an escaped URL in its query</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1736">#1736</a> - Podcasts: don't split an episode title containing " - " into artist and title (@arakeis)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1738">#1738</a> - Don't let a next track that failed to resolve block the queue (@oreillymj)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1740">#1740</a> - Fix Radio France podcasts (remote mp4 with an empty atom before mdat) (@arakeis)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1760">#1760</a> - BMF tries to parse a FLAC file as ASX playlist, flooding the log file</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1761">#1761</a> - Keep a saved playlist's #CURTRACK line when editing it (@LarsSimonsen)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1764">#1764</a> - Fix 100% CPU loop in RemoteStream::syswrite on socket errors (@PioteruR)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1768">#1768</a> - Decode file names as UTF-8 when LC_CTYPE is not set (@pchun9527)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1773">#1773</a> - Lossless preferred library: compare the album title of the lossless track (@LarsSimonsen)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1779">#1779</a> - UPnP: fix Search with upnp:class criteria (@hleroy)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1780">#1780</a> - Don't stop a remote playlist when the playing entry gets replaced (@gitze)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1781">#1781</a> - Don't undo a pause when a track start arrives late (@gitze)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1783">#1783</a> - Fix favorite add/del when browsing long album lists in Default skin (@darrell-k)</li>
 	</ul>
 	<br />
 
 	<li>Other:</li>
 	<ul>
+		<li>Run more unit tests on each push to Github</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1713">#1713</a> - Avoid a warning with recent versions of DBIx::Class (@mavit)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1714">#1714</a> - Improve scanner compatibility with current DBIx::Class (@mavit)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1719">#1719</a> - Scanner: log files and folders it cannot read as errors, with a total per scan (@Rouzax)</li>

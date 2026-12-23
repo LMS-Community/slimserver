@@ -11,6 +11,7 @@ PLUGIN_ANALYTICS_MODULE_NAME
 	NN	Send analysedata
 	SK	Odosielať analytické údaje
 	SV	Dela information om din Lyrion Music Server
+	ZH_CN	报告分析数据
 
 PLUGIN_ANALYTICS_MODULE_DESC
 	CA	Comparteix la versió del servidor, el nombre de reproductors, el nombre de pistes, els complements instal·lats, el sistema operatiu, la versió de Perl, l'aparença utilitzada i la plataforma de maquinari amb la comunitat LMS. Això ens ajudarà a prioritzar el desenvolupament posterior. Gràcies per habilitar aquest complement! Més informació a <a href="https://lyrion.org/analytics/learn-more/" target="_blank">https://lyrion.org/analytics/learn-more/</a>.
@@ -25,3 +26,4 @@ PLUGIN_ANALYTICS_MODULE_DESC
 	NN	Del tenarversjon, tal på spelarar, tal på spor, installerte plugin-moduler, operativsystem, Perl-versjon, skalet som blir brukt, og maskinvareplattforma med LMS Community. Det hjelper oss å prioritere vidare utvikling. Takk for at du slår på denne plugin-modulen! Les meir på <a href="https://lyrion.org/analytics/learn-more/" target="_blank">https://lyrion.org/analytics/learn-more/</a>.
 	SK	Zdieľajte s komunitou LMS verziu servera, počet prehrávačov, počet skladieb, nainštalované doplnky, operačný systém, verziu Perlu, používaný vzhľad a hardvérovú platformu. Pomôže nám to určiť priority ďalšieho vývoja. Ďakujeme, že ste tento doplnok zapli! Viac informácií nájdete na <a href="https://lyrion.org/analytics/learn-more/" target="_blank">https://lyrion.org/analytics/learn-more/</a>.
 	SV	Dela din server-version, antal spelare, antal spår, installerade pluginprogram, operativsystem, Perl-version, utvalt skin och använd hårdvara med LMS-utvecklingsgruppen. Det hjälper oss att prioritera vidare utveckling. Tusen tack för att du aktiverar dette pluginprogram. Du kan läsa mer här <a href="https://lyrion.org/analytics/learn-more/" target="_blank">https://lyrion.org/analytics/learn-more/</a>.
+	ZH_CN	将您的服务器版本、播放器数量、曲目数量、已安装插件、操作系统、Perl 版本、所用皮肤和硬件平台分享给 LMS 社区，帮助我们确定后续开发优先级。感谢启用此插件！详情见 <a href="https://lyrion.org/analytics/learn-more/" target="_blank">https://lyrion.org/analytics/learn-more/</a>。

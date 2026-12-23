@@ -19,6 +19,7 @@ PLUGIN_XPL
 	RU	Интерфейс xPL
 	SK	Rozhranie xPL
 	SV	xPL-gränssnitt
+	ZH_CN	xPL 接口
 
 SETUP_GROUP_XPL
 	CA	Configuració xPL
@@ -157,7 +158,6 @@ SETUP_XPLIR_RAW
 	CA	Cru
 	CS	Základní
 	DA	Rå
-	DE	Raw
 	EN	Raw
 	ES	Sin formato
 	FI	Raaka

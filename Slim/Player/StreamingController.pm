@@ -343,7 +343,8 @@ sub _Playing {
 	# as there can be a race condition between output buffer underrun and
 	# track-start events especially, but not exclusively when synced.
 	# We still advance the track information.
-	if (!$self->{'rebuffering'}) {
+	# Same when paused: a late track start must not undo the pause.
+	if (!$self->{'rebuffering'} && !$self->isPaused()) {
 		_setPlayingState($self, PLAYING);
 	}
 
