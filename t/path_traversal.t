@@ -29,6 +29,10 @@ BEGIN {
 	*Slim::Utils::OSDetect::dirsFor = sub { $prefs{prefsdir} };
 	*Slim::Utils::Timers::killTimers = sub {};
 	*Slim::Utils::Timers::setTimer = sub {};
+	*Slim::Utils::Unicode::utf8on = sub {
+		utf8::decode($_[0]) unless utf8::is_utf8($_[0]);
+		return $_[0];
+	};
 	*Slim::Web::HTTP::addHTTPResponse = sub { $responseBody = ${$_[2]} };
 
 	$INC{'Slim/Utils/Log.pm'} = 1;
