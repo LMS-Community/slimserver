@@ -793,6 +793,9 @@ sub initSettings {
 
 	# options override existing preferences
 	if (defined($cachedir)) {
+		# the prefs only accept an existing folder
+		Slim::Utils::Prefs::makeCacheDir($cachedir);
+
 		$prefs->set('cachedir', $cachedir);
 		$prefs->set('librarycachedir', $cachedir);
 	}

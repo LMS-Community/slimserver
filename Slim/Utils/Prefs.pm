@@ -753,9 +753,10 @@ sub makeCacheDir {
 
 	if (defined $cacheDir && !-d $cacheDir) {
 
-		mkpath($cacheDir) or do {
+		# mkpath dies if it can't create the folder
+		eval { mkpath($cacheDir) } or do {
 
-			logBacktrace("Couldn't create cache dir for $cacheDir : $!");
+			logBacktrace("Couldn't create cache dir for $cacheDir : " . ($@ || $!));
 			return;
 		};
 	}

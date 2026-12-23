@@ -66,7 +66,8 @@ sub init {
 
 	# Reset dbsource pref if it's not for SQLite
 	#                                              ... or if it's using the long filename Windows doesn't like
-	if ( $prefs->get('dbsource') !~ /^dbi:SQLite/ || $prefs->get('dbsource') !~ /library\.db/ ) {
+	#                                              ... or if its folder doesn't exist, eg. in prefs copied from another system
+	if ( $prefs->get('dbsource') !~ /^dbi:SQLite/ || $prefs->get('dbsource') !~ /library\.db/ || !_dbFolderExists($prefs->get('dbsource')) ) {
 		$prefs->set( dbsource => default_dbsource() );
 		$prefs->set( dbsource => $class->source() );
 	}
@@ -78,6 +79,14 @@ sub init {
 			[0, 0, 0, \&_notifyFromScanner]
 		);
 	}
+}
+
+sub _dbFolderExists {
+	my ($file) = $_[0] =~ /dbname=([^;]+)/;
+	return unless $file;
+
+	my $dir = dirname($file);
+	return -d $dir || -d Slim::Utils::Unicode::encode_locale($dir);
 }
 
 sub source {
