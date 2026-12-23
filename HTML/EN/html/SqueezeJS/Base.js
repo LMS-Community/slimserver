@@ -379,7 +379,15 @@ function _init() {
 
 			const self = this;
 			this.socketId = 0;
-			this.socket = new WebSocket('ws://' + window.location.host + '/ws');
+			const scheme = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
+
+			try {
+				this.socket = new WebSocket(scheme + window.location.host + '/ws');
+			} catch (e) {
+				console.warn('Failed to create WebSocket. Falling back to HTTP polling.', e);
+				this.canWebSocket = false;
+				return;
+			}
 
 			this.socket.addEventListener('open', function () {
 				self.canWebSocket = true;
