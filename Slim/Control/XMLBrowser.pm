@@ -1372,6 +1372,9 @@ sub _cliQuery_done {
 
 						$hash{'textkey'} = $item->{textkey} if defined $item->{textkey};
 
+						# whatever a plugin knows about this item, passed on as it is for clients which can use it
+						$hash{'metadata'} = $item->{'metadata'} if $item->{'metadata'};
+
 						$request->setResultLoopHash($loopname, $cnt, \%hash);
 
 					}
