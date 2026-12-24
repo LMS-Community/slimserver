@@ -91,6 +91,14 @@
 							<td><img src="[% webroot %]html/images/spacer.gif" alt="" border="0" width="8" /></td>
 							<td id="ctrlRepeat"></td>
 							<td id="ctrlShuffle"></td>
+							<td><img src="[% webroot %]html/images/spacer.gif" alt="" border="0" width="8" /></td>
+							<td id="ctrlSpeedWrap" style="display:none">
+								<select id="ctrlSpeed" title="[% "SPEED" | string %]">
+								[%- USE Clients; FOREACH speedChoice = Clients.speedChoices %]
+									<option value="[% speedChoice.value %]">[% speedChoice.label %]</option>
+								[%- END %]
+								</select>
+							</td>
 						</tr>
 					</table>
 				</td>

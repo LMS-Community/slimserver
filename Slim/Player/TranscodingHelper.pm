@@ -36,6 +36,8 @@ our %capabilities = ();
 our %binaries = ();
 my %proxies = ();
 
+our $ignoreSpeed;
+
 sub Conversions {
 	return \%commandTable;
 }
@@ -348,6 +350,14 @@ sub getConvertCommand2 {
 	my $samplerateLimit = $song ? Slim::Player::CapabilitiesHelper::samplerateLimit($song) : 0;
 	push @$need, 'D' if $samplerateLimit && !grep /D/, @$need;
 
+	# need tempo change? ignore a stale speed pref if speed has been disabled for the player
+	my $speed = (!$ignoreSpeed && $clientprefs && $client->maxSpeed() - $client->minSpeed()) ? ($clientprefs->get('speed') || 100) : 100;
+	my $speedAdded;
+	if ($speed != 100 && !grep /V/, @$need) {
+		push @$need, 'V';
+		$speedAdded = 1;
+	}
+
 	# make sure we only test formats that are supported.
 	if ( $formatOverride ) {
 		@supportedformats = ($formatOverride);
@@ -443,6 +453,7 @@ sub getConvertCommand2 {
 			streamformat     => $streamformat,
 			rateLimit        => $rateLimit || 320,
 			samplerateLimit  => $samplerateLimit || $defaultRateLimit,
+			speed            => $speed,
 			clientid         => $clientid || 'undefined',
 			groupid          => $clientprefs ? ($clientprefs->get('syncgroupid') || 0) : 0,
 			name             => $client ? $client->name : 'undefined',
@@ -488,6 +499,14 @@ sub getConvertCommand2 {
 	if (!$transcoder && $backupTranscoder) {
 		# Use the backup option
 		$transcoder = $backupTranscoder;
+	}
+
+	# no rule can change the speed of this format (eg. mpc, wav, mp4x): play it at normal speed rather than not at all
+	if (!$transcoder && $speedAdded) {
+		main::INFOLOG && $log->info("No transcoder can change playback speed for type: $type - using normal speed");
+		@$need = grep { $_ ne 'V' } @$need;
+		local $ignoreSpeed = 1;
+		return getConvertCommand2($songOrTrack, $type, $streamModes, $need, $want, $formatOverride, $rateOverride);
 	}
 
 	if (! $transcoder) {
@@ -610,6 +629,8 @@ sub tokenizeConvertCommand2 {
 
 		elsif ($v eq 'd') {$value = $transcoder->{'samplerateLimit'};}
 		elsif ($v eq 'D') {$value = $transcoder->{'samplerateLimit'} / 1000;}
+
+		elsif ($v eq 'y') {$value = sprintf('%.3f', ($transcoder->{'speed'} || 100) / 100);}
 
 		elsif ($v eq 'f') {$value = $subs{'FILE'};}
 		elsif ($v eq 'F') {$value = '"' . $fullpath . '"';}

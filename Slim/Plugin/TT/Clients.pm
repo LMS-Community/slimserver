@@ -42,4 +42,8 @@ sub client {
 	return Slim::Player::Client::getClient($id);
 }
 
+sub speedChoices {
+	return Slim::Player::Client->speedChoices();
+}
+
 1;
