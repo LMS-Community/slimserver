@@ -815,11 +815,11 @@ sub initScanQueue {
 	}
 
 	require Tie::IxHash;
-	require Tie::Cache::LRU::Expires;
+	require Slim::Utils::LRUCache;
 
 	tie (%scanQueue, "Tie::IxHash");
 	# keep list of recently run scans to prevent race condition in which we might end in an infinite recursion.
-	tie (%recentlyScanned, 'Tie::Cache::LRU::Expires', EXPIRES => 5, ENTRIES => 128);
+	tie (%recentlyScanned, 'Slim::Utils::LRUCache', 128, 5);
 
 	main::DEBUGLOG && $log->debug("initialize scan queue");
 

@@ -10,7 +10,6 @@ use strict;
 use base 'Slim::Schema::DBI';
 
 use Scalar::Util qw(blessed);
-use Tie::Cache::LRU::Expires;
 
 use Slim::Schema::ResultSet::Track;
 
@@ -18,6 +17,7 @@ use Slim::Music::Artwork;
 use Slim::Music::Info;
 use Slim::Utils::DateTime;
 use Slim::Utils::Log;
+use Slim::Utils::LRUCache;
 use Slim::Utils::Misc;
 use Slim::Utils::Prefs;
 
@@ -26,7 +26,7 @@ my $log = logger('database.info');
 
 # rendering the playlist will call displayAsHTML repeatedly, often requesting the same artists and albums over and over again
 # keep a small cache of contributor objects for a short period of time, while we're looping the playlist items
-tie my %albumCache, 'Tie::Cache::LRU::Expires', EXPIRES => 5, ENTRIES => 15;
+tie my %albumCache, 'Slim::Utils::LRUCache', 15, 5;
 
 our @allColumns = (qw(
 	urlmd5 url content_type title titlesort titlesearch album primary_artist tracknum
