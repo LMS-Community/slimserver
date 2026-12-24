@@ -94,6 +94,8 @@ sub findStandaloneArtwork {
 					if ( main::ISWINDOWS ) {
 						# Remove illegal characters from filename.
 						$coverFormat =~ s/\\|\/|\:|\*|\?|\"|<|>|\|//g;
+					} else {
+						$coverFormat =~ s/\\|\/|\:|\?|\"|<|>|//g;
 					}
 
 					# Generating a pathname from tags is dangerous because the filesystem
@@ -123,6 +125,8 @@ sub findStandaloneArtwork {
 				if ( main::ISWINDOWS ) {
 					# Remove illegal characters from filename.
 					$coverFormat =~ s/\\|\/|\:|\*|\?|\"|<|>|\|//g;
+				} else {
+					$coverFormat =~ s/\\|\/|\:|\?|\"|<|>|//g;
 				}
 
 				push @files, $coverFormat;
@@ -552,6 +556,8 @@ sub _readCoverArtFiles {
 			if (main::ISWINDOWS) {
 				# Remove illegal characters from filename.
 				$artwork =~ s/\\|\/|\:|\*|\?|\"|<|>|\|//g;
+			} else {
+				$artwork =~ s/\\|\/|\:|\?|\"|<|>|//g;
 			}
 
 			# Generating a pathname from tags is dangerous because the filesystem
