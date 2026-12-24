@@ -2713,6 +2713,12 @@ sub _preCheckAttributes {
 		}
 	}
 
+	# optionally ignore sort tags: for contributors only (1), or all of them (2)
+	if ( my $ignoreSortTags = $prefs->get('ignoreSortTags') ) {
+		delete @{$attributes}{ map { $_ . 'SORT' } Slim::Schema::Contributor->contributorRoles };
+		delete @{$attributes}{qw(ALBUMSORT TITLESORT WORKSORT)} if $ignoreSortTags > 1;
+	}
+
 	# Bug 9359, don't allow tags named 'ID'
 	if ( exists $attributes->{'ID'} ) {
 		delete $attributes->{'ID'};
