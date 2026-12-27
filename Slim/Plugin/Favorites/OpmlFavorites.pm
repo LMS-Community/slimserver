@@ -339,7 +339,7 @@ sub add {
 	}
 
 	if ( !$type ) {
-	my $handler = Slim::Player::ProtocolHandlers->handlerForURL($url);
+		my $handler = Slim::Player::ProtocolHandlers->handlerForURL($url);
 		if ( $handler && $handler->can('getFavoriteType') ) {
 			$type = $handler->getFavoriteType($url);
 		}

@@ -690,6 +690,14 @@ sub indexHandler {
 sub setEntryType {
 	my ($entry, $type, $url) = @_;
 
+	# plugin might want to override type
+	if ( my $handler = Slim::Player::ProtocolHandlers->handlerForURL($url) ) {
+		if ( $handler && $handler->can('getFavoriteType') ) {
+			$entry->{'type'} = $handler->getFavoriteType($url);
+			return $entry if $entry->{'type'};
+		}
+	}
+
 	if ($type) {
 		main::INFOLOG && $log->info("got mime type $type");
 	} else {
