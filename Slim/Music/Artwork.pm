@@ -55,6 +55,8 @@ tie my %lastFile, 'Tie::Cache::LRU', 128;
 # Don't use Tie::Cache::LRU as it is a bit too expensive in the scanner
 my %findArtCache;
 
+my $filenameCleanupRegex = qr/\\|\/|\:|\*|\?|\"|<|>|\|/;
+
 # Public class methods
 sub findStandaloneArtwork {
 	my ( $class, $trackAttributes, $deferredAttributes, $dirurl ) = @_;
@@ -90,11 +92,7 @@ sub findStandaloneArtwork {
 
 				if ( my $prefix = Slim::Music::TitleFormatter::infoFormat( $track, $formatStr, undef, $meta ) ) {
 					$coverFormat = $prefix . $suffix;
-
-					if ( main::ISWINDOWS ) {
-						# Remove illegal characters from filename.
-						$coverFormat =~ s/\\|\/|\:|\*|\?|\"|<|>|\|//g;
-					}
+					$coverFormat =~ s/$filenameCleanupRegex//g;
 
 					# Generating a pathname from tags is dangerous because the filesystem
 					# encoding may not match the locale, but that is the best guess that we have.
@@ -120,11 +118,7 @@ sub findStandaloneArtwork {
 				}
 			}
 			elsif ( defined $coverFormat ) {
-				if ( main::ISWINDOWS ) {
-					# Remove illegal characters from filename.
-					$coverFormat =~ s/\\|\/|\:|\*|\?|\"|<|>|\|//g;
-				}
-
+				$coverFormat =~ s/$filenameCleanupRegex//g;
 				push @files, $coverFormat;
 			}
 		}
@@ -546,13 +540,9 @@ sub _readCoverArtFiles {
 				Slim::Utils::Misc::fileURLFromPath($track->url), $1)) {
 
 			$artwork = $prefix . $suffix;
+			$artwork =~ s/filenameCleanupRegex//g;
 
 			$isInfo && $log->info("Variable cover: $artwork from $1");
-
-			if (main::ISWINDOWS) {
-				# Remove illegal characters from filename.
-				$artwork =~ s/\\|\/|\:|\*|\?|\"|<|>|\|//g;
-			}
 
 			# Generating a pathname from tags is dangerous because the filesystem
 			# encoding may not match the locale, but that is the best guess that we have.
