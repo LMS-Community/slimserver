@@ -338,6 +338,13 @@ sub add {
 		return $index;
 	}
 
+	if ( !$type ) {
+	my $handler = Slim::Player::ProtocolHandlers->handlerForURL($url);
+		if ( $handler && $handler->can('getFavoriteType') ) {
+			$type = $handler->getFavoriteType($url);
+		}
+	}
+
 	my $entry = {
 		'text' => $title,
 		'URL'  => $url,

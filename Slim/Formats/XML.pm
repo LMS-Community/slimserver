@@ -114,7 +114,7 @@ sub getFeedAsync {
 					} @{$tracks || []}
 				],
 			}, $params);
-		});
+		}, 'browse');
 
 		return;
 	}
