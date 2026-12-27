@@ -540,7 +540,7 @@ sub _readCoverArtFiles {
 				Slim::Utils::Misc::fileURLFromPath($track->url), $1)) {
 
 			$artwork = $prefix . $suffix;
-			$artwork =~ s/filenameCleanupRegex//g;
+			$artwork =~ s/$filenameCleanupRegex//g;
 
 			$isInfo && $log->info("Variable cover: $artwork from $1");
 
