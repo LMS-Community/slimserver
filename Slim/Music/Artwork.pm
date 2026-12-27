@@ -55,7 +55,7 @@ tie my %lastFile, 'Tie::Cache::LRU', 128;
 # Don't use Tie::Cache::LRU as it is a bit too expensive in the scanner
 my %findArtCache;
 
-my $filenameCleanupRegex = qr/\\|\/|\:|\*|\?|\"|<|>|\|/;
+my $filenameCleanupRegex = qr#[\\/:*?"<>|]#;
 
 # Public class methods
 sub findStandaloneArtwork {
