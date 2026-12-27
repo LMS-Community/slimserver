@@ -681,11 +681,13 @@ sub isDirWritable {
 	my $filename;
 	eval {
 		(undef, $filename) = tempfile(
-			TEMPLATE => 'LMS_WRITABLE_XXXX',
+			'LMS_RW_CHECK_XXXX',
 			DIR => $dir,
 			UNLINK => 1,
 		);
 	};
+
+	main::INFOLOG && $osfileslog->is_info && $osfileslog->info("Checking writable: $filename in dir $dir ($@)");
 
 	if ($filename && -f $filename) {
 		unlink $filename;
