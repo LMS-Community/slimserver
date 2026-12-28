@@ -134,6 +134,17 @@ sub iconHandlerForURL {
 	return $handler;
 }
 
+# Let a protocol handler define the type of a favorite, eg. 'playlist' if an album URL can be browsed.
+# Returns undef if the handler has no preference.
+sub favoriteTypeForURL {
+	my ($class, $url) = @_;
+
+	my $handler = $class->handlerForURL($url);
+
+	return undef unless $handler && $handler->can('getFavoriteType');
+
+	return scalar $handler->getFavoriteType($url);
+}
 
 sub iconForURL {
 	my ($class, $url, $client) = @_;
