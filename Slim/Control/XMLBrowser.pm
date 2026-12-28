@@ -134,7 +134,7 @@ sub cliQuery {
 			if ( ref $data eq 'HASH' ) {
 				$opml = $data;
 				$opml->{'type'}  ||= 'opml';
-				$opml->{'title'} ||= $data->{name} || $request->getParam('title');
+				$opml->{'title'} ||= $data->{name} || ($data->{metadata} || {})->{title} || $request->getParam('title');
 			} else {
 				$opml = {
 					type  => 'opml',
@@ -1372,7 +1372,7 @@ sub _cliQuery_done {
 
 						$hash{'textkey'} = $item->{textkey} if defined $item->{textkey};
 
-						# whatever a plugin knows about this item, passed on as it is for clients which can use it
+						# what this is, and the links to its artists and album
 						$hash{'metadata'} = $item->{'metadata'} if $item->{'metadata'};
 
 						$request->setResultLoopHash($loopname, $cnt, \%hash);
@@ -1424,8 +1424,10 @@ sub _cliQuery_done {
 
 		if ($menuMode) {
 
-			# whatever a plugin knows about this list, passed on as it is for clients which can use it
-			$request->addResult('metadata', $subFeed->{'metadata'}) if $subFeed->{'metadata'};
+			# Rows and queue tracks already have a proxied icon or artwork_url.
+			# A page opened by link has no row to supply its cover or portrait.
+			my $page = @index ? $subFeed->{'pageMetadata'} : $feed->{'metadata'};
+			$request->addResult('metadata', { %$page, $page->{'image'} ? (image => proxiedImage($page->{'image'})) : () }) if $page;
 
 			if ($request->getResult('base')) {
 				my $baseActions = $request->getResult('base')->{'actions'};
@@ -1574,7 +1576,7 @@ sub _cliQuerySubFeed_done {
 	$subFeed->{'total'} = $feed->{'total'};
 	$subFeed->{'offset'} = $feed->{'offset'};
 	$subFeed->{'menuComplete'} = $feed->{'menuComplete'};
-	$subFeed->{'metadata'} = $feed->{'metadata'} if $feed->{'metadata'};
+	$subFeed->{'pageMetadata'} = $feed->{'metadata'};
 
 	# Mark this as coming from subFeed, so that we know to ignore forceRefresh
 	$params->{fromSubFeed} = 1;
