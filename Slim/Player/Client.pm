@@ -758,8 +758,7 @@ sub _speedResetOnNewSong {
 
 	return if $client->speed() == 100;
 
-	$client->speed(100);
-	Slim::Player::Source::gototime($client, Slim::Player::Source::songTime($client)) if $client->isPlaying();
+	$client->execute(['mixer', 'speed', 100]);
 }
 
 sub maxTreble {	return 50; }
