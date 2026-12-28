@@ -64,7 +64,7 @@ my @_playlistCloneAttributes = qw(
 
 			startOffset streamLength
 			seekdata initialAudioBlock
-			_canSeek _canSeekError
+			_canSeek _canSeekError _canChangeSpeed
 			stripHeader
 			wantFormat
 
@@ -74,6 +74,7 @@ my @_playlistCloneAttributes = qw(
 			samplerate samplesize channels totalbytes offset blockalign isLive
 
 			retryData replayGain
+			speed
 		),
 	);
 }
@@ -474,6 +475,9 @@ sub open {
 	# don't modify $song in getConverterCommand2
 	$self->stripHeader($transcoder->{'stripHeader'});
 
+	# speed actually applied by the transcoder (100 if the format can't change speed), used to scale elapsed time
+	$self->speed($transcoder->{'speed'} || 100);
+
 	# TODO work this out for each player in the sync-group
 	my $directUrl;
 	if ($transcoder->{'command'} eq '-' && ($directUrl = $client->canDirectStream($url, $self)) && (!$redir || $client->canHTTPS)) {
@@ -845,6 +849,24 @@ sub setStatus {
 	# Bug 11156 - we reset the seekability evaluation here in case we now know more after
 	# parsing the actual stream headers or the background sanner has had time to finish.
 	$self->_canSeek(undef);
+}
+
+# Can a transcoder change the playback speed of this song? (eg. not for wav, mpc, mp4x)
+sub canChangeSpeed {
+	my $self = shift;
+
+	return $self->_canChangeSpeed() if defined $self->_canChangeSpeed();
+
+	my $handler = $self->currentTrackHandler() || return 0;
+
+	# probe for a tempo-changing ('V') rule, independent of the current speed pref
+	local $Slim::Player::TranscodingHelper::ignoreSpeed = 1;
+
+	return $self->_canChangeSpeed(Slim::Player::TranscodingHelper::getConvertCommand2(
+		$self,
+		Slim::Music::Info::contentType($self->currentTrack),
+		[($handler->isRemote && !Slim::Music::Info::isVolatile($handler)) ? 'R' : ('I', 'F')], ['V'], []
+	) ? 1 : 0);
 }
 
 sub canSeek {

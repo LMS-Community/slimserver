@@ -82,6 +82,12 @@ sub registerDefaultInfoProviders {
 		func      => \&playTrack,
 	) );
 
+	$class->registerInfoProvider( speed => (
+		menuMode  => 1,
+		after     => 'playitem',
+		func      => \&infoSpeed,
+	) );
+
 	$class->registerInfoProvider( artwork => (
 		menuMode  => 1,
 		after     => 'year',
@@ -503,6 +509,42 @@ sub playTrack {
 	};
 
 	return $items;
+}
+
+sub infoSpeed {
+	my ( $client, $url, $track, $remoteMeta, $tags ) = @_;
+
+	return undef unless blessed($client) && ($client->maxSpeed() - $client->minSpeed());
+
+	# speed is a player setting - only offer it for the currently playing track
+	my $current = Slim::Player::Playlist::track($client);
+	return undef unless $current && $track && $current->url eq $track->url;
+
+	my $speed = $client->speed();
+	my $items = [];
+
+	for my $choice ( @{ $client->speedChoices() } ) {
+		my ( $value, $label ) = @{$choice}{qw(value label)};
+
+		push @{$items}, {
+			type => 'text',
+			name => ( $value == $speed ? "\x{2022} " : '' ) . $label,
+			jive => {
+				actions => {
+					go => {
+						player     => 0,
+						cmd        => [ 'mixer', 'speed', $value ],
+						nextWindow => 'nowPlaying',
+					},
+				},
+			},
+		};
+	}
+
+	return {
+		name  => cstring($client, 'SPEED'),
+		items => $items,
+	};
 }
 
 sub addTrackNext {

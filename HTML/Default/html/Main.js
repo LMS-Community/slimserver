@@ -248,6 +248,60 @@ Main = {
 			minWidth: 31
 		});
 
+		// playback speed selector - only shown when the current player supports it
+		if (Ext.get('ctrlSpeed')) {
+			new SqueezeJS.UI.Button({
+				renderTo: 'ctrlSpeed',
+				cls:      'btn-speed',
+				noText:   true,
+				minWidth: 31,
+				speed:    100,
+				canSpeed: false,
+
+				handler: function(){
+					if (!this.power || !this.canSpeed)
+						return;
+
+					var menu = new Ext.menu.Menu();
+					Ext.each(SqueezeJS.speedChoices || [], function(choice){
+						menu.add(new Ext.menu.CheckItem({
+							text: choice.label,
+							group: 'speed',
+							checked: choice.value == this.speed,
+							handler: function(){
+								SqueezeJS.Controller.playerControl(['mixer', 'speed', choice.value]);
+							}
+						}));
+					}, this);
+					menu.show(this.el);
+				},
+
+				onPlayerStateChange: function(result){
+					var wrap = Ext.get('ctrlSpeedWrap');
+					if (!wrap)
+						return;
+
+					if (result['mixer speed'] == null) {
+						wrap.setDisplayed(false);
+						return;
+					}
+
+					wrap.setDisplayed(true);
+
+					this.speed    = parseInt(result['mixer speed']) || 100;
+					this.canSpeed = result.can_speed ? true : false;
+
+					var label = (this.speed / 100) + 'x';
+					this.setClass(this.canSpeed ? 'btn-speed' : 'btn-speed-unsupported');
+					this.setTooltip(this.canSpeed
+						? SqueezeJS.string('speed') + ' - ' + label
+						: SqueezeJS.string('speed_not_supported'));
+
+					Ext.get('ctrlSpeedLabel').update(this.canSpeed && this.speed != 100 ? label : '');
+				}
+			});
+		}
+
 		new SqueezeJS.UI.Buttons.VolumeDown({
 			renderTo: 'ctrlVolumeDown',
 			noText:   true,

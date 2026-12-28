@@ -457,6 +457,7 @@ function _init() {
 				canSeek:   response.can_seek ? true : false,
 				playtime:  parseInt(response.time),
 				repeat:    parseInt(response['playlist repeat']) || 0,
+				speed:     response['mixer speed'],
 				timestamp: response.playlist_timestamp
 			};
 
@@ -489,6 +490,7 @@ function _init() {
 			needUpdate |= (result.playlist_tracks > 0 && !this.playerStatus.track);                                         // track in playlist changed
 			needUpdate |= (result.rate != null && result.rate != this.playerStatus.rate);                                   // song is scanning (ffwd/frwd)
 			needUpdate |= (result['playlist repeat'] != null && result['playlist repeat'] != this.playerStatus.repeat);
+			needUpdate |= (result['mixer speed'] != null && result['mixer speed'] != this.playerStatus.speed);              // playback speed (e.g. reset on new track)
 			needUpdate |= (result.playlist_tracks != this.playerStatus.playlist_tracks);
 
 			return needUpdate;

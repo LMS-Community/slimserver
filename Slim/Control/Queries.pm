@@ -2129,7 +2129,7 @@ sub mixerQuery {
 	my $request = shift;
 
 	# check this is the correct query.
-	if ($request->isNotQuery([['mixer'], ['volume', 'muting', 'treble', 'bass', 'pitch']])) {
+	if ($request->isNotQuery([['mixer'], ['volume', 'muting', 'treble', 'bass', 'pitch', 'speed']])) {
 		$request->setStatusBadDispatch();
 		return;
 	}
@@ -4116,6 +4116,11 @@ sub statusQuery {
 			$request->addResult('can_seek', 1);
 		}
 
+		# can the playback speed of this song be changed? (not for live streams or eg. wav files)
+		if ($client->maxSpeed() - $client->minSpeed() && $song->duration() && $song->canChangeSpeed()) {
+			$request->addResult('can_speed', 1);
+		}
+
 		my $trackGain = $song->replayGain();
 		if (defined $trackGain) {
 			$request->addResult('replay_gain', $trackGain);
@@ -4195,6 +4200,10 @@ sub statusQuery {
 
 	if ($client->maxPitch() - $client->minPitch()) {
 		$request->addResult("mixer pitch", $client->pitch());
+	}
+
+	if ($client->maxSpeed() - $client->minSpeed()) {
+		$request->addResult("mixer speed", $client->speed());
 	}
 
 	$repeat += 0;

@@ -1739,7 +1739,8 @@ sub playingSongElapsed {
 	my $duration	= $song->duration();
 
 	if (defined($songtime)) {
-		$songtime = $startStream + $songtime;
+		# scale tempo-shifted stream time back to track time, using the speed the transcoder actually applied
+		$songtime = $startStream + $songtime * ($song->speed() || 100) / 100;
 
 		# limit check
 		if ($songtime < 0) {

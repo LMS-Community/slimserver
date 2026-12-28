@@ -76,6 +76,13 @@
 	[% PROCESS jsString id='COLLAPSE' jsId='collapse' %]
 	[% PROCESS jsString id='EXPAND' jsId='expand' %]
 	[% PROCESS jsString id='UNDOCK_PLAYER_PANEL' jsId='undock' %]
+	[% PROCESS jsString id='SPEED' jsId='speed' %]
+	[% PROCESS jsString id='SPEED_NOT_SUPPORTED' jsId='speed_not_supported' %]
+	SqueezeJS.speedChoices = [
+	[%- USE Clients; FOREACH speedChoice = Clients.speedChoices %]
+		{ value: [% speedChoice.value %], label: '[% speedChoice.label %]' }[% IF !loop.last %],[% END %]
+	[%- END %]
+	];
 </script>
 
 <div id="playerbox">
@@ -91,6 +98,13 @@
 							<td><img src="[% webroot %]html/images/spacer.gif" alt="" border="0" width="8" /></td>
 							<td id="ctrlRepeat"></td>
 							<td id="ctrlShuffle"></td>
+							<td><img src="[% webroot %]html/images/spacer.gif" alt="" border="0" width="8" /></td>
+							<td id="ctrlSpeedWrap" style="display:none">
+								<table border="0" cellspacing="0" cellpadding="0"><tr>
+									<td id="ctrlSpeed"></td>
+									<td id="ctrlSpeedLabel"></td>
+								</tr></table>
+							</td>
 						</tr>
 					</table>
 				</td>

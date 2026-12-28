@@ -30,7 +30,7 @@ sub needsClient {
 sub prefs {
 	my ($class, $client) = @_;
 
-	my @prefs = qw(powerOnResume lameQuality maxBitrate fadeInDuration);
+	my @prefs = qw(powerOnResume lameQuality maxBitrate fadeInDuration speedReset);
 
 	if ($client->hasPowerControl()) {
 		push @prefs,'powerOffDac';
