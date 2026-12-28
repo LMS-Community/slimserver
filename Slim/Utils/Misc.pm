@@ -678,9 +678,9 @@ sub makeTempDir {
 sub isDirWritable {
 	my ($dir) = @_;
 
-	my $filename;
+	my ($fh, $filename);
 	eval {
-		(undef, $filename) = tempfile(
+		($fh, $filename) = tempfile(
 			'LMS_RW_CHECK_XXXX',
 			DIR => $dir,
 			UNLINK => 1,
@@ -690,6 +690,8 @@ sub isDirWritable {
 	main::INFOLOG && $osfileslog->is_info && $osfileslog->info("Checking writable: $filename in dir $dir ($@)");
 
 	if ($filename && -f $filename) {
+		# File::Temp keeps the handle open until we exit, and Windows can't delete open files
+		close $fh;
 		unlink $filename;
 		return 1;
 	}
