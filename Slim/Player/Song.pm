@@ -64,7 +64,7 @@ my @_playlistCloneAttributes = qw(
 
 			startOffset streamLength
 			seekdata initialAudioBlock
-			_canSeek _canSeekError
+			_canSeek _canSeekError _canChangeSpeed
 			stripHeader
 			wantFormat
 
@@ -849,6 +849,24 @@ sub setStatus {
 	# Bug 11156 - we reset the seekability evaluation here in case we now know more after
 	# parsing the actual stream headers or the background sanner has had time to finish.
 	$self->_canSeek(undef);
+}
+
+# Can a transcoder change the playback speed of this song? (eg. not for wav, mpc, mp4x)
+sub canChangeSpeed {
+	my $self = shift;
+
+	return $self->_canChangeSpeed() if defined $self->_canChangeSpeed();
+
+	my $handler = $self->currentTrackHandler() || return 0;
+
+	# probe for a tempo-changing ('V') rule, independent of the current speed pref
+	local $Slim::Player::TranscodingHelper::ignoreSpeed = 1;
+
+	return $self->_canChangeSpeed(Slim::Player::TranscodingHelper::getConvertCommand2(
+		$self,
+		Slim::Music::Info::contentType($self->currentTrack),
+		[($handler->isRemote && !Slim::Music::Info::isVolatile($handler)) ? 'R' : ('I', 'F')], ['V'], []
+	) ? 1 : 0);
 }
 
 sub canSeek {

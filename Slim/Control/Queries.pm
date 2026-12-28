@@ -4116,6 +4116,11 @@ sub statusQuery {
 			$request->addResult('can_seek', 1);
 		}
 
+		# can the playback speed of this song be changed? (not for live streams or eg. wav files)
+		if ($client->maxSpeed() - $client->minSpeed() && $song->duration() && $song->canChangeSpeed()) {
+			$request->addResult('can_speed', 1);
+		}
+
 		my $trackGain = $song->replayGain();
 		if (defined $trackGain) {
 			$request->addResult('replay_gain', $trackGain);

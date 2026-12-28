@@ -13767,6 +13767,9 @@ BALANCE
 SPEED
 	EN	Speed
 
+SPEED_NOT_SUPPORTED
+	EN	Speed change is not supported for this stream
+
 SETUP_SPEEDRESET
 	EN	Playback Speed Control
 

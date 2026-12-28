@@ -626,7 +626,7 @@ sub mixerCommand {
 
 	} else {
 
-		my $newval;
+		my ($newval, $requested);
 		my $oldval = $prefs->client($client)->get($entity);
 
 		# if the player is muted and the volume changed, unmute first
@@ -663,7 +663,15 @@ sub mixerCommand {
 			$prefs->client($client)->set('volume', $newval) if ($newval <= $client->maxVolume);
 		} else {
 			# change current setting - this will also set the pref
+			$requested = $newval;
 			$newval = $client->$entity($newval);
+		}
+
+		# speed may be refused for this stream (eg. live radio) - tell the user instead of silently staying at 1x
+		if ($entity eq 'speed' && $requested != 100 && $newval == 100) {
+			my $msg = $client->string('SPEED_NOT_SUPPORTED');
+			$request->addResult('text', $msg);
+			$client->showBriefly({ line => [ $client->string('SPEED'), $msg ] }, { duration => 3 });
 		}
 
 		# relies on speed transcode profiles supporting seek (T); not gated on canSeek(), which is stale here

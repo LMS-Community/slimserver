@@ -981,6 +981,12 @@ sub speed {
 			my $song = $client->playingSong();
 			$value = 100 if $song && !$song->duration();
 		}
+
+		# no speed change for formats no transcoder can change the tempo of (eg. wav)
+		if ($value != 100) {
+			my $song = $client->playingSong();
+			$value = 100 if $song && !$song->canChangeSpeed();
+		}
 	}
 
 	return $client->_mixerPrefs('speed', 'maxSpeed', 'minSpeed', $value);
