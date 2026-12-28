@@ -318,6 +318,7 @@ sub rescan {
 					SELECT DISTINCT(tracks.album) AS album
 					FROM   changed
 					JOIN   tracks ON changed.url = tracks.url
+					WHERE  tracks.album IS NOT NULL
 			} );
 		}
 
@@ -339,6 +340,7 @@ sub rescan {
 					SELECT DISTINCT(tracks.album) AS album
 					FROM changed
 						JOIN tracks ON changed.url = tracks.url
+					WHERE tracks.album IS NOT NULL
 			} );
 
 			# ... now, rebuild contributor_album
