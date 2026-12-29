@@ -19,15 +19,12 @@ use base qw(Class::Data::Inheritable);
 
 use Slim::Utils::Log;
 use Slim::Utils::Scanner::Local;
-use Slim::Utils::Prefs;
 
 {
 	__PACKAGE__->mk_classdata('stillScanning');
 }
 
 my $log = logger('scan.import');
-
-my $prefs = preferences('server');
 
 sub init {
 	my $class = shift;

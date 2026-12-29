@@ -43,7 +43,6 @@ use base qw(Class::Data::Inheritable);
 
 use Config;
 use File::Spec::Functions;
-use FindBin qw($Bin);
 use List::Util qw(max);
 use Proc::Background;
 use Scalar::Util qw(blessed);
@@ -372,10 +371,6 @@ sub setIsScanning {
 
 	$isScanning->value($value);
 	$isScanning->update;
-
-	if ($@) {
-		logError("Failed to update isScanning: [$@]");
-	}
 }
 
 =head2 clearProgressInfo( )

@@ -302,16 +302,6 @@ sub _virtualTracksForContainer {
 		map { [ /#([\d.]+)-/ ? $1 : 0, $_ ] } @urls;
 }
 
-sub scanPlaylistFileHandle {
-	my $class = shift;
-
-	logBacktrace("Slim::Utils::Scanner->scanPlaylistsFileHandle() is deprecated. Please use Slim::Utils::Scanner::Local instead.");
-
-	my $playlistTracks = Slim::Utils::Scanner::Local::scanPlaylistFileHandle(@_);
-
-	return wantarray ? @$playlistTracks : $playlistTracks;
-}
-
 1;
 
 __END__
