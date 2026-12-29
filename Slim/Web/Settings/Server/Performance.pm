@@ -25,7 +25,6 @@ sub page {
 sub prefs {
 	my @prefs = ( $prefs, qw(dbhighmem disableStatistics serverPriority scannerPriority useBalancedShuffle
  				precacheArtwork maxPlaylistLength useLocalImageproxy dontTriggerScanOnPrefChange) );
- 	push @prefs, qw(autorescan autorescan_stat_interval) if Slim::Utils::OSDetect::getOS->canAutoRescan;
  	return @prefs;
 }
 
@@ -33,17 +32,6 @@ sub handler {
 	my ($class, $client, $paramRef, $pageSetup) = @_;
 
 	if ( $paramRef->{'saveSettings'} ) {
-		my $curAuto = $prefs->get('autorescan');
-		if ( $curAuto != $paramRef->{pref_autorescan} ) {
-			require Slim::Utils::AutoRescan;
-			if ( $paramRef->{pref_autorescan} == 1 ) {
-				Slim::Utils::AutoRescan->init;
-			}
-			else {
-				Slim::Utils::AutoRescan->shutdown;
-			}
-		}
-
 		my $specs = Storable::dclone($prefs->get('customArtSpecs'));
 
 		my @delete = @{ ref $paramRef->{delete} eq 'ARRAY' ? $paramRef->{delete} : [ $paramRef->{delete} ] };

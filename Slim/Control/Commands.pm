@@ -2842,11 +2842,6 @@ sub rescanCommand {
 		# if we're scanning already, don't do it twice
 		if (scalar @dirs) {
 
-			if ( Slim::Utils::OSDetect::getOS->canAutoRescan && $prefs->get('autorescan') ) {
-				require Slim::Utils::AutoRescan;
-				Slim::Utils::AutoRescan->shutdown;
-			}
-
 			Slim::Utils::Progress->clear();
 
 			if ($mode eq 'playlists') {
@@ -3162,11 +3157,6 @@ sub wipecacheCommand {
 		for my $client (Slim::Player::Client::clients()) {
 
 			Slim::Player::Playlist::makeVolatile($client);
-		}
-
-		if ( Slim::Utils::OSDetect::getOS->canAutoRescan && $prefs->get('autorescan') ) {
-			require Slim::Utils::AutoRescan;
-			Slim::Utils::AutoRescan->shutdown;
 		}
 
 		Slim::Utils::Progress->clear();
