@@ -21,7 +21,6 @@ use base qw(Class::Data::Inheritable);
 
 use Slim::Music::Import;
 use Slim::Utils::Log;
-use Slim::Utils::Prefs;
 use Slim::Utils::Scanner::Local;
 
 {
@@ -30,8 +29,6 @@ use Slim::Utils::Scanner::Local;
 }
 
 my $log = logger('scan.import');
-
-my $prefs = preferences('server');
 
 sub init {
 	my $class = shift;
@@ -57,7 +54,6 @@ sub init {
 sub startScan {
 	my $class   = shift;
 	my $dir     = shift || Slim::Utils::Misc::getPlaylistDir();
-	my $recurse = shift;
 
 	if (main::SCANNER && scalar @ARGV && !Slim::Music::Import->scanPlaylistsOnly) {
 		main::INFOLOG && $log->info("Skipping playlist folder scan - scanner was called with a single folder to scan.");
@@ -82,10 +78,6 @@ sub startScan {
 	}
 
 	$class->stillScanning(1);
-
-	if (!defined $recurse) {
-		$recurse = 1;
-	}
 
 	main::INFOLOG && $log->info("Starting playlist folder scan");
 

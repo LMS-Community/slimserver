@@ -8,7 +8,6 @@ package Slim::Utils::Scanner::Local;
 use strict;
 
 use File::Basename qw(basename dirname);
-use File::Next;
 use FileHandle;
 use Path::Class ();
 use Scalar::Util qw(blessed);
@@ -16,7 +15,6 @@ use Scalar::Util qw(blessed);
 use Slim::Formats::Playlists;
 use Slim::Utils::Misc ();
 use Slim::Utils::Log;
-use Slim::Utils::Prefs;
 use Slim::Utils::Progress;
 use Slim::Utils::Scheduler;
 
@@ -34,7 +32,6 @@ use constant IS_SQLITE => (Slim::Utils::OSDetect->getOS()->sqlHelperClass() =~ /
 use constant CHUNK_SIZE => IS_SQLITE ? 50 : 1000;
 
 my $log   = logger('scan.scanner');
-my $prefs = preferences('server');
 
 my $findclass;
 if ( main::HAS_AIO ) {
@@ -661,7 +658,7 @@ sub hasAborted {
 
 		if ( !main::SCANNER && !$no_async ) {
 			Slim::Music::Import->setAborted(0);
-			Slim::Music::Import->clearProgressInfo();
+			Slim::Utils::Progress->clear();
 			Slim::Music::Import->setIsScanning(0);
 			Slim::Control::Request::notifyFromArray( undef, [ 'rescan', 'done' ] );
 		}

@@ -43,7 +43,6 @@ use base qw(Class::Data::Inheritable);
 
 use Config;
 use File::Spec::Functions;
-use FindBin qw($Bin);
 use List::Util qw(max);
 use Proc::Background;
 use Scalar::Util qw(blessed);
@@ -372,22 +371,6 @@ sub setIsScanning {
 
 	$isScanning->value($value);
 	$isScanning->update;
-
-	if ($@) {
-		logError("Failed to update isScanning: [$@]");
-	}
-}
-
-=head2 clearProgressInfo( )
-
-Clear importer progress info stored in the database.
-
-XXX - only here for backwards compatibility (v7.6). This has been replaced by Slim::Utils::Progress->clear
-
-=cut
-
-sub clearProgressInfo {
-	Slim::Utils::Progress->clear();
 }
 
 =head2 runScan( )
@@ -562,10 +545,6 @@ Add an importer to the system. Valid params are:
 
 Shortcut to use / not use an importer. Same functionality as L<useImporter>.
 
-=item * reset => \&code
-
-Code reference to reset the state of the importer.
-
 =item * playlistOnly => 1 | 0
 
 True if the importer supports scanning playlists only.
@@ -659,30 +638,6 @@ sub countImporters {
 	}
 
 	return $count;
-}
-
-=head2 resetImporters( )
-
-Run the 'reset' function as defined by each importer.
-
-=cut
-
-sub resetImporters {
-	my $class = shift;
-
-	$class->_walkImporterListForFunction('reset');
-}
-
-sub _walkImporterListForFunction {
-	my $class    = shift;
-	my $function = shift;
-
-	for my $importer (keys %Importers) {
-
-		if (defined $Importers{$importer}->{$function}) {
-			&{$Importers{$importer}->{$function}};
-		}
-	}
 }
 
 =head2 importers( )
