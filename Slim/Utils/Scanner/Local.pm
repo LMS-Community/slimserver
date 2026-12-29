@@ -24,9 +24,6 @@ use constant PENDING_DELETE  => 0x01;
 use constant PENDING_NEW     => 0x02;
 use constant PENDING_CHANGED => 0x04;
 
-# If more than this many items are changed during a scan, the database is optimized
-use constant OPTIMIZE_THRESHOLD => 100;
-
 use constant IS_SQLITE => (Slim::Utils::OSDetect->getOS()->sqlHelperClass() =~ /SQLite/ ? 1 : 0);
 
 # Number of items to process at once, this value will affect the max size of the WAL file.
@@ -1207,18 +1204,6 @@ sub markDone {
 					Slim::Music::Import->setLastScanTimeIsDST();
 				}
 
-				# Persist the count of "changes since last optimization"
-				# so for example adding 50 tracks, then 50 more would trigger optimize
-				$changes += _getChangeCount();
-				if ( $changes >= OPTIMIZE_THRESHOLD ) {
-					main::DEBUGLOG && $log->is_debug && $log->debug("Scan change count reached $changes, optimizing database");
-					Slim::Schema->optimizeDB() if main::SCANNER;		# in the standalone scanner optimize will always be run at the end
-					_setChangeCount(0);
-				}
-				else {
-					_setChangeCount($changes);
-				}
-
 				Slim::Music::Import->setIsScanning(0);
 				Slim::Control::Request::notifyFromArray( undef, [ 'rescan', 'done' ] );
 
@@ -1350,34 +1335,6 @@ sub _content_type {
 	$sth->finish;
 
 	return $content_type || '';
-}
-
-sub _getChangeCount {
-	my $sth = Slim::Schema->dbh->prepare_cached("SELECT value FROM metainformation WHERE name = 'scanChangeCount'");
-	$sth->execute;
-	my ($count) = $sth->fetchrow_array;
-	$sth->finish;
-
-	return $count || 0;
-}
-
-sub _setChangeCount {
-	my $changes = shift;
-
-	my $dbh = Slim::Schema->dbh;
-
-	my $sth = $dbh->prepare_cached("SELECT 1 FROM metainformation WHERE name = 'scanChangeCount'");
-	$sth->execute;
-	if ( $sth->fetchrow_array ) {
-		my $sta = $dbh->prepare_cached( "UPDATE metainformation SET value = ? WHERE name = 'scanChangeCount'" );
-		$sta->execute($changes);
-	}
-	else {
-		my $sta = $dbh->prepare_cached( "INSERT INTO metainformation (name, value) VALUES (?, ?)" );
-		$sta->execute( 'scanChangeCount', $changes );
-	}
-
-	$sth->finish;
 }
 
 1;
