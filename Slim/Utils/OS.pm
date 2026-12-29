@@ -505,8 +505,6 @@ sub canAutoUpdate { 0 };
 sub installerExtension { '' };
 sub installerOS { '' };
 
-sub canAutoRescan { 0 }
-
 # can we use more memory to improve DB performance?
 sub canDBHighMem { 0 }
 

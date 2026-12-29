@@ -45,7 +45,6 @@ sub find {
 	my @items  = ();
 	my $count  = 0;
 	my $others = [];
-	my @dirs   = ();
 
 	my $grp = aio_group($cb);
 
@@ -82,12 +81,7 @@ sub find {
 
 			$progress && $progress->final($count);
 
-			if ( $args->{dirs} ) {
-				$grp->result( \@dirs );
-			}
-			else {
-				$grp->result($count, $others);
-			}
+			$grp->result($count, $others);
 		} ) );
 
 		$childgrp->limit(MAX_REQS);
@@ -142,10 +136,6 @@ sub find {
 							0,           # size, 0 for dirs
 						);
 
-						if ( $args->{dirs} ) {
-							push @dirs, $file;
-						}
-
 						$childgrp->add( aio_readdirx( $file, IO::AIO::READDIR_STAT_ORDER, sub {
 							my $files = shift;
 
@@ -159,70 +149,68 @@ sub find {
 				}
 				else {
 					# Make sure we want this file
-					if ( !$args->{dirs} ) {
-						if ( Slim::Utils::Misc::fileFilter( dirname($file), basename($file), $types, 0 ) ) {
-							if ( main::ISWINDOWS && $file =~ /\.lnk$/i ) {
-								my $orig = $file;
+					if ( Slim::Utils::Misc::fileFilter( dirname($file), basename($file), $types, 0 ) ) {
+						if ( main::ISWINDOWS && $file =~ /\.lnk$/i ) {
+							my $orig = $file;
 
-								my $url = Slim::Utils::Misc::fileURLFromPath($file);
+							my $url = Slim::Utils::Misc::fileURLFromPath($file);
 
-								$url  = Slim::Utils::OS::Win32->fileURLFromShortcut($url) || return;
+							$url  = Slim::Utils::OS::Win32->fileURLFromShortcut($url) || return;
 
-								$file = Slim::Utils::Misc::pathFromFileURL($url);
+							$file = Slim::Utils::Misc::pathFromFileURL($url);
 
-								if ( Path::Class::dir($file)->subsumes($path) ) {
-									$log->error("Found an infinite loop! Breaking out: $file -> $path");
-									return;
-								}
-
-								if ( !-d $file ) {
-									return;
-								}
-
-								main::DEBUGLOG && $log->is_debug && $log->debug("Will follow shortcut $orig => $file");
-
-								push @{$others}, $file;
-
-								return;
-							}
-							elsif (
-								main::ISMAC
-								&&
-								$size == 0 # aliases have a 0 size
-								&&
-								(my $alias = Slim::Utils::Misc::pathFromMacAlias($file))
-							) {
-								my $orig = $file;
-
-								$file = $alias;
-
-								if ( Path::Class::dir($file)->subsumes($path) ) {
-									$log->error("Found an infinite loop! Breaking out: $file -> $path");
-									return;
-								}
-
-								if ( !-d $file ) {
-									return;
-								}
-
-								main::DEBUGLOG && $log->is_debug && $log->debug("Will follow alias $orig => $file");
-
-								push @{$others}, $file;
-
+							if ( Path::Class::dir($file)->subsumes($path) ) {
+								$log->error("Found an infinite loop! Breaking out: $file -> $path");
 								return;
 							}
 
-							# Skip client playlists
-							return if $args->{types} && $args->{types} =~ /list/ && $file =~ /clientplaylist.*\.m3u$/;
+							if ( !-d $file ) {
+								return;
+							}
 
-							$count++;
+							main::DEBUGLOG && $log->is_debug && $log->debug("Will follow shortcut $orig => $file");
 
-							$sth->execute(
-								Slim::Utils::Misc::fileURLFromPath($file),
-								$mtime,
-								$size,
-							);
+							push @{$others}, $file;
+
+							return;
 						}
+						elsif (
+							main::ISMAC
+							&&
+							$size == 0 # aliases have a 0 size
+							&&
+							(my $alias = Slim::Utils::Misc::pathFromMacAlias($file))
+						) {
+							my $orig = $file;
+
+							$file = $alias;
+
+							if ( Path::Class::dir($file)->subsumes($path) ) {
+								$log->error("Found an infinite loop! Breaking out: $file -> $path");
+								return;
+							}
+
+							if ( !-d $file ) {
+								return;
+							}
+
+							main::DEBUGLOG && $log->is_debug && $log->debug("Will follow alias $orig => $file");
+
+							push @{$others}, $file;
+
+							return;
+						}
+
+						# Skip client playlists
+						return if $args->{types} && $args->{types} =~ /list/ && $file =~ /clientplaylist.*\.m3u$/;
+
+						$count++;
+
+						$sth->execute(
+							Slim::Utils::Misc::fileURLFromPath($file),
+							$mtime,
+							$size,
+						);
 					}
 				}
 			} ) );

@@ -57,7 +57,6 @@ sub find {
 	}
 
 	# Find all files and directories.
-	# We save directories for use in various auto-rescan modules
 	my $iter = File::Next::everything( {
 		file_filter    => sub {
 			-f _ && $_ ? Slim::Utils::Misc::fileFilter($File::Next::dir, $_, $types)

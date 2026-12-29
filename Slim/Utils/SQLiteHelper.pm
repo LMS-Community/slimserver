@@ -617,11 +617,6 @@ sub _notifyFromScanner {
 		# Scanner has started
 		$SCANNING = 1;
 
-		if ( Slim::Utils::OSDetect::getOS->canAutoRescan && $prefs->get('autorescan') ) {
-			require Slim::Utils::AutoRescan;
-			Slim::Utils::AutoRescan->shutdown;
-		}
-
 		Slim::Music::Import->setIsScanning('SETUP_WIPEDB');
 
 		# XXX if scanner doesn't report in with regular progress within a set time period

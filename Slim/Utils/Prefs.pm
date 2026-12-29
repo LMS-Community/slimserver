@@ -164,8 +164,6 @@ sub init {
 		'language'              => \&defaultLanguage,
 		'mediadirs'             => \&defaultMediaDirs,
 		'playlistdir'           => \&defaultPlaylistDir,
-		'autorescan'            => 0,
-		'autorescan_stat_interval' => 10,
 		'dontTriggerScanOnPrefChange' => 1,
 		# Server Settings - Behaviour
 		'displaytexttimeout'    => 1,
