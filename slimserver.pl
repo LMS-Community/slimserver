@@ -560,13 +560,12 @@ sub main {
 	# command line options
 	initOptions();
 
-	# all other initialization
-	init();
-
 	if ( ISWINDOWS && $daemon ) {
-		Slim::Utils::OSDetect->getOS()->runService();
+		Slim::Utils::OSDetect->getOS()->runService(\&init);
 	}
 	else {
+		# all other initialization
+		init();
 		while (!idle()) {}
 	}
 
@@ -1094,6 +1093,8 @@ sub remove_pid_file {
 }
 
 sub END {
+	# Run service cleanup before the logging and database END blocks.
+	Slim::Utils::OS::Win64->initAborted($?) if ISWINDOWS && $daemon;
 	Slim::bootstrap::theEND();
 
 	# tell Windows Service manager to restart
