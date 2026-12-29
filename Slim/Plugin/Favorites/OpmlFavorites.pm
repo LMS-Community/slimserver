@@ -341,7 +341,7 @@ sub add {
 	my $entry = {
 		'text' => $title,
 		'URL'  => $url,
-		'type' => $type || 'audio',
+		'type' => $type || Slim::Player::ProtocolHandlers->favoriteTypeForURL($url) || 'audio',
 	};
 
 	if ($parser) {

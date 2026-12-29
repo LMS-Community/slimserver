@@ -20,6 +20,7 @@ use base qw(Slim::Plugin::Base);
 use Tie::Cache::LRU;
 
 use Slim::Buttons::Common;
+use Slim::Player::ProtocolHandlers;
 use Slim::Utils::Favorites;
 use Slim::Utils::Log;
 use Slim::Utils::Misc;
@@ -525,7 +526,7 @@ sub indexHandler {
 
 						if ($url !~ /\.(xml|opml|rss)$/) {
 
-							$entry->{'type'} = 'audio';
+							$entry->{'type'} = Slim::Player::ProtocolHandlers->favoriteTypeForURL($url) || 'audio';
 
 						} else {
 
@@ -689,6 +690,12 @@ sub indexHandler {
 
 sub setEntryType {
 	my ($entry, $type, $url) = @_;
+
+	# plugin might want to override type
+	if ( my $favoriteType = Slim::Player::ProtocolHandlers->favoriteTypeForURL($url) ) {
+		$entry->{'type'} = $favoriteType;
+		return $entry;
+	}
 
 	if ($type) {
 		main::INFOLOG && $log->info("got mime type $type");
