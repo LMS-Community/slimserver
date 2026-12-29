@@ -326,10 +326,6 @@ sub main {
 	# Use our Importers to scan.
 	eval {
 
-		if ($wipe) {
-			Slim::Music::Import->resetImporters;
-		}
-
 		$changes = Slim::Music::Import->runScan;
 	};
 

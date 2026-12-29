@@ -658,7 +658,7 @@ sub hasAborted {
 
 		if ( !main::SCANNER && !$no_async ) {
 			Slim::Music::Import->setAborted(0);
-			Slim::Music::Import->clearProgressInfo();
+			Slim::Utils::Progress->clear();
 			Slim::Music::Import->setIsScanning(0);
 			Slim::Control::Request::notifyFromArray( undef, [ 'rescan', 'done' ] );
 		}

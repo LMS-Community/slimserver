@@ -15,14 +15,9 @@ Slim::Media::MediaFolderScan
 =cut
 
 use strict;
-use base qw(Class::Data::Inheritable);
 
 use Slim::Utils::Log;
 use Slim::Utils::Scanner::Local;
-
-{
-	__PACKAGE__->mk_classdata('stillScanning');
-}
 
 my $log = logger('scan.import');
 
@@ -43,12 +38,9 @@ sub startScan {
 
 	if (ref $dirs ne 'ARRAY' || scalar @{$dirs} == 0) {
 		main::INFOLOG && $log->info("Skipping media folder scan - no folders defined.");
-		$class->stillScanning(0);
 		Slim::Music::Import->endImporter($class);
 		return 0;
 	}
-
-	$class->stillScanning(1);
 
 	my $changes = 0;
 
@@ -67,8 +59,6 @@ sub startScan {
 
 		$changes += $c;
 	}
-
-	$class->stillScanning(0);
 
 	Slim::Music::Import->endImporter($class);
 
