@@ -348,6 +348,8 @@ sub getConvertCommand2 {
 	my $samplerateLimit = $song ? Slim::Player::CapabilitiesHelper::samplerateLimit($song) : 0;
 	push @$need, 'D' if $samplerateLimit && !grep /D/, @$need;
 
+	main::INFOLOG && $log->info("samplerateLimit is: $samplerateLimit");
+
 	# make sure we only test formats that are supported.
 	if ( $formatOverride ) {
 		@supportedformats = ($formatOverride);
@@ -433,7 +435,7 @@ sub getConvertCommand2 {
 
 		my $streamformat = (split (/-/, $profile))[1];
 
-		my $defaultRateLimit = $track->samplerate > 44100 ? 48000 : 44100;
+		my $defaultRateLimit = $track->samplerate > 44100 ? $track->samplerate : 44100;
 
 		$transcoder = {
 			command          => $command,
