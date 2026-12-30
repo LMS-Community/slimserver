@@ -228,6 +228,46 @@ subtest 'a link addresses one song, not the playlist' => sub {
 $menu = menu({ items => [$first, $legacy, { name => 'More', url => sub {} }] });
 is($menu->{item_loop}[0]{params}{touchToPlay}, '0', 'ineligible list keeps the original root position');
 
+subtest 'a positional tap stays positional when asking before playback' => sub {
+	my $original = menu({ items => [$first, $linked] }, defeatDestructiveTouchToPlay => 1);
+	my $choices = menu({ items => [$linked, $first] }, %{$original->{item_loop}[0]{playControlParams}});
+	is_deeply([map { $_->{actions}{go}{params} } @{$choices->{item_loop}}[0..2]],
+		[map { +{ menu => 1, item_id => '12345678.0' } } 1..3],
+		'Add, Insert and Play do not adopt the link of the replacement song');
+};
+
+subtest 'ask about a linked song when the list cannot be queued directly' => sub {
+	my $two = { name => 'Two', type => 'audio', menuLink => 'other:track:2', playall => 1 };
+	my $original = menu({ items => [$legacy, $two, $linked] }, defeatDestructiveTouchToPlay => 1);
+	my $row = $original->{item_loop}[1];
+	my $action = $original->{base}{actions}{$row->{goAction}};
+	my %sent = (%{$action->{params}}, %{$row->{$action->{itemsParams}}});
+
+	my $alsoShown = menu({ items => [$first, { %$two, playall => 0 }] }, defeatDestructiveTouchToPlay => 1);
+	my $fallback = $alsoShown->{item_loop}[1];
+	my $again = menu({ items => [$first, $linked] }, %{$fallback->{playControlParams}});
+	is($again->{item_loop}[2]{actions}{go}{params}{link}, 'other:track:2',
+		'a song outside the play-all list still keeps its link');
+
+	my $same = menu({ items => [$legacy, $two, $linked] }, %sent);
+	is($same->{count}, 3, 'a link alone does not make a URL-less row eligible for positional Play All');
+
+	my $moved = menu({ items => [$two, $linked, $legacy] }, %sent);
+	is_deeply($moved->{item_loop}[3]{actions}{go}{params}, { menu => 1, item_id => '12345678', playIndex => 1 },
+		'Play All uses the original position, not the new location of the song');
+	my $partial = menu({ items => [$legacy, $linked], total => 3 }, xmlbrowserPlayControl => 0);
+	is($partial->{count}, 4, 'a linked sibling does not suppress legacy Play All');
+
+	my $custom = menu({ items => [$legacy, $linked], actions => { playall => { command => ['test', 'all'] } } }, %sent);
+	is_deeply($custom->{item_loop}[3]{actions}{go}{cmd}, ['test', 'all'], 'keep plugin Play All even if the song disappeared');
+
+	for my $choices ($same, $moved, $custom, menu({ items => [] }, %sent)) {
+		is_deeply([map { my $go = $_->{actions}{go}; [@{$go->{cmd}}, $go->{params}{link}] } @{$choices->{item_loop}}[0..2]],
+			[map { ['other', 'playlist', $_, 'other:track:2'] } qw(add insert play)],
+			'individual actions keep the original link');
+	}
+};
+
 subtest 'play the tapped occurrence without reopening the list' => sub {
 	my $calls = 0;
 	my $page = menu(sub {

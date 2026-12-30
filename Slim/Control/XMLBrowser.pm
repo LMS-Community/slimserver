@@ -825,24 +825,25 @@ sub _cliQuery_done {
 		if ($menuMode && defined $xmlbrowserPlayControl) {
 
 			$totalCount = 0;
-			my $i = $xmlbrowserPlayControl - $subFeed->{'offset'};
-			if ($i < 0 || $i > $count) {
+			my ($position, $link) = split /:/, $xmlbrowserPlayControl, 2;
+			my $i = $position - $subFeed->{'offset'};
+			if (!$link && ($i < 0 || $i > $count)) {
 				$log->error("Requested item index $xmlbrowserPlayControl out of range: ",
 					$subFeed->{'offset'}, '..', $subFeed->{'offset'} + $count -1);
 			} else {
 				# this certainly does look wrong, but I've seen cases where this menu was misbehavioung if there was a code reference in one item - mh
 				unshift @crumbIndex, 'ffffffff' if !getSID($crumbIndex[0]);
 
-				my $item = $items->[$i];
 				for my $eachmenu (@{
 					_playlistControlContextMenu({
 						request     => $request,
 						query       => $query,
-						item        => $item,
+						item        => $i >= 0 ? $items->[$i] : undef,
+						menuLink    => $link,
 						subFeed     => $subFeed,
 						noFavorites => 1,
 						item_id		=> scalar @crumbIndex ? join('.', @crumbIndex) : undef,
-						subItemId   => $xmlbrowserPlayControl,
+						subItemId   => $position,
 						playalbum   => 1,	# Allways add play-all item
 					})
 				})
@@ -1327,7 +1328,10 @@ sub _cliQuery_done {
 							} else {
 								# not currently supported by 7.5 client
 								$hash{'goAction'} = 'playControl';
-								$hash{'playControlParams'} = {xmlbrowserPlayControl=>"$itemIndex"};
+								# Keep the position and link together: some clients reuse parameters from the previous tap.
+								my $target = "$itemIndex";
+								$target .= ':' . $item->{'menuLink'} if !$shown && $service;
+								$hash{'playControlParams'} = { xmlbrowserPlayControl => $target };
 							}
 
 							if ($shown) {
@@ -1938,12 +1942,18 @@ sub _playlistControlContextMenu {
 
 	my $canIcons = $request && $request->client && ($request->client->revision !~ /^7\.[0-7]/);
 
+	my $link = $args->{'menuLink'};
+	my $sub_id = $args->{'subItemId'};
+	# A positional tap must not adopt the link of a different song now at that position.
+	if (defined $sub_id && !$link && $item->{'menuLink'}) {
+		$item = { %$item, menuLink => undef };
+	}
+
 	# We only add playlist-control items for an item which is playable
 	my $playable = hasAudio($item);
-	if ($playable || (touchToPlay($item) && _linkService($item->{'menuLink'}))) {
+	if ($playable || $link || (touchToPlay($item) && _linkService($item->{'menuLink'}))) {
 		my $item_id = $args->{item_id} || $request->getParam('item_id') || '';
 		my $mode    = $request->getParam('mode');
-		my $sub_id  = $args->{'subItemId'};
 		my $subFeed = $args->{'subFeed'};
 
 		if (defined $sub_id) {
@@ -1957,6 +1967,12 @@ sub _playlistControlContextMenu {
 			&& $subFeed && scalar @{$subFeed->{'items'} || []} > 1
 			&& ($subFeed->{'playall'} || $item->{'playall'})
 		);
+
+		# Only the individual actions follow the tapped link. Play All still uses the original position.
+		if ($link && ($item->{'menuLink'} || '') ne $link) {
+			$item = { menuLink => $link };
+			$subFeed = undef;
+		}
 
 		my $action;
 
@@ -1984,7 +2000,7 @@ sub _playlistControlContextMenu {
 			},
 		}
 
-		if ($addPlayAll && ($action = _makePlayAction($subFeed, $item, 'playall', 'nowPlaying', $query, $mode, $args->{item_id} || $request->getParam('item_id'), $sub_id))) {
+		if ($addPlayAll && ($action = _makePlayAction($args->{'subFeed'}, $args->{'item'}, 'playall', 'nowPlaying', $query, $mode, $args->{item_id} || $request->getParam('item_id'), $sub_id))) {
 			push @contextMenu, {
 				text => $request->string('JIVE_PLAY_ALL_SONGS'),
 				style => $canIcons ? 'item_playall' : 'itemNoAction',
