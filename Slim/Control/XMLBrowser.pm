@@ -72,6 +72,15 @@ sub cliQuery {
 		$request->addParam('_quantity', $quantity);
 	}
 
+	# Only discard IDs we supplied for clients that need one even when opening a link.
+	if ($request->getParam('xmlbrowserRow') && $request->getParam('link')) {
+		$request->deleteParam('xmlbrowserRow');
+		if (defined $itemId && $itemId =~ /^row\d+\z/) {
+			$request->deleteParam('item_id');
+			$itemId = undef;
+		}
+	}
+
 	my $isPlayCommand = $request->isQuery([[$query], ['playlist']]);
 
 	# Handle touch-to-play
@@ -367,6 +376,17 @@ sub _cliQuery_done {
 		eval { $cache->set( "xmlbrowser_$sid", $feed, $cachetime ) };
 		if ( main::DEBUGLOG && $@ && $log->is_debug ) {
 			$log->debug("Session not cached: $@");
+		}
+	}
+
+	# A service can return a linked song as a one-item feed. For More, show
+	# the song's controls and details instead of filtering out its only row.
+	if ($xmlBrowseInterimCM && !defined $xmlbrowserPlayControl && !@index && !$feed->{'menuComplete'}
+		&& $request->getParam('link') && @{$feed->{'items'} || []} == 1) {
+		my $song = $feed->{'items'}[0];
+		if (touchToPlay($song) && ($song->{'menuLink'} || '') eq $request->getParam('link')) {
+			$item_id = $feed->{'offset'};
+			push @index, $item_id;
 		}
 	}
 
@@ -884,6 +904,7 @@ sub _cliQuery_done {
 				# decide what is the next step down
 				# we go to xxx items from xx items :)
 				my $base; my $params = {};
+				my $pageLink;
 
 				if ($menuMode) {
 					if (!$feedActions->{'allAvailableActionsDefined'}) {
@@ -901,6 +922,12 @@ sub _cliQuery_done {
 						}
 						elsif ( $trackId ) {
 							$params->{'track_id'} = $trackId;
+						}
+
+						# Rows with a link are opened by that. So the others have to tell that they are about this page:
+						# Material prefers the common params, and SqueezePlay keeps those of the row that was used before.
+						if ( grep { _linkService($_->{'menuLink'}) eq $query } @$items ) {
+							$pageLink = delete $params->{'link'} || '';
 						}
 
 						$base = {
@@ -1136,12 +1163,20 @@ sub _cliQuery_done {
 							}
 						}
 
-						my $itemParams = {};
+						my $service = _linkService($item->{'menuLink'});
+						# A song link can't play its siblings. Leave automatic album playback on the page.
+						my $playFromList = $touchToPlay && $item->{'playall'} && $playalbum && !$defeatDestructiveTouchToPlay;
+						my $useLink = $service eq $query && !$playFromList;
 
-						if ( !$item->{type} || $item->{type} ne 'text' ) {
-							$itemParams->{'item_id'} = "$id", #stringify, make sure it's a string
+						my %address;
+						if ($useLink) {
+							%address = _linkParams($item->{'menuLink'}, $itemIndex);
+						} else {
+							$address{'item_id'} = "$id" if !$item->{type} || $item->{type} ne 'text';
+							$address{'link'} = $pageLink if defined $pageLink;
 						}
 
+						my $itemParams = { %address };
 						if ( $isPlayable || $item->{isContextMenu} ) {
 							$itemParams->{'isContextMenu'} = 1;
 						}
@@ -1181,6 +1216,7 @@ sub _cliQuery_done {
 							$hash{parseURLs} = 1;
 						}
 
+						my $searchParams;
 						if ( $item->{type} && $item->{type} eq 'localservice' ) {
 							$hash{'actions'} = {
 								go => {
@@ -1190,25 +1226,19 @@ sub _cliQuery_done {
 						}
 
 						elsif ( $item->{type} && $item->{type} eq 'search' ) {
-							#$itemParams->{search} = '__INPUT__';
+							$searchParams = {
+								search      => '__TAGGEDINPUT__',
+								cachesearch => $item->{cachesearch} // 1,
+							};
+							$searchParams->{slideshow} = $item->{slideshow} if defined $item->{slideshow};
 
-							# XXX: bug in Jive, this should really be handled by the base go action
+							# Jive needs an explicit go action for a search field.
 							my $actions = {
 								go => {
 									cmd    => [ $query, 'items' ],
-									params => {
-										%$params,
-										item_id     => "$id",
-										search      => '__TAGGEDINPUT__',
-										cachesearch => defined $item->{cachesearch} ? $item->{cachesearch} : 1, # Bug 13044, can this search be cached or not?
-									},
+									params => { %$params, %address, %$searchParams },
 								},
 							};
-
-							# Allow search results to become a slideshow
-							if ( defined $item->{slideshow} ) {
-								$actions->{go}->{params}->{slideshow} = $item->{slideshow};
-							}
 
 							my $input = {
 								len  => 1,
@@ -1258,8 +1288,10 @@ sub _cliQuery_done {
 
 						elsif ( $touchToPlay ) {
 							if (!$defeatDestructiveTouchToPlay) {
-								$itemParams->{'touchToPlay'} = "$id"; # stringify, make sure it's a string
-								$itemParams->{'touchToPlaySingle'} = 1 if !$item->{'playall'};
+								if (!$useLink) {
+									$itemParams->{'touchToPlay'} = "$id"; # stringify, make sure it's a string
+									$itemParams->{'touchToPlaySingle'} = 1 if !$item->{'playall'};
+								}
 
 								# not currently supported by 7.5 client
 								$hash{'goAction'} = 'play';
@@ -1276,6 +1308,22 @@ sub _cliQuery_done {
 						}
 
 						my $itemActions = $item->{'itemActions'};
+						if ($service && !$useLink) {
+							my %link = _linkParams($item->{'menuLink'}, $itemIndex);
+							my %linked = (items => {
+								command => [$service, 'items'], fixedParams => { %link, %{$searchParams || {}} },
+							});
+							if ($isPlayable || $touchToPlay) {
+								if ($playFromList && $service eq $query && !$feedActions->{'info'}) {
+									$linked{info} = { command => [$service, 'items'], fixedParams => \%link };
+								}
+								for my $name (qw(play add insert)) {
+									next if $name eq 'play' && $playFromList;
+									$linked{$name} = { command => [$service, 'playlist', $name], fixedParams => \%link };
+								}
+							}
+							$itemActions = { %linked, %{$itemActions || {}} };
+						}
 						if ($itemActions) {
 
 							my $actions;
@@ -1634,6 +1682,9 @@ sub _makePlayAction {
 		}
 
 		$cmd = $feedAction->{'command'};
+	} elsif ($name ne 'playall' && (my $service = _linkService($item->{'menuLink'}))) {
+		$params{'link'} = $item->{'menuLink'};
+		$cmd = [ $service, 'playlist', $name ];
 	} else {
 		%params = (
 			'item_id' => $item_id,
@@ -1820,7 +1871,8 @@ sub _playlistControlContextMenu {
 	my $canIcons = $request && $request->client && ($request->client->revision !~ /^7\.[0-7]/);
 
 	# We only add playlist-control items for an item which is playable
-	if (hasAudio($item)) {
+	my $playable = hasAudio($item);
+	if ($playable || (touchToPlay($item) && _linkService($item->{'menuLink'}))) {
 		my $item_id = $args->{item_id} || $request->getParam('item_id') || '';
 		my $mode    = $request->getParam('mode');
 		my $sub_id  = $args->{'subItemId'};
@@ -1831,13 +1883,8 @@ sub _playlistControlContextMenu {
 			$item_id .= $sub_id;
 		}
 
-		my $itemParams = {
-			menu    => $request->getParam('menu'),
-			item_id => $item_id,
-		};
-
 		my $addPlayAll = (
-			   $args->{'playalbum'}
+			   $playable && $args->{'playalbum'}
 			&& defined $sub_id
 			&& $subFeed && scalar @{$subFeed->{'items'} || []} > 1
 			&& ($subFeed->{'playall'} || $item->{'playall'})
@@ -1920,6 +1967,18 @@ sub _playlistControlContextMenu {
 	}
 
 	return \@contextMenu;
+}
+
+# An item can have a menuLink, e.g. "tidal:album:123". The service that is named first opens and plays it, no matter where it
+# was listed. (Its "link" would be a web address, as in news feeds. The old web UI opens that in a new tab.)
+sub _linkService {
+	my $link = shift;
+	return defined $link && $link =~ /^(\w+):\w/ ? $1 : '';
+}
+
+sub _linkParams {
+	my ($link, $row) = @_;
+	return (link => $link, item_id => "row$row", xmlbrowserRow => 1);
 }
 
 sub _favoritesParams {
