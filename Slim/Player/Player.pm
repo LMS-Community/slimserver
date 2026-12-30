@@ -62,6 +62,7 @@ our $defaultPrefs = {
 	'syncVolume'           => 0,
 	'treble'               => 50,
 	'volume'               => 50,
+	'mute'                 => 0,
 	'bufferThreshold'      => 255,	# KB
 	'powerOnResume'        => 'PauseOff-PlayOn',
 	'maintainSync'         => 1,
