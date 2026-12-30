@@ -51,7 +51,8 @@ sub find {
 	my ($sthDeletePics, $artUrl);
 	if ( my $artPath = $args->{delete_path} ) {
 		$artUrl = Slim::Utils::Misc::fileURLFromPath($artPath);
-		$sthDeletePics = $dbh->prepare("DELETE FROM scanned_pics WHERE folder_url = ? OR folder_url LIKE ?");
+		my $inFolder = Slim::Utils::Scanner::Local::_likePrefix("${artUrl}/");
+		$sthDeletePics = $dbh->prepare("DELETE FROM scanned_pics WHERE folder_url = ? OR folder_url LIKE $inFolder");
 	}
 
 	# Populate enhanced scanned_pics table (status E = already exists in the tracks table, status N = new)
@@ -94,7 +95,7 @@ sub find {
 	my $walk = sub {
 
 		if ($sthDeletePics) {
-			$sthDeletePics->execute($artUrl, $artUrl . '/%');
+			$sthDeletePics->execute($artUrl);
 			$sthDeletePics = undef;
 		}
 

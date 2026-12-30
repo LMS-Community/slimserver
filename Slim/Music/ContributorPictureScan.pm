@@ -60,10 +60,10 @@ sub startArtworkScan {
 
 	$dbh = Slim::Schema->dbh;
 
-	$dbh->do('DROP TABLE IF EXISTS scanned_pics');
+	$dbh->do('DROP TABLE IF EXISTS scanned_contributor_pics');
 	# cache of the folders we've read and the pictures found in them; a row with an empty name marks a folder
 	my $createTemporary = (main::INFOLOG && $scannerLog->is_info) ? '' : 'TEMPORARY';
-	$dbh->do("CREATE $createTemporary TABLE scanned_pics (folder TEXT, name TEXT, file TEXT, PRIMARY KEY (folder, name))");
+	$dbh->do("CREATE $createTemporary TABLE scanned_contributor_pics (folder TEXT, name TEXT, file TEXT, PRIMARY KEY (folder, name))");
 
 	$ALBUMARTIST_ROLE = Slim::Schema::Contributor->typeToRole('ALBUMARTIST');
 	$ARTIST_ROLE = Slim::Schema::Contributor->typeToRole('ARTIST');
@@ -98,12 +98,12 @@ sub startArtworkScan {
 
 	$sth_get_image = $dbh->prepare_cached(q(
 		SELECT file
-		FROM scanned_pics
+		FROM scanned_contributor_pics
 		WHERE folder = ? AND name = ?
 	));
 
 	$sth_insert_image = $dbh->prepare_cached(q(
-		INSERT OR IGNORE INTO scanned_pics (folder, name, file)
+		INSERT OR IGNORE INTO scanned_contributor_pics (folder, name, file)
 		VALUES (?, ?, ?)
 	));
 
@@ -152,7 +152,7 @@ sub startArtworkScan {
 		progress => $progress,
 	}) ) {}
 
-	$dbh->do('DROP TABLE IF EXISTS scanned_pics') unless main::INFOLOG && $scannerLog->is_info;
+	$dbh->do('DROP TABLE IF EXISTS scanned_contributor_pics') unless main::INFOLOG && $scannerLog->is_info;
 
 	main::INFOLOG && $log->info("Finished scan for contributor pictures.");
 
@@ -336,7 +336,7 @@ sub imageInFolder {
 	return;
 }
 
-# Read a folder's pictures into scanned_pics, unless we've done so before.
+# Read a folder's pictures into scanned_contributor_pics, unless we've done so before.
 # Returns the folder's native path if it exists.
 sub _indexFolder {
 	my $folder = Slim::Utils::Unicode::encode_locale(shift);
