@@ -63,10 +63,9 @@ sub find {
 	if ( $args->{recursive} && !$args->{dirs} ) {
 		# XXX how best to delete files in non-recursive mode?
 		# Delete the directory itself and all children
-		my $sthDelete = $dbh->prepare("DELETE FROM scanned_files WHERE url = ? OR url LIKE ?");
-		$sthDelete->execute($file, _likePrefix("${file}/"));
-		$sthDelete = $dbh->prepare("DELETE FROM scanned_pics WHERE folder_url = ? OR folder_url LIKE ?");
-		$sthDelete->execute($file, _likePrefix("${file}/"));
+		my $inFolder = _likePrefix("${file}/");
+		$dbh->do("DELETE FROM scanned_files WHERE url = ? OR url LIKE $inFolder", undef, $file);
+		$dbh->do("DELETE FROM scanned_pics WHERE folder_url = ? OR folder_url LIKE $inFolder", undef, $file);
 	}
 
 	stat $path;
