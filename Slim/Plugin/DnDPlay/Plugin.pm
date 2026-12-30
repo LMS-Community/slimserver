@@ -37,6 +37,8 @@ my $cacheFolder;
 sub initPlugin {
 	my $class = shift;
 
+	require Slim::Web::HTTP::CSRF;
+
 	$prefs->init({
 		maxfilesize => 100,
 	});
@@ -77,7 +79,13 @@ sub handleUpload {
 
 	my $t = Time::HiRes::time();
 
-	if ( my $client = _getClient($request) ) {
+	if ( !Slim::Web::HTTP::CSRF->isRequestCSRFSafe($request, $response, {}) ) {
+		$result = {
+			error => string('PLUGIN_DNDPLAY_CSRF_ERROR'),
+			code  => 403,
+		};
+	}
+	elsif ( my $client = _getClient($request) ) {
 		if ( $request->content_length > MAX_UPLOAD_SIZE ) {
 			$result = {
 				error => sprintf(cstring($client, 'PLUGIN_DNDPLAY_FILE_TOO_LARGE'), formatMB($request->content_length), formatMB(MAX_UPLOAD_SIZE)),
@@ -108,6 +116,7 @@ sub handleUpload {
 					if ($fh) {
 						truncate $fh, $info{size} if $info{size};
 						close $fh;
+						undef $fh;
 					}
 				}
 
@@ -134,16 +143,17 @@ sub handleUpload {
 					$k = $1;
 				}
 
-				# an uploaded variable's content
+				# Only accept metadata, never server-owned fields such as tempfile.
 				elsif ( $k && $k ne 'upload' && $_ ) {
 					s/$CRLF*$//s;
-					$info{$k} = $_ if $_;
+					$info{$k} = $_ if $_ && $k =~ /\A(?:name|size|timestamp|type|action)\z/;
 				}
 			}
 
 			main::DEBUGLOG && $log->is_debug && $log->debug("Uploaded file information found: " . Data::Dump::dump(%info));
 
 			close TEMP;
+			close $fh if $fh;
 
 			if ( !$info{name} ) {
 				$result->{error} = string('PLUGIN_DNDPLAY_INVALID_DATA');

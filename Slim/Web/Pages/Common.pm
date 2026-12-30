@@ -48,7 +48,7 @@ sub init(){
 sub _lcPlural {
 	my ($class, $count, $singular, $plural) = @_;
 
-	# only convert to lowercase if our language does not wand uppercase (default lc)
+	# only convert to lowercase if our language does not want uppercase (default lc)
 	my $word = ($count == 1 ? string($singular) : string($plural));
 	$word = (string('MIDWORDS_UPPER') ? $word : lc($word));
 	return sprintf("%s %s", $count, $word);

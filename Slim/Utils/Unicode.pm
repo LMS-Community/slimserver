@@ -78,7 +78,8 @@ sub _printPath {
 
 # Find out what code page we're in, so we can properly translate file/directory encodings.
 our (
-	$lc_ctype, $lc_time, $comb_re_bits, $bomRE, $FB_QUIET, $FB_CROAK,
+	$lc_ctype, $lc_time, $lc_ctype_fallback, $comb_re_bits, $bomRE, $FB_QUIET,
+	$FB_CROAK,
 );
 
 {
@@ -97,14 +98,16 @@ our (
 		\xff\xfe\x00\x00
 	)/x;
 
-	($lc_ctype, $lc_time) = Slim::Utils::OSDetect->getOS->localeDetails();
+	($lc_ctype, $lc_time, $lc_ctype_fallback) = Slim::Utils::OSDetect->getOS->localeDetails();
 
 	# Setup Encode::Guess
 	$Encode::Guess::NoUTFAutoGuess = 1;
 
 	# Setup suspects for Encode::Guess based on the locale - we might also
-	# want to use our own Language pref?
-	if ($lc_ctype ne 'utf8') {
+	# want to use our own Language pref?  Don't do so if the locale didn't
+	# give us a real codeset: the iso-8859-1 fallback would only steer the
+	# guess towards latin-1 for what is usually UTF-8.
+	if ($lc_ctype ne 'utf8' && !$lc_ctype_fallback) {
 
 		Encode::Guess->add_suspects($lc_ctype);
 	}
@@ -199,6 +202,17 @@ sub utf8decode_locale {
 	my $string = shift;
 
 	if ($string && !utf8::is_utf8($string)) {
+
+		# If the locale gave us no usable codeset we can't trust the
+		# iso-8859-1 fallback: on modern systems file names are UTF-8, and
+		# decoding UTF-8 bytes as latin-1 is what turns them into mojibake.
+		# Try strict UTF-8 first, fall back to the locale encoding for
+		# strings which really are latin-1/cp1252.
+		if ($lc_ctype_fallback) {
+			my $decoded = eval { Encode::decode('utf8', $string, $FB_CROAK) };
+
+			return $decoded if !$@ && defined $decoded;
+		}
 
 		my $decoded = eval { Encode::decode($lc_ctype, $string, $FB_CROAK) };
 		$string = ($@) ? $string : $decoded;
@@ -714,3 +728,4 @@ L<Encode>, L<Text::Unidecode>, L<File::BOM>
 1;
 
 __END__
+

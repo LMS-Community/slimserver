@@ -321,6 +321,12 @@ sub parseStream {
 	# finally got it, align to beginning of 'moov'
 	substr($args->{_scanbuf}, 0, $args->{_moov_} - $args->{_range}, '');
 
+	# and only keep that atom: an empty atom following it (eg. the 8 bytes 'free' atom
+	# found in Radio France podcasts) would be left out of the header built by Audio::Scan
+	# but still counted in its chunk offsets, so the player would skip the first bytes of
+	# audio. Can go once Audio::Scan keeps empty atoms in its seek header.
+	$args->{_scanbuf} = substr($args->{_scanbuf}, 0, unpack('N', $args->{_scanbuf}));
+
 	# put at least 16 bytes after mdat or it confuses audio::scan (and header creation)
 	my $fh = File::Temp->new( DIR => Slim::Utils::Misc::getTempDir);
 	$fh->write($args->{_scanbuf} . pack('N', $args->{_audio_size}) . 'mdat' . ' ' x 16);

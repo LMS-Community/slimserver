@@ -34,7 +34,9 @@
 		<li>Allow a plugin to provide custom bitrate/sample size handling by providing a Slim::Player::Song::handleSampleAndBitrate() method.</li>
 		<li>The plugin manager now shows a warning about the potential security implications of installing third-party plugins on first access.</li>
 		<li>Try to fix a few memory leaks in various places.</li>
+		<li>Updated Chinese translation - thanks @pchun9527!</li>
 		<li>Updated French translation - thanks @Franck-Berry!</li>
+		<li>Updated Slovak translation - thanks @majko96!</li>
 		<li>Updated Swedish translation - thanks @JohanSaaw!</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1548">#1548</a> - Updated Czech translation (@mipa87)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1549">#1549</a> - Update CODE2000 font to 1.176 (@mipa87)</li>
@@ -45,6 +47,8 @@
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1620">#1620</a> - Add current track's technical information to status query (@SamInPgh)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1638">#1638</a> - MUSICBRAINZ_TRACKID is not unique, so use MUSICBRAINZ_RELEASETRACKID if present. (@darrel-k, @mikes)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1644">#1644</a> - Improve check for writable folder, use more robust File::Copy::move() rather than rename().</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1750">#1750</a> - Don't parse a saved playlist once per remote track (@stiefenm)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1782">#1782</a> - Cache images found during contributor picture scan in a temporary table to speed up scan.</li>
 	</ul>
 	<br />
 
@@ -92,11 +96,26 @@
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1722">#1722</a> - Fix for smart crossfade not working across albums (@oreillymj)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1735">#1735</a> - don't unescape a remote URL because of an escaped URL in its query</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1736">#1736</a> - Podcasts: don't split an episode title containing " - " into artist and title (@arakeis)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1738">#1738</a> - Don't let a next track that failed to resolve block the queue (@oreillymj)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1740">#1740</a> - Fix Radio France podcasts (remote mp4 with an empty atom before mdat) (@arakeis)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/issues/1760">#1760</a> - BMF tries to parse a FLAC file as ASX playlist, flooding the log file</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1761">#1761</a> - Keep a saved playlist's #CURTRACK line when editing it (@LarsSimonsen)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1764">#1764</a> - Fix 100% CPU loop in RemoteStream::syswrite on socket errors (@PioteruR)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1768">#1768</a> - Decode file names as UTF-8 when LC_CTYPE is not set (@pchun9527)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1773">#1773</a> - Lossless preferred library: compare the album title of the lossless track (@LarsSimonsen)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1779">#1779</a> - UPnP: fix Search with upnp:class criteria (@hleroy)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1780">#1780</a> - Don't stop a remote playlist when the playing entry gets replaced (@gitze)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1781">#1781</a> - Don't undo a pause when a track start arrives late (@gitze)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1783">#1783</a> - Fix favorite add/del when browsing long album lists in Default skin (@darrell-k)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1789">#1789</a> - Fix handling of illegal characters in artwork filenames (@tosspot-red)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1794">#1794</a> - Fix rescan aborting if changed files have no album (@LarsSimonsen)</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1804">#1804</a> - Fix single folder rescan removing tracks from other folders (@LarsSimonsen)</li>
 	</ul>
 	<br />
 
 	<li>Other:</li>
 	<ul>
+		<li>Run more unit tests on each push to Github</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1713">#1713</a> - Avoid a warning with recent versions of DBIx::Class (@mavit)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1714">#1714</a> - Improve scanner compatibility with current DBIx::Class (@mavit)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1719">#1719</a> - Scanner: log files and folders it cannot read as errors, with a total per scan (@Rouzax)</li>
@@ -134,6 +153,7 @@
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1641">#1641</a> - Trying to play a folder for which exists a playlist of the same name, the playlist would be played.</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1676">#1676</a> - Cannot save Media Folders if invalid value is still in the list (eg. removed folder).</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/pull/1680">#1680</a> - Don't crash the info menus on an id that doesn't exist (@jonstahl).</li>
+		<li><a href="https://github.com/LMS-Community/slimserver/pull/1685">#1685</a> - MusicMagic: don't double-encode non-ASCII paths when asking MusicIP about a track (@jonstahl)</li>
 		<li><a href="https://github.com/LMS-Community/slimserver/issues/1692">#1692</a> - Incorrect YEAR values for M4A files when DAY is an array reference.</li>
 		<li><a href="https://forums.lyrion.org/forum/user-forums/logitech-media-server/1839647-error-downloading-plugin-updates">Fix error downloading plugin updates from Github due to excessively long headers.</a></li>
 		<li><a href="https://forums.lyrion.org/forum/developer-forums/developers/1843047">Fix TLS 1.3 delays</a> (thanks for the investigation, @crystalgipsy)</li>

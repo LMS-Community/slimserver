@@ -261,7 +261,7 @@ sub syswrite {
 
 			substr($data, 0, $wc) = '';
 
-		} elsif ($! == EWOULDBLOCK) {
+		} elsif ($! != EINTR) {
 
 			return;
 		}

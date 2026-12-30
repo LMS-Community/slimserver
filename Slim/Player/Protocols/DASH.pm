@@ -67,8 +67,10 @@ use strict;
 use base qw(IO::Handle);
 
 use HTTP::Request;
+use IO::Select;
 use Scalar::Util qw(weaken);
 use Time::HiRes;
+use URI;
 
 use Slim::Networking::Async::HTTP;
 use Slim::Networking::SimpleAsyncHTTP;
@@ -82,6 +84,7 @@ use constant RETRIES         => 2;                  # retries per segment before
 use constant RETRY_DELAY     => 1;                  # seconds
 use constant TIMEOUT         => 10;                 # seconds without data before a request fails
 use constant MAX_SEGMENT     => 32 * 1024 * 1024;   # refuse larger segments (and init segments)
+use constant MAX_IDLE        => 30;                 # seconds a connection may sit unused and still be reused
 
 my $log = logger('player.streaming.remote');
 
@@ -324,8 +327,16 @@ sub _fetch {
 	weaken(my $weak = $self);
 
 	# Async::HTTP rather than SimpleAsyncHTTP, so a download can be aborted
-	# on close, and an oversized one stops early (readLimit).
-	my $http = $state->{http} = Slim::Networking::Async::HTTP->new;
+	# on close, and an oversized one stops early (readLimit). With HTTP/1.1
+	# the connection stays open after a segment and the next one reuses it.
+	my $http = $state->{http};
+	if ($http && (Time::HiRes::time() - ($state->{lastUse} || 0) > MAX_IDLE || !_canReuse($http, $url))) {
+		$http->disconnect;
+		undef $http;
+	}
+	$http = $state->{http} = $http || Slim::Networking::Async::HTTP->new;
+	my $reused = $http->socket ? 1 : 0;
+
 	my $request = HTTP::Request->new(GET => $url);
 	$request->protocol('HTTP/1.1');
 
@@ -335,15 +346,43 @@ sub _fetch {
 		readLimit => $limit + 1,
 		onBody    => sub {
 			my $http = shift;
-			my $self = $weak || return;
+			# the socket refers back to $http: close it if nobody will
+			my $self = $weak || return $http->disconnect;
+			${*$self}{dash}->{lastUse} = Time::HiRes::time();
 			$self->_gotSegment($http);
 		},
 		onError   => sub {
 			my ($http, $error) = @_;
 			my $self = $weak || return;
+
+			# a reused connection failed before any response (closed by the
+			# server, or silently dropped): try again at once on a new one
+			if ($reused && !$http->response && !${*$self}{dash}->{closed}) {
+				main::INFOLOG && $log->info("DASH reused connection failed ($error), reconnecting");
+				delete ${*$self}{dash}->{http};
+				return $self->_fetch;
+			}
+
 			$self->_failed($error);
 		},
 	});
+}
+
+# An open connection can be reused for the next segment if it goes to the
+# same server and has nothing to read: a closed connection is readable (EOF),
+# and data left over in a buffer would be taken for the next response.
+sub _canReuse {
+	my ($http, $url) = @_;
+
+	my $socket = $http->socket || return 0;
+	my $last = $http->request && $http->request->uri;
+	my $next = URI->new($url);
+
+	return 0 unless $last && $last->scheme eq $next->scheme
+		&& lc($last->host) eq lc($next->host) && $last->port == $next->port;
+
+	return 0 if $socket->_rbuf_length || ($socket->can('pending') && $socket->pending);
+	return !IO::Select->new($socket)->can_read(0);
 }
 
 sub _gotSegment {
@@ -351,8 +390,6 @@ sub _gotSegment {
 	my $state = ${*$self}{dash};
 
 	return if $state->{closed};
-
-	delete $state->{http};
 
 	my $response = $http->response;
 	my $dataRef  = $response->content_ref;
@@ -429,7 +466,10 @@ sub _failed {
 
 	return if $state->{closed};
 
-	delete $state->{http};
+	# start the next try on a new connection
+	if (my $http = delete $state->{http}) {
+		$http->disconnect;
+	}
 
 	my $what = $state->{next} < 0 ? 'init segment' : "segment $state->{next}";
 

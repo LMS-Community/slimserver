@@ -802,7 +802,7 @@ sub handleFeed {
 			my $finish = $stash->{'pageinfo'}{'enditem'} + 1 - $offset;
 			$finish = $count if ($count < $finish);
 
-			if ($start > $offset || $finish < $count) {
+			if ( !$favsItem && ($start > $offset || $finish < $count) ) {
 				main::DEBUGLOG && $log->is_debug && $log->info("start=$start, offset=$offset, count=$count: cutting slice ", $start - $offset, "..$finish");
 				my @items = @{ $stash->{'items'} };
 				my @slice = @items [ $start - $offset .. $finish - 1 ];

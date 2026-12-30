@@ -23,7 +23,7 @@ use Slim::Utils::Unicode;
 my $log = logger('formats.playlists');
 
 sub read {
-	my ($class, $file, $baseDir, $url) = @_;
+	my ($class, $file, $baseDir, $url, $maxItems) = @_;
 
 	my @urls   = ();
 	my @titles = ();
@@ -73,6 +73,8 @@ sub read {
 	}
 
 	for (my $i = 1; $i <= $#urls; $i++) {
+
+		last if $maxItems && scalar @items >= $maxItems;
 
 		next unless defined $urls[$i];
 

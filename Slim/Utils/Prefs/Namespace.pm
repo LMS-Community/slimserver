@@ -55,6 +55,8 @@ sub new {
 	my $namespace = shift;
 	my $path      = shift;
 
+	die 'Invalid preference namespace' unless $ref->isValidName($namespace);
+
 	my $filename;
 
 	# split namespace into dir and filename if appropriate
@@ -86,6 +88,13 @@ sub new {
 	};
 
 	return $class;
+}
+
+sub isValidName {
+	my ($class, $namespace) = @_;
+
+	return defined $namespace && !ref $namespace
+		&& $namespace =~ /\A[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\z/;
 }
 
 sub _root { shift }

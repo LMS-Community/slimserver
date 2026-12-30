@@ -1,22 +1,7 @@
 # String file for RS232 plugin
 
 PLUGIN_RS232_NAME
-	CA	RS232
-	CS	RS232
-	DA	RS232
-	DE	RS232
 	EN	RS232
-	ES	RS232
-	FI	RS232
-	FR	RS232
-	HU	RS232
-	IT	RS232
-	NB	RS232
-	NL	RS232
-	NN	RS232
-	PL	RS232
-	RU	RS232
-	SV	RS232
 
 PLUGIN_RS232_NAME_DESC
 	CA	Accés RS232 per a Transporter
@@ -34,7 +19,9 @@ PLUGIN_RS232_NAME_DESC
 	NN	RS232-tilgang for Transporter
 	PL	Dostęp do urządzenia Transporter przez port RS232
 	RU	Доступ RS232 для Transporter
+	SK	Prístup cez RS232 pre Transporter
 	SV	RS232-åtkomst för Transporter
+	ZH_CN	Transporter 的 RS232 接口
 
 SETUP_CLI_OVER_RS232
 	CA	Interfície CLI sobre RS232
@@ -48,10 +35,10 @@ SETUP_CLI_OVER_RS232
 	HU	CLI interfész RS232-n keresztül
 	IT	Interfaccia CLI su RS232
 	NB	Kommandolinjegrensesnitt over RS232
-	NL	CLI interface over RS232
 	NN	Kommandolinjegrensesnitt over RS232
 	PL	Interfejs CLI przez port RS232
 	RU	Интерфейс CLI по RS232
+	SK	Rozhranie CLI cez RS232
 	SV	Kommandoradsgränssnitt över RS232
 
 SETUP_CLI_OVER_RS232_ENABLE
@@ -70,4 +57,5 @@ SETUP_CLI_OVER_RS232_ENABLE
 	NN	Aktiver
 	PL	Włącz
 	RU	Включить
+	SK	Zapnúť
 	SV	Aktivera

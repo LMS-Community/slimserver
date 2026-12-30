@@ -11,7 +11,9 @@ PLUGIN_REMOTE_LIBRARY_MODULE_NAME
 	NL	Externe Muziekcollecties
 	NN	Eksterne musikksamlingar
 	PL	Zdalne biblioteki muzyczne
+	SK	Vzdialené hudobné knižnice
 	SV	Externa musikbibliotek
+	ZH_CN	远程音乐库
 
 PLUGIN_REMOTE_LIBRARY_MODULE_NAME_DESC
 	CA	Permet la reproducció de música des d'altres Lyrion Music Server o servidors UPnP/DLNA sense canviar de reproductor.
@@ -25,7 +27,9 @@ PLUGIN_REMOTE_LIBRARY_MODULE_NAME_DESC
 	NL	Deze plug-in maakt het mogelijk muziek af te spelen van een andere Lyrion Music Server of UPnP/DLNA-server, zonder van muziekspeler te wisselen.
 	NN	Med denne modulen kan du spele av musikk frå andre Lyrion-tenarar eller UPnP/DLNA-tenarar utan å kople om spelaren.
 	PL	Odtwarzanie muzyki z innych instancji Lyrion Music Server lub ze źródeł UPnP/DLNA, bez konieczności przełączania odtwarzacza.
+	SK	Umožňuje prehrávať hudbu z iných serverov Lyrion Music Server alebo UPnP/DLNA bez prepínania prehrávača.
 	SV	Detta pluginprogram gör det möjligt att spela musik från andra Lyrion Music Servrar eller UPnP/DLNA servrar utan att ansluta spelaren till den andra servern
+	ZH_CN	无需切换播放器即可播放其他 Lyrion Music Server 或 UPnP/DLNA 服务器上的音乐。
 
 PLUGIN_REMOTE_LIBRARY_USERNAME
 	CA	Nom d'usuari
@@ -46,6 +50,7 @@ PLUGIN_REMOTE_LIBRARY_USERNAME
 	PL	Nazwa użytkownika
 	PT	Utilizador
 	RU	Имя пользователя
+	SK	Používateľské meno
 	SV	Användarnamn
 	ZH_CN	用户名
 
@@ -59,13 +64,14 @@ PLUGIN_REMOTE_LIBRARY_PASSWORD
 	FI	Salasana
 	FR	Mot de passe
 	HU	Jelszó
-	IT	Password
 	NB	Passord
 	NL	Wachtwoord
 	NN	Passord
 	PL	Hasło
 	RU	Пароль
+	SK	Heslo
 	SV	Lösenord
+	ZH_CN	密码
 
 PLUGIN_REMOTE_LIBRARY_PASSWORD_PROTECTED
 	CA	Aquest Lyrion Music Server està protegit amb contrasenya. Si us plau, introduïu el nom d'usuari i la contrasenya per a aquest servidor.
@@ -79,7 +85,9 @@ PLUGIN_REMOTE_LIBRARY_PASSWORD_PROTECTED
 	NL	Deze Lyrion Music Server is beveiligd met een wachtwoord. Voer je gebruikersnaam en wachtwoord voor deze server in.
 	NN	Denne Lyrion-tenaren er verna med passord. Skriv inn brukarnamn og passord for tenaren.
 	PL	Ta instancja Lyrion Music Server jest chroniona hasłem. Proszę podać nazwę użytkownika i hasło dla tego serwera.
+	SK	Tento Lyrion Music Server je chránený heslom. Zadajte používateľské meno a heslo pre tento server.
 	SV	Denna Lyrion Music Server är lösenordsskyddad. Ange loginnamn och lösenord för denna server.
+	ZH_CN	此 Lyrion Music Server 受密码保护。请输入此服务器的用户名和密码。
 
 PLUGIN_REMOTE_LIBRARY_ENTER_PASSWORD
 	CA	Si us plau, introduïu la contrasenya de l'altre Lyrion Music Server.
@@ -93,7 +101,9 @@ PLUGIN_REMOTE_LIBRARY_ENTER_PASSWORD
 	NL	Voer je wachtwoord in van de andere Lyrion Music Server.
 	NN	Skriv inn passordet for den andre Lyrion-tenaren.
 	PL	Proszę podać hasło do zdalnej instancji Lyrion Music Server.
+	SK	Zadajte heslo pre druhý Lyrion Music Server.
 	SV	Ange ditt lösenord för den andra servern.
+	ZH_CN	请输入另一台 Lyrion Music Server 的密码。
 
 PLUGIN_REMOTE_LIBRARY_INVALID_USERNAME_PASSWORD
 	CA	Nom d'usuari o contrasenya no vàlids.
@@ -111,7 +121,9 @@ PLUGIN_REMOTE_LIBRARY_INVALID_USERNAME_PASSWORD
 	NN	Ugyldig brukarnamn eller passord.
 	PL	Nieprawidłowa nazwa użytkownika lub hasło.
 	RU	Недействительные имя пользователя или пароль.
+	SK	Neplatné používateľské meno alebo heslo.
 	SV	Ogiltigt användarnamn eller lösenord.
+	ZH_CN	用户名或密码无效。
 
 PLUGIN_REMOTE_LIBRARY_LOGIN_SUCCESS
 	CA	Inici de sessió correcte
@@ -129,7 +141,9 @@ PLUGIN_REMOTE_LIBRARY_LOGIN_SUCCESS
 	NN	Du er logga på
 	PL	Logowanie powiodło się.
 	RU	Вы вошли в систему
+	SK	Prihlásenie úspešné
 	SV	Inloggningen lyckades
+	ZH_CN	登录成功
 
 PLUGIN_REMOTE_LIBRARY_LOGIN_FAILURE
 	CA	No s'ha pogut verificar el compte. Torneu-ho a intentar.
@@ -147,7 +161,9 @@ PLUGIN_REMOTE_LIBRARY_LOGIN_FAILURE
 	NN	Kunne ikkje godkjenne kontoen din. Prøv igjen seinare.
 	PL	Nie można zweryfikować konta; spróbuj ponownie później.
 	RU	Невозможно проверить вашу учетную запись. Повторите попытку позже.
+	SK	Váš účet sa nepodarilo overiť, skúste to znova.
 	SV	Det går inte att verifiera kontot. Försök igen senare.
+	ZH_CN	无法验证您的账号，请重试。
 
 PLUGIN_REMOTE_LIBRARY_NOT_FOUND
 	CA	No s'ha trobat cap altre servidor multimèdia a la xarxa. Assegureu-vos que estigui en funcionament i que sigui accessible. Torneu-ho a provar d'aquí a un minut o dos.
@@ -161,7 +177,9 @@ PLUGIN_REMOTE_LIBRARY_NOT_FOUND
 	NL	Er is geen andere mediaserver op je netwerk gevonden. Zorg ervoor dat deze beschikbaar en bereikbaar is. Probeer na een paar minuten weer.
 	NN	Fann ingen annan medietenar i nettverket ditt. Sørg for at tenaren er oppe og tilgjengeleg, og prøv igjen om eitt eller to minutt.
 	PL	Nie znaleziono innego serwera mediów w twojej sieci. Upewnij się, że jest on uruchomiony i dostępny. Spróbuj ponownie po kilku minutach.
+	SK	Vo vašej sieti sa nenašiel žiadny iný mediálny server. Skontrolujte, či je spustený a dostupný, a o minútu či dve to skúste znova.
 	SV	Inget annat mediebibliotek hittades på närverket. Kontrollera att servern är startad och nåbar och prova igen om en minut eller två.
+	ZH_CN	网络中没有发现其他媒体服务器。请确认其已启动并可访问，然后等一两分钟再试。
 
 PLUGIN_REMOTE_LIBRARY_SERVERS_FOUND
 	CA	En cas que falti la instància desitjada, assegureu-vos que el programari estigui en funcionament i torneu-ho a provar d'aquí a un minut o dos.
@@ -175,7 +193,9 @@ PLUGIN_REMOTE_LIBRARY_SERVERS_FOUND
 	NL	Als de gewenste locatie niet wordt gevonden, zorg ervoor dat de software beschikbaar en bereikbaar is, en probeer na een paar minuten weer.
 	NN	Viss tenaren du ville ha, mangla, sørg for at tenarprogrammet køyrer, og prøv igjen om eit par minutt.
 	PL	Jeśli pożądany serwer nie został znaleziony, upewnij się, że jest on uruchomiony i dostępny. Spróbuj ponownie po kilku minutach.
+	SK	Ak požadovaná inštancia chýba, skontrolujte, či je softvér spustený, a o minútu či dve to skúste znova.
 	SV	Om den önskade server fattas, kontrollera on servern är startad och nåbar och prova igen om en minut eller två.
+	ZH_CN	如果没找到您想要的实例，请确认软件已启动并运行，然后等一两分钟再试。
 
 PLUGIN_REMOTE_LIBRARY_UPNP_REQUEST_FAILED
 	CA	La sol·licitud UPnP/DLNA ha fallat. Comproveu el servidor UPnP/DLNA.
@@ -194,6 +214,7 @@ PLUGIN_REMOTE_LIBRARY_UPNP_REQUEST_FAILED
 	NN	UPnP/DLNA-førespurnaden mislukkast. Kontroller UPnP/DLNA-tenaren.
 	PL	Wykonanie żądania UPnP/DLNA nie powiodło się; sprawdź serwer UPnP/DLNA.
 	RU	Сбой запроса UPnP/DLNA, проверьте сервер UPnP/DLNA.
+	SK	Požiadavka UPnP/DLNA zlyhala, skontrolujte server UPnP/DLNA.
 	SV	UPnP/DLNA-begäran misslyckades. Kontrollera UPnP/DLNA-servern.
 	ZH_CN	UPnP/DLNA请求失败，请检查UPnP/DLNA服务器。
 
@@ -210,7 +231,9 @@ PLUGIN_REMOTE_LIBRARY_LMS_DESC
 	NL	Moet deze server zoeken naar andere Lyrion Music Servers in je netwerk?
 	NN	Skal denne tenaren sjå etter andre Lyrion-tenarar på nettverket ditt?
 	PL	Czy ten serwer powinien wykrywać inne instancje Lyrion Music Server w twojej sieci?
+	SK	Má tento server hľadať v sieti ďalšie servery Lyrion Music Server?
 	SV	Skall servern leta efter andra Lyrion Music Servrar på nätverket
+	ZH_CN	此服务器是否应在网络中查找其他 Lyrion Music Server？
 
 PLUGIN_REMOTE_LIBRARY_LMS_ENABLE
 	CA	Activat, busca altres Lyrion Music Server.
@@ -224,7 +247,9 @@ PLUGIN_REMOTE_LIBRARY_LMS_ENABLE
 	NL	Ingeschakeld, zoek naar andere Lyrion Music Servers.
 	NN	Ja, sjå etter andre Lyrion-tenarar.
 	PL	Włączone, wyszukuj inne instancje Lyrion Music Server.
+	SK	Zapnuté, hľadať ďalšie servery Lyrion Music Server.
 	SV	Ja, sök efter andra Lyrion Music Servrar
+	ZH_CN	已启用，查找其他 Lyrion Music Server。
 
 PLUGIN_REMOTE_LIBRARY_LMS_DISABLE
 	CA	Desactivat, no es busca altres Lyrion Music Server
@@ -238,7 +263,9 @@ PLUGIN_REMOTE_LIBRARY_LMS_DISABLE
 	NL	Uitgeschakeld, niet naar andere Lyrion Music Servers zoeken.
 	NN	Nei, ikkje sjå etter andre Lyrion-tenarar.
 	PL	Wyłączone, nie wyszukuj innych instancji Lyrion Music Server.
+	SK	Vypnuté, nehľadať ďalšie servery Lyrion Music Server.
 	SV	Nej, sök inte efter andra Lyrion Music Servrar
+	ZH_CN	已禁用，不查找其他 Lyrion Music Server。
 
 PLUGIN_REMOTE_LIBRARY_LMS_TRANSCODING
 	CA	Conversió de tipus de fitxer
@@ -250,7 +277,9 @@ PLUGIN_REMOTE_LIBRARY_LMS_TRANSCODING
 	HU	Fájltípus konvertálás
 	NB	Konvertering av filtype
 	NN	Konvertering av filtype
+	SK	Konverzia typu súborov
 	SV	Filformatkonvertering
+	ZH_CN	文件类型转换
 
 PLUGIN_REMOTE_LIBRARY_LMS_TRANSCODING_DESC
 	CA	Podeu fer que el Lyrion Music Server remot ho converteixi a un format que es pugui reproduir sense cap processament addicional.
@@ -262,7 +291,9 @@ PLUGIN_REMOTE_LIBRARY_LMS_TRANSCODING_DESC
 	HU	A távoli Lyrion Music Servert olyan formátumra konvertálhatja, amely további feldolgozás nélkül lejátszható.
 	NB	Du kan la den eksterne Lyrion Music Server konvertere til et format som kan spilles av uten videre behandling.
 	NN	Du kan la den eksterne Lyrion Music Server konvertere til eit format som kan spelast av utan vidare handsaming.
+	SK	Vzdialený Lyrion Music Server môže súbory konvertovať do formátu, ktorý sa dá prehrať bez ďalšieho spracovania.
 	SV	Du kan intruera den andra Lyrion Music Servern att den skall konvertera till ett filformat som kan spelas utan ytterligare bearbetning.
+	ZH_CN	您可以让远程 Lyrion Music Server 转换为无需进一步处理即可播放的格式。
 
 PLUGIN_REMOTE_LIBRARY_SETUP_UPNP
 	CA	Client UPnP/DLNA
@@ -281,7 +312,9 @@ PLUGIN_REMOTE_LIBRARY_SETUP_UPNP
 	NN	UPnP/DLNA-klient
 	PL	Klient UPnP/DLNA
 	RU	Клиент UPnP/DLNA
+	SK	Klient UPnP/DLNA
 	SV	UPnP/DLNA-klient
+	ZH_CN	UPnP/DLNA 客户端
 
 PLUGIN_REMOTE_LIBRARY_UPNP_DESC
 	CA	El Lyrion Music Server hauria de buscar altres servidors multimèdia UPnP/DLNA a la vostra xarxa?
@@ -300,7 +333,9 @@ PLUGIN_REMOTE_LIBRARY_UPNP_DESC
 	NN	Vil du at Lyrion Music Server skal sjå etter andre UPnP/DLNA-medietenarar i nettverket?
 	PL	Czy program Lyrion Music Server ma wyszukać inne serwery multimediów UPnP/DLNA w sieci?
 	RU	Выполнить поиск других медиа-серверов UPnP/DLNA в вашей сети?
+	SK	Má Lyrion Music Server hľadať v sieti ďalšie mediálne servery UPnP/DLNA?
 	SV	Ska Lyrion Music Server söka efter andra UPnP/DLNA-medieservrar på nätverket?
+	ZH_CN	Lyrion Music Server 是否应在网络中查找其他 UPnP/DLNA 媒体服务器？
 
 PLUGIN_REMOTE_LIBRARY_UPNP_ENABLE
 	CA	Activat, busca altres servidors multimèdia UPnP/DLNA.
@@ -319,7 +354,9 @@ PLUGIN_REMOTE_LIBRARY_UPNP_ENABLE
 	NN	På, sjå etter andre UPnP/DLNA-medietenarar.
 	PL	Włączone, znajdź inne serwery multimediów UPnP/DLNA.
 	RU	Включено, поиск других медиа-серверов UPnP/DLNA.
+	SK	Zapnuté, hľadať ďalšie mediálne servery UPnP/DLNA.
 	SV	Ja: Sök efter andra UPnP/DLNA-medieservrar.
+	ZH_CN	已启用，查找其他 UPnP/DLNA 媒体服务器。
 
 PLUGIN_REMOTE_LIBRARY_UPNP_DISABLE
 	CA	Desactivat, no es busca altres servidors multimèdia UPnP/DLNA.
@@ -338,7 +375,9 @@ PLUGIN_REMOTE_LIBRARY_UPNP_DISABLE
 	NN	Av. Lyrion Music Server ser ikkje etter andre UPnP/DLNA-medietenarar.
 	PL	Wyłączone, nie wyszukuj innych serwerów multimediów UPnP/DLNA.
 	RU	Отключено, не выполнять поиск других медиа-серверов UPnP/DLNA.
+	SK	Vypnuté, nehľadať ďalšie mediálne servery UPnP/DLNA.
 	SV	Nej: Sök inte efter andra UPnP/DLNA-medieservrar.
+	ZH_CN	已禁用，不查找其他 UPnP/DLNA 媒体服务器。
 
 PLUGIN_REMOTE_LIBRARY_REMOTE_LMS
 	CA	Lyrion Music Servers remots
@@ -352,7 +391,9 @@ PLUGIN_REMOTE_LIBRARY_REMOTE_LMS
 	NL	Externe Lyrion Music Servers
 	NN	Eksterne Lyrion-tenarar
 	PL	Zdalne instancje Lyrion Music Server
+	SK	Vzdialené servery Lyrion Music Server
 	SV	Externa Lyrion Music Servrar
+	ZH_CN	远程 Lyrion Music Server
 
 PLUGIN_REMOTE_LIBRARY_REMOTE_LMS_DESC
 	CA	En determinades circumstàncies, els Lyrion Music Server remots no es poden descobrir automàticament (per exemple, quan s'utilitza una connexió VPN). Podeu introduir manualment les adreces dels servidors per resoldre aquests casos. Podeu utilitzar adreces IP o noms de domini completament qualificats. El port normalment és 9000, però pot ser diferent. Si us plau, comproveu-ho al vostre servidor remot.
@@ -366,10 +407,11 @@ PLUGIN_REMOTE_LIBRARY_REMOTE_LMS_DESC
 	NL	Onder bepaalde omstandigheden kunnen Lyrion Music Servers niet automatisch worden gevonden (bv. bij gebruik van een VPN-verbinding). In dit geval kun je het serveradres handmatig invoeren. Je kunt hiervoor het IP-adres of complete domeinnaam gebruiken. De standaard poort is 9000, maar kan afwijken. Kijk dit na op je externe server.
 	NN	I nokre tilfelle kan ikkje eksterne Lyrion-tenarar oppdagast automatisk (t.d. når du brukar ei VPN-tilkopling). Du kan då skrive inn tenaradressa manuelt, anten med IP-adresse eller fullt domenenamn. Standardporten er 9000, men kan vere ein annan - sjekk den eksterne tenaren.
 	PL	W pewnych przypadkach zdalne instancje Lyrion Music Server mogą nie zostać wykryte automatycznie (np. wtedy, gdy używane jest połącznie VPN). Możesz ręcznie podać adresy IP serwerów, możesz również użyć nazw domen. Port to zwykle 9000, ale może być inny. Proszę sprawdzić konfigurację zdalnego serwera.
+	SK	Za určitých okolností nie je možné vzdialené servery Lyrion Music Server nájsť automaticky (napr. pri pripojení cez VPN). Pre takéto prípady môžete adresy serverov zadať ručne. Môžete použiť IP adresy alebo úplné doménové mená. Port je zvyčajne 9000, ale môže byť aj iný. Overte si to na vzdialenom serveri.
 	SV	Vid vissa omständigheter kan externa Lyrion Music servrar inte hittas automatiskt (t.ex. om en VPN används). I dessa fall kan du ange serveradressen antingen med IP-adressen eller fullt domännamn. Standardporten är 9000, men kan vara ändrat, kontrollera den externa servern.
+	ZH_CN	在某些情况下远程 Lyrion Music Server 无法被自动发现（例如使用 VPN 连接时）。您可以手动输入服务器地址来应对这些情况。可以使用 IP 地址或完整域名。端口通常是 9000，但也可能不同，请检查您的远程服务器。
 
 PLUGIN_REMOTE_LIBRARY_REMOTE_LMS_PROMPT
-	CA	http://yourserver:<Port> or http://<IP address>:9000
 	CS	http://vasserver:<port> nebo http://<IP adresa>:9000
 	DA	http://dinserver:<Port> or http://<IP addresse>:9000
 	DE	http://deinserver:<Port> oder http://<IP-Adresse>:9000
@@ -380,7 +422,9 @@ PLUGIN_REMOTE_LIBRARY_REMOTE_LMS_PROMPT
 	NL	http://jouwserver:<Poort> of http://<IP-adres>:9000
 	NN	http://tenaren-din:<Port> eller http://<IP-adresse>:9000
 	PL	http://twojserwer:<Port> lub http://<adres IP>:9000
+	SK	http://vasserver:<Port> alebo http://<IP adresa>:9000
 	SV	http://dinserver:<Port> eller http://<IP adress>:9000
+	ZH_CN	http://yourserver:<Port> 或 http://<IP address>:9000
 
 PLUGIN_REMOTE_LIBRARY_IGNORE_MENU
 	CA	Ignora els menús UPnP/DLNA
@@ -394,7 +438,9 @@ PLUGIN_REMOTE_LIBRARY_IGNORE_MENU
 	NL	UPnP/DLNA Menu's negeren
 	NN	Oversjå UPnP-/DLNA-menyar
 	PL	Ignorowanie menu UPnP/DLNA
+	SK	UPnP/DLNA – ignorované ponuky
 	SV	Ignorera UPnP-/DLNA-menyer
+	ZH_CN	UPnP/DLNA 忽略的菜单
 
 PLUGIN_REMOTE_LIBRARY_IGNORE_MENU_DESC
 	CA	Defineix una llista de noms de menús separats per comes, que s'han d'ignorar quan es navega per fonts UPnP/DLNA. Això pot incloure, per exemple, menús que proporcionen imatges, vídeos o altres continguts multimèdia que no siguin aplicables a Squeezebox. Deixa aquest camp buit si no voleu ometre cap carpeta.
@@ -408,7 +454,9 @@ PLUGIN_REMOTE_LIBRARY_IGNORE_MENU_DESC
 	NL	Maak een met komma's gescheiden lijst van menu-items, die tijdens het browsen van UPnP/DLNA moeten worden genegeerd. Dit kunnen menu's zijn die verwijzen naar foto's, video's, of andere media die niet van toepassing zijn op de Squeezebox. Laat het veld leeg als je geen enkele map wilt overslaan.
 	NN	Lag ei kommadelt liste over menynamn som skal oversjåast når du blar i UPnP-/DLNA-kjelder. Ho kan til dømes innehalde menyar med bilete, videoar eller andre mediefiler som ikkje kan brukast med Squeezebox. La feltet stå tomt viss du ikkje vil hoppe over nokon mapper.
 	PL	Podaj listę (rozdzieloną przecinkami) nazw elementów menu, które mają być zignorowane podczas przeglądania źródeł UPnP/DLNA. Ta lista może zawierać np. elementy menu kierujące do zdjęć, filmów lub innych mediów nieobsługiwanych przez Squeezebox. Pozostaw pole puste, jeśli chcesz, aby wszystkie pozycje menu były dostępne.
+	SK	Zadajte zoznam názvov ponúk oddelených čiarkami, ktoré sa majú pri prehliadaní zdrojov UPnP/DLNA ignorovať. Môžu to byť napr. ponuky s obrázkami, videami alebo inými médiami, ktoré Squeezebox nedokáže použiť. Ak nechcete vynechať žiadny priečinok, nechajte pole prázdne.
 	SV	Ange en kommaseparerad lista av mappar som skall ignoreras när du bläddrar på UPnP/DLNA servrar. Det kan vara mappar med bilder, videor ellear annan media som inte kan spelas på en Squeezebox-spelare.
+	ZH_CN	输入以逗号分隔的菜单名称列表，浏览 UPnP/DLNA 来源时将忽略这些菜单。例如可包含图片、视频等不适用于 Squeezebox 的媒体菜单。如果不想跳过任何文件夹，请留空。
 
 PLUGIN_REMOTE_LIBRARY_IGNORE_MENU_DEFAULT
 	CA	Pel·lícules, Vídeo, Fotografies, Imatges
@@ -422,4 +470,5 @@ PLUGIN_REMOTE_LIBRARY_IGNORE_MENU_DEFAULT
 	NL	Films, Video's, Foto's, Afbeeldingen
 	NN	Filmar, videoklipp, bilete, image-filer
 	PL	Movies, Video, Pictures, Images, Filmy, Obrazy, Zdjęcia, Wideo
+	SK	Filmy, Video, Obrázky, Fotografie
 	SV	Film, Video, Fotos, Bilder, Videos, Foto, Bild

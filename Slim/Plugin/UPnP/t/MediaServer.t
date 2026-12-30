@@ -11,7 +11,7 @@ use Net::UPnP::ControlPoint;
 use Net::UPnP::AV::MediaServer;
 use XML::Fast;
 
-plan tests => 262;
+plan tests => 265;
 
 # Force a server to use, in case there is more than one on the network
 my $force_ip = shift;
@@ -1327,6 +1327,36 @@ my $playlist;
 
 	like( $track->{'-id'}, qr{^/t/\d+$}, 'Revue Search result id ok' );
 	is( $track->{'-parentID'}, '/t', 'Revue Search result parentID ok' );
+}
+
+# WiiM Home app queries
+{
+	my ( $albumName, $artistName ) = map { ( my $s = $_ ) =~ s/"//g; $s } $album->{'dc:title'}, $artist->{'dc:title'};
+
+	for my $test (
+		[ 'imageItem', 'upnp:class derivedfrom "object.item.imageItem" and @refID exists false' ],
+		[ 'album', qq{upnp:class = "object.container.album.musicAlbum" and (upnp:album contains "$albumName" or dc:title contains "$albumName" or upnp:artist contains "$albumName")}, qr{^/l/\d+/t$} ],
+		[ 'artist', qq{upnp:class = "object.container.person.musicArtist" and (dc:title contains "$artistName" or upnp:artist contains "$artistName")}, qr{^/a/\d+/l$} ],
+	) {
+		my ( $name, $criteria, $id_re ) = @{$test};
+
+		my $res = _action( $cd, 'Search', {
+			ContainerID    => 0,
+			SearchCriteria => $criteria,
+			Filter         => '*',
+			StartingIndex  => 0,
+			RequestedCount => 10,
+			SortCriteria   => '',
+		} );
+
+		if ( !$id_re ) {
+			is( $res->{TotalMatches}->{t}, 0, "WiiM $name Search TotalMatches is 0" );
+			next;
+		}
+
+		my $menu = xml2hash( $res->{Result}->{t}, text => 't', array => [ 'container' ] );
+		like( $menu->{'DIDL-Lite'}->{container}->[0]->{'-id'}, $id_re, "WiiM $name Search result id ok" );
+	}
 }
 exit;
 

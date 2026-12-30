@@ -16,7 +16,9 @@ PLUGIN_SONGSCANNER
 	NN	Songsøk
 	PL	Moduł przeszukiwania utworów
 	RU	Сканер песен
+	SK	Posun v skladbe
 	SV	Låtsökaren
+	ZH_CN	歌曲扫描器
 
 PLUGIN_SONGSCANNER_DESC
 	CA	Interfície de reproductor per saltar a posicions arbitràries dins de la cançó que s'està reproduint actualment (només Squeezebox Classic, Squeezebox Boom, Transporter)
@@ -34,7 +36,9 @@ PLUGIN_SONGSCANNER_DESC
 	NN	Spelargrensesnitt for å gå til vilkårlege plasseringar i songen som blir spelt av (Squeezebox Classic, Squeezebox Boom, Transporter)
 	PL	Interfejs odtwarzacza umożliwiający przejście do dowolnego miejsca w aktualnie odtwarzanym utworze (Squeezebox Classic, Squeezebox Boom, Transporter)
 	RU	Интерфейс плеера для перехода в произвольную позицию воспроизводимой песни (Squeezebox Classic, Squeezebox Boom, Transporter)
+	SK	Rozhranie prehrávača na skok na ľubovoľné miesto v práve prehrávanej skladbe (len Squeezebox Classic, Squeezebox Boom, Transporter)
 	SV	Spelargränssnitt för att hoppa till godtyckliga ställen i låten som spelas upp (Squeezebox Classic, Squeezebox Boom, Transporter)
+	ZH_CN	用于在当前播放歌曲内跳转到任意位置的播放器界面（仅限 Squeezebox Classic、Squeezebox Boom、Transporter）
 
 PLUGIN_SONGSCANNER_SET
 	CA	Temps:
@@ -52,7 +56,9 @@ PLUGIN_SONGSCANNER_SET
 	NN	Klokkeslett:
 	PL	Czas:
 	RU	Время:
+	SK	Čas:
 	SV	Tid:
+	ZH_CN	时间：
 
 PLUGIN_SONGSCANNER_ERR_UNKNOWNSIZE
 	CA	No es pot escanejar la pista perquè se'n desconeix la durada
@@ -70,7 +76,9 @@ PLUGIN_SONGSCANNER_ERR_UNKNOWNSIZE
 	NN	Kan ikkje spole gjennom sporet fordi varigheita er ukjend
 	PL	Nie można przeszukać utworu z powodu nieznanego czasu trwania
 	RU	Поиск внутри дорожки невозможен, поскольку неизвестна длительность
+	SK	Skladbou nie je možné posúvať, dĺžka nie je známa
 	SV	Det går inte att söka igenom spåret eftersom varaktigheten är okänd
+	ZH_CN	无法扫描曲目，因为时长未知
 
 PLUGIN_SONGSCANNER_ERR_NOTRACK
 	CA	Cap pista
@@ -88,7 +96,9 @@ PLUGIN_SONGSCANNER_ERR_NOTRACK
 	NN	Ingen spor
 	PL	Brak utworu
 	RU	Нет дорожки
+	SK	Žiadna skladba
 	SV	Inget spår
+	ZH_CN	没有曲目
 
 PLUGIN_SONGSCANNER_MAX_RATE_FWD
 	CA	S'ha assolit la velocitat màxima d'avanç ràpid
@@ -106,7 +116,9 @@ PLUGIN_SONGSCANNER_MAX_RATE_FWD
 	NN	Høgaste spolefart framover er nådd
 	PL	Osiągnięto maksymalną szybkość przewijania do przodu
 	RU	Достигнута макс. скорость перемотки вперед
+	SK	Dosiahnutá maximálna rýchlosť pretáčania dopredu
 	SV	Maximal framspolningstakt har uppnåtts
+	ZH_CN	已达最大快进速度
 
 PLUGIN_SONGSCANNER_MAX_RATE_REW
 	CA	S'ha assolit la velocitat màxima de rebobinat
@@ -124,4 +136,6 @@ PLUGIN_SONGSCANNER_MAX_RATE_REW
 	NN	Høgaste spolefart bakover er nådd
 	PL	Osiągnięto maksymalną szybkość przewijania do tyłu
 	RU	Достигнута макс. скорость перемотки назад
+	SK	Dosiahnutá maximálna rýchlosť pretáčania dozadu
 	SV	Maximal tillbakaspolningstakt har uppnåtts
+	ZH_CN	已达最大快退速度
