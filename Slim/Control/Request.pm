@@ -119,6 +119,7 @@ my $request = Slim::Control::Request::executeRequest($client, ['stop']);
  Y    playlist        add|append                  <item> (item can be a song, playlist or directory) <title> (override)
  Y    playlist        addalbum                    <genre>                     <artist>         <album>  <songtitle>
  Y    playlist        addtracks                   <searchterms>
+ Y    playlist        askshown                    songs:<space-separated URLs> [start:<index>]
  Y    playlist        clear
  Y    playlist        delete                      <index>
  Y    playlist        deletealbum                 <genre>                     <artist>         <album>  <songtitle>
@@ -132,6 +133,7 @@ my $request = Slim::Control::Request::executeRequest($client, ['stop']);
  Y    playlist        loadtracks                  <searchterms>
  Y    playlist        move                        <fromindex>                 <toindex>
  Y    playlist        play|load|resume            <item> (item can be a song, playlist or directory) <title> (override) <fadeInSecs>
+ Y    playlist        playshown                   <array of URLs> [start:<index>] [single:1]
  Y    playlist        playtracks                  <searchterms>
  Y    playlist        repeat                      <0|1|2|?|>
  Y    playlist        shuffle                     <0|1|2|?|>
@@ -568,6 +570,8 @@ sub init {
 	addDispatch(['playlist',       'jump',           '_index',     '_fadein', '_noplay', '_seekdata'], [1, 0, 0, \&Slim::Control::Commands::playlistJumpCommand]);
 	addDispatch(['playlist',       'load',           '_item'],                                         [1, 0, 1, \&Slim::Control::Commands::playlistXitemCommand]);
 	addDispatch(['playlist',       'loadalbum',      '_genre',     '_artist',     '_album', '_title'], [1, 0, 0, \&Slim::Control::Commands::playlistXalbumCommand]);
+	addDispatch(['playlist',       'askshown'],                                                        [1, 1, 1, \&Slim::Control::Queries::playlistAskShownQuery]);
+	addDispatch(['playlist',       'playshown',      '_songs'],                                        [1, 0, 1, \&Slim::Control::Commands::playlistPlayShownCommand]);
 	addDispatch(['playlist',       'loadtracks',     '_what',      '_listref',    '_fadein', '_index'],[1, 0, 0, \&Slim::Control::Commands::playlistXtracksCommand]);
 	addDispatch(['playlist',       'modified',       '?'],                                             [1, 1, 0, \&Slim::Control::Queries::playlistXQuery]);
 	addDispatch(['playlist',       'move',           '_fromindex', '_toindex'],                        [1, 0, 0, \&Slim::Control::Commands::playlistMoveCommand]);

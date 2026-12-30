@@ -905,6 +905,7 @@ sub _cliQuery_done {
 				# we go to xxx items from xx items :)
 				my $base; my $params = {};
 				my $pageLink;
+				my ($songs, $startOf);
 
 				if ($menuMode) {
 					if (!$feedActions->{'allAvailableActionsDefined'}) {
@@ -1005,6 +1006,31 @@ sub _cliQuery_done {
 						params      => $request->getParamsCopy(),
 					};
 
+					# The songs of the list as it is now. A tap sends them back, so that it plays what was shown.
+					($songs, $startOf) = _shownSongs($items) if !$xmlBrowseInterimCM && !$subFeed->{'offset'} && $count == @$items;
+					if ( $songs ) {
+						# SqueezePlay uses the latest chunk's actions for earlier rows too.
+						# Playback can stop between chunks, taking askShown away.
+						my $action = $defeatDestructiveTouchToPlay ? 'ask' : 'play';
+						my $list = join(' ', @$songs);
+						$request->addResult('playlist_timestamp', Slim::Utils::Misc::safe_md5_hex("$action $list"));
+
+						$base->{'actions'}->{'playShown'} = {
+							player      => 0,
+							cmd         => ['playlist', 'playshown', $songs],
+							itemsParams => 'shown',
+							params      => $playalbum ? {} : { single => 1 },
+							nextWindow  => 'nowPlaying',
+						};
+						$base->{'actions'}->{'askShown'} = {
+							player      => 0,
+							cmd         => ['playlist', 'askshown'],
+							itemsParams => 'shown',
+							params      => { songs => $list }, # SqueezePlay takes no list for a command that opens a menu
+							window      => {isContextMenu => 1},
+						} if $defeatDestructiveTouchToPlay;
+					}
+
 					$request->addResult('base', $base);
 				}
 
@@ -1085,7 +1111,7 @@ sub _cliQuery_done {
 						my $touchToPlay = defined(touchToPlay($item)) + 0;
 
 						# if showBriefly is 1, send the name as a showBriefly
-						if ($item->{showBriefly} and ( $nameOrTitle ) ) {
+						if (_isPopup($item, $nameOrTitle)) {
 							$client->showBriefly({
 										'jive' => {
 											'type'    => 'popupplay',
@@ -1105,7 +1131,7 @@ sub _cliQuery_done {
 						}
 
 						# wrap = 1 and type = textarea render in the single textarea area above items
-						if ( $item->{name} && $item->{wrap} || $item->{type} && $item->{type} eq 'textarea' ) {
+						if (_isTextArea($item)) {
 							$window->{textarea} = $item->{name};
 
 							# Skip this item
@@ -1164,8 +1190,9 @@ sub _cliQuery_done {
 						}
 
 						my $service = _linkService($item->{'menuLink'});
+						my $shown = $startOf && defined $startOf->[$itemIndex];
 						# A song link can't play its siblings. Leave automatic album playback on the page.
-						my $playFromList = $touchToPlay && $item->{'playall'} && $playalbum && !$defeatDestructiveTouchToPlay;
+						my $playFromList = $touchToPlay && $item->{'playall'} && $playalbum && !$shown && !$defeatDestructiveTouchToPlay;
 						my $useLink = $service eq $query && !$playFromList;
 
 						my %address;
@@ -1301,6 +1328,12 @@ sub _cliQuery_done {
 								# not currently supported by 7.5 client
 								$hash{'goAction'} = 'playControl';
 								$hash{'playControlParams'} = {xmlbrowserPlayControl=>"$itemIndex"};
+							}
+
+							if ($shown) {
+								$hash{'shown'} = { start => 0 + $startOf->[$itemIndex] };
+								$hash{'playAction'} = 'playShown';
+								$hash{'goAction'} = $defeatDestructiveTouchToPlay ? 'askShown' : 'playShown';
 							}
 						}
 						else {
@@ -1806,6 +1839,41 @@ sub hasAudio {
 	else {
 		return undef;
 	}
+}
+
+# playAsShown says the URL can be queued without setting metadata first. If even one
+# song needs the plugin, keep the usual actions for the entire list.
+sub _shownSongs {
+	my $items = shift;
+	my (@songs, @startOf);
+
+	for my $i (0 .. $#$items) {
+		my $item = $items->[$i];
+		next unless $item->{'playall'};
+		next if $item->{'ignore'} || _isTextArea($item) || _isPopup($item);
+
+		my $touch = touchToPlay($item);
+		my $url = $item->{'play'} || ($item->{'enclosure'} && $item->{'enclosure'}->{'url'}) || ($touch && $item->{'url'});
+		next unless $touch || $url; # skip headings, not songs the plugin plays by command
+		return unless $touch && $item->{'playAsShown'};
+		return unless $url && !ref $url && $url !~ /\s/; # askShown sends space-separated URLs
+
+		$startOf[$i] = scalar @songs;
+		push @songs, $url;
+	}
+
+	return (\@songs, \@startOf) if @songs;
+	return;
+}
+
+sub _isPopup {
+	my ($item, $title) = @_;
+	return $item->{'showBriefly'} && ($title // getTitle($item->{'name'}, $item));
+}
+
+sub _isTextArea {
+	my $item = shift;
+	return ($item->{'name'} && $item->{'wrap'}) || ($item->{'type'} || '') eq 'textarea';
 }
 
 sub touchToPlay {

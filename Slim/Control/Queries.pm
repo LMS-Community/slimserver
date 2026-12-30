@@ -2715,6 +2715,49 @@ sub playlistPlaylistsinfoQuery {
 }
 
 
+# What to do with a song of a list, see base.actions.askShown in Slim::Control::XMLBrowser
+sub playlistAskShownQuery {
+	my $request = shift;
+
+	my $start = $request->getParam('start') // 0;
+	my $list = $request->getParam('songs') // '';
+	my @songs = split(/ /, $list, -1);
+
+	if (ref $list || $start !~ /\A[0-9]+\z/ || $start >= @songs || grep { !length || /\s/ } @songs) {
+		$request->setStatusBadParams();
+		return;
+	}
+
+	my $song = $songs[$start];
+	my $canIcons = $request->client->revision !~ /^7\.[0-7]/;
+	my $cnt = 0;
+
+	foreach (
+		['ADD_TO_END', 'item_add', 'parentNoRefresh', 'addtracks', [$song]],
+		['PLAY_NEXT', 'item_insert', 'parentNoRefresh', 'inserttracks', [$song]],
+		['PLAY_THIS_SONG', 'item_play', 'nowPlaying', 'loadtracks', [$song]],
+		['JIVE_PLAY_ALL_SONGS', 'item_playall', 'nowPlaying', 'loadtracks', \@songs, '', $start],
+	) {
+		my ($text, $style, $nextWindow, $command, @args) = @$_;
+
+		$request->setResultLoopHash('item_loop', $cnt++, {
+			text    => $request->string($text),
+			style   => $canIcons || $style =~ /add|play$/ ? $style : 'itemNoAction',
+			actions => {
+				go => {
+					player     => 0,
+					cmd        => ['playlist', $command, 'listref', @args],
+					nextWindow => $nextWindow,
+				},
+			},
+		});
+	}
+
+	$request->addResult('offset', 0);
+	$request->addResult('count', $cnt);
+	$request->setStatusDone();
+}
+
 sub playlistXQuery {
 	my $request = shift;
 
