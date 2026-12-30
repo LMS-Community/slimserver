@@ -96,22 +96,8 @@ sub source {
 sub on_connect_do {
 	my $class = shift;
 
-	my $pragmaSynchronousOff = 'PRAGMA synchronous = OFF';
-	if ( main::SCANNER ) {
-		# Avoid error "Safety level may not be changed inside a
-		# transaction".  This happens because, when running with
-		# AutoCommit => 0, a transaction will already have
-		# implicitly been started for us.
-		$pragmaSynchronousOff = join(
-			'; ',
-			'END TRANSACTION',
-			$pragmaSynchronousOff,
-			'BEGIN TRANSACTION',
-		);
-	}
-
 	my $sql = [
-		$pragmaSynchronousOff,
+		'PRAGMA synchronous = OFF',
 		'PRAGMA journal_mode = WAL',
 		'PRAGMA foreign_keys = ON',
 		'PRAGMA wal_autocheckpoint = ' . (main::SCANNER ? 10000 : 200),
@@ -124,6 +110,25 @@ sub on_connect_do {
 	# Default temp_store is to create disk files to save memory
 	# Highmem we'll let it use memory
 	push @{$sql}, 'PRAGMA temp_store = MEMORY' if $prefs->get('dbhighmem');
+
+	if ( main::SCANNER ) {
+		# The scanner connects with AutoCommit => 0, so every statement starts a
+		# transaction. But "synchronous" can't be changed inside a transaction, and
+		# "foreign_keys" would silently be ignored. Leave transaction mode while
+		# setting the pragmas.
+		my $pragmas = $sql;
+
+		$sql = [ sub {
+			my $dbh = shift->dbh;
+
+			$dbh->{AutoCommit} = 1;
+			$dbh->do($_) for @{$pragmas};
+			$dbh->{AutoCommit} = 0;
+
+			# DBIx::Class expects a list of further statements to run
+			return [];
+		} ];
+	}
 
 	return $sql;
 }
