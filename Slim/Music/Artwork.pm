@@ -57,6 +57,8 @@ tie my %lastFile, 'Tie::Cache::LRU', 128;
 my %findArtCache;
 my $imageTypesRegex;
 
+my $filenameCleanupRegex = qr#[\\/:*?"<>|]#;
+
 # Public class methods
 sub findStandaloneArtwork {
 	my ( $class, $trackAttributes, $deferredAttributes, $dirurl ) = @_;
@@ -101,11 +103,7 @@ sub findStandaloneArtwork {
 
 				if ( my $coverName = Slim::Music::TitleFormatter::infoFormat( $track, $formatStr, undef, $meta ) ) {
 					$coverName .= $suffix;
-
-					if ( main::ISWINDOWS ) {
-						# Remove illegal characters from filename.
-						$coverName =~ s/\\|\/|\:|\*|\?|\"|<|>|\|//g;
-					}
+					$coverName =~ s/$filenameCleanupRegex//g;
 
 					# Generating a pathname from tags is dangerous because the filesystem
 					# encoding may not match the locale, but that is the best guess that we have.
@@ -122,11 +120,7 @@ sub findStandaloneArtwork {
 				}
 			}
 			elsif ( defined $coverFormat ) {
-				if ( main::ISWINDOWS ) {
-					# Remove illegal characters from filename.
-					$coverFormat =~ s/\\|\/|\:|\*|\?|\"|<|>|\|//g;
-				}
-
+				$coverFormat =~ s/$filenameCleanupRegex//g;
 				unshift @files, $coverFormat;
 			}
 		}

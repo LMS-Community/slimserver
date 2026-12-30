@@ -19,7 +19,7 @@ L<Slim::Music::ContributorPictureScan>
 use strict;
 
 use File::Basename qw(dirname basename);
-use File::Spec::Functions qw(catdir catfile);
+use File::Spec::Functions qw(catfile);
 use Path::Class;
 use Scalar::Util qw(looks_like_number);
 
@@ -30,9 +30,10 @@ use Slim::Utils::Prefs;
 use Slim::Utils::Scanner::Local;
 
 my $log = logger('scan.import');
+my $scannerLog = logger('scan.scanner');
 my $prefs = preferences('server');
 
-my ($dbh, $sth_album_folders, $sth_contributor_picture, $sth_update_contributor_picture, @artworkFolders, $specs, @userDefinedRolesToInclude, $i);
+my ($dbh, $sth_album_folders, $sth_contributor_picture, $sth_update_contributor_picture, $sth_get_image, $sth_insert_image, @artworkFolders, $specs, @userDefinedRolesToInclude, $i);
 my ($ALBUMARTIST_ROLE, $ARTIST_ROLE, $BAND_ROLE);
 
 # when walking up the folder hierarchy, don't go above these folders
@@ -58,6 +59,11 @@ sub startArtworkScan {
 	}
 
 	$dbh = Slim::Schema->dbh;
+
+	$dbh->do('DROP TABLE IF EXISTS scanned_pics');
+	# cache of the folders we've read and the pictures found in them; a row with an empty name marks a folder
+	my $createTemporary = (main::INFOLOG && $scannerLog->is_info) ? '' : 'TEMPORARY';
+	$dbh->do("CREATE $createTemporary TABLE scanned_pics (folder TEXT, name TEXT, file TEXT, PRIMARY KEY (folder, name))");
 
 	$ALBUMARTIST_ROLE = Slim::Schema::Contributor->typeToRole('ALBUMARTIST');
 	$ARTIST_ROLE = Slim::Schema::Contributor->typeToRole('ARTIST');
@@ -89,6 +95,17 @@ sub startArtworkScan {
 		SET portrait = ?, portraitid = ?
 		WHERE id = ?
 	});
+
+	$sth_get_image = $dbh->prepare_cached(q(
+		SELECT file
+		FROM scanned_pics
+		WHERE folder = ? AND name = ?
+	));
+
+	$sth_insert_image = $dbh->prepare_cached(q(
+		INSERT OR IGNORE INTO scanned_pics (folder, name, file)
+		VALUES (?, ?, ?)
+	));
 
 	my $roles = join( ',', Slim::Utils::Misc::uniq(
 		grep {
@@ -134,6 +151,8 @@ sub startArtworkScan {
 		count    => $count,
 		progress => $progress,
 	}) ) {}
+
+	$dbh->do('DROP TABLE IF EXISTS scanned_pics') unless main::INFOLOG && $scannerLog->is_info;
 
 	main::INFOLOG && $log->info("Finished scan for contributor pictures.");
 
@@ -216,7 +235,7 @@ sub _getArtistPhotoURL {
 			} @{$sth_album_folders->fetchall_arrayref({})} );
 
 			ALBUMFOLDER: while (my $path = shift @albumFolders) {
-				if (-d $path) {
+				if (_indexFolder($path)) {
 					my $dir = Path::Class::dir($path);
 
 					# check parent/grandparent folder, assuming many have a music/artist/album/(CDx) hierarchy
@@ -303,20 +322,54 @@ sub imageInFolder {
 
 	main::INFOLOG && $log->info("Trying to find artwork in $folder for pictures called " . join(', ', map { "'$_'" } @names));
 
-	my $file;
+	$folder = _indexFolder($folder) || return;
 
-	LOOKUP: foreach my $name (@names) {
-		foreach my $ext ('jpg', 'png', 'jpeg', 'JPG', 'PNG', 'JPEG') {
-			my $candidate = catdir($folder, $name . ".$ext");
+	foreach my $name (@names) {
+		foreach my $ext ('jpg', 'png', 'jpeg') {
+			my $key = _pictureKey(Slim::Utils::Unicode::utf8decode("$name.$ext"));
+			my $picture = $dbh->selectrow_arrayref($sth_get_image, undef, $folder, $key);
 
-			if (-f $candidate) {
-				$file = $candidate;
-				last LOOKUP;
-			}
+			return $picture->[0] if $picture;
 		}
 	}
 
-	return $file;
+	return;
+}
+
+# Read a folder's pictures into scanned_pics, unless we've done so before.
+# Returns the folder's native path if it exists.
+sub _indexFolder {
+	my $folder = Slim::Utils::Unicode::encode_locale(shift);
+
+	my $known = $dbh->selectrow_arrayref($sth_get_image, undef, $folder, '');
+	return $known->[0] ? $folder : undef if $known;
+
+	my $exists = -d $folder ? 1 : 0;
+
+	if ($exists && opendir(my $dirHandle, $folder)) {
+		# sorted, to consistently pick the same file if names only differ in case
+		foreach my $item (sort readdir($dirHandle)) {
+			next unless $item =~ /\.(?:jpe?g|png)$/i;
+
+			my $file = catfile($folder, $item);
+			next unless -f $file;
+
+			$sth_insert_image->execute($folder, _pictureKey(Slim::Utils::Unicode::utf8decode_locale($item)), $file);
+		}
+
+		closedir($dirHandle);
+	}
+
+	$sth_insert_image->execute($folder, '', $exists);
+
+	return $exists ? $folder : undef;
+}
+
+# lookup key ignoring case and Unicode composition (macOS returns decomposed file names)
+sub _pictureKey {
+	# recomposeUnicode works on UTF-8 bytes, lc on characters
+	my $key = Slim::Utils::Unicode::recomposeUnicode(Slim::Utils::Unicode::utf8encode(shift));
+	return Slim::Utils::Unicode::utf8encode(lc(Slim::Utils::Unicode::utf8on($key)));
 }
 
 # Allow plugins etc. to register roles for which they want pictures to be read during the scan

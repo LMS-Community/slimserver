@@ -18,6 +18,7 @@ SAVE_PLAYLIST_NAME
 	NN	Lagre speleliste
 	PL	Zapisz listę odtwarzania
 	RU	Сохранить плей-лист
+	SK	Uložiť zoznam skladieb
 	SV	Spara spellista
 	ZH_CN	保存播放表
 
@@ -37,6 +38,7 @@ SAVE_PLAYLIST_NAME_DESC
 	NN	Lagre spelelister frå spelargrensesnittet
 	PL	Zapisz listy odtwarzania z interfejsu odtwarzacza
 	RU	Сохранить плей-листы из пользовательского интерфейса плеера
+	SK	Ukladanie zoznamov skladieb z rozhrania prehrávača
 	SV	Spara spellistor från spelargränssnittet
 
 PLAYLIST_OVERWRITE
@@ -56,6 +58,7 @@ PLAYLIST_OVERWRITE
 	NN	Gå til høgre for å byte ut den eksisterande spelelista:
 	PL	Przejdź w prawo, aby zastąpić istniejącą listę odtwarzania:
 	RU	Перейдите вправо, чтобы заменить существующий плей-лист:
+	SK	Vpravo nahradíte existujúci zoznam skladieb:
 	SV	Tryck på höger navigeringsknapp om du vill ersätta den befintliga spellistan:
 
 PLAYLIST_SAVE
@@ -76,6 +79,7 @@ PLAYLIST_SAVE
 	NN	Gå til høgre igjen for å lagre spelelista som:
 	PL	Ponownie w prawo, aby zapisać listę odtwarzania jako:
 	RU	Снова вправо, чтобы сохранить плей-лист как:
+	SK	Znova vpravo uložíte zoznam skladieb ako:
 	SV	Tryck på högerknappen igen för att spara spellistan som:
 	ZH_CN	保存播放表请按右方向键：
 
@@ -97,6 +101,7 @@ PLAYLIST_AS
 	NN	Lagre spelelista som:
 	PL	Zapisz bieżącą listę odtwarzania jako:
 	RU	Сохранить текущий плей-лист как:
+	SK	Uložiť aktuálny zoznam skladieb ako:
 	SV	Spara aktuell spellista som:
 	ZH_CN	保存当前的播放表：
 
@@ -118,6 +123,7 @@ PLAYLIST_SAVING
 	NN	Lagrar spelelista som:
 	PL	Zapisywanie bieżącej listy odtwarzania jako:
 	RU	Сохранение текущего плей-листа как:
+	SK	Ukladá sa aktuálny zoznam skladieb ako:
 	SV	Sparar aktuell låtlista som:
 	ZH_CN	正在保存当前的播放表：
 
@@ -139,6 +145,7 @@ NO_PLAYLIST_DIR
 	NN	Problem: Inga mappe for lagra spelelister.
 	PL	Problem: brak folderu Zapisana lista odtwarzania.
 	RU	Проблема: папка "Сохраненные плей-листы" отсутствует.
+	SK	Problém: chýba priečinok uložených zoznamov skladieb.
 	SV	Problem: Det finns ingen mapp för sparade spellistor.
 	ZH_CN	失误：播放表保存文件夹不存在
 
@@ -160,5 +167,6 @@ NO_PLAYLIST_DIR_MORE
 	NN	Du kan fikse dette i tenarinnstillingane.
 	PL	Przejdź do obszaru Ustawienia serwera, aby rozwiązać problem.
 	RU	Чтобы устранить неполадку, используйте настройки сервера.
+	SK	Opravte to v nastaveniach servera.
 	SV	Gå till Serverinställningar om du vill korrigera detta.
 	ZH_CN	请参考服务器配置以便修正

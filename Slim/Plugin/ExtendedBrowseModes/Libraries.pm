@@ -56,7 +56,7 @@ sub initLibraries {
 						OR 1 NOT IN (
 							SELECT 1
 							FROM tracks other
-							JOIN albums otheralbums ON other.album
+							JOIN albums otheralbums ON otheralbums.id = other.album
 							WHERE other.title = tracks.title
 							AND other.lossless
 							AND other.primary_artist = tracks.primary_artist

@@ -64,9 +64,9 @@ sub find {
 		# XXX how best to delete files in non-recursive mode?
 		# Delete the directory itself and all children
 		my $sthDelete = $dbh->prepare("DELETE FROM scanned_files WHERE url = ? OR url LIKE ?");
-		$sthDelete->execute($file, $file . '/%');
+		$sthDelete->execute($file, _likePrefix("${file}/"));
 		$sthDelete = $dbh->prepare("DELETE FROM scanned_pics WHERE folder_url = ? OR folder_url LIKE ?");
-		$sthDelete->execute($file, $file . '/%');
+		$sthDelete->execute($file, _likePrefix("${file}/"));
 	}
 
 	stat $path;
@@ -115,6 +115,17 @@ sub find {
 		# Item does not exist
 		$cb->(0);
 	}
+}
+
+# Get the right hand side of a LIKE expression to find URLs starting with $prefix.
+# Escaped URLs contain '%' (eg. %20), which LIKE would treat as a wildcard: "A%201/"
+# would match "A%202/B%201/", too.
+sub _likePrefix {
+	my $prefix = shift;
+
+	$prefix =~ s/([!%_])/!$1/g;
+
+	return "'${prefix}%' ESCAPE '!'";
 }
 
 sub rescan {
@@ -199,6 +210,7 @@ sub rescan {
 		push @{$paths}, @{$others};
 
 		my $basedir = Slim::Utils::Misc::fileURLFromPath($next);
+		my $inBasedir = _likePrefix($basedir);
 
 		$log->error("Connect to DB") unless main::SCANNER && $main::progress;
 		my $dbh = Slim::Schema->dbh;
@@ -238,7 +250,7 @@ sub rescan {
 					SELECT url FROM scanned_files
 					WHERE filesize != 0
 				)
-				AND             url LIKE '$basedir%'
+				AND             url LIKE $inBasedir
 				AND             `virtual` IS NULL
 				AND             content_type $ctFilter
 		} );
@@ -259,7 +271,7 @@ sub rescan {
 					SELECT url FROM tracks
 					WHERE id <= $maxTrackId
 				)
-				AND             url LIKE '$basedir%'
+				AND             url LIKE $inBasedir
 				AND             filesize != 0
 		} );
 
@@ -285,7 +297,7 @@ sub rescan {
 					AND ( $trackFilter )
 					AND tracks.content_type $ctFilter
 				)
-				WHERE  scanned_files.url LIKE '$basedir%'
+				WHERE  scanned_files.url LIKE $inBasedir
 		} );
 
 		my $changedOnlySQL = qq{
@@ -321,6 +333,7 @@ sub rescan {
 					SELECT DISTINCT(tracks.album) AS album
 					FROM   changed
 					JOIN   tracks ON changed.url = tracks.url
+					WHERE  tracks.album IS NOT NULL
 			} );
 		}
 
@@ -342,6 +355,7 @@ sub rescan {
 					SELECT DISTINCT(tracks.album) AS album
 					FROM changed
 						JOIN tracks ON changed.url = tracks.url
+					WHERE tracks.album IS NOT NULL
 			} );
 
 			# ... now, rebuild contributor_album
@@ -800,10 +814,11 @@ sub deleted {
 			# Bug 10636, FLAC+CUE doesn't use playlist_track entries for some reason
 			# so we need to find the virtual tracks by looking at the URL
 			if ( !scalar @{$ptracks} ) {
+				my $isVirtual = _likePrefix("$url#");
 				$sth = $dbh->prepare_cached( qq{
 					SELECT id, album, year
 					FROM   tracks
-					WHERE  url LIKE '$url#%'
+					WHERE  url LIKE $isVirtual
 					AND    `virtual` = 1
 				} );
 				$sth->execute;

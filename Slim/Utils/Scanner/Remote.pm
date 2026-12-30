@@ -216,41 +216,45 @@ sub scanURL {
 
 	my $timeout = preferences('server')->get('remotestreamtimeout');
 
-	my $send;
-	$send = sub {
-		my $http = Slim::Networking::Async::HTTP->new;
-		$http->send_request( {
-			request     => $request,
-			onRedirect  => \&handleRedirect,
-			onHeaders   => \&readRemoteHeaders,
-			onError     => sub {
-				my ( $http, $error ) = @_;
-
-				# server might be expecting HTTP/1.1 ("426 Upgrade Required")
-				if ($http->response && $http->response->code == 426 && $request->protocol eq 'HTTP/1.0') {
-					main::INFOLOG && $log->is_info && $log->info("$error - Server doesn't like HTTP/1.0 - retrying with HTTP/1.1");
-					$request->protocol('HTTP/1.1');
-					$send->();
-					return;
-				}
-
-				logError("Can't connect to remote server to retrieve playlist for, ", $request->uri, ": $error.");
-
-				$track->error( $error );
-
-				return $cb->( undef, $error, @{$pt} );
-			},
-			passthrough => [ $track, $args ],
-			Timeout     => $timeout,
-		} );
-	};
-
 	if ( $args->{delay} ) {
-		Slim::Utils::Timers::setTimer( undef, Time::HiRes::time() + $args->{delay}, $send );
+		Slim::Utils::Timers::setTimer( undef, Time::HiRes::time() + $args->{delay}, sub {
+			_sendScanRequest( $request, $track, $args, $cb, $pt, $timeout );
+		} );
 	}
 	else {
-		$send->();
+		_sendScanRequest( $request, $track, $args, $cb, $pt, $timeout );
 	}
+}
+
+# a named sub can retry itself without the self-referencing closure that would never be freed
+sub _sendScanRequest {
+	my ( $request, $track, $args, $cb, $pt, $timeout ) = @_;
+
+	my $http = Slim::Networking::Async::HTTP->new;
+	$http->send_request( {
+		request     => $request,
+		onRedirect  => \&handleRedirect,
+		onHeaders   => \&readRemoteHeaders,
+		onError     => sub {
+			my ( $http, $error ) = @_;
+
+			# server might be expecting HTTP/1.1 ("426 Upgrade Required")
+			if ($http->response && $http->response->code == 426 && $request->protocol eq 'HTTP/1.0') {
+				main::INFOLOG && $log->is_info && $log->info("$error - Server doesn't like HTTP/1.0 - retrying with HTTP/1.1");
+				$request->protocol('HTTP/1.1');
+				_sendScanRequest( $request, $track, $args, $cb, $pt, $timeout );
+				return;
+			}
+
+			logError("Can't connect to remote server to retrieve playlist for, ", $request->uri, ": $error.");
+
+			$track->error( $error );
+
+			return $cb->( undef, $error, @{$pt} );
+		},
+		passthrough => [ $track, $args ],
+		Timeout     => $timeout,
+	} );
 }
 
 =head2 addWMAHeaders( $request )
@@ -1202,6 +1206,11 @@ sub parsePlaylist {
 	# Link the found tracks with the playlist
 	$playlist->setTracks( \@results );
 
+	# the Song walks the list of its own scan: another player's scan of this URL replaces the playlist's
+	if ( my $song = $args->{song} ) {
+		$song->_entries( \@results ) unless $song->_entries;
+	}
+
 	if ( main::INFOLOG && $log->is_info ) {
 		$log->info( 'Found ' . scalar( @results ) . ' items in playlist ' . $playlist->url );
 		main::DEBUGLOG && $log->debug( map { $_->url . "\n" } @results );
@@ -1234,6 +1243,12 @@ sub parsePlaylist {
 				# we need to adjust the playlist
 				if ( blessed($result) && $result->id != $entry->id ) {
 					main::DEBUGLOG && $log->is_debug && $log->debug('Scanned track changed, updating playlist');
+
+					# the Song may already be playing this entry
+					my $song = $args->{song};
+					if ( $song && $song->_currentTrack && $song->_currentTrack->id == $entry->id ) {
+						$song->_currentTrack($result);
+					}
 
 					my $i = 0;
 					for my $e ( @results ) {

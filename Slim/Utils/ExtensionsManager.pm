@@ -434,6 +434,7 @@ sub getAllPluginRepos {
 				version => $args->{version} || $::VERSION,
 				lang    => $args->{lang} || $Slim::Utils::Strings::currentLang,
 				details => $args->{details},
+				sha     => $args->{sha},
 				cb      => sub {
 					my ($res, $info) = @_;
 					$args->{stepCb}->($res, $info, $repos{$repo}) if $args->{stepCb};
@@ -468,6 +469,20 @@ sub getAllPluginRepos {
 	);
 }
 
+# find an extension of the given type by the sha1 digest of its download in any of the known repositories
+sub findExtensionBySha {
+	my ($class, $type, $sha, $cb) = @_;
+
+	getAllPluginRepos({
+		type => $type,
+		sha  => $sha,
+		cb   => sub {
+			my ($entry) = grep { $_->{url} } @{ shift || [] };
+			$cb->($entry);
+		},
+	});
+}
+
 sub getExtensions {
 	my $args = shift;
 
@@ -486,7 +501,11 @@ sub getExtensions {
 		Slim::Networking::SimpleAsyncHTTP->new(
 			\&_parseResponse,
 			\&_noResponse,
-			{ args => $args, cache => 1 }
+			{ 
+				options => { MaxLineLength => 16 * 1024 },
+				args => $args, 
+				cache => 1 
+			}
 		)->get( $args->{'name'}, 'User-Agent' => Slim::Utils::Misc::userAgentString('legacy') );
 	}
 }
@@ -546,6 +565,20 @@ sub _noResponse {
 }
 
 sub _parseXML {
+	my ($args, $xml) = @_;
+
+	# always call back - callers like Async::Util::amap() rely on it to complete and release their closures
+	my ($res, $info) = eval { _extractExtensions($args, $xml) };
+
+	if ($@) {
+		$log->warn("Error parsing $args->{name}: $@");
+		($res, $info) = ([], undef);
+	}
+
+	$args->{'cb'}->( @{$args->{'pt'}}, $res, $info );
+}
+
+sub _extractExtensions {
 	my $args = shift;
 	my $xml  = shift;
 
@@ -554,6 +587,7 @@ sub _parseXML {
 	my $version = $args->{'version'} || $::VERSION;
 	my $lang    = $args->{'lang'} || $Slim::Utils::Strings::currentLang;
 	my $details = $args->{'details'};
+	my $sha     = lc($args->{'sha'} || '');
 
 	my $targetRE = $target ? qr/$target/ : undef;
 
@@ -570,12 +604,16 @@ sub _parseXML {
 
 		for my $entry (@{ $xml->{ $type . 's' } }) {
 
-			if ($target && $entry->{'target'} && $entry->{'target'} !~ $targetRE) {
+			# a lookup by digest identifies a single file, regardless of target or version
+			if ($sha) {
+				next unless lc($entry->{'sha'} || '') eq $sha;
+			}
+			elsif ($target && $entry->{'target'} && $entry->{'target'} !~ $targetRE) {
 				$debug && $log->debug("entry $entry->{name} does not match, wrong target [$target != $entry->{'target'}]");
 				next;
 			}
 
-			if ($version && $entry->{'minTarget'} && $entry->{'maxTarget'}) {
+			if (!$sha && $version && $entry->{'minTarget'} && $entry->{'maxTarget'}) {
 				if (!Slim::Utils::Versions->checkVersion($version, $entry->{'minTarget'}, $entry->{'maxTarget'})) {
 					$debug && $log->debug("entry $entry->{name} does not match, bad target version [$version outside $entry->{minTarget}, $entry->{maxTarget}]");
 					next;
@@ -634,7 +672,7 @@ sub _parseXML {
 
 	if ($details) {
 
-		if ( $xml->{details} && $xml->{details}->{title}
+		if ( $xml->{details} && ref $xml->{details}->{title} eq 'HASH'
 				 && ($xml->{details}->{title}->{$lang} || $xml->{details}->{title}->{EN}) ) {
 
 			$repoTitle = $xml->{details}->{title}->{$lang} || $xml->{details}->{title}->{EN};
@@ -654,7 +692,7 @@ sub _parseXML {
 
 	$debug && $log->debug("found " . scalar(@res) . " extensions");
 
-	$args->{'cb'}->( @{$args->{'pt'}}, \@res, $info );
+	return (\@res, $info);
 }
 
 1;

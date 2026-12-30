@@ -18,7 +18,9 @@ PLUGIN_NETTEST
 	NN	Nettverkstest
 	PL	Test sieci
 	RU	Сетевой тест
+	SK	Test siete
 	SV	Nätverkstest
+	ZH_CN	网络测试
 
 PLUGIN_NETTEST_DESC
 	CA	Prova de xarxa
@@ -37,7 +39,9 @@ PLUGIN_NETTEST_DESC
 	NN	Nettverkstest
 	PL	Test sieci
 	RU	Сетевой тест
+	SK	Test siete
 	SV	Nätverkstest
+	ZH_CN	网络测试
 
 PLUGIN_NETTEST_SELECT_RATE
 	CA	Premeu amunt/avall per seleccionar la velocitat
@@ -56,7 +60,9 @@ PLUGIN_NETTEST_SELECT_RATE
 	NN	Trykk på opp/ned-knappane for å velje fart
 	PL	Naciśnij przycisk w górę/w dół, aby wybrać szybkość
 	RU	Для выбора скорости используйте кнопки ВВЕРХ/ВНИЗ
+	SK	Rýchlosť vyberte tlačidlami hore/dole
 	SV	Välj hastighet genom att trycka på Upp / Ner.
+	ZH_CN	按上/下键选择采样率
 
 PLUGIN_NETTEST_TESTING_TO
 	CA	Provant a
@@ -74,7 +80,9 @@ PLUGIN_NETTEST_TESTING_TO
 	NN	Tester mot
 	PL	Testowanie do
 	RU	Тестирование
+	SK	Testuje sa na
 	SV	Testar med
+	ZH_CN	正在测试
 
 PLUGIN_NETTEST_NOT_SUPPORTED
 	CA	No compatible amb aquest reproductor
@@ -93,4 +101,6 @@ PLUGIN_NETTEST_NOT_SUPPORTED
 	NN	Ikkje støtta på denne spelaren
 	PL	Nieobsługiwane w tym odtwarzaczu
 	RU	Не поддерживается в этом плеере
+	SK	Na tomto prehrávači nie je podporované
 	SV	Stöds inte på den här spelaren
+	ZH_CN	此播放器不支持
