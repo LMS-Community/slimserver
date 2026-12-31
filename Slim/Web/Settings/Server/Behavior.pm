@@ -25,7 +25,7 @@ sub page {
 
 sub prefs {
 	return ($prefs,
-			qw(noGenreFilter noRoleFilter searchSubString ignoredarticles splitList
+			qw(noGenreFilter noRoleFilter searchSubString ignoredarticles ignoreSortTags ignoreArtistMBIDs splitList
 				browseagelimit groupdiscs persistPlaylists reshuffleOnRepeat saveShuffled
 				variousArtistAutoIdentification
 				ignoreReleaseTypes cleanupReleaseTypes groupArtistAlbumsByReleaseType

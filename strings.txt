@@ -10618,6 +10618,33 @@ SETUP_IGNOREDARTICLES_DESC
 	SV	En lista med artiklar (the, les, los, o.s.v.) som ska ignoreras när de kommer först i namn på artister, låtar och album. Avgränsa artiklarna med mellanslag eller lämna fältet tomt om du vill avaktivera funktionen. Om du ändrar den här inställningen söks musikbiblioteket igenom på nytt.
 	ZH_CN	排序时忽略的冠词表（the、les、los 等），作用于艺术家、歌曲、专辑名开头。多个用空格分隔；留空即关闭此功能。改这项会重新扫描音乐库。
 
+SETUP_IGNORESORTTAGS
+	EN	Sort Tags
+
+SETUP_IGNORESORTTAGS_DESC
+	EN	Files can carry tags which define how an artist, album or song is sorted (eg. ARTISTSORT, ALBUMSORT, TITLESORT). An artist only has one sort name, though, so a differing sort tag in a single file changes where the artist is listed. You can ignore the sort tags for artists, or all sort tags, to sort by name instead. The articles to ignore still apply. Changing this setting will start a rescan of your music library.
+
+SETUP_IGNORESORTTAGS_0
+	EN	Use sort tags
+
+SETUP_IGNORESORTTAGS_1
+	EN	Ignore sort tags for artists
+
+SETUP_IGNORESORTTAGS_2
+	EN	Ignore all sort tags
+
+SETUP_IGNOREARTISTMBIDS
+	EN	MusicBrainz Artist IDs
+
+SETUP_IGNOREARTISTMBIDS_DESC
+	EN	If your files are tagged with MusicBrainz artist IDs, artists, album artists, composers etc. are identified by that ID rather than by their name. Artists of the same name with different IDs are listed separately, and an artist is listed under the name found in the first file scanned with its ID. You can ignore these IDs to identify artists by the name in your tags alone, eg. if you can't remove the IDs because other software uses them. Changing this setting will start a rescan of your music library.
+
+SETUP_IGNOREARTISTMBIDS_0
+	EN	Use MusicBrainz artist IDs to identify artists
+
+SETUP_IGNOREARTISTMBIDS_1
+	EN	Ignore MusicBrainz artist IDs
+
 SETUP_SPLITLIST
 	CA	Separador per a diversos elements en etiquetes
 	CS	Oddělovač více položek v tazích
