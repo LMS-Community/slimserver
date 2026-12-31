@@ -7,6 +7,7 @@
 use strict;
 use warnings;
 
+use File::Temp;
 use FindBin qw($Bin);
 use Test::More;
 
@@ -14,6 +15,7 @@ BEGIN { chdir "$Bin/.." or die "chdir: $!" }
 use lib '.';
 
 my (%frames, @errors);
+my $audio = File::Temp->new;    # only its size matters
 
 BEGIN {
 	no strict 'refs';
@@ -36,7 +38,7 @@ BEGIN {
 	@{'Slim::Formats::Playlists::Base::ISA'} = ();
 	*{'Slim::Formats::Playlists::Base::read'} = sub {};
 	*{'Slim::Music::Info::isFragment'}   = sub { $_[0] =~ /#([\d.]+)-([\d.]+)$/ };
-	*{'Slim::Utils::Misc::pathFromFileURL'} = sub { $0 };
+	*{'Slim::Utils::Misc::pathFromFileURL'} = sub { $audio->filename };
 
 	*{'Slim::Formats::classForFormat'}       = sub { 'TestFormat' };
 	*{'Slim::Formats::loadTagFormatForType'} = sub { 1 };
@@ -50,10 +52,12 @@ use Slim::Player::Protocols::File;
 
 # a file of 1000 seconds, 100 bytes per second - tracks don't start exactly where you'd expect them
 sub scan {
-	my ($start, $end) = @_;
+	my ($start, $end, $header) = @_;
+	$header ||= 0;
+	truncate $audio, $header + 100_000 or die "truncate: $!";
 	my %track = (
 		URI => "file:///x.flac#$start-$end", FILENAME => 'file:///x.flac', CONTENT_TYPE => 'flc',
-		SIZE => 100_000, SECS => 1000, OFFSET => 0, END => $end,
+		SIZE => 100_000, SECS => 1000, OFFSET => $header, END => $end,
 	);
 	@errors = ();
 	Slim::Formats::Playlists::CUE->processAnchor(\%track);
@@ -83,6 +87,28 @@ is_deeply(scan(100, 200), [ 95_000, 5_000 ], 'estimated end is beyond the end of
 
 %frames = (900 => 90_010);
 is_deeply(scan(900, 1000), [ 90_010, 9_990 ], 'the last track extends to the end of the file');
+
+%frames = (1100 => -1, 1200 => -1);
+is_deeply(scan(1100, 1200), [ 100_000, 0 ], 'track is beyond the end of the file: nothing to play');
+
+%frames = (990 => 100_500);
+is_deeply(scan(990, 1000), [ 100_500, 0 ], 'last track starts beyond the end of the file: size is not negative');
+
+# formats like MP3, where SIZE doesn't include the header, but positions do
+%frames = (100 => 30_010, 200 => 40_020);
+is_deeply(scan(100, 200, 20_000), [ 30_010, 10_010 ], 'with a header, positions found: use them');
+
+%frames = (100 => -1, 200 => -1);
+is_deeply(scan(100, 200, 20_000), [ 30_000, 10_000 ], 'with a header, nothing found: estimated');
+
+%frames = (900 => 110_000, 950 => -1);
+is_deeply(scan(900, 950, 20_000), [ 110_000, 5_000 ], 'with a header, end not found: estimated');
+
+%frames = (900 => 115_000, 990 => -1);
+is_deeply(scan(900, 990, 20_000), [ 115_000, 4_000 ], 'with a header, end not found close to the end of the file: estimated');
+
+%frames = (900 => 110_000);
+is_deeply(scan(900, 1000, 20_000), [ 110_000, 10_000 ], 'with a header, the last track extends to the end of the file');
 
 # seeking
 {

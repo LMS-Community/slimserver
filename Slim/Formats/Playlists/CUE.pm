@@ -762,12 +762,16 @@ sub processAnchor {
 		my $path = Slim::Utils::Misc::pathFromFileURL( $attributesHash->{'FILENAME'} );
 		open my $fh, '<', $path;
 
+		# positions are absolute, but SIZE doesn't include the header for some formats
+		my $filesize = -s $fh || $header + ($attributesHash->{'SIZE'} || 0);
+
 		if ( $start > 0 ) {
 			$startbytes = $formatclass->findFrameBoundaries( $fh, undef, $start );
 
 			# Audio::Scan returns -1 if it can't find the frame - never store that as the offset
 			if ( !$startbytes || $startbytes < 0 ) {
 				$startbytes = $header + int($byterate * $start);
+				$startbytes = $filesize if $startbytes > $filesize;
 				$log->error("Couldn't find the start of $attributesHash->{'URI'}, using an estimate: $startbytes");
 			}
 
@@ -809,7 +813,7 @@ sub processAnchor {
 
 		if ( $attributesHash->{SECS} == $attributesHash->{END} ) {
 			# Bug 11950, The last track should always extend to the end of the file
-			$endbytes = $attributesHash->{SIZE};
+			$endbytes = $filesize;
 		}
 		else {
 			seek $fh, 0, 0;
@@ -822,12 +826,13 @@ sub processAnchor {
 				# same calculation as for the start of the next track, unless that wouldn't leave us anything to play
 				$endbytes = $header + int($byterate * $end);
 				$endbytes = $attributesHash->{'OFFSET'} + int($byterate * $duration) if $endbytes <= $attributesHash->{'OFFSET'};
-				$endbytes = $attributesHash->{'SIZE'} if $endbytes > $attributesHash->{'SIZE'};
+				$endbytes = $filesize if $endbytes > $filesize;
 				$log->error("Couldn't find the end of $attributesHash->{'URI'}, using an estimate: $endbytes");
 			}
 		}
 
 		$attributesHash->{'SIZE'} = $endbytes - $attributesHash->{'OFFSET'};
+		$attributesHash->{'SIZE'} = 0 if $attributesHash->{'SIZE'} < 0;
 
 		close $fh;
 	}
