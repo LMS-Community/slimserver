@@ -1,7 +1,7 @@
 package Slim::Plugin::FullTextSearch::Plugin;
 
 use strict;
-use Tie::Cache::LRU::Expires;
+use Tie::Cache::LRU;
 no warnings 'experimental::regex_sets';
 
 use Slim::Utils::Log;

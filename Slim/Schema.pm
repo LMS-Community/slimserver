@@ -34,13 +34,13 @@ use List::Util qw(max);
 use Path::Class;
 use Scalar::Util qw(blessed);
 use Storable;
-use Tie::Cache::LRU::Expires;
 use URI;
 
 use Slim::Formats;
 use Slim::Music::VirtualLibraries;
 use Slim::Player::ProtocolHandlers;
 use Slim::Utils::Log;
+use Slim::Utils::LRUCache;
 use Slim::Utils::Misc;
 use Slim::Utils::SQLHelper;
 use Slim::Utils::Strings qw(string);
@@ -66,7 +66,7 @@ our ($_unknownArtist, $_unknownGenre, $_unknownAlbumId) = ('', '', undef);
 our $lastAlbum = {};
 
 # Optimization to cache content type for track entries rather than look them up everytime.
-tie our %contentTypeCache, 'Tie::Cache::LRU::Expires', EXPIRES => 300, ENTRIES => 128;
+tie our %contentTypeCache, 'Slim::Utils::LRUCache', 128, 300;
 
 # For the VA album merging & scheduler globals.
 my ($variousAlbumIds, $vaObj, $vaObjId);

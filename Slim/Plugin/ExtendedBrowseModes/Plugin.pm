@@ -511,8 +511,8 @@ sub _hitlist { if (main::STATISTICS) {
 	my ($client, $callback, $args, $pt) = @_;
 
 	if (!$countCache) {
-		require Tie::Cache::LRU::Expires;
-		tie %$countCache, 'Tie::Cache::LRU::Expires', EXPIRES => 15, ENTRIES => 5;
+		require Slim::Utils::LRUCache;
+		tie %$countCache, 'Slim::Utils::LRUCache', 5, 15;
 	}
 
 	# Don't get all tracks if there's a large number. Get the lowest playcount of the

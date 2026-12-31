@@ -15,6 +15,7 @@ use JSON::XS qw(decode_json encode_json);
 use Slim::Control::Request;
 use Slim::Networking::Discovery::Server;
 use Slim::Utils::Log;
+use Slim::Utils::LRUCache;
 use Slim::Utils::Misc;
 use Slim::Utils::Network;
 use Slim::Utils::Timers;
@@ -24,7 +25,7 @@ my $log = logger('network.protocol');
 # List of players we see
 my $players = {};
 
-tie my %discoveryFailuresLogged, 'Tie::Cache::LRU::Expires', EXPIRES => 86400, ENTRIES => 32;
+tie my %discoveryFailuresLogged, 'Slim::Utils::LRUCache', 32;
 
 
 =head1 NAME
