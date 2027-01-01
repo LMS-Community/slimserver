@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 
-# Test the elapsed time reported by a player after a seek.
+# Test the elapsed time reported by a player after a seek or resume.
 # Run from the server directory: perl t/player_elapsed_time.t
 
 use strict;
@@ -45,7 +45,9 @@ sub Player::bufferSize           { }
 sub Player::outputBufferFullness { }
 sub Player::needsWeightedPlayPoint { 0 }
 sub Player::statHandler          { }
-sub Player::isPlaying            { 1 }
+my $paused = 0;
+sub Player::isPaused             { $paused }
+sub Player::isPlaying            { !$paused }
 sub Player::disconnected         { 0 }
 sub Player::jiffiesToTimestamp   { $_[1] / 1000 }
 
@@ -72,5 +74,15 @@ Slim::Networking::Slimproto::stop($client);
 statusPacket('STMc', 0);
 statusPacket('STMt', 1500);
 is($client->songElapsedSeconds(), 1.5, 'seek: the clock advances without a track start');
+
+# No new status has arrived when the player resumes.
+$paused = 1;
+statusPacket('STMp', 4250);
+$now += 10;
+$paused = 0;
+is($client->songElapsedSeconds(), 4.25, 'resume: exclude the time spent paused');
+statusPacket('STMt', 4500);
+$now += 1;
+is($client->songElapsedSeconds(), 5.5, 'resume: extrapolate from the next playing status');
 
 done_testing();

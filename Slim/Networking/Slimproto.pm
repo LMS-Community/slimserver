@@ -783,6 +783,8 @@ sub _stat_handler {
 		delete $stat->{'waiting_for_start'};
 	}
 
+	# Extrapolating from a paused player's timestamp would include the pause
+	$stat->{'paused'} = $client->isPaused();
 	$client->trackJiffiesEpoch($stat->{'jiffies'}, $now);
 
 	$stat->{'bytes_received'} = $stat->{'bytes_received_H'} * 2**32 + $stat->{'bytes_received_L'};
@@ -888,7 +890,7 @@ sub _stat_handler {
 sub getPlayPointData {
 	my $client = shift;
 	return if $status{$client}->{'waiting_for_start'};
-	return ($status{$client}->{'jiffies'}, $status{$client}->{'elapsed_milliseconds'}, $status{$client}->{'elapsed_seconds'});
+	return ($status{$client}->{'jiffies'}, $status{$client}->{'elapsed_milliseconds'}, $status{$client}->{'elapsed_seconds'}, $status{$client}->{'paused'});
 }
 
 sub _update_request_handler {
