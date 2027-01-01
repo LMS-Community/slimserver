@@ -16,6 +16,7 @@ use base qw(Slim::Networking::SimpleHTTP::Base);
 
 use File::Spec::Functions qw(catdir);
 use HTTP::Cookies;
+use LWP::ConnCache;
 use LWP::UserAgent;
 
 BEGIN {
@@ -51,6 +52,9 @@ __PACKAGE__->mk_accessor( rw => qw(
 ) );
 
 my $cookieJar;
+
+# Scanners fetch one page at a time. Keep the last connection across clients.
+my %connections = ( http => LWP::ConnCache->new, https => LWP::ConnCache->new );
 
 sub new {
 	my ($class, $params) = @_;
@@ -91,6 +95,15 @@ sub _createHTTPRequest {
 		timeout => $timeout || 10,
 		cookie_jar => $cookieJar,
 	);
+
+	if ( $params->{keepAlive} && $request->method eq 'GET' ) {
+		# Our bundled LWP keys both HTTP and HTTPS as 'http'. Pick the cache
+		# by scheme for each request, including redirects.
+		$ua->add_handler(request_prepare => sub {
+			my ($request, $ua) = @_;
+			$ua->conn_cache($connections{$request->uri->scheme});
+		});
+	}
 
 	my $res = $ua->request($request);
 
