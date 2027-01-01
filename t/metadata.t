@@ -63,6 +63,28 @@ is_deeply($opened->{metadata}, $expected, 'the same page details when opened fro
 is_deeply(menu($albums)->{item_loop}[0]{metadata}, { title => 'Cunningham Bird', link => 'test:album:1' },
 	'going back still shows the short description');
 
+my $audio = items($albumPage, 'CLI', item_id => 0)->{loop_loop}[0];
+is($audio->{name}, 'Crystal', 'the text CLI still gets the selected song');
+ok(!exists $audio->{metadata}, 'no metadata hash in the text CLI for a single song');
+is_deeply(items($albumPage, 'JSONRPC', item_id => 0)->{loop_loop}[0]{metadata}, $song,
+	'JSON clients can still read the metadata of a single song');
+
+# With a description, opening the row without menu returns the item's fields.
+for my $source (qw(CLI JSONRPC)) {
+	my $feed = { items => [
+		{ name => 'Album', type => 'link', url => $albumPage, description => 'A duet' },
+	] };
+	my $item = items($feed, $source, item_id => 0)->{loop_loop}[0];
+	is($item->{description}, 'A duet', "$source gets the item description");
+	ok(!exists $item->{pageMetadata}, "$source does not expose the internal pageMetadata field");
+}
+
+# Older plugins may already use the key for something other than a dictionary.
+my $legacy = sub { $_[1]->({ metadata => 'private', items => [{ name => 'More' }] }) };
+is(menu($legacy, title => 'Albums')->{title}, 'Albums', 'non-hash metadata leaves the title fallback alone');
+my $named = menu({ name => 'Albums', metadata => ['private'], items => [{ name => 'More' }] });
+ok(!exists $named->{metadata}, 'non-hash page metadata is not exposed');
+
 my $remote = { title => 'Crystal', metadata => $song };
 my $plain = { id => 2, title => 'Crystal', url => 'test://2', 'playlist index' => 0 };
 is_deeply(queued('JSONRPC', 'u5'), { %$plain, metadata => $song }, 'tag 5 adds the same metadata in the queue');
@@ -75,7 +97,12 @@ done_testing();
 
 sub menu {
 	my ($feed, %params) = @_;
-	my $request = bless { params => { menu => 1, _index => 0, _quantity => 100, %params } }, 'Request';
+	return items($feed, 'JSONRPC', menu => 1, %params);
+}
+
+sub items {
+	my ($feed, $source, %params) = @_;
+	my $request = bless { source => $source, params => { _index => 0, _quantity => 100, %params } }, 'Request';
 	Slim::Control::XMLBrowser::cliQuery('test', $feed, $request);
 	return $request->{result};
 }

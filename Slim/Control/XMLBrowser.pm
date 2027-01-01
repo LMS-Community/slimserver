@@ -134,7 +134,8 @@ sub cliQuery {
 			if ( ref $data eq 'HASH' ) {
 				$opml = $data;
 				$opml->{'type'}  ||= 'opml';
-				$opml->{'title'} ||= $data->{name} || ($data->{metadata} || {})->{title} || $request->getParam('title');
+				my $title = ref $data->{metadata} eq 'HASH' && $data->{metadata}->{title};
+				$opml->{'title'} ||= $data->{name} || $title || $request->getParam('title');
 			} else {
 				$opml = {
 					type  => 'opml',
@@ -594,6 +595,9 @@ sub _cliQuery_done {
 
 					foreach my $data (keys %{$subFeed}) {
 
+						# The text CLI would print the hash reference instead of its contents.
+						next if $data eq 'metadata' && ref $subFeed->{$data} && ($request->source || '') eq 'CLI';
+
 						if (ref($subFeed->{$data}) eq 'ARRAY') {
 #							if (scalar @{$subFeed->{$data}}) {
 #								$hash{'hasitems'} = scalar @{$subFeed->{$data}};
@@ -609,7 +613,7 @@ sub _cliQuery_done {
 							}
 						}
 
-						elsif ($subFeed->{$data} && $data !~ /^(name|title|parser|fetched)$/) {
+						elsif ($subFeed->{$data} && $data !~ /^(name|title|parser|fetched|pageMetadata)$/) {
 							$hash{$data} = $subFeed->{$data};
 						}
 					}
@@ -1427,7 +1431,9 @@ sub _cliQuery_done {
 			# Rows and queue tracks already have a proxied icon or artwork_url.
 			# A page opened by link has no row to supply its cover or portrait.
 			my $page = @index ? $subFeed->{'pageMetadata'} : $feed->{'metadata'};
-			$request->addResult('metadata', { %$page, $page->{'image'} ? (image => proxiedImage($page->{'image'})) : () }) if $page;
+			if (ref $page eq 'HASH') {
+				$request->addResult('metadata', { %$page, $page->{'image'} ? (image => proxiedImage($page->{'image'})) : () });
+			}
 
 			if ($request->getResult('base')) {
 				my $baseActions = $request->getResult('base')->{'actions'};
