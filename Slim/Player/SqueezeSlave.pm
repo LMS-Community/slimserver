@@ -182,7 +182,7 @@ sub songElapsedSeconds {
 
 	return 0 if $client->isStopped() || defined $_[0];
 
-	my ($jiffies, $elapsedMilliseconds, $elapsedSeconds) = Slim::Networking::Slimproto::getPlayPointData($client);
+	my ($jiffies, $elapsedMilliseconds, $elapsedSeconds, $paused) = Slim::Networking::Slimproto::getPlayPointData($client);
 
 	return 0 unless $elapsedMilliseconds || $elapsedSeconds;
 
@@ -197,7 +197,7 @@ sub songElapsedSeconds {
 		$songElapsed = $elapsedSeconds;
 	}
 
-	if ($client->isPlaying(1)) {
+	if (!$paused && $client->isPlaying(1)) {
 		my $timeDiff = Time::HiRes::time() - $client->jiffiesToTimestamp($jiffies);
 		$songElapsed += $timeDiff if ($timeDiff > 0);
 	}

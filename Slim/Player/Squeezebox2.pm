@@ -436,7 +436,7 @@ sub songElapsedSeconds {
 
 	return 0 if $client->isStopped() || defined $_[0];
 
-	my ($jiffies, $elapsedMilliseconds, $elapsedSeconds) = Slim::Networking::Slimproto::getPlayPointData($client);
+	my ($jiffies, $elapsedMilliseconds, $elapsedSeconds, $paused) = Slim::Networking::Slimproto::getPlayPointData($client);
 
 	return 0 unless $elapsedMilliseconds || $elapsedSeconds;
 
@@ -453,7 +453,7 @@ sub songElapsedSeconds {
 
 	# If we are disconnected and the only player or not master, elapsed shall not progress
 	# anymore otherwise, extrapolate value to not confuse other players
-	if ($client->isPlaying(1) && (!$client->disconnected() || ($client->isSynced() && Slim::Player::Sync::isMaster($client)))) {
+	if (!$paused && $client->isPlaying(1) && (!$client->disconnected() || ($client->isSynced() && Slim::Player::Sync::isMaster($client)))) {
 		my $timeDiff = Time::HiRes::time() - $client->jiffiesToTimestamp($jiffies);
 		$songElapsed += $timeDiff if ($timeDiff > 0);
 	}
