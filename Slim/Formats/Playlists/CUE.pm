@@ -749,7 +749,12 @@ sub processAnchor {
 
 	my ($startbytes, $endbytes);
 
-	my $header = $attributesHash->{'OFFSET'} || 0;
+	my $header = $attributesHash->{'OFFSET'} || $attributesHash->{'AUDIO_OFFSET'} || 0;
+	delete $attributesHash->{'AUDIO_OFFSET'};
+	delete $attributesHash->{'AUDIO_SIZE'};
+
+	# used to estimate a position if we can't find the exact one
+	my $byterate = ($attributesHash->{'SIZE'} || 0) / $attributesHash->{'SECS'};
 
 	# Bug 8877, use findFrameBoundaries to find the accurate split points if the format supports it
 	my $ct = $attributesHash->{'CONTENT_TYPE'};
@@ -759,8 +764,19 @@ sub processAnchor {
 		my $path = Slim::Utils::Misc::pathFromFileURL( $attributesHash->{'FILENAME'} );
 		open my $fh, '<', $path;
 
+		# positions are absolute, but SIZE doesn't include the header for some formats
+		my $filesize = -s $fh || $header + ($attributesHash->{'SIZE'} || 0);
+
 		if ( $start > 0 ) {
 			$startbytes = $formatclass->findFrameBoundaries( $fh, undef, $start );
+
+			# Audio::Scan returns -1 if it can't find the frame - never store that as the offset
+			if ( !$startbytes || $startbytes < 0 ) {
+				$startbytes = $header + int($byterate * $start);
+				$startbytes = $filesize if $startbytes > $filesize;
+				$log->error("Couldn't find the start of $attributesHash->{'URI'}, using an estimate: $startbytes");
+			}
+
 			$attributesHash->{'OFFSET'} = $startbytes;
 		}
 		else {
@@ -775,7 +791,7 @@ sub processAnchor {
 				my $s = Audio::Scan->scan_fh( mp3 => $fh, { filter => 0x01 } );
 				if ( $s->{info}->{lame_encoder_version} ) {
 					my $next = Slim::Formats::MP3->findFrameBoundaries( $fh, $header + 1 );
-					$attributesHash->{'OFFSET'} += $next;
+					$attributesHash->{'OFFSET'} = $next;
 				}
 
 				eval {
@@ -799,25 +815,32 @@ sub processAnchor {
 
 		if ( $attributesHash->{SECS} == $attributesHash->{END} ) {
 			# Bug 11950, The last track should always extend to the end of the file
-			$endbytes = $attributesHash->{SIZE};
+			$endbytes = $header + ($attributesHash->{'SIZE'} || 0);
+			$endbytes = $filesize if $endbytes > $filesize;
 		}
 		else {
 			seek $fh, 0, 0;
 
 			my $newend = $formatclass->findFrameBoundaries( $fh, undef, $end );
-			if ( $newend ) {
+			if ( $newend && $newend > $attributesHash->{'OFFSET'} ) {
 				$endbytes = $newend;
+			}
+			else {
+				# same calculation as for the start of the next track, unless that wouldn't leave us anything to play
+				$endbytes = $header + int($byterate * $end);
+				$endbytes = $attributesHash->{'OFFSET'} + int($byterate * $duration) if $endbytes <= $attributesHash->{'OFFSET'};
+				$endbytes = $filesize if $endbytes > $filesize;
+				$log->error("Couldn't find the end of $attributesHash->{'URI'}, using an estimate: $endbytes");
 			}
 		}
 
 		$attributesHash->{'SIZE'} = $endbytes - $attributesHash->{'OFFSET'};
+		$attributesHash->{'SIZE'} = 0 if $attributesHash->{'SIZE'} < 0;
 
 		close $fh;
 	}
 	else {
 		# Just take a guess as to the offset position
-		my $byterate = $attributesHash->{'SIZE'} / $attributesHash->{'SECS'};
-
 		$startbytes = int($byterate * $start);
 		$endbytes   = int($byterate * $end);
 
