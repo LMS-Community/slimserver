@@ -6125,7 +6125,7 @@ sub _songData {
 	}
 
 	# The text CLI can't represent the nested data used in plugin menus.
-	if ($tags =~ /5/ && $remoteMeta->{metadata} && ($request->source || '') ne 'CLI') {
+	if ($tags =~ /5/ && ref $remoteMeta->{metadata} eq 'HASH' && ($request->source || '') ne 'CLI') {
 		$returnHash{metadata} = $remoteMeta->{metadata};
 	}
 

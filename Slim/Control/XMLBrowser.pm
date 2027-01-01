@@ -312,6 +312,7 @@ sub _cliQuery_done {
 
 	# menu/jive mgmt
 	my $menuMode = defined $menu;
+	my $isTextCLI = ($request->source || '') eq 'CLI';
 	my $feedMode = defined $request->getParam('feedMode');
 
 	my $playalbum = undef;
@@ -596,7 +597,7 @@ sub _cliQuery_done {
 					foreach my $data (keys %{$subFeed}) {
 
 						# The text CLI would print the hash reference instead of its contents.
-						next if $data eq 'metadata' && ref $subFeed->{$data} && ($request->source || '') eq 'CLI';
+						next if $isTextCLI && $data eq 'metadata' && ref $subFeed->{$data};
 
 						if (ref($subFeed->{$data}) eq 'ARRAY') {
 #							if (scalar @{$subFeed->{$data}}) {
@@ -1377,7 +1378,7 @@ sub _cliQuery_done {
 						$hash{'textkey'} = $item->{textkey} if defined $item->{textkey};
 
 						# what this is, and the links to its artists and album
-						$hash{'metadata'} = $item->{'metadata'} if $item->{'metadata'};
+						$hash{'metadata'} = $item->{'metadata'} if !$isTextCLI && ref $item->{'metadata'} eq 'HASH';
 
 						$request->setResultLoopHash($loopname, $cnt, \%hash);
 
@@ -1431,7 +1432,7 @@ sub _cliQuery_done {
 			# Rows and queue tracks already have a proxied icon or artwork_url.
 			# A page opened by link has no row to supply its cover or portrait.
 			my $page = @index ? $subFeed->{'pageMetadata'} : $feed->{'metadata'};
-			if (ref $page eq 'HASH') {
+			if (!$isTextCLI && ref $page eq 'HASH') {
 				$request->addResult('metadata', { %$page, $page->{'image'} ? (image => proxiedImage($page->{'image'})) : () });
 			}
 

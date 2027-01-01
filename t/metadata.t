@@ -63,6 +63,11 @@ is_deeply($opened->{metadata}, $expected, 'the same page details when opened fro
 is_deeply(menu($albums)->{item_loop}[0]{metadata}, { title => 'Cunningham Bird', link => 'test:album:1' },
 	'going back still shows the short description');
 
+my $cliMenu = items($albumPage, 'CLI', menu => 1);
+is($cliMenu->{title}, 'Cunningham Bird', 'the text CLI still gets the page title');
+ok(!exists $cliMenu->{metadata}, 'no page metadata hash in a text CLI menu');
+ok(!exists $cliMenu->{item_loop}[0]{metadata}, 'no row metadata hash in a text CLI menu');
+
 my $audio = items($albumPage, 'CLI', item_id => 0)->{loop_loop}[0];
 is($audio->{name}, 'Crystal', 'the text CLI still gets the selected song');
 ok(!exists $audio->{metadata}, 'no metadata hash in the text CLI for a single song');
@@ -82,14 +87,19 @@ for my $source (qw(CLI JSONRPC)) {
 # Older plugins may already use the key for something other than a dictionary.
 my $legacy = sub { $_[1]->({ metadata => 'private', items => [{ name => 'More' }] }) };
 is(menu($legacy, title => 'Albums')->{title}, 'Albums', 'non-hash metadata leaves the title fallback alone');
-my $named = menu({ name => 'Albums', metadata => ['private'], items => [{ name => 'More' }] });
+my $named = menu({ name => 'Albums', metadata => ['private'], items => [
+	{ name => 'More', metadata => 'private' },
+] });
 ok(!exists $named->{metadata}, 'non-hash page metadata is not exposed');
+ok(!exists $named->{item_loop}[0]{metadata}, 'non-hash row metadata is not exposed');
 
 my $remote = { title => 'Crystal', metadata => $song };
 my $plain = { id => 2, title => 'Crystal', url => 'test://2', 'playlist index' => 0 };
 is_deeply(queued('JSONRPC', 'u5'), { %$plain, metadata => $song }, 'tag 5 adds the same metadata in the queue');
 is_deeply(queued('JSONRPC', 'u'), $plain, 'other tags do not include metadata');
 is_deeply(queued('CLI', 'u5'), $plain, 'the text CLI never gets a hash reference');
+$remote->{metadata} = ['private'];
+is_deeply(queued('JSONRPC', 'u5'), $plain, 'non-hash track metadata is not exposed');
 delete $remote->{metadata};
 is_deeply(queued('JSONRPC', 'u5'), $plain, 'older handlers can ignore tag 5');
 
