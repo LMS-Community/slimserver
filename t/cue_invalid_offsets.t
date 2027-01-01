@@ -52,12 +52,12 @@ use Slim::Player::Protocols::File;
 
 # a file of 1000 seconds, 100 bytes per second - tracks don't start exactly where you'd expect them
 sub scan {
-	my ($start, $end, $header) = @_;
+	my ($start, $end, $header, %args) = @_;
 	$header ||= 0;
-	truncate $audio, $header + 100_000 or die "truncate: $!";
+	truncate $audio, $header + 100_000 + ($args{after} || 0) or die "truncate: $!";
 	my %track = (
 		URI => "file:///x.flac#$start-$end", FILENAME => 'file:///x.flac', CONTENT_TYPE => 'flc',
-		SIZE => 100_000, SECS => 1000, OFFSET => $header, END => $end,
+		SIZE => 100_000, SECS => 1000, ($args{offsetFrom} || 'OFFSET') => $header, END => $end,
 	);
 	@errors = ();
 	Slim::Formats::Playlists::CUE->processAnchor(\%track);
@@ -109,6 +109,17 @@ is_deeply(scan(900, 990, 20_000), [ 115_000, 4_000 ], 'with a header, end not fo
 
 %frames = (900 => 110_000);
 is_deeply(scan(900, 1000, 20_000), [ 110_000, 10_000 ], 'with a header, the last track extends to the end of the file');
+
+# formats like DSF, with an ID3 tag after the audio
+%frames = (900 => 110_000);
+is_deeply(scan(900, 1000, 20_000, after => 5_000), [ 110_000, 10_000 ], 'with data after the audio, the last track ends where the audio does');
+
+# when scanning a .cue file, the position of the audio is in AUDIO_OFFSET
+%frames = (100 => -1, 200 => -1);
+is_deeply(scan(100, 200, 20_000, offsetFrom => 'AUDIO_OFFSET'), [ 30_000, 10_000 ], 'with AUDIO_OFFSET, nothing found: estimated');
+
+%frames = (100 => 30_010);
+is_deeply(scan(0, 100, 20_000, offsetFrom => 'AUDIO_OFFSET'), [ 20_000, 10_010 ], 'with AUDIO_OFFSET, the first track starts with the audio');
 
 # seeking
 {

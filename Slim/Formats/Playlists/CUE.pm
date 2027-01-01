@@ -749,7 +749,9 @@ sub processAnchor {
 
 	my ($startbytes, $endbytes);
 
-	my $header = $attributesHash->{'OFFSET'} || 0;
+	my $header = $attributesHash->{'OFFSET'} || $attributesHash->{'AUDIO_OFFSET'} || 0;
+	delete $attributesHash->{'AUDIO_OFFSET'};
+	delete $attributesHash->{'AUDIO_SIZE'};
 
 	# used to estimate a position if we can't find the exact one
 	my $byterate = ($attributesHash->{'SIZE'} || 0) / $attributesHash->{'SECS'};
@@ -789,7 +791,7 @@ sub processAnchor {
 				my $s = Audio::Scan->scan_fh( mp3 => $fh, { filter => 0x01 } );
 				if ( $s->{info}->{lame_encoder_version} ) {
 					my $next = Slim::Formats::MP3->findFrameBoundaries( $fh, $header + 1 );
-					$attributesHash->{'OFFSET'} += $next;
+					$attributesHash->{'OFFSET'} = $next;
 				}
 
 				eval {
@@ -813,7 +815,8 @@ sub processAnchor {
 
 		if ( $attributesHash->{SECS} == $attributesHash->{END} ) {
 			# Bug 11950, The last track should always extend to the end of the file
-			$endbytes = $filesize;
+			$endbytes = $header + ($attributesHash->{'SIZE'} || 0);
+			$endbytes = $filesize if $endbytes > $filesize;
 		}
 		else {
 			seek $fh, 0, 0;
