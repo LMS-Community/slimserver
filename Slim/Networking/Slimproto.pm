@@ -516,6 +516,9 @@ sub stop {
 	$status{$client}->{'bytes_received_H'} = 0;
 	$status{$client}->{'bytes_received_L'} = 0;
 	$status{$client}->{'bytes_received'} = 0;
+
+	# A late status packet can still carry the previous stream's elapsed time
+	$status{$client}->{'waiting_for_start'} = $client->reportsTrackStart();
 }
 
 sub _ir_handler {
@@ -776,6 +779,10 @@ sub _stat_handler {
 		$stat->{'error_code'} = 0;
 	}
 
+	if ($stat->{'event_code'} eq 'STMs' || ($stat->{'event_code'} eq 'STMc' && !$stat->{'elapsed_milliseconds'} && !$stat->{'elapsed_seconds'})) {
+		delete $stat->{'waiting_for_start'};
+	}
+
 	$client->trackJiffiesEpoch($stat->{'jiffies'}, $now);
 
 	$stat->{'bytes_received'} = $stat->{'bytes_received_H'} * 2**32 + $stat->{'bytes_received_L'};
@@ -880,6 +887,7 @@ sub _stat_handler {
 
 sub getPlayPointData {
 	my $client = shift;
+	return if $status{$client}->{'waiting_for_start'};
 	return ($status{$client}->{'jiffies'}, $status{$client}->{'elapsed_milliseconds'}, $status{$client}->{'elapsed_seconds'});
 }
 
