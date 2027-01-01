@@ -134,7 +134,8 @@ sub cliQuery {
 			if ( ref $data eq 'HASH' ) {
 				$opml = $data;
 				$opml->{'type'}  ||= 'opml';
-				$opml->{'title'} ||= $data->{name} || $request->getParam('title');
+				my $title = ref $data->{metadata} eq 'HASH' && $data->{metadata}->{title};
+				$opml->{'title'} ||= $data->{name} || $title || $request->getParam('title');
 			} else {
 				$opml = {
 					type  => 'opml',
@@ -311,6 +312,7 @@ sub _cliQuery_done {
 
 	# menu/jive mgmt
 	my $menuMode = defined $menu;
+	my $isTextCLI = ($request->source || '') eq 'CLI';
 	my $feedMode = defined $request->getParam('feedMode');
 
 	my $playalbum = undef;
@@ -594,6 +596,9 @@ sub _cliQuery_done {
 
 					foreach my $data (keys %{$subFeed}) {
 
+						# The text CLI would print the hash reference instead of its contents.
+						next if $isTextCLI && $data eq 'metadata' && ref $subFeed->{$data};
+
 						if (ref($subFeed->{$data}) eq 'ARRAY') {
 #							if (scalar @{$subFeed->{$data}}) {
 #								$hash{'hasitems'} = scalar @{$subFeed->{$data}};
@@ -609,7 +614,7 @@ sub _cliQuery_done {
 							}
 						}
 
-						elsif ($subFeed->{$data} && $data !~ /^(name|title|parser|fetched)$/) {
+						elsif ($subFeed->{$data} && $data !~ /^(name|title|parser|fetched|pageMetadata)$/) {
 							$hash{$data} = $subFeed->{$data};
 						}
 					}
@@ -1372,6 +1377,9 @@ sub _cliQuery_done {
 
 						$hash{'textkey'} = $item->{textkey} if defined $item->{textkey};
 
+						# what this is, and the links to its artists and album
+						$hash{'metadata'} = $item->{'metadata'} if !$isTextCLI && ref $item->{'metadata'} eq 'HASH';
+
 						$request->setResultLoopHash($loopname, $cnt, \%hash);
 
 					}
@@ -1420,6 +1428,13 @@ sub _cliQuery_done {
 		$request->addResult('count', $totalCount);
 
 		if ($menuMode) {
+
+			# Rows and queue tracks already have a proxied icon or artwork_url.
+			# A page opened by link has no row to supply its cover or portrait.
+			my $page = @index ? $subFeed->{'pageMetadata'} : $feed->{'metadata'};
+			if (!$isTextCLI && ref $page eq 'HASH') {
+				$request->addResult('metadata', { %$page, $page->{'image'} ? (image => proxiedImage($page->{'image'})) : () });
+			}
 
 			if ($request->getResult('base')) {
 				my $baseActions = $request->getResult('base')->{'actions'};
@@ -1568,6 +1583,7 @@ sub _cliQuerySubFeed_done {
 	$subFeed->{'total'} = $feed->{'total'};
 	$subFeed->{'offset'} = $feed->{'offset'};
 	$subFeed->{'menuComplete'} = $feed->{'menuComplete'};
+	$subFeed->{'pageMetadata'} = $feed->{'metadata'};
 
 	# Mark this as coming from subFeed, so that we know to ignore forceRefresh
 	$params->{fromSubFeed} = 1;

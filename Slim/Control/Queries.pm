@@ -5755,6 +5755,7 @@ my %tagMap = (
 	# Tags handled in code only
 	#--------------------------------------------------------------------------------------------------
 	# '2': contiguity of tracks on album
+	# '5': structured metadata from a remote track's protocol handler
 	# 'CC': counts of an entity
 
 );
@@ -6121,6 +6122,11 @@ sub _songData {
 				$returnHash{$key} = $value;
 			}
 		}
+	}
+
+	# The text CLI can't represent the nested data used in plugin menus.
+	if ($tags =~ /5/ && ref $remoteMeta->{metadata} eq 'HASH' && ($request->source || '') ne 'CLI') {
+		$returnHash{metadata} = $remoteMeta->{metadata};
 	}
 
 	return \%returnHash;
