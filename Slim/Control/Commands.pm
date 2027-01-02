@@ -1672,6 +1672,29 @@ sub playlistXitemCommand_done {
 	$request->setStatusDone();
 }
 
+# Songs of a list as a menu showed it, see base.actions.playShown in Slim::Control::XMLBrowser
+sub playlistPlayShownCommand {
+	my $request = shift;
+
+	my $songs = $request->getParam('_songs');
+	my $start = $request->getParam('start') // 0;
+
+	# loadtracks clears the queue before it looks at the list.
+	if (ref $songs ne 'ARRAY' || $start !~ /\A[0-9]+\z/ || $start >= @$songs
+		|| grep { !defined || ref || !length || /\s/ } @$songs) {
+		$request->setStatusBadParams();
+		return;
+	}
+
+	if ($request->getParam('single')) {
+		$songs = [$songs->[$start]];
+		$start = 0;
+	}
+	$request->client->execute(['playlist', 'loadtracks', 'listref', $songs, undef, $start]);
+
+	$request->setStatusDone();
+}
+
 sub playlistXtracksCommand {
 	my $request = shift;
 

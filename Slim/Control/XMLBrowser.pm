@@ -72,6 +72,15 @@ sub cliQuery {
 		$request->addParam('_quantity', $quantity);
 	}
 
+	# Only discard IDs we supplied for clients that need one even when opening a link.
+	if ($request->getParam('xmlbrowserRow') && $request->getParam('link')) {
+		$request->deleteParam('xmlbrowserRow');
+		if (defined $itemId && $itemId =~ /^row\d+\z/) {
+			$request->deleteParam('item_id');
+			$itemId = undef;
+		}
+	}
+
 	my $isPlayCommand = $request->isQuery([[$query], ['playlist']]);
 
 	# Handle touch-to-play
@@ -367,6 +376,17 @@ sub _cliQuery_done {
 		eval { $cache->set( "xmlbrowser_$sid", $feed, $cachetime ) };
 		if ( main::DEBUGLOG && $@ && $log->is_debug ) {
 			$log->debug("Session not cached: $@");
+		}
+	}
+
+	# A service can return a linked song as a one-item feed. For More, show
+	# the song's controls and details instead of filtering out its only row.
+	if ($xmlBrowseInterimCM && !defined $xmlbrowserPlayControl && !@index && !$feed->{'menuComplete'}
+		&& $request->getParam('link') && @{$feed->{'items'} || []} == 1) {
+		my $song = $feed->{'items'}[0];
+		if (touchToPlay($song) && ($song->{'menuLink'} || '') eq $request->getParam('link')) {
+			$item_id = $feed->{'offset'};
+			push @index, $item_id;
 		}
 	}
 
@@ -805,24 +825,25 @@ sub _cliQuery_done {
 		if ($menuMode && defined $xmlbrowserPlayControl) {
 
 			$totalCount = 0;
-			my $i = $xmlbrowserPlayControl - $subFeed->{'offset'};
-			if ($i < 0 || $i > $count) {
+			my ($position, $link) = split /:/, $xmlbrowserPlayControl, 2;
+			my $i = $position - $subFeed->{'offset'};
+			if (!$link && ($i < 0 || $i > $count)) {
 				$log->error("Requested item index $xmlbrowserPlayControl out of range: ",
 					$subFeed->{'offset'}, '..', $subFeed->{'offset'} + $count -1);
 			} else {
 				# this certainly does look wrong, but I've seen cases where this menu was misbehavioung if there was a code reference in one item - mh
 				unshift @crumbIndex, 'ffffffff' if !getSID($crumbIndex[0]);
 
-				my $item = $items->[$i];
 				for my $eachmenu (@{
 					_playlistControlContextMenu({
 						request     => $request,
 						query       => $query,
-						item        => $item,
+						item        => $i >= 0 ? $items->[$i] : undef,
+						menuLink    => $link,
 						subFeed     => $subFeed,
 						noFavorites => 1,
 						item_id		=> scalar @crumbIndex ? join('.', @crumbIndex) : undef,
-						subItemId   => $xmlbrowserPlayControl,
+						subItemId   => $position,
 						playalbum   => 1,	# Allways add play-all item
 					})
 				})
@@ -884,6 +905,8 @@ sub _cliQuery_done {
 				# decide what is the next step down
 				# we go to xxx items from xx items :)
 				my $base; my $params = {};
+				my $pageLink;
+				my ($songs, $startOf);
 
 				if ($menuMode) {
 					if (!$feedActions->{'allAvailableActionsDefined'}) {
@@ -901,6 +924,12 @@ sub _cliQuery_done {
 						}
 						elsif ( $trackId ) {
 							$params->{'track_id'} = $trackId;
+						}
+
+						# Rows with a link are opened by that. So the others have to tell that they are about this page:
+						# Material prefers the common params, and SqueezePlay keeps those of the row that was used before.
+						if ( grep { _linkService($_->{'menuLink'}) eq $query } @$items ) {
+							$pageLink = delete $params->{'link'} || '';
 						}
 
 						$base = {
@@ -977,6 +1006,31 @@ sub _cliQuery_done {
 						itemsParams => 'playControlParams',
 						params      => $request->getParamsCopy(),
 					};
+
+					# The songs of the list as it is now. A tap sends them back, so that it plays what was shown.
+					($songs, $startOf) = _shownSongs($items) if !$xmlBrowseInterimCM && !$subFeed->{'offset'} && $count == @$items;
+					if ( $songs ) {
+						# SqueezePlay uses the latest chunk's actions for earlier rows too.
+						# Playback can stop between chunks, taking askShown away.
+						my $action = $defeatDestructiveTouchToPlay ? 'ask' : 'play';
+						my $list = join(' ', @$songs);
+						$request->addResult('playlist_timestamp', Slim::Utils::Misc::safe_md5_hex("$action $list"));
+
+						$base->{'actions'}->{'playShown'} = {
+							player      => 0,
+							cmd         => ['playlist', 'playshown', $songs],
+							itemsParams => 'shown',
+							params      => $playalbum ? {} : { single => 1 },
+							nextWindow  => 'nowPlaying',
+						};
+						$base->{'actions'}->{'askShown'} = {
+							player      => 0,
+							cmd         => ['playlist', 'askshown'],
+							itemsParams => 'shown',
+							params      => { songs => $list }, # SqueezePlay takes no list for a command that opens a menu
+							window      => {isContextMenu => 1},
+						} if $defeatDestructiveTouchToPlay;
+					}
 
 					$request->addResult('base', $base);
 				}
@@ -1058,7 +1112,7 @@ sub _cliQuery_done {
 						my $touchToPlay = defined(touchToPlay($item)) + 0;
 
 						# if showBriefly is 1, send the name as a showBriefly
-						if ($item->{showBriefly} and ( $nameOrTitle ) ) {
+						if (_isPopup($item, $nameOrTitle)) {
 							$client->showBriefly({
 										'jive' => {
 											'type'    => 'popupplay',
@@ -1078,7 +1132,7 @@ sub _cliQuery_done {
 						}
 
 						# wrap = 1 and type = textarea render in the single textarea area above items
-						if ( $item->{name} && $item->{wrap} || $item->{type} && $item->{type} eq 'textarea' ) {
+						if (_isTextArea($item)) {
 							$window->{textarea} = $item->{name};
 
 							# Skip this item
@@ -1136,12 +1190,21 @@ sub _cliQuery_done {
 							}
 						}
 
-						my $itemParams = {};
+						my $service = _linkService($item->{'menuLink'});
+						my $shown = $startOf && defined $startOf->[$itemIndex];
+						# A song link can't play its siblings. Leave automatic album playback on the page.
+						my $playFromList = $touchToPlay && $item->{'playall'} && $playalbum && !$shown && !$defeatDestructiveTouchToPlay;
+						my $useLink = $service eq $query && !$playFromList;
 
-						if ( !$item->{type} || $item->{type} ne 'text' ) {
-							$itemParams->{'item_id'} = "$id", #stringify, make sure it's a string
+						my %address;
+						if ($useLink) {
+							%address = _linkParams($item->{'menuLink'}, $itemIndex);
+						} else {
+							$address{'item_id'} = "$id" if !$item->{type} || $item->{type} ne 'text';
+							$address{'link'} = $pageLink if defined $pageLink;
 						}
 
+						my $itemParams = { %address };
 						if ( $isPlayable || $item->{isContextMenu} ) {
 							$itemParams->{'isContextMenu'} = 1;
 						}
@@ -1181,6 +1244,7 @@ sub _cliQuery_done {
 							$hash{parseURLs} = 1;
 						}
 
+						my $searchParams;
 						if ( $item->{type} && $item->{type} eq 'localservice' ) {
 							$hash{'actions'} = {
 								go => {
@@ -1190,25 +1254,19 @@ sub _cliQuery_done {
 						}
 
 						elsif ( $item->{type} && $item->{type} eq 'search' ) {
-							#$itemParams->{search} = '__INPUT__';
+							$searchParams = {
+								search      => '__TAGGEDINPUT__',
+								cachesearch => $item->{cachesearch} // 1,
+							};
+							$searchParams->{slideshow} = $item->{slideshow} if defined $item->{slideshow};
 
-							# XXX: bug in Jive, this should really be handled by the base go action
+							# Jive needs an explicit go action for a search field.
 							my $actions = {
 								go => {
 									cmd    => [ $query, 'items' ],
-									params => {
-										%$params,
-										item_id     => "$id",
-										search      => '__TAGGEDINPUT__',
-										cachesearch => defined $item->{cachesearch} ? $item->{cachesearch} : 1, # Bug 13044, can this search be cached or not?
-									},
+									params => { %$params, %address, %$searchParams },
 								},
 							};
-
-							# Allow search results to become a slideshow
-							if ( defined $item->{slideshow} ) {
-								$actions->{go}->{params}->{slideshow} = $item->{slideshow};
-							}
 
 							my $input = {
 								len  => 1,
@@ -1258,8 +1316,10 @@ sub _cliQuery_done {
 
 						elsif ( $touchToPlay ) {
 							if (!$defeatDestructiveTouchToPlay) {
-								$itemParams->{'touchToPlay'} = "$id"; # stringify, make sure it's a string
-								$itemParams->{'touchToPlaySingle'} = 1 if !$item->{'playall'};
+								if (!$useLink) {
+									$itemParams->{'touchToPlay'} = "$id"; # stringify, make sure it's a string
+									$itemParams->{'touchToPlaySingle'} = 1 if !$item->{'playall'};
+								}
 
 								# not currently supported by 7.5 client
 								$hash{'goAction'} = 'play';
@@ -1268,7 +1328,16 @@ sub _cliQuery_done {
 							} else {
 								# not currently supported by 7.5 client
 								$hash{'goAction'} = 'playControl';
-								$hash{'playControlParams'} = {xmlbrowserPlayControl=>"$itemIndex"};
+								# Keep the position and link together: some clients reuse parameters from the previous tap.
+								my $target = "$itemIndex";
+								$target .= ':' . $item->{'menuLink'} if !$shown && $service;
+								$hash{'playControlParams'} = { xmlbrowserPlayControl => $target };
+							}
+
+							if ($shown) {
+								$hash{'shown'} = { start => 0 + $startOf->[$itemIndex] };
+								$hash{'playAction'} = 'playShown';
+								$hash{'goAction'} = $defeatDestructiveTouchToPlay ? 'askShown' : 'playShown';
 							}
 						}
 						else {
@@ -1276,6 +1345,22 @@ sub _cliQuery_done {
 						}
 
 						my $itemActions = $item->{'itemActions'};
+						if ($service && !$useLink) {
+							my %link = _linkParams($item->{'menuLink'}, $itemIndex);
+							my %linked = (items => {
+								command => [$service, 'items'], fixedParams => { %link, %{$searchParams || {}} },
+							});
+							if ($isPlayable || $touchToPlay) {
+								if ($playFromList && $service eq $query && !$feedActions->{'info'}) {
+									$linked{info} = { command => [$service, 'items'], fixedParams => \%link };
+								}
+								for my $name (qw(play add insert)) {
+									next if $name eq 'play' && $playFromList;
+									$linked{$name} = { command => [$service, 'playlist', $name], fixedParams => \%link };
+								}
+							}
+							$itemActions = { %linked, %{$itemActions || {}} };
+						}
 						if ($itemActions) {
 
 							my $actions;
@@ -1634,6 +1719,9 @@ sub _makePlayAction {
 		}
 
 		$cmd = $feedAction->{'command'};
+	} elsif ($name ne 'playall' && (my $service = _linkService($item->{'menuLink'}))) {
+		$params{'link'} = $item->{'menuLink'};
+		$cmd = [ $service, 'playlist', $name ];
 	} else {
 		%params = (
 			'item_id' => $item_id,
@@ -1757,6 +1845,41 @@ sub hasAudio {
 	}
 }
 
+# playAsShown says the URL can be queued without setting metadata first. If even one
+# song needs the plugin, keep the usual actions for the entire list.
+sub _shownSongs {
+	my $items = shift;
+	my (@songs, @startOf);
+
+	for my $i (0 .. $#$items) {
+		my $item = $items->[$i];
+		next unless $item->{'playall'};
+		next if $item->{'ignore'} || _isTextArea($item) || _isPopup($item);
+
+		my $touch = touchToPlay($item);
+		my $url = $item->{'play'} || ($item->{'enclosure'} && $item->{'enclosure'}->{'url'}) || ($touch && $item->{'url'});
+		next unless $touch || $url; # skip headings, not songs the plugin plays by command
+		return unless $touch && $item->{'playAsShown'};
+		return unless $url && !ref $url && $url !~ /\s/; # askShown sends space-separated URLs
+
+		$startOf[$i] = scalar @songs;
+		push @songs, $url;
+	}
+
+	return (\@songs, \@startOf) if @songs;
+	return;
+}
+
+sub _isPopup {
+	my ($item, $title) = @_;
+	return $item->{'showBriefly'} && ($title // getTitle($item->{'name'}, $item));
+}
+
+sub _isTextArea {
+	my $item = shift;
+	return ($item->{'name'} && $item->{'wrap'}) || ($item->{'type'} || '') eq 'textarea';
+}
+
 sub touchToPlay {
 	my $item = shift;
 
@@ -1819,11 +1942,18 @@ sub _playlistControlContextMenu {
 
 	my $canIcons = $request && $request->client && ($request->client->revision !~ /^7\.[0-7]/);
 
+	my $link = $args->{'menuLink'};
+	my $sub_id = $args->{'subItemId'};
+	# A positional tap must not adopt the link of a different song now at that position.
+	if (defined $sub_id && !$link && $item->{'menuLink'}) {
+		$item = { %$item, menuLink => undef };
+	}
+
 	# We only add playlist-control items for an item which is playable
-	if (hasAudio($item)) {
+	my $playable = hasAudio($item);
+	if ($playable || $link || (touchToPlay($item) && _linkService($item->{'menuLink'}))) {
 		my $item_id = $args->{item_id} || $request->getParam('item_id') || '';
 		my $mode    = $request->getParam('mode');
-		my $sub_id  = $args->{'subItemId'};
 		my $subFeed = $args->{'subFeed'};
 
 		if (defined $sub_id) {
@@ -1831,17 +1961,18 @@ sub _playlistControlContextMenu {
 			$item_id .= $sub_id;
 		}
 
-		my $itemParams = {
-			menu    => $request->getParam('menu'),
-			item_id => $item_id,
-		};
-
 		my $addPlayAll = (
-			   $args->{'playalbum'}
+			   $playable && $args->{'playalbum'}
 			&& defined $sub_id
 			&& $subFeed && scalar @{$subFeed->{'items'} || []} > 1
 			&& ($subFeed->{'playall'} || $item->{'playall'})
 		);
+
+		# Only the individual actions follow the tapped link. Play All still uses the original position.
+		if ($link && ($item->{'menuLink'} || '') ne $link) {
+			$item = { menuLink => $link };
+			$subFeed = undef;
+		}
 
 		my $action;
 
@@ -1869,7 +2000,7 @@ sub _playlistControlContextMenu {
 			},
 		}
 
-		if ($addPlayAll && ($action = _makePlayAction($subFeed, $item, 'playall', 'nowPlaying', $query, $mode, $args->{item_id} || $request->getParam('item_id'), $sub_id))) {
+		if ($addPlayAll && ($action = _makePlayAction($args->{'subFeed'}, $args->{'item'}, 'playall', 'nowPlaying', $query, $mode, $args->{item_id} || $request->getParam('item_id'), $sub_id))) {
 			push @contextMenu, {
 				text => $request->string('JIVE_PLAY_ALL_SONGS'),
 				style => $canIcons ? 'item_playall' : 'itemNoAction',
@@ -1920,6 +2051,18 @@ sub _playlistControlContextMenu {
 	}
 
 	return \@contextMenu;
+}
+
+# An item can have a menuLink, e.g. "tidal:album:123". The service that is named first opens and plays it, no matter where it
+# was listed. (Its "link" would be a web address, as in news feeds. The old web UI opens that in a new tab.)
+sub _linkService {
+	my $link = shift;
+	return defined $link && $link =~ /^(\w+):\w/ ? $1 : '';
+}
+
+sub _linkParams {
+	my ($link, $row) = @_;
+	return (link => $link, item_id => "row$row", xmlbrowserRow => 1);
 }
 
 sub _favoritesParams {
